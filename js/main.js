@@ -373,8 +373,8 @@
     <article class="svc">
       <div class="svc-title"><span class="n">${s.n}</span><h3>${esc(s.title)}</h3></div>
       <div class="svc-body">
-        <p>${esc(s.body)}</p>
-        <a class="see" href="#gallery" data-cat="${s.cat}">See examples →</a>
+        <div class="svc-copy"><p>${esc(s.body)}</p>
+        <a class="see" href="#gallery" data-cat="${s.cat}">See examples →</a></div>
         <div class="svc-hl"><h4>A highlight from my most recent job</h4>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</div>
       </div>
       <div class="svc-cell-art"><div class="svc-art" style="background:${PALETTE[s.color].hex}">${DOODLES[s.doodle]}</div></div>
