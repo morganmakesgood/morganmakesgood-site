@@ -371,13 +371,13 @@
   };
   $('#svcList').innerHTML = SERVICES.map(s => `
     <article class="svc">
-      <div class="svc-art" style="background:${PALETTE[s.color].hex}">${DOODLES[s.doodle]}</div>
-      <div>
-        <h3><span class="n">${s.n}</span>${esc(s.title)}</h3>
+      <div class="svc-title"><span class="n">${s.n}</span><h3>${esc(s.title)}</h3></div>
+      <div class="svc-body">
         <p>${esc(s.body)}</p>
-        <details><summary>A highlight from my most recent job</summary>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</details>
         <a class="see" href="#gallery" data-cat="${s.cat}">See examples →</a>
+        <div class="svc-hl"><h4>A highlight from my most recent job</h4>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</div>
       </div>
+      <div class="svc-cell-art"><div class="svc-art" style="background:${PALETTE[s.color].hex}">${DOODLES[s.doodle]}</div></div>
     </article>`).join('');
   /* Chrome ignores pathLength on <rect>, so drawn rects become rounded-rect paths */
   $$('.svc-art rect.dr').forEach(r => {
