@@ -62,9 +62,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* NAV */
 .nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px max(5vw, 18px); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 3px solid var(--line); }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 14px/1 var(--body); text-transform: uppercase; }
-.logo svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.logo .dot { fill: var(--red); stroke: none; }
+.logo { font: 400 clamp(26px, 3vw, 34px)/1 var(--script); text-decoration: none; color: var(--ink); transform: rotate(-2deg); padding: 4px 0; white-space: nowrap; }
+.logo:hover { color: var(--red); }
 .nav nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .nav nav a { text-decoration: none; font-weight: 800; padding: 10px 14px; border-radius: 999px; }
 .nav nav a:hover { background: var(--yellow); color: var(--black); }
