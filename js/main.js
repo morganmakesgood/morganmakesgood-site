@@ -31,6 +31,21 @@
   menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
   $$('#navlinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
 
+  /* Nav underlines */
+  const WAVY = 'M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6';
+  const OVER = 'M2 6 C 10 8, 18 4, 26 6 S 42 8, 50 6 S 66 4, 74 6 S 90 8, 98 6';
+  const BACK = 'M2 6 C 10 5.2, 18 6.8, 26 6 S 42 5.2, 50 6 S 66 6.8, 74 6 S 90 5.2, 98 6';
+  const FLAT = 'M2 6 C 10 6, 18 6, 26 6 S 42 6, 50 6 S 66 6, 74 6 S 90 6, 98 6';
+  const ulSVG = () => `<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${WAVY}"><animate attributeName="d" dur=".6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".5 0 .5 1;.5 0 .5 1;.5 0 .5 1" values="${WAVY};${OVER};${BACK};${FLAT}"/></path></svg>`;
+  const navLinks = $$('#navlinks a');
+  navLinks.forEach(a => a.insertAdjacentHTML('beforeend', ulSVG()));
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    navLinks.forEach(o => { if (o !== a && o.classList.contains('active')) { o.classList.remove('active'); o.querySelector('.ul').outerHTML = ulSVG(); } });
+    a.classList.add('active');
+    const anim = a.querySelector('animate');
+    if (reduced) a.querySelector('path').setAttribute('d', FLAT); else anim.beginElement();
+  }));
+
   /* Links that point at things not built yet */
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-todo]');
