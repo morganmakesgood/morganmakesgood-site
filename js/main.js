@@ -408,22 +408,15 @@
     </a>`).join('');
 
   /* TESTIMONIALS */
-  const qTrack = $('#qTrack');
-  qTrack.innerHTML = TESTIMONIALS.map(t => `
+  const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join('');
+  $('#qTrack').innerHTML = TESTIMONIALS.map(t => `
     <figure class="q">
-      <blockquote>${esc(t.paras[0])}</blockquote>
-      ${t.paras.length > 1 ? `<details><summary>Read the rest</summary>${t.paras.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</details>` : ''}
-      <figcaption class="who">${esc(t.name)}<span>${esc(t.role)}</span></figcaption>
+      <div class="q-top">
+        <div class="headshot" style="--hc:${PALETTE[t.color].hex}" role="img" aria-label="Headshot of ${esc(t.name)} (placeholder)"><span>${esc(initials(t.name))}</span></div>
+        <figcaption class="who">${esc(t.name)}<span>${esc(t.role)}</span></figcaption>
+      </div>
+      <blockquote>${t.paras.map(p => `<p>${esc(p)}</p>`).join('')}</blockquote>
     </figure>`).join('');
-  const qs = $$('.q', qTrack);
-  let qi = 0;
-  const qGo = i => { qi = (i + qs.length) % qs.length; qTrack.scrollTo({ left: qs[qi].offsetLeft - qTrack.offsetLeft, behavior: reduced ? 'auto' : 'smooth' }); $('#qCount').textContent = `${qi + 1} / ${qs.length}`; };
-  $('#qPrev').addEventListener('click', () => qGo(qi - 1));
-  $('#qNext').addEventListener('click', () => qGo(qi + 1));
-  qTrack.addEventListener('scroll', () => {
-    const i = Math.round(qTrack.scrollLeft / qTrack.clientWidth);
-    if (i !== qi && qs[i]) { qi = i; $('#qCount').textContent = `${qi + 1} / ${qs.length}`; }
-  }, { passive: true });
 
   /* RANGE GALLERY + DARK SIDE */
   const gal = $('#gallery'), grid = $('#grid'), chipsEl = $('#chips'), moreBtn = $('#moreBtn'), darkToggle = $('#darkToggle');

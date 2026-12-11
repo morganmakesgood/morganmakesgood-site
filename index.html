@@ -63,7 +63,7 @@
 
 <!-- WEBSITES I'VE BUILT -->
 <section class="websites band" id="websites" aria-labelledby="web-title">
-  <div class="sec-head">
+  <div class="sec-head r-head">
     <h2 id="web-title" class="big">Websites I’ve built</h2>
     <svg class="doodle arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M5 10 C 40 50, 80 50, 110 30 M95 22 L111 30 L98 42"/></svg>
       </div>
@@ -77,30 +77,25 @@
 </section>
 
 <!-- WHAT I DO -->
-<section class="services band" id="services" aria-labelledby="svc-title">
-  <div class="svc-head"><h2 id="svc-title" class="label">What I do</h2><span class="count">05 services</span></div>
-  <div class="svc-list" id="svcList"></div>
+<section class="services band ruled" id="services" aria-labelledby="svc-title">
+  <div class="svc-head r-head"><h2 id="svc-title" class="label">What I do</h2><span class="count">05 services</span></div>
+  <div class="svc-list r-body" id="svcList"></div>
 </section>
 
 <!-- FEATURED WORK -->
-<section class="featured band" id="work" aria-labelledby="feat-title">
-  <h2 id="feat-title" class="big"><span class="script small">Selected</span> Good work</h2>
-  <div class="feat-grid" id="featGrid"></div>
+<section class="featured band ruled" id="work" aria-labelledby="feat-title">
+  <div class="r-head"><h2 id="feat-title" class="big"><span class="script small">Selected</span> Good work</h2></div>
+  <div class="feat-grid r-body" id="featGrid"></div>
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="quotes band" aria-labelledby="q-title">
-  <h2 id="q-title" class="big">Don’t just take it from me</h2>
-  <div class="q-track" id="qTrack"></div>
-  <div class="curve-ctrl">
-    <button class="round" id="qPrev" aria-label="Previous testimonial">←</button>
-    <span id="qCount" aria-live="polite">1 / 3</span>
-    <button class="round" id="qNext" aria-label="Next testimonial">→</button>
-  </div>
+<section class="quotes band ruled" aria-labelledby="q-title">
+  <div class="r-head"><h2 id="q-title" class="big">Don’t just take it from me</h2></div>
+  <div class="q-grid r-body" id="qTrack"></div>
 </section>
 
 <!-- RANGE GALLERY -->
-<section class="gallery band" id="gallery" aria-labelledby="gal-title">
+<section class="gallery band ruled" id="gallery" aria-labelledby="gal-title">
   <div class="spooky" aria-hidden="true">
     <div class="fog f1"></div><div class="fog f2"></div>
     <svg class="bat b1" viewBox="0 0 64 32"><path d="M32 12 C 28 4, 20 2, 2 6 C 10 10, 12 16, 10 22 C 16 18, 22 20, 26 26 C 28 20, 30 18, 32 18 C 34 18, 36 20, 38 26 C 42 20, 48 18, 54 22 C 52 16, 54 10, 62 6 C 44 2, 36 4, 32 12 Z"/></svg>
@@ -108,6 +103,7 @@
     <svg class="eyes e1" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
     <svg class="eyes e2" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
   </div>
+  <div class="r-head gal-top">
   <div class="gal-head">
     <h2 id="gal-title" class="big"><span class="light-t">The range</span><span class="dark-t">The dark side</span></h2>
     <label class="switch">
@@ -117,13 +113,17 @@
     </label>
   </div>
   <p class="sub gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
+  </div>
+  <div class="r-body gal-body">
   <div class="chips" role="toolbar" aria-label="Filter by category" id="chips"></div>
   <ul class="grid" id="grid"></ul>
   <div class="more-wrap"><button class="btn" id="moreBtn">Show more</button></div>
+  </div>
 </section>
 
 <!-- ABOUT -->
-<section class="about band" id="about" aria-labelledby="about-title">
+<section class="about band ruled" id="about" aria-labelledby="about-title">
+ <div class="r-body about-grid">
   <figure class="portrait">
     <div class="ph-photo" role="img" aria-label="Photo of Morgan (placeholder)"><span>Your photo here<br>1200 × 1500</span></div>
     <svg class="doodle crown" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62 L14 14 L40 40 L60 6 L80 40 L106 14 L112 62 Z"/></svg>
@@ -135,6 +135,7 @@
     <p>Most recently I’ve been working as a web team lead and senior graphic designer at a fast-paced national advertising firm. While there, I updated processes, and taught new programs.</p>
     <p>A lifetime of curiosity means I’m excited to learn new things, and to discover new ways that evolving technologies can be used make work even better.</p>
   </div>
+ </div>
 </section>
 
 </main>
