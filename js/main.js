@@ -158,6 +158,25 @@
   };
   new ResizeObserver(ffFit).observe(ffWrap);
   document.fonts?.ready.then(ffFit);
+
+  /* HERO headline: one line on wider screens, sized so the longest word (plus its sticker) fits */
+  const heroH = $('#hero-title');
+  const heroFit = () => {
+    heroH.style.fontSize = '';
+    if (innerWidth < 700) return;
+    const W = heroH.clientWidth, cur = parseFloat(getComputedStyle(heroH).fontSize);
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';
+    heroH.appendChild(probe);
+    let m = 0;
+    CYCLE_WORDS.forEach(w => { probe.textContent = 'I make ' + w; m = Math.max(m, probe.offsetWidth); });
+    probe.remove();
+    heroH.style.fontSize = Math.min(200, W / (m / cur + .62)) + 'px';
+  };
+  let hfW = 0;
+  addEventListener("resize", () => { if (innerWidth !== hfW) { hfW = innerWidth; heroFit(); } });
+  heroFit();
+  document.fonts?.ready.then(heroFit);
   showFact(0); ffRun();
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
