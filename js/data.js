@@ -14,7 +14,7 @@ const PALETTE = [
   { name: 'Black', hex: '#1C1C1C' }
 ];
 
-const CYCLE_WORDS = ['websites', 'brands', 'mailers', 'ads', 'decks', 'good'];
+const CYCLE_WORDS = ['websites', 'brands', 'graphics', 'digital', 'print'];
 
 /* Fun facts in the hero, cycling every 6 seconds. */
 const FUN_FACTS = [

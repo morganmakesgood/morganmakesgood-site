@@ -85,14 +85,45 @@
   $$('.hero, .websites .sec-head, .portrait').forEach(el => drawObs.observe(el));
   $$('.doodle path').forEach(p => p.setAttribute('pathLength', '1'));
 
-  /* HERO word cycle */
-  const cyc = $('#cycle');
+  /* HERO word cycle, each word with its own "GOOD!" sticker */
+  const cyc = $('#cycle'), good = $('#good');
+  const ring = (cx, cy, rx, ry, n, wob, spikes) => {
+    const pts = [];
+    const N = spikes ? n * 2 : 160;
+    for (let i = 0; i < N; i++) {
+      const t = i / N * Math.PI * 2;
+      const k = spikes ? (i % 2 ? wob : 1) : 1 + wob * Math.sin(n * t);
+      pts.push(`${(cx + Math.cos(t) * rx * k).toFixed(1)},${(cy + Math.sin(t) * ry * k).toFixed(1)}`);
+    }
+    return `<polygon points="${pts.join(' ')}"/>`;
+  };
+  const label = (x, y, size, ink) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="salo-variable, Anton, Impact, sans-serif" font-size="${size}" fill="${ink}">GOOD!</text>`;
+  const STICKERS = [
+    { w: 1.2, r: '-10deg', vb: '0 0 200 124', fill: 'var(--yellow)', ink: '#1C1C1C', shape: ring(100, 62, 98, 60, 26, .84, true), size: 40 },  // oval starburst
+    { w: .82, r: '9deg', vb: '0 0 140 140', fill: 'var(--green)', ink: '#1C1C1C', shape: '<circle cx="70" cy="70" r="68"/>', size: 36 },       // circle
+    { w: 1.15, r: '-6deg', vb: '0 0 200 124', fill: 'var(--orange)', ink: '#1C1C1C', shape: ring(100, 62, 92, 56, 14, .06), size: 40 },        // wavy oval
+    { w: .86, r: '12deg', vb: '0 0 140 140', fill: 'var(--purple)', ink: '#FAF7F2', shape: ring(70, 70, 64, 64, 12, .07), size: 34 },          // wavy circle
+    { w: 1.05, r: '-4deg', vb: '0 0 190 100', fill: 'var(--sky)', ink: '#1C1C1C', shape: '<rect x="2" y="2" width="186" height="96" rx="22"/>', size: 42 } // rounded tag
+  ];
+  const setSticker = i => {
+    const st = STICKERS[i % STICKERS.length], [, , w, h] = st.vb.split(' ').map(Number);
+    good.style.width = (st.w * .85) + 'em';
+    good.style.setProperty('--r', st.r);
+    good.innerHTML = `<svg viewBox="${st.vb}" fill="${st.fill}">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+  };
+  let ci = 0;
+  cyc.textContent = CYCLE_WORDS[0];
+  setSticker(0);
   if (!reduced) {
-    let ci = 0;
     setInterval(() => {
-      cyc.classList.add('out');
-      setTimeout(() => { ci = (ci + 1) % CYCLE_WORDS.length; cyc.textContent = CYCLE_WORDS[ci]; cyc.classList.remove('out'); }, 350);
-    }, 2400);
+      cyc.classList.add('out'); good.classList.add('out');
+      setTimeout(() => {
+        ci = (ci + 1) % CYCLE_WORDS.length;
+        cyc.textContent = CYCLE_WORDS[ci]; setSticker(ci);
+        cyc.classList.remove('out');
+        setTimeout(() => good.classList.remove('out'), 220);
+      }, 350);
+    }, 2800);
   }
 
   /* FUN FACTS: five facts cycling, with a star-and-rings indicator */
