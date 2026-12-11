@@ -16,13 +16,13 @@ const PALETTE = [
 
 const CYCLE_WORDS = ['websites', 'brands', 'mailers', 'ads', 'decks', 'good'];
 
-/* Fun facts in the hero. The first is from the current site; replace the placeholders with your own. */
+/* Fun facts in the hero, cycling every 6 seconds. */
 const FUN_FACTS = [
   'My college portfolio was an AIGA award winner! As I recall, it was pretty stiff competition that year, too.',
-  'Fun fact #2 goes here. Placeholder until you send yours.',
-  'Fun fact #3 goes here. Placeholder until you send yours.',
-  'Fun fact #4 goes here. Placeholder until you send yours.',
-  'Fun fact #5 goes here. Placeholder until you send yours.'
+  'That reminds me... As a kid, I was a 2x science fair winner. Was it mostly razzle dazzle from having the best designed boards and decks? Who can say??',
+  'Affectionately known as The Lord of The Shapes. As in, Q: Why isn’t this layout working... A: You must seek council from The Lord of the Shapes.',
+  'ITC Serif Gothic is my love language. That and anything in green.',
+  'Do you know what they call a Quarter Pounder with cheese in Paris... Just kidding, Tarantino has plenty of sites, back to facts about me.'
 ];
 
 const CLIENTS = [

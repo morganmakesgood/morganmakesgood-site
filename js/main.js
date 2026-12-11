@@ -115,6 +115,18 @@
   ffWrap.addEventListener('mouseleave', () => { ffHold = false; });
   ffWrap.addEventListener('focusin', () => { ffHold = true; });
   ffWrap.addEventListener('focusout', () => { ffHold = false; });
+  /* keep the card one steady height: as tall as the longest fact at the current width */
+  const ffFit = () => {
+    const probe = ffText.cloneNode(); probe.removeAttribute('id'); probe.removeAttribute('aria-live');
+    probe.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + ffText.clientWidth + 'px';
+    ffText.parentElement.appendChild(probe);
+    let h = 0;
+    FUN_FACTS.forEach(f => { probe.textContent = f; h = Math.max(h, probe.offsetHeight); });
+    probe.remove();
+    ffText.style.minHeight = h + 'px';
+  };
+  new ResizeObserver(ffFit).observe(ffWrap);
+  document.fonts?.ready.then(ffFit);
   showFact(0); ffRun();
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
