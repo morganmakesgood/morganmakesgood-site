@@ -36,43 +36,39 @@
     <span class="line" aria-hidden="true">I make</span>
     <span class="line cycle-wrap" aria-hidden="true"><span class="cycle-box"><span class="cycle" id="cycle">websites</span><span class="good" id="good"></span></span></span>
   </h1>
-  <svg class="doodle underline" viewBox="0 0 600 40" aria-hidden="true"><path d="M5 25 C 120 5, 220 38, 320 18 S 520 10, 595 24"/></svg>
-  <svg class="doodle star s1" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 L36 24 L56 30 L36 36 L30 56 L24 36 L4 30 L24 24 Z"/></svg>
-  <svg class="doodle sparkle s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 V38 M2 20 H38 M7 7 L33 33 M33 7 L7 33"/></svg>
-  <div class="hero-foot">
-    <p class="mission">I’m a designer in relentless pursuit of that unexpected “WOW”. The one that makes the client feel like you read their mind… plus extra pizazz. I strive to make products that feel useful and impactful, balancing the basic principles and the big swings.</p>
-    <div class="ff-wrap">
-      <div class="sticker" role="note"><span>Open<br>to work!</span></div>
-      <aside class="funfact" aria-roledescription="carousel" aria-label="Fun facts">
-        <p class="tag">Fun fact:</p>
-        <p class="ff-text" id="ffText" aria-live="polite"></p>
-      </aside>
-      <div class="ff-dots" id="ffDots" role="group" aria-label="Choose a fun fact"></div>
-    </div>
+  <div class="ff-row" aria-roledescription="carousel" aria-label="Fun facts">
+    <button class="ff-n" id="ffNum" type="button" aria-label="Next fun fact">01</button>
+    <div class="ff-body"><p class="tag">Fun fact:</p><p class="ff-text" id="ffText" aria-live="polite"></p></div>
   </div>
  </div>
 </section>
 
-<!-- TRUSTED BY -->
-<section class="trusted" aria-label="Trusted by clients like">
-  <h2 class="label">Trusted by clients like</h2>
-  <div class="marquee" tabindex="0" aria-label="Client list. Hover, focus or tap to pause.">
-    <ul class="track" id="clients"></ul>
-  </div>
-</section>
-
 <!-- WEBSITES I'VE BUILT -->
-<section class="websites band" id="websites" aria-labelledby="web-title">
-  <div class="sec-head r-head">
-    <h2 id="web-title" class="big">Websites I’ve built</h2>
-    <svg class="doodle arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M5 10 C 40 50, 80 50, 110 30 M95 22 L111 30 L98 42"/></svg>
-      </div>
+<section class="websites band" id="websites" aria-label="Websites I’ve built">
   <div class="curve" id="curve" aria-label="Websites I've built, scrolling. Drag to browse, tap a screen to open it.">
     <div class="ctrack" id="ctrack"></div>
   </div>
-  <div class="curve-ctrl">
-    <button class="btn small" id="curvePause" aria-pressed="false">Pause</button>
-    <span class="sub">Drag to browse. Tap a screen to take a closer look.</span>
+  <button class="btn small curve-pause" id="curvePause" aria-pressed="false">Pause</button>
+</section>
+
+<!-- INTRO -->
+<section class="intro band" id="about" aria-label="About Morgan">
+  <p class="mission">I’m a designer in relentless pursuit of that unexpected “WOW”. The one that makes the client feel like you read their mind… plus extra pizazz. I strive to make products that feel useful and impactful, balancing the basic principles and the big swings.</p>
+  <div class="special">
+    <h2 class="script special-t">The Morgan Special</h2>
+    <div class="special-cols">
+      <p>For more than a decade, I’ve been making beautiful things from a beautiful place, a horse farm in St Augustine, Florida. So daily touching grass is guaranteed ;)</p>
+      <p>Most recently I’ve been working as a web team lead and senior graphic designer at a fast-paced national advertising firm. While there, I updated processes, and taught new programs.</p>
+      <p>A lifetime of curiosity means I’m excited to learn new things, and to discover new ways that evolving technologies can be used make work even better.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section class="trusted band" aria-label="Trusted by clients like">
+  <h2 class="label">Trusted by clients like</h2>
+  <div class="marquee" tabindex="0" aria-label="Client list. Hover, focus or tap to pause.">
+    <ul class="track" id="clients"></ul>
   </div>
 </section>
 
@@ -119,23 +115,6 @@
   <ul class="grid" id="grid"></ul>
   <div class="more-wrap"><button class="btn" id="moreBtn">Show more</button></div>
   </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about band ruled" id="about" aria-labelledby="about-title">
- <div class="r-body about-grid">
-  <figure class="portrait">
-    <div class="ph-photo" role="img" aria-label="Photo of Morgan (placeholder)"><span>Your photo here<br>1200 × 1500</span></div>
-    <svg class="doodle crown" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62 L14 14 L40 40 L60 6 L80 40 L106 14 L112 62 Z"/></svg>
-    <figcaption class="script">The Lord of the Shapes</figcaption>
-  </figure>
-  <div class="about-text">
-    <h2 id="about-title" class="big script-head">The Morgan Special</h2>
-    <p>For more than a decade, I’ve been making beautiful things from a beautiful place, a horse farm in St Augustine, Florida. So daily touching grass is guaranteed ;)</p>
-    <p>Most recently I’ve been working as a web team lead and senior graphic designer at a fast-paced national advertising firm. While there, I updated processes, and taught new programs.</p>
-    <p>A lifetime of curiosity means I’m excited to learn new things, and to discover new ways that evolving technologies can be used make work even better.</p>
-  </div>
- </div>
 </section>
 
 </main>
