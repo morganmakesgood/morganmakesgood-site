@@ -182,6 +182,24 @@
   document.fonts?.ready.then(heroFit);
   showFact(0); ffRun();
 
+  /* INTRO: the mission statement rises in one line at a time when it scrolls into view */
+  const mission = $('.mission');
+  const missionText = mission.textContent.trim();
+  const splitMission = () => {
+    const words = missionText.split(/\s+/);
+    mission.innerHTML = words.map(w => `<span class="w">${esc(w)}</span>`).join(' ');
+    const lines = [];
+    let top = null;
+    $$('.w', mission).forEach(s => { if (s.offsetTop !== top) { top = s.offsetTop; lines.push([]); } lines[lines.length - 1].push(s.textContent); });
+    mission.innerHTML = lines.map((l, i) => `<span class="ln"><span class="ln-i" style="--i:${i}">${esc(l.join(' '))}</span></span>`).join('');
+  };
+  splitMission();
+  document.fonts?.ready.then(splitMission);
+  let msW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== msW) { msW = innerWidth; splitMission(); } });
+  const missionObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { mission.classList.add('in'); missionObs.disconnect(); } }), { threshold: .25 });
+  missionObs.observe(mission);
+
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
   const clientsHTML = CLIENTS.map(c => `<li>${esc(c)}</li>`).join('');
   $('#clients').innerHTML = clientsHTML + CLIENTS.map(c => `<li aria-hidden="true">${esc(c)}</li>`).join('');

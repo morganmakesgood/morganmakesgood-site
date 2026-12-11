@@ -111,8 +111,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* INTRO */
 .intro.ruled { margin-top: clamp(32px, 5vw, 72px); }
-.intro .r-head { padding-block: var(--py); }
-.mission { font: 400 clamp(28px, 3.5vw, 50px)/1.15 var(--display); margin: 0 !important; text-transform: none; text-wrap: pretty; }
+.intro .r-head { padding-block: var(--py); border-bottom: var(--hairline); }
+.intro .r-head::after { display: none; }
+.intro.ruled { border-bottom: 0; }
+.intro .special { border-bottom: var(--hairline); }
+.services.ruled, .featured.ruled { margin-top: clamp(56px, 8vw, 120px); }
+.band.services.ruled .r-head::before, .band.featured.ruled .r-head::before { display: block; }
+.mission .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.mission .ln-i { display: block; transform: translateY(110%); transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .12s); }
+.mission.in .ln-i { transform: none; }
+.mission { font: 400 clamp(30px, 3.9vw, 56px)/1.215 var(--display); margin: 0 !important; text-transform: none; text-wrap: pretty; }
 .special-t { margin: 0; padding: 18px var(--px) 14px; border-bottom: var(--hairline); font-size: clamp(30px, 3vw, 42px); line-height: 1; font-weight: 400; }
 .special-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .special-cols p { margin: 0; padding: var(--py) var(--px); }
@@ -393,5 +401,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; }
   .track li[aria-hidden=true] { display: none; }
   .doodle path, .dr { stroke-dashoffset: 0; }
+  .mission .ln-i { transform: none; }
   .spooky .bat, .fog { animation: none !important; }
 }
