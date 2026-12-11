@@ -100,54 +100,48 @@
     else if (dy > 90) lb.close();
   });
 
-  /* WEBSITES I'VE BUILT: a curved wall of screens that drifts slowly on its own,
-     speeds up while the page is scrolled past it, and can be dragged or flicked. */
+  /* WEBSITES I'VE BUILT: screens wrapped round the inside of a cylinder (like a curved wall).
+     It drifts slowly on its own, speeds up while the page scrolls past it, and can be dragged or flicked. */
   const curve = $('#curve'), ctrack = $('#ctrack'), pauseBtn = $('#curvePause');
   const sites = WEBSITES.map((s, i) => ({ ...s, id: 'site-' + (i + 1), cat: 'web', views: 3, video: false }));
-  const panel = (s, i, copy) => `
-    <button class="screen" data-i="${i}" ${copy ? 'tabindex="-1" aria-hidden="true"' : ''} aria-label="${esc(s.title)}, ${esc(s.meta)}">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
-        <img src="${ph(1280, 800, s.color, s.title, 'Screen recording goes here (6–10 s loop)')}" alt="" loading="lazy" draggable="false">
-      </div>
-      <div class="cap"><b>${esc(s.title)}</b><span>${esc(s.meta)}</span></div>
-    </button>`;
-  /* three copies so the loop never shows a gap, even on wide screens */
-  ctrack.innerHTML = [0, 1, 2].map(c => sites.map((s, i) => panel(s, i, c > 0)).join('')).join('');
+  ctrack.innerHTML = sites.map((s, i) => `
+    <button class="screen" data-i="${i}" aria-label="${esc(s.title)}, ${esc(s.meta)}">
+      <img src="${ph(1280, 800, s.color, s.title, 'Screen recording goes here (6–10 s loop)')}" alt="" loading="lazy" draggable="false">
+    </button>`).join('');
   const screens = $$('.screen', ctrack);
-  const BASE = 34;            // px per second, the slow drift
-  let setW = 0, offset = 0, boost = 0, dragV = 0, paused = reduced, hover = false, visibleNow = true, last = performance.now();
-  let lastScrollY = scrollY, centers = [];
+  const BASE = 34;   // px per second along the wall, the slow drift
+  let step = 1, R = 1, D = 0, setW = 1, offset = 0, boost = 0, dragV = 0;
+  let paused = reduced, hover = false, visibleNow = true, last = performance.now(), lastScrollY = scrollY;
   const measure = () => {
-    const first = screens[0], nextSet = screens[sites.length];
-    setW = nextSet.offsetLeft - first.offsetLeft;
-    centers = screens.map(el => el.offsetLeft + el.offsetWidth / 2);
-    offset = ((offset % setW) + setW) % setW || setW * .35;
+    const W = curve.clientWidth, w = screens[0].offsetWidth;
+    step = w * 1.05;                 // panel plus a small gap, measured along the arc
+    R = step / .66;                  // radius: about 38 degrees per panel
+    D = R * .8;                      // pulls the wall towards the viewer so the edges swing in and grow
+    setW = step * screens.length;
+    curve.style.perspective = Math.max(W * 1.05, 620) + 'px';
   };
   const paint = () => {
-    ctrack.style.transform = `translate3d(${-offset}px,0,0)`;
-    const W = curve.clientWidth, mid = W / 2;
-    const narrow = W < 760, maxA = narrow ? 34 : 46, depth = narrow ? 60 : 150;
     for (let i = 0; i < screens.length; i++) {
-      const x = centers[i] - offset;              // panel centre on screen
-      if (x < -W * .5 || x > W * 1.5) continue;   // far off screen: skip
-      const d = Math.max(-1.25, Math.min(1.25, (x - mid) / mid));
-      /* concave wall: outer panels turn in towards the viewer and come closer */
-      screens[i].style.transform = `translateZ(${d * d * depth}px) rotateY(${-d * maxA}deg)`;
+      let sArc = i * step - offset;
+      sArc = ((sArc + setW / 2) % setW + setW) % setW - setW / 2;   // wrap round the loop
+      const th = sArc / R;
+      const el = screens[i];
+      if (Math.abs(th) > 1.7) { el.style.visibility = 'hidden'; continue; }
+      el.style.visibility = '';
+      el.style.transform = `translateZ(${D}px) rotateY(${-th}rad) translateZ(${-R}px)`;
     }
   };
   const tick = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (visibleNow && setW) {
+    if (visibleNow) {
       const drift = paused || dragging ? 0 : BASE * (hover ? .35 : 1);
-      offset += (drift + boost) * dt + dragV * dt;
-      boost *= Math.pow(.04, dt);                 // scroll boost fades over about a second
-      dragV *= Math.pow(.02, dt);                 // flick momentum fades
-      offset = ((offset % setW) + setW) % setW;
+      offset += (drift + boost + dragV) * dt;
+      boost *= Math.pow(.04, dt);    // scroll boost fades over about a second
+      dragV *= Math.pow(.02, dt);    // flick momentum fades
       paint();
     }
     requestAnimationFrame(tick);
   };
-  /* scrolling the page past the wall speeds it up, in the scroll's direction */
   addEventListener('scroll', () => {
     const dy = scrollY - lastScrollY; lastScrollY = scrollY;
     if (!visibleNow || paused) return;
@@ -163,26 +157,24 @@
     pauseBtn.setAttribute('aria-pressed', paused);
   });
   if (reduced) { pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', true); }
-  /* drag and flick, mouse or touch (vertical swipes still scroll the page) */
-  let dragging = false, dX = 0, dLast = 0, dT = 0, moved = 0;
+  let dragging = false, dLast = 0, dT = 0, moved = 0;
   curve.addEventListener('pointerdown', e => {
-    dragging = true; moved = 0; dX = dLast = e.clientX; dT = performance.now(); dragV = 0; boost = 0;
+    dragging = true; moved = 0; dLast = e.clientX; dT = performance.now(); dragV = 0; boost = 0;
     curve.classList.add('dragging');
   });
   addEventListener('pointermove', e => {
     if (!dragging) return;
     const dx = e.clientX - dLast, now = performance.now();
-    offset -= dx; moved += Math.abs(dx);
-    dragV = -dx / Math.max(.008, (now - dT) / 1000);
+    offset -= dx * 1.2; moved += Math.abs(dx);
+    dragV = -dx * 1.2 / Math.max(.008, (now - dT) / 1000);
     dLast = e.clientX; dT = now;
-    if (!visibleNow || paused || reduced) { offset = ((offset % setW) + setW) % setW; paint(); }
+    paint();
   });
   const endDrag = () => {
     if (!dragging) return;
     dragging = false; curve.classList.remove('dragging');
     dragV = Math.max(-2500, Math.min(2500, dragV));
-    if (performance.now() - dT > 120) dragV = 0;
-    if (paused || reduced) dragV = 0;
+    if (performance.now() - dT > 120 || paused || reduced) dragV = 0;
   };
   addEventListener('pointerup', endDrag);
   addEventListener('pointercancel', endDrag);
@@ -191,11 +183,12 @@
     if (!b || moved > 6) return;
     lbOpen(sites, +b.dataset.i);
   });
+  curve.setAttribute('tabindex', '0');
   curve.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { offset += 200; paint(); }
-    if (e.key === 'ArrowLeft') { offset -= 200; paint(); }
+    if (e.key === 'ArrowRight') { offset += step; paint(); }
+    if (e.key === 'ArrowLeft') { offset -= step; paint(); }
   });
-  measure(); paint();
+  measure(); offset = step * 1.5; paint();
   requestAnimationFrame(tick);
 
   /* WHAT I DO: copy + animated doodle per service */
