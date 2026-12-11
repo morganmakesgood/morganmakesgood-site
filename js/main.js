@@ -127,11 +127,16 @@
   }
 
   /* FUN FACTS: five facts cycling; the number shows which one, and tapping it moves on */
-  const ffText = $('#ffText'), ffNum = $('#ffNum'), ffWrap = $('.ff-row');
+  const ffText = $('#ffText'), ffNum = $('#ffNum'), ffWrap = $('.ff-wrap'), ffDots = $('#ffDots');
+  const FF_COLORS = ['var(--red)', 'var(--orange)', 'var(--green)', 'var(--sky)', 'var(--purple)'];
+  const STAR = 'M12 0 C 12.8 8, 16 11.2, 24 12 C 16 12.8, 12.8 16, 12 24 C 11.2 16, 8 12.8, 0 12 C 8 11.2, 11.2 8, 12 0 Z';
+  ffDots.innerHTML = FUN_FACTS.map((_, i) => `<button aria-label="Fun fact ${i + 1} of ${FUN_FACTS.length}" style="--c:${FF_COLORS[i % FF_COLORS.length]}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR}"/></svg></button>`).join('');
+  const ffBtns = $$('button', ffDots);
   let ffI = -1, ffTimer = null, ffHold = false;
   const showFact = i => {
     if (i === ffI) return;
     ffI = i;
+    ffBtns.forEach((b, k) => b.setAttribute('aria-current', k === i));
     ffText.classList.add('swap'); ffNum.classList.add('swap');
     setTimeout(() => {
       ffText.textContent = FUN_FACTS[i]; ffNum.textContent = String(i + 1).padStart(2, '0');
@@ -139,7 +144,9 @@
     }, ffText.textContent ? 300 : 0);
   };
   const ffRun = () => { clearInterval(ffTimer); if (!reduced) ffTimer = setInterval(() => { if (!ffHold) showFact((ffI + 1) % FUN_FACTS.length); }, 6000); };
-  ffNum.addEventListener('click', () => { showFact((ffI + 1) % FUN_FACTS.length); ffRun(); });
+  ffBtns.forEach((b, i) => b.addEventListener('click', () => { showFact(i); ffRun(); }));
+  ffWrap.addEventListener('focusin', () => { ffHold = true; });
+  ffWrap.addEventListener('focusout', () => { ffHold = false; });
   ffWrap.addEventListener('mouseenter', () => { ffHold = true; });
   ffWrap.addEventListener('mouseleave', () => { ffHold = false; });
   /* keep the card one steady height: as tall as the longest fact at the current width */
@@ -167,7 +174,7 @@
     let m = 0;
     CYCLE_WORDS.forEach(w => { probe.textContent = 'I make ' + w; m = Math.max(m, probe.offsetWidth); });
     probe.remove();
-    heroH.style.fontSize = Math.min(200, W / (m / cur + .62)) + 'px';
+    heroH.style.fontSize = (W / (m / cur)) * .995 + 'px';
   };
   let hfW = 0;
   addEventListener("resize", () => { if (innerWidth !== hfW) { hfW = innerWidth; heroFit(); } });
