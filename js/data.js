@@ -1,0 +1,145 @@
+/* Site content. Swap placeholder entries for real work as assets are made.
+   Every gallery item gets: cat (web | brand | print | digital | other), tone (pos | neg),
+   color (0-7, one of the eight palette colors, used later by the Secret Clubhouse),
+   views (how many images or pages it opens to in the lightbox), and video:true for motion. */
+
+const PALETTE = [
+  { name: 'Red', hex: '#E03B4B' },
+  { name: 'Orange', hex: '#ED6933' },
+  { name: 'Yellow', hex: '#F2C345' },
+  { name: 'Green', hex: '#57BE57' },
+  { name: 'Teal', hex: '#306A59' },
+  { name: 'Sky', hex: '#52B1E8' },
+  { name: 'Purple', hex: '#904FDC' },
+  { name: 'Black', hex: '#1C1C1C' }
+];
+
+const CYCLE_WORDS = ['websites', 'brands', 'mailers', 'ads', 'decks', 'good'];
+
+const CLIENTS = [
+  'Farm Credit', 'Ford', 'The Cato Institute', 'Chemours', 'Causeway Solutions', 'Artist’s Equity',
+  'Cummins', 'ASG Chemie', 'Sam’s Club', 'Veo', 'Parable', 'KwikTrip',
+  'Nationwide Political Campaigns and Causes', 'Statewide Political Campaigns and Causes',
+  'Local Political Campaigns and Causes', 'Advocacy Organizations of All Levels',
+  'Charities and Non-Profits of all Levels'
+];
+
+/* 8 sites for the curved carousel. Replace with real names, a poster image and a 6-10 s MP4 each. */
+const WEBSITES = [
+  { title: 'Greenlight Analytics', meta: '6 pages · CSS animation', color: 3, url: 'https://greenlightanalytics.com', caseStudy: 'greenlight' },
+  { title: 'Titanium Yoga', meta: '12+ pages · custom icons', color: 6, caseStudy: 'titanium-yoga' },
+  { title: 'Sam’s Club landing page', meta: 'Landing page', color: 5, caseStudy: 'sams-club' },
+  { title: 'Campaign website', meta: '10 pages · Governor’s race', color: 0 },
+  { title: 'Campaign website', meta: '6 pages · Congressional', color: 1 },
+  { title: 'Special feature', meta: '1 page · animation', color: 2 },
+  { title: 'Website 7', meta: 'Placeholder', color: 4 },
+  { title: 'Website 8', meta: 'Placeholder', color: 7 }
+];
+
+/* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
+const SERVICES = [
+  {
+    n: '01', title: 'Web design + UX', doodle: 'web', color: 5,
+    body: 'I strive to create thoughtful, engaging digital experiences that balance the functional and the fantastic. I’m well seasoned in making things work under tight turnaround times and/or limited client assets. I enjoy the satisfaction of creating a good system that is responsive, intuitive, accessible, visually cohesive, and works from first draft to future changes.',
+    highlight: ['Consulted with the dev team to create multiple templates and asset libraries in Figma which made things easier for everyone.', 'These templates, besides being the uniform starting point for every project, also helped designers who were less comfortable in Figma, or web design in general, to get started confidently.'],
+    cat: 'web'
+  },
+  {
+    n: '02', title: 'Brand + logo design', doodle: 'brand', color: 2,
+    body: 'It is such a joy to get to work with clients to understand their needs, values, and vision, and then develop logos and brand identities that capture their vision, plus my expertise. From initial concepts to final brand elements, my goal is to create designs that are versatile, memorable, and meaningful.',
+    highlight: ['Created a template and script to ensure that logos are posted seamlessly.', 'With no embarrassing client handoff accidents like logoname_cmyk.png because someone needed caffeine.'],
+    cat: 'brand'
+  },
+  {
+    n: '03', title: 'Graphics production', doodle: 'graphics', color: 0,
+    body: 'Whether animated or static, I enjoy creating polished digital assets for social media, google ads, email campaigns, and other online platforms. With an eye for detail and consistency, I ensure every graphic is visually engaging, on-brand, and optimized within specs for its intended use.',
+    highlight: ['Updated the Photoshop templates used for animated and static digital ads to use linked smart objects, cutting file sizes by sometimes as much as 80% while making future edits and changes faster and easier.', 'Created templates in Figma for animated and static digital ads.'],
+    cat: 'digital'
+  },
+  {
+    n: '04', title: 'Print design', doodle: 'print', color: 3,
+    body: 'From business cards to billboards, from simple flat pieces to complex folds and die cuts, I’ve made it all. Whether designing a quick one off piece or going in depth to create large on-brand booklets and promotional materials. I create polished, purposeful designs that communicate clearly, and capture attention. And mail design. Like so much mail design.',
+    highlight: ['A recent highlight was cleaning up and reworking company InDesign templates for different sized mail pieces so that they have standard paragraph styles, no extraneous color swatches, and pre-styled legal disclaimers that flow and adjust with the text.'],
+    cat: 'print'
+  },
+  {
+    n: '05', title: 'And the rest!', doodle: 'rest', color: 6,
+    body: 'I love getting into the nitty gritty of the best way to organize a file, type system, or asset library. And I’m always excited by finding out the best ways to streamline processes to cut down on mistakes or repetitive tasks, as well as ways to incorporate new technologies that have measurable improvements.',
+    highlight: ['Explored multiple web design tools to see what would be the best fit for the company’s workforce and workflow.', 'Then led teaching and training to transition everyone over to designing in Figma.', 'Proud to be part of the exploratory team tasked with checking out new and different tools and technologies.'],
+    cat: 'other'
+  }
+];
+
+/* Four featured case studies. `page` is where each case study will live. */
+const FEATURED = [
+  { slug: 'greenlight', title: 'Greenlight Analytics', line: 'A 6-page site for an entertainment data firm, with a looping CSS film-projector animation.', tags: ['Web design', 'UI design', 'Motion'], color: 3 },
+  { slug: 'gangplank', title: 'Gangplank Pub & Grub', line: 'A waterfront bar’s logo redesign that lets the parrot live on, flat and scalable.', tags: ['Logo design', 'Branding', 'Collateral'], color: 1 },
+  { slug: 'titanium-yoga', title: 'Titanium Yoga', line: 'Logo, branding, a 12+ page site and a big set of custom icons.', tags: ['Web design', 'UX design', 'Branding'], color: 6 },
+  { slug: 'sams-club', title: 'Sam’s Club', line: 'One campaign carried across landing pages, digital ads and mailers.', tags: ['Landing pages', 'Digital ads', 'Mail design'], color: 5 }
+];
+
+const TESTIMONIALS = [
+  {
+    name: 'Kasha Fahy', role: 'Brand & Consumer Marketing Director', color: 2,
+    paras: ['Morgan combines artistic ability with practical judgment. We could talk through a creative idea, assess what was possible with the tools and resources available, and identify the best way forward. She is quick, sharp-witted, and perceptive, with an ability to assess a situation and make thoughtful decisions that keep projects moving.', 'While working with Morgan, her natural leadership was another quality I deeply respected. She recognized when to step in, how to prioritize competing needs, and when to delegate work across the team. In a department managing multiple projects each day, that combination of creative talent and clear judgment made her a valuable colleague.']
+  },
+  {
+    name: 'CJ Thompson', role: 'COO of Majority Strategies & Baker County Commissioner', color: 5,
+    paras: ['I have been fortunate to get to work with Morgan from both sides of the desk, as her boss at Majority Strategies, and as a client during my successful campaign for county commissioner. I know Morgan to be a talented and reliable designer who consistently delivers high-quality work, handling complex and quick-turnaround web and print design projects with ease, all while helping her fellow designers whenever there is a problem to work through.', 'She is thoughtful about process and keen to step up and lead when something needs fixing. As an example, Morgan led the designers through a transition to using Figma; leading training, creating a sample project curriculum, helping designers one-on-one, and consulting with the dev team to create detailed template files to start each project with a structure in place that helps them bring sites live seamlessly. I know that Morgan will be a valuable asset to any creative team.']
+  },
+  {
+    name: 'Cody O’Brosky', role: 'Creative Director at Daigle Creative', color: 3,
+    paras: ['I’ve had the honor and pleasure to call Morgan a friend for over a decade. We went through the Graphic Design program at the University of North Florida together and worked side by side as creatives in the 2020 political season. Morgan is an old soul with a quick wit and a sharp mind. Her mix of curiosity, tenacity, and ingenuity make her a potent force of creativity in any situation.', 'She has always impressed me with her ability to take the lead, clearly define process with logic and reason, and deliver a damned good product while she’s at it. She’s a talented creative, she’s loyal to the people she works with, and she’s unapologetically genuine. I’d be glad to have her on my team any day.']
+  }
+];
+
+const CATS = [
+  { id: 'all', label: 'All' },
+  { id: 'web', label: 'Web' },
+  { id: 'brand', label: 'Branding' },
+  { id: 'print', label: 'Print' },
+  { id: 'digital', label: 'Digital & motion' },
+  { id: 'other', label: 'Other' }
+];
+
+/* 36 gallery pieces. The first 24 mirror the cards on the current site; the rest are placeholders. */
+const GALLERY = [
+  ['Booklet, badges + coin', 'print', 'pos', 'Collateral · Inauguration', 4],
+  ['Campaign website', 'web', 'pos', '6 pages · Congressional', 3],
+  ['8.5×11 flat mailer', 'print', 'neg', '2 sides', 2],
+  ['Music poster', 'other', 'pos', 'Illustration · 1 side', 1],
+  ['Interactive game', 'web', 'neg', '3 pages · animation', 3, true],
+  ['Social ads', 'digital', 'pos', '1080 square · 2 sizes', 2],
+  ['Mock travel site', 'web', 'neg', '2 pages · Governor’s race', 2],
+  ['8.5×11 singlefold mailer', 'print', 'neg', '2 panels', 2],
+  ['Logo design', 'brand', 'pos', 'Tech advocacy org', 2],
+  ['Special feature', 'web', 'pos', '1 page · animation', 1, true],
+  ['Social ad flight', 'digital', 'pos', '2 sizes · Majority Strategies', 2],
+  ['Music poster', 'other', 'neg', 'Illustration · 1 side', 1],
+  ['Blog post art', 'other', 'pos', 'Illustration · 16:9 · animation', 1, true],
+  ['Presentation deck', 'other', 'pos', '13 slides · Sports / NIL deals', 5],
+  ['Presentation deck', 'other', 'pos', '15 slides · Beauty brand', 5],
+  ['5.5×11 flat mailer', 'print', 'neg', '2 sides', 2],
+  ['Logo design', 'brand', 'pos', 'Hospitality startup', 2],
+  ['22.5×11 singlefold mailer', 'print', 'pos', '2 sides', 2],
+  ['Campaign website', 'web', 'pos', '10 pages · Governor’s race', 3],
+  ['Die-cut singlefold mailer', 'print', 'pos', '8.5×11 · die cut', 3],
+  ['Google ad flight', 'digital', 'pos', '320×480 · KwikTrip', 3, true],
+  ['Manual cover', 'other', 'pos', 'Illustration · 8.5×11 booklet', 1],
+  ['Social ads', 'digital', 'pos', '1080 square · 2 sizes', 2],
+  ['Résumé attack site', 'web', 'neg', '1 page · State Senate', 1],
+  ['Animated banner set', 'digital', 'pos', 'Placeholder · 300×250, 728×90', 2, true],
+  ['Email campaign', 'digital', 'pos', 'Placeholder', 2],
+  ['Brand guide', 'brand', 'pos', 'Placeholder', 4],
+  ['Proposal', 'other', 'pos', 'Placeholder', 4],
+  ['Billboard', 'print', 'pos', 'Placeholder', 1],
+  ['Die-cut invitation', 'print', 'pos', 'Placeholder', 2],
+  ['Motion social video', 'digital', 'pos', 'Placeholder · 1080×1920', 1, true],
+  ['Logo refresh', 'brand', 'pos', 'Placeholder', 2],
+  ['Contrast social ads', 'digital', 'neg', 'Placeholder', 2],
+  ['Oversized contrast mailer', 'print', 'neg', 'Placeholder', 2],
+  ['Contrast animated ad', 'digital', 'neg', 'Placeholder', 1, true],
+  ['Contrast landing page', 'web', 'neg', 'Placeholder', 1]
+].map(([title, cat, tone, meta, views, video], i) => ({
+  id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
+}));

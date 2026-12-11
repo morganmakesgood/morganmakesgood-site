@@ -1,0 +1,374 @@
+{
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CAT_LABEL = Object.fromEntries(CATS.map(c => [c.id, c.label]));
+
+  /* Toast */
+  const toastEl = $('#toast');
+  let toastT;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200); };
+
+  /* Placeholder image: an SVG data URI in the piece's palette color, labelled with what goes there.
+     Swap every ph(...) call for a real <img src> (or <video>) as assets get made. */
+  const DARK_BG = [0, 4, 6, 7];
+  const ph = (w, h, color, title, sub = '') => {
+    const c = PALETTE[color % 8].hex;
+    const ink = DARK_BG.includes(color % 8) ? '#FAF7F2' : '#1C1C1C';
+    const fs = Math.round(Math.min(Math.min(w, h) / 11, (w * .84) / (Math.max(title.length, 8) * .62)));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${c}"/>` +
+      `<path d="M${w * .08} ${h * .78} C ${w * .3} ${h * .62}, ${w * .45} ${h * .92}, ${w * .65} ${h * .74} S ${w * .88} ${h * .7}, ${w * .93} ${h * .8}" fill="none" stroke="${ink}" stroke-opacity=".35" stroke-width="${fs / 5}" stroke-linecap="round"/>` +
+      `<path d="M${w * .82} ${h * .1} l${fs * .3} ${fs * .9} l${fs * .9} ${fs * .3} l-${fs * .9} ${fs * .3} l-${fs * .3} ${fs * .9} l-${fs * .3} -${fs * .9} l-${fs * .9} -${fs * .3} l${fs * .9} -${fs * .3} z" fill="${ink}" fill-opacity=".3"/>` +
+      `<text x="${w * .08}" y="${h * .2}" font-family="Impact, Anton, sans-serif" font-size="${fs}" fill="${ink}">${esc(title.toUpperCase())}</text>` +
+      `<text x="${w * .08}" y="${h * .2 + fs * .9}" font-family="sans-serif" font-size="${fs * .42}" fill="${ink}" fill-opacity=".8">${esc(sub)}</text>` +
+      `<text x="${w * .08}" y="${h * .93}" font-family="sans-serif" font-weight="700" font-size="${fs * .36}" fill="${ink}" fill-opacity=".7">PLACEHOLDER · ${w} × ${h}</text></svg>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  };
+
+  /* NAV */
+  const nav = $('.nav'), menuBtn = $('.menu-btn');
+  menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+  $$('#navlinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+  /* Links that point at things not built yet */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-todo]');
+    if (t) { e.preventDefault(); toast('Coming soon: ' + t.dataset.todo); }
+  });
+
+  /* Doodles draw in as their section scrolls into view */
+  const drawObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); drawObs.unobserve(en.target); } }), { threshold: .25 });
+  $$('.hero, .websites .sec-head, .portrait').forEach(el => drawObs.observe(el));
+  $$('.doodle path').forEach(p => p.setAttribute('pathLength', '1'));
+
+  /* HERO word cycle */
+  const cyc = $('#cycle');
+  if (!reduced) {
+    let ci = 0;
+    setInterval(() => {
+      cyc.classList.add('out');
+      setTimeout(() => { ci = (ci + 1) % CYCLE_WORDS.length; cyc.textContent = CYCLE_WORDS[ci]; cyc.classList.remove('out'); }, 350);
+    }, 2400);
+  }
+
+  /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
+  const clientsHTML = CLIENTS.map(c => `<li>${esc(c)}</li>`).join('');
+  $('#clients').innerHTML = clientsHTML + CLIENTS.map(c => `<li aria-hidden="true">${esc(c)}</li>`).join('');
+  const marquee = $('.marquee');
+  marquee.addEventListener('click', () => marquee.classList.toggle('paused'));
+
+  /* LIGHTBOX (shared by everything) */
+  const lb = $('#lightbox'), stage = $('#lbStage'), pagesEl = $('#lbPages');
+  let lbList = [], lbIdx = 0, lbPage = 0, lbReturn = null, lbHash = false;
+  const lbRender = () => {
+    const it = lbList[lbIdx];
+    const n = it.views || 1;
+    const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
+    const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];
+    const sub = it.video ? '▶ Video loop goes here (MP4, muted)' : n > 1 ? `View ${lbPage + 1} of ${n}` : 'Full view';
+    stage.innerHTML = `<img src="${ph(w, h, it.color, it.title, sub)}" alt="${esc(it.title)}, ${n > 1 ? 'view ' + (lbPage + 1) : 'full view'} (placeholder)">`;
+    pagesEl.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button data-p="${i}" aria-current="${i === lbPage}" aria-label="View ${i + 1} of ${n}">${i + 1}</button>`).join('') : '';
+    $('#lbTitle').textContent = it.title;
+    $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta, it.tone === 'neg' ? 'Negative' : '', 'My role: add here'].filter(Boolean).join(' · ');
+    $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
+    if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
+  };
+  const lbOpen = (list, i, hashable = false) => {
+    lbList = list; lbIdx = i; lbPage = 0; lbHash = hashable; lbReturn = document.activeElement;
+    lbRender();
+    if (!lb.open) lb.showModal();
+  };
+  const lbStep = d => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbPage = 0; lbRender(); };
+  const lbPageStep = d => {
+    const n = lbList[lbIdx].views || 1;
+    if (lbPage + d >= 0 && lbPage + d < n) { lbPage += d; lbRender(); } else lbStep(d);
+  };
+  $('#lbPrev').addEventListener('click', () => lbStep(-1));
+  $('#lbNext').addEventListener('click', () => lbStep(1));
+  $('#lbClose').addEventListener('click', () => lb.close());
+  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lbPage = +b.dataset.p; lbRender(); } });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('close', () => { if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbPageStep(1); if (e.key === 'ArrowLeft') lbPageStep(-1); });
+  let sx = null, sy = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lbPageStep(dx < 0 ? 1 : -1);
+    else if (dy > 90) lb.close();
+  });
+
+  /* WEBSITES I'VE BUILT: a curved wall of screens that drifts slowly on its own,
+     speeds up while the page is scrolled past it, and can be dragged or flicked. */
+  const curve = $('#curve'), ctrack = $('#ctrack'), pauseBtn = $('#curvePause');
+  const sites = WEBSITES.map((s, i) => ({ ...s, id: 'site-' + (i + 1), cat: 'web', views: 3, video: false }));
+  const panel = (s, i, copy) => `
+    <button class="screen" data-i="${i}" ${copy ? 'tabindex="-1" aria-hidden="true"' : ''} aria-label="${esc(s.title)}, ${esc(s.meta)}">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+        <img src="${ph(1280, 800, s.color, s.title, 'Screen recording goes here (6–10 s loop)')}" alt="" loading="lazy" draggable="false">
+      </div>
+      <div class="cap"><b>${esc(s.title)}</b><span>${esc(s.meta)}</span></div>
+    </button>`;
+  /* three copies so the loop never shows a gap, even on wide screens */
+  ctrack.innerHTML = [0, 1, 2].map(c => sites.map((s, i) => panel(s, i, c > 0)).join('')).join('');
+  const screens = $$('.screen', ctrack);
+  const BASE = 34;            // px per second, the slow drift
+  let setW = 0, offset = 0, boost = 0, dragV = 0, paused = reduced, hover = false, visibleNow = true, last = performance.now();
+  let lastScrollY = scrollY, centers = [];
+  const measure = () => {
+    const first = screens[0], nextSet = screens[sites.length];
+    setW = nextSet.offsetLeft - first.offsetLeft;
+    centers = screens.map(el => el.offsetLeft + el.offsetWidth / 2);
+    offset = ((offset % setW) + setW) % setW || setW * .35;
+  };
+  const paint = () => {
+    ctrack.style.transform = `translate3d(${-offset}px,0,0)`;
+    const W = curve.clientWidth, mid = W / 2;
+    const narrow = W < 760, maxA = narrow ? 34 : 46, depth = narrow ? 60 : 150;
+    for (let i = 0; i < screens.length; i++) {
+      const x = centers[i] - offset;              // panel centre on screen
+      if (x < -W * .5 || x > W * 1.5) continue;   // far off screen: skip
+      const d = Math.max(-1.25, Math.min(1.25, (x - mid) / mid));
+      /* concave wall: outer panels turn in towards the viewer and come closer */
+      screens[i].style.transform = `translateZ(${d * d * depth}px) rotateY(${-d * maxA}deg)`;
+    }
+  };
+  const tick = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (visibleNow && setW) {
+      const drift = paused || dragging ? 0 : BASE * (hover ? .35 : 1);
+      offset += (drift + boost) * dt + dragV * dt;
+      boost *= Math.pow(.04, dt);                 // scroll boost fades over about a second
+      dragV *= Math.pow(.02, dt);                 // flick momentum fades
+      offset = ((offset % setW) + setW) % setW;
+      paint();
+    }
+    requestAnimationFrame(tick);
+  };
+  /* scrolling the page past the wall speeds it up, in the scroll's direction */
+  addEventListener('scroll', () => {
+    const dy = scrollY - lastScrollY; lastScrollY = scrollY;
+    if (!visibleNow || paused) return;
+    boost = Math.max(-1600, Math.min(1600, boost + dy * 9));
+  }, { passive: true });
+  new IntersectionObserver(es => { visibleNow = es[0].isIntersecting; last = performance.now(); }).observe(curve);
+  new ResizeObserver(() => { measure(); paint(); }).observe(curve);
+  curve.addEventListener('mouseenter', () => { hover = true; });
+  curve.addEventListener('mouseleave', () => { hover = false; });
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused; boost = 0;
+    pauseBtn.textContent = paused ? 'Play' : 'Pause';
+    pauseBtn.setAttribute('aria-pressed', paused);
+  });
+  if (reduced) { pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', true); }
+  /* drag and flick, mouse or touch (vertical swipes still scroll the page) */
+  let dragging = false, dX = 0, dLast = 0, dT = 0, moved = 0;
+  curve.addEventListener('pointerdown', e => {
+    dragging = true; moved = 0; dX = dLast = e.clientX; dT = performance.now(); dragV = 0; boost = 0;
+    curve.classList.add('dragging');
+  });
+  addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - dLast, now = performance.now();
+    offset -= dx; moved += Math.abs(dx);
+    dragV = -dx / Math.max(.008, (now - dT) / 1000);
+    dLast = e.clientX; dT = now;
+    if (!visibleNow || paused || reduced) { offset = ((offset % setW) + setW) % setW; paint(); }
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false; curve.classList.remove('dragging');
+    dragV = Math.max(-2500, Math.min(2500, dragV));
+    if (performance.now() - dT > 120) dragV = 0;
+    if (paused || reduced) dragV = 0;
+  };
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
+  curve.addEventListener('click', e => {
+    const b = e.target.closest('.screen');
+    if (!b || moved > 6) return;
+    lbOpen(sites, +b.dataset.i);
+  });
+  curve.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { offset += 200; paint(); }
+    if (e.key === 'ArrowLeft') { offset -= 200; paint(); }
+  });
+  measure(); paint();
+  requestAnimationFrame(tick);
+
+  /* WHAT I DO: copy + animated doodle per service */
+  const DOODLES = {
+    web: `<svg viewBox="0 0 200 160" aria-hidden="true">
+      <rect class="ink dr" pathLength="1" x="20" y="18" width="160" height="120" rx="10" fill="#fff"/>
+      <path class="ink dr" pathLength="1" style="--dl:.5s" d="M20 40 H180"/>
+      <circle class="pop" style="--dl:.7s" cx="33" cy="29" r="4" fill="#E03B4B"/><circle class="pop" style="--dl:.8s" cx="46" cy="29" r="4" fill="#F2C345"/><circle class="pop" style="--dl:.9s" cx="59" cy="29" r="4" fill="#57BE57"/>
+      <rect class="ink dr" pathLength="1" style="--dl:.9s" x="34" y="52" width="132" height="36" rx="6"/>
+      <path class="ink dr" pathLength="1" style="--dl:1.1s" d="M44 64 H96 M44 76 H80"/>
+      <rect class="ink dr" pathLength="1" style="--dl:1.2s" x="34" y="98" width="60" height="28" rx="6"/>
+      <rect class="ink dr" pathLength="1" style="--dl:1.35s" x="106" y="98" width="60" height="28" rx="6"/>
+      <g class="press"><rect class="pop" style="--dl:1.5s" x="112" y="63" width="44" height="15" rx="7.5" fill="#F2C345" stroke="#1C1C1C" stroke-width="3"/></g>
+      <g class="cursor"><path transform="translate(136 72)" d="M0 0 L0 24 L6 18 L11 28 L16 26 L11 16 L19 16 Z" fill="#fff" stroke="#1C1C1C" stroke-width="2.5" stroke-linejoin="round"/></g>
+    </svg>`,
+    brand: `<svg viewBox="0 0 200 160" aria-hidden="true">
+      <path class="ink scribble" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1" d="M40 110 C 60 30, 90 150, 110 60 S 160 30, 162 112 S 70 140, 58 70 S 150 40, 152 96"/>
+      <g class="pop" style="--dl:1.6s"><circle cx="100" cy="80" r="44" fill="#fff" stroke="#1C1C1C" stroke-width="3.5"/>
+      <path d="M100 50 L128 102 L72 102 Z" fill="#E03B4B" stroke="#1C1C1C" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="100" cy="86" r="9" fill="#52B1E8" stroke="#1C1C1C" stroke-width="3"/></g>
+      <path class="ink dr" pathLength="1" style="--dl:2.1s" d="M156 34 L166 24 M162 48 L176 46 M146 26 L148 12"/>
+    </svg>`,
+    graphics: `<svg viewBox="0 0 200 160" aria-hidden="true">
+      <rect class="ink dr" pathLength="1" x="80" y="20" width="40" height="124" rx="9" fill="#fff"/>
+      <path class="ink dr" pathLength="1" style="--dl:.5s" d="M94 30 H106"/>
+      <rect class="fly ink" style="--tx:-56px;--ty:-36px;--rot:-14deg;--dl:.8s" x="85" y="68" width="30" height="25" rx="3" fill="#F2C345"/>
+      <rect class="fly ink" style="--tx:60px;--ty:-44px;--rot:10deg;--dl:1s" x="72" y="76" width="56" height="10" rx="3" fill="#52B1E8"/>
+      <rect class="fly ink" style="--tx:-62px;--ty:34px;--rot:12deg;--dl:1.2s" x="88" y="68" width="24" height="24" rx="3" fill="#57BE57"/>
+      <rect class="fly ink" style="--tx:58px;--ty:30px;--rot:-10deg;--dl:1.4s" x="93" y="66" width="14" height="26" rx="3" fill="#904FDC"/>
+      <path class="ink dr" pathLength="1" style="--dl:1.8s" d="M40 20 L46 30 M160 132 L168 140 M30 128 L38 122"/>
+    </svg>`,
+    print: `<svg viewBox="0 0 200 160" aria-hidden="true">
+      <g class="paper"><g class="pop">
+        <rect class="ink fold-l" x="40" y="38" width="40" height="84" fill="#fff"/>
+        <rect class="ink" x="80" y="38" width="40" height="84" fill="#fff"/>
+        <rect class="ink fold-r" x="120" y="38" width="40" height="84" fill="#fff"/>
+        <path class="ink" d="M88 54 H112 M88 66 H106 M88 78 H112" />
+      </g></g>
+      <g class="env">
+        <rect class="ink" x="56" y="50" width="88" height="58" rx="4" fill="#fff"/>
+        <path class="ink" d="M56 50 L100 84 L144 50"/>
+        <rect x="118" y="58" width="16" height="18" fill="#E03B4B" stroke="#1C1C1C" stroke-width="3"/>
+      </g>
+      <path class="ink dr" pathLength="1" style="--dl:2.8s" d="M150 40 C 160 30, 170 34, 178 24"/>
+    </svg>`,
+    rest: `<svg viewBox="0 0 200 160" aria-hidden="true">
+      <g transform="translate(0 16)"><path class="folder ink" style="transform:translate(-44px,-30px) rotate(-24deg);--dl:.3s" d="M50 70 h28 l8 8 h50 v50 h-86 z" fill="#ED6933"/></g>
+      <g transform="translate(0 8)"><path class="folder ink" style="transform:translate(46px,-26px) rotate(22deg);--dl:.6s" d="M50 70 h28 l8 8 h50 v50 h-86 z" fill="#52B1E8"/></g>
+      <g><path class="folder ink" style="transform:translate(-10px,30px) rotate(-12deg);--dl:.9s" d="M50 70 h28 l8 8 h50 v50 h-86 z" fill="#F2C345"/></g>
+      <g transform="translate(150 34)"><circle class="ink" r="14" fill="#F2C345"/><path class="ink" d="M-6 16 H6 M-5 22 H5"/>
+        <path class="ink ray" d="M0 -22 V-30 M18 -14 L24 -20 M-18 -14 L-24 -20 M22 2 H30 M-22 2 H-30"/></g>
+    </svg>`
+  };
+  $('#svcList').innerHTML = SERVICES.map(s => `
+    <article class="svc">
+      <div class="svc-art" style="background:${PALETTE[s.color].hex}">${DOODLES[s.doodle]}</div>
+      <div>
+        <h3><span class="n">${s.n}</span>${esc(s.title)}</h3>
+        <p>${esc(s.body)}</p>
+        <details><summary>A highlight from my most recent job</summary>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</details>
+        <a class="see" href="#gallery" data-cat="${s.cat}">See examples →</a>
+      </div>
+    </article>`).join('');
+  /* Chrome ignores pathLength on <rect>, so drawn rects become rounded-rect paths */
+  $$('.svc-art rect.dr').forEach(r => {
+    const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(a => +r.getAttribute(a));
+    const k = Math.min(+(r.getAttribute('rx') || 0), w / 2, h / 2);
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    for (const a of r.attributes) if (!['x', 'y', 'width', 'height', 'rx'].includes(a.name)) p.setAttribute(a.name, a.value);
+    p.setAttribute('d', `M${x + k} ${y} H${x + w - k} A${k} ${k} 0 0 1 ${x + w} ${y + k} V${y + h - k} A${k} ${k} 0 0 1 ${x + w - k} ${y + h} H${x + k} A${k} ${k} 0 0 1 ${x} ${y + h - k} V${y + k} A${k} ${k} 0 0 1 ${x + k} ${y} Z`);
+    r.replaceWith(p);
+  });
+  const svcObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('play'); svcObs.unobserve(en.target); } }), { threshold: .45 });
+  $$('.svc').forEach(el => {
+    svcObs.observe(el);
+    const art = $('.svc-art', el);
+    const replay = () => { if (reduced) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); };
+    art.addEventListener('mouseenter', replay);
+    art.addEventListener('click', replay);
+  });
+
+  /* FEATURED WORK */
+  $('#featGrid').innerHTML = FEATURED.map(f => `
+    <a class="feat" href="#work" data-todo="the ${esc(f.title)} case study page">
+      <div class="pic"><img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy"></div>
+      <h3>${esc(f.title)}</h3>
+      <p>${esc(f.line)}</p>
+      <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <span class="go">See the case study</span>
+    </a>`).join('');
+
+  /* TESTIMONIALS */
+  const qTrack = $('#qTrack');
+  qTrack.innerHTML = TESTIMONIALS.map(t => `
+    <figure class="q">
+      <blockquote>${esc(t.paras[0])}</blockquote>
+      ${t.paras.length > 1 ? `<details><summary>Read the rest</summary>${t.paras.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</details>` : ''}
+      <figcaption class="who">${esc(t.name)}<span>${esc(t.role)}</span></figcaption>
+    </figure>`).join('');
+  const qs = $$('.q', qTrack);
+  let qi = 0;
+  const qGo = i => { qi = (i + qs.length) % qs.length; qTrack.scrollTo({ left: qs[qi].offsetLeft - qTrack.offsetLeft, behavior: reduced ? 'auto' : 'smooth' }); $('#qCount').textContent = `${qi + 1} / ${qs.length}`; };
+  $('#qPrev').addEventListener('click', () => qGo(qi - 1));
+  $('#qNext').addEventListener('click', () => qGo(qi + 1));
+  qTrack.addEventListener('scroll', () => {
+    const i = Math.round(qTrack.scrollLeft / qTrack.clientWidth);
+    if (i !== qi && qs[i]) { qi = i; $('#qCount').textContent = `${qi + 1} / ${qs.length}`; }
+  }, { passive: true });
+
+  /* RANGE GALLERY + DARK SIDE */
+  const gal = $('#gallery'), grid = $('#grid'), chipsEl = $('#chips'), moreBtn = $('#moreBtn'), darkToggle = $('#darkToggle');
+  const PAGE = 12;
+  const st = { cat: 'all', dark: false, shown: PAGE };
+  const pool = () => GALLERY.filter(g => g.tone === (st.dark ? 'neg' : 'pos'));
+  const visible = () => pool().filter(g => st.cat === 'all' || g.cat === st.cat);
+  const renderChips = () => {
+    const p = pool();
+    chipsEl.innerHTML = CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => {
+      const n = c.id === 'all' ? p.length : p.filter(g => g.cat === c.id).length;
+      return `<button class="chip" data-cat="${c.id}" aria-pressed="${st.cat === c.id}">${esc(c.label)}<small>${n}</small></button>`;
+    }).join('');
+  };
+  const renderGrid = () => {
+    const v = visible();
+    grid.innerHTML = v.length ? v.slice(0, st.shown).map((g, i) => `
+      <li><button class="card" data-i="${i}">
+        <div class="thumb"><img src="${ph(800, 1000, g.color, g.title, CAT_LABEL[g.cat])}" alt="" loading="lazy">${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}</div>
+        <b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span>
+      </button></li>`).join('') : `<li class="empty">Nothing in this category on the ${st.dark ? 'dark' : 'light'} side yet.</li>`;
+    moreBtn.parentElement.hidden = v.length <= st.shown;
+    moreBtn.textContent = `Show more (${v.length - st.shown})`;
+  };
+  const renderGal = () => { renderChips(); renderGrid(); };
+  chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.cat = b.dataset.cat; st.shown = PAGE; renderGal(); });
+  moreBtn.addEventListener('click', () => { st.shown += PAGE; renderGrid(); });
+  grid.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) lbOpen(visible(), +b.dataset.i, true); });
+  darkToggle.addEventListener('change', () => {
+    st.dark = darkToggle.checked; st.shown = PAGE;
+    gal.classList.toggle('ds', st.dark);
+    if (!pool().some(g => st.cat === 'all' || g.cat === st.cat)) st.cat = 'all';
+    renderGal();
+  });
+  $$('.see').forEach(a => a.addEventListener('click', () => {
+    st.cat = a.dataset.cat; st.shown = PAGE;
+    if (st.dark) { st.dark = false; darkToggle.checked = false; gal.classList.remove('ds'); }
+    renderGal();
+  }));
+  renderGal();
+
+  /* Open a piece straight from a shared link, e.g. #piece-14 */
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    const g = GALLERY.find(x => x.id === id);
+    if (!g) return;
+    st.dark = g.tone === 'neg'; darkToggle.checked = st.dark; gal.classList.toggle('ds', st.dark);
+    st.cat = 'all'; st.shown = GALLERY.length; renderGal();
+    const v = visible();
+    lbOpen(v, v.indexOf(g), true);
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+
+  /* FOOTER: copy email, contact form, clubhouse door */
+  $('#copyEmail').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#email').textContent.trim()); toast('Email copied!'); }
+    catch { toast('Couldn’t copy. The address is right there to select.'); }
+  });
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, msg = $('#formMsg');
+    const bad = [...f.elements].find(el => el.required && !el.value.trim() || el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value));
+    if (bad) { msg.textContent = 'Fill in your name, a real email and a message, please!'; bad.focus(); return; }
+    msg.textContent = 'Preview only: the form isn’t connected yet, so nothing was sent.';
+  });
+  $('#clubDoor').addEventListener('click', () => toast('Shh. The Secret Clubhouse is under construction.'));
+}

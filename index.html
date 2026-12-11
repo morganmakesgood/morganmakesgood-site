@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgan Makes Good — Design Portfolio</title>
+<meta name="claude:search" content="A bold, playful one-page design portfolio for a web and graphic designer. Visitors watch a slowly scrolling curved wall of website screens that speeds up as they scroll past, animated doodle service cards, four featured case studies, testimonials and a filterable work gallery with a spooky dark mode, and open any piece in a lightbox. Big condensed type, hand-drawn doodles and a bright eight-color palette.">
+<meta name="description" content="Morgan Olds is a web and graphic designer making websites, brands, mailers, ads and more from St Augustine, Florida.">
+<!-- Production fonts: Adobe Fonts kit (Salo + Articulat CF). Blocked in the preview, so Google stand-ins load below. -->
+<link rel="stylesheet" href="https://use.typekit.net/saj0xdq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Morgan Makes Good, back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M6 38 L14 10 L24 30 L34 10 L42 38"/><circle cx="40" cy="8" r="3" class="dot"/></svg>
+    <span>Morgan<br>Makes Good</span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <nav id="navlinks" aria-label="Main">
+    <a href="#websites">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="resume" href="#contact" data-todo="Link to /MorganMakesAResume.pdf once it's on your domain">Résumé</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero band" aria-labelledby="hero-title">
+  <p class="hello script">Hello, I’m Morgan</p>
+  <h1 id="hero-title" class="mega">
+    <span class="line">I make</span>
+    <span class="line cycle-wrap"><span class="cycle" id="cycle">websites</span><span class="dot-end">.</span></span>
+  </h1>
+  <svg class="doodle underline" viewBox="0 0 600 40" aria-hidden="true"><path d="M5 25 C 120 5, 220 38, 320 18 S 520 10, 595 24"/></svg>
+  <svg class="doodle star s1" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 L36 24 L56 30 L36 36 L30 56 L24 36 L4 30 L24 24 Z"/></svg>
+  <svg class="doodle sparkle s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 V38 M2 20 H38 M7 7 L33 33 M33 7 L7 33"/></svg>
+  <div class="sticker" role="note"><span>Open<br>to work!</span></div>
+  <div class="hero-foot">
+    <p class="mission">I’m a designer in relentless pursuit of that unexpected “WOW”. The one that makes the client feel like you read their mind… plus extra pizazz. I strive to make products that feel useful and impactful, balancing the basic principles and the big swings.</p>
+    <aside class="funfact">
+      <p class="tag">Fun fact:</p>
+      <p>My college portfolio was an AIGA award winner! As I recall, it was pretty stiff competition that year, too.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section class="trusted" aria-label="Trusted by clients like">
+  <h2 class="label">Trusted by clients like</h2>
+  <div class="marquee" tabindex="0" aria-label="Client list. Hover, focus or tap to pause.">
+    <ul class="track" id="clients"></ul>
+  </div>
+</section>
+
+<!-- WEBSITES I'VE BUILT -->
+<section class="websites band dark" id="websites" aria-labelledby="web-title">
+  <div class="sec-head">
+    <h2 id="web-title" class="big">Websites I’ve built</h2>
+    <svg class="doodle arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M5 10 C 40 50, 80 50, 110 30 M95 22 L111 30 L98 42"/></svg>
+      </div>
+  <div class="curve" id="curve" aria-label="Websites I've built, scrolling. Drag to browse, tap a screen to open it.">
+    <div class="ctrack" id="ctrack"></div>
+  </div>
+  <div class="curve-ctrl">
+    <button class="btn small" id="curvePause" aria-pressed="false">Pause</button>
+    <span class="sub">Drag to browse. Tap a screen to take a closer look.</span>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section class="services band" id="services" aria-labelledby="svc-title">
+  <h2 id="svc-title" class="label">What I do</h2>
+  <div class="svc-list" id="svcList"></div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="featured band" id="work" aria-labelledby="feat-title">
+  <h2 id="feat-title" class="big"><span class="script small">Selected</span> Good work</h2>
+  <div class="feat-grid" id="featGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="quotes band" aria-labelledby="q-title">
+  <h2 id="q-title" class="big">Don’t just take it from me</h2>
+  <div class="q-track" id="qTrack"></div>
+  <div class="curve-ctrl">
+    <button class="round" id="qPrev" aria-label="Previous testimonial">←</button>
+    <span id="qCount" aria-live="polite">1 / 3</span>
+    <button class="round" id="qNext" aria-label="Next testimonial">→</button>
+  </div>
+</section>
+
+<!-- RANGE GALLERY -->
+<section class="gallery band" id="gallery" aria-labelledby="gal-title">
+  <div class="spooky" aria-hidden="true">
+    <div class="fog f1"></div><div class="fog f2"></div>
+    <svg class="bat b1" viewBox="0 0 64 32"><path d="M32 12 C 28 4, 20 2, 2 6 C 10 10, 12 16, 10 22 C 16 18, 22 20, 26 26 C 28 20, 30 18, 32 18 C 34 18, 36 20, 38 26 C 42 20, 48 18, 54 22 C 52 16, 54 10, 62 6 C 44 2, 36 4, 32 12 Z"/></svg>
+    <svg class="bat b2" viewBox="0 0 64 32"><path d="M32 12 C 28 4, 20 2, 2 6 C 10 10, 12 16, 10 22 C 16 18, 22 20, 26 26 C 28 20, 30 18, 32 18 C 34 18, 36 20, 38 26 C 42 20, 48 18, 54 22 C 52 16, 54 10, 62 6 C 44 2, 36 4, 32 12 Z"/></svg>
+    <svg class="eyes e1" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
+    <svg class="eyes e2" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
+  </div>
+  <div class="gal-head">
+    <h2 id="gal-title" class="big"><span class="light-t">The range</span><span class="dark-t">The dark side</span></h2>
+    <label class="switch">
+      <input type="checkbox" id="darkToggle">
+      <span class="track-s" aria-hidden="true"><span class="knob"></span></span>
+      <span class="switch-l">Show the dark side</span>
+    </label>
+  </div>
+  <p class="sub gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
+  <div class="chips" role="toolbar" aria-label="Filter by category" id="chips"></div>
+  <ul class="grid" id="grid"></ul>
+  <div class="more-wrap"><button class="btn" id="moreBtn">Show more</button></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about band" id="about" aria-labelledby="about-title">
+  <figure class="portrait">
+    <div class="ph-photo" role="img" aria-label="Photo of Morgan (placeholder)"><span>Your photo here<br>1200 × 1500</span></div>
+    <svg class="doodle crown" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62 L14 14 L40 40 L60 6 L80 40 L106 14 L112 62 Z"/></svg>
+    <figcaption class="script">The Lord of the Shapes</figcaption>
+  </figure>
+  <div class="about-text">
+    <h2 id="about-title" class="big script-head">The Morgan Special</h2>
+    <p>For more than a decade, I’ve been making beautiful things from a beautiful place, a horse farm in St Augustine, Florida. So daily touching grass is guaranteed ;)</p>
+    <p>Most recently I’ve been working as a web team lead and senior graphic designer at a fast-paced national advertising firm. While there, I updated processes, and taught new programs.</p>
+    <p>A lifetime of curiosity means I’m excited to learn new things, and to discover new ways that evolving technologies can be used make work even better.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER + CONTACT -->
+<footer class="foot band dark" id="contact" aria-labelledby="contact-title">
+  <div class="foot-grid">
+    <div class="foot-intro">
+      <h2 id="contact-title" class="big">Good work starts here</h2>
+      <p>Tell me about your job or project, I’d love to hear about it. I’ll get back to you shortly and share how I can help.</p>
+      <ul class="foot-links">
+        <li><a href="https://www.linkedin.com/in/morganolds">LinkedIn.com/in/MorganOlds</a></li>
+        <li><a href="#contact" data-todo="Résumé PDF on your domain">MorganMakesAResume.pdf</a></li>
+        <li class="email-row"><span id="email">MorganMakesGood@gmail.com</span> <button class="btn small" id="copyEmail">Copy email</button></li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <label>Give your name<input name="name" autocomplete="name" required></label>
+      <label>And your email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company name (optional)<input name="company" autocomplete="organization"></label>
+      <label>Leave your message at the blank<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn big-btn" type="submit">Send it</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+  <div class="foot-base">
+    <p>Made with <svg class="heart" viewBox="0 0 24 22" aria-label="love" role="img"><path d="M12 20 C 2 13, 0 7, 4 3 C 7 0, 11 2, 12 5 C 13 2, 17 0, 20 3 C 24 7, 22 13, 12 20 Z"/></svg> in St Augustine, Florida · © Morgan Olds 2026</p>
+    <button class="clubhouse-door" id="clubDoor" aria-label="Secret clubhouse">
+      <svg viewBox="0 0 40 52" aria-hidden="true"><path d="M4 50 V18 C4 8, 36 8, 36 18 V50 Z"/><circle cx="28" cy="32" r="2.4"/><path d="M14 4 L20 0 L26 4"/></svg>
+    </button>
+    <p class="disclaimer">Disclaimer: Many of the pieces featured here were created while working at an agency. I have sought to show only pieces that I created solely, or versions that I created solely, or pieces I created which only underwent minor changes in the collaborative environment after I created them. But I would be remiss not to mention other talented designers I worked with there and the possibility that some edits made by them may have made it into some of the graphics shown here. It takes a village!</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-inner">
+    <button class="lb-close round" id="lbClose" aria-label="Close">✕</button>
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-pages" id="lbPages"></div>
+    <div class="lb-cap">
+      <div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbMeta"></p>
+      </div>
+      <div class="lb-nav">
+        <button class="round" id="lbPrev" aria-label="Previous piece">←</button>
+        <button class="round" id="lbNext" aria-label="Next piece">→</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
