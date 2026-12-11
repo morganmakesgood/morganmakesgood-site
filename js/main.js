@@ -51,10 +51,27 @@
     };
     requestAnimationFrame(frame);
   };
+  /* Once the visitor scrolls away from the section a nav link jumped to, its underline goes */
+  let navWatch = null;
+  const clearLink = a => { a.classList.remove('active'); a.querySelector('path').setAttribute('d', waveD(1)); };
+  const watchSection = a => {
+    navWatch?.disconnect();
+    if (a.dataset.todo) { setTimeout(() => clearLink(a), 1600); return; }   // nothing to jump to yet
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    let seen = false;
+    /* "in view" = the section crosses the middle band of the screen */
+    navWatch = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) seen = true;
+      else if (seen) { clearLink(a); navWatch.disconnect(); }
+    }, { rootMargin: '-35% 0px -35% 0px' });
+    navWatch.observe(target);
+  };
   navLinks.forEach(a => a.addEventListener('click', () => {
     navLinks.forEach(o => { if (o !== a) { o.classList.remove('active'); o.querySelector('path').setAttribute('d', waveD(1)); } });
     a.classList.add('active');
     straighten(a.querySelector('path'));
+    watchSection(a);
   }));
 
   /* Links that point at things not built yet */
@@ -77,6 +94,28 @@
       setTimeout(() => { ci = (ci + 1) % CYCLE_WORDS.length; cyc.textContent = CYCLE_WORDS[ci]; cyc.classList.remove('out'); }, 350);
     }, 2400);
   }
+
+  /* FUN FACTS: five facts cycling, with a star-and-rings indicator */
+  const ffText = $('#ffText'), ffDots = $('#ffDots'), ffWrap = $('.ff-wrap');
+  const FF_COLORS = ['var(--red)', 'var(--orange)', 'var(--green)', 'var(--sky)', 'var(--purple)'];
+  const STAR = 'M12 0 C 12.8 8, 16 11.2, 24 12 C 16 12.8, 12.8 16, 12 24 C 11.2 16, 8 12.8, 0 12 C 8 11.2, 11.2 8, 12 0 Z';
+  ffDots.innerHTML = FUN_FACTS.map((_, i) => `<button aria-label="Fun fact ${i + 1} of ${FUN_FACTS.length}" style="--c:${FF_COLORS[i % FF_COLORS.length]}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR}"/></svg></button>`).join('');
+  const ffBtns = $$('button', ffDots);
+  let ffI = -1, ffTimer = null, ffHold = false;
+  const showFact = i => {
+    if (i === ffI) return;
+    ffI = i;
+    ffBtns.forEach((b, j) => b.setAttribute('aria-current', j === i));
+    ffText.classList.add('swap');
+    setTimeout(() => { ffText.textContent = FUN_FACTS[i]; ffText.classList.remove('swap'); }, ffText.textContent ? 300 : 0);
+  };
+  const ffRun = () => { clearInterval(ffTimer); if (!reduced) ffTimer = setInterval(() => { if (!ffHold) showFact((ffI + 1) % FUN_FACTS.length); }, 6000); };
+  ffBtns.forEach((b, i) => b.addEventListener('click', () => { showFact(i); ffRun(); }));
+  ffWrap.addEventListener('mouseenter', () => { ffHold = true; });
+  ffWrap.addEventListener('mouseleave', () => { ffHold = false; });
+  ffWrap.addEventListener('focusin', () => { ffHold = true; });
+  ffWrap.addEventListener('focusout', () => { ffHold = false; });
+  showFact(0); ffRun();
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
   const clientsHTML = CLIENTS.map(c => `<li>${esc(c)}</li>`).join('');

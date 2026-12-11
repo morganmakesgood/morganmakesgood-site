@@ -16,6 +16,15 @@ const PALETTE = [
 
 const CYCLE_WORDS = ['websites', 'brands', 'mailers', 'ads', 'decks', 'good'];
 
+/* Fun facts in the hero. The first is from the current site; replace the placeholders with your own. */
+const FUN_FACTS = [
+  'My college portfolio was an AIGA award winner! As I recall, it was pretty stiff competition that year, too.',
+  'Fun fact #2 goes here. Placeholder until you send yours.',
+  'Fun fact #3 goes here. Placeholder until you send yours.',
+  'Fun fact #4 goes here. Placeholder until you send yours.',
+  'Fun fact #5 goes here. Placeholder until you send yours.'
+];
+
 const CLIENTS = [
   'Farm Credit', 'Ford', 'The Cato Institute', 'Chemours', 'Causeway Solutions', 'Artist’s Equity',
   'Cummins', 'ASG Chemie', 'Sam’s Club', 'Veo', 'Parable', 'KwikTrip',

@@ -41,10 +41,13 @@
   <div class="sticker" role="note"><span>Open<br>to work!</span></div>
   <div class="hero-foot">
     <p class="mission">I’m a designer in relentless pursuit of that unexpected “WOW”. The one that makes the client feel like you read their mind… plus extra pizazz. I strive to make products that feel useful and impactful, balancing the basic principles and the big swings.</p>
-    <aside class="funfact">
-      <p class="tag">Fun fact:</p>
-      <p>My college portfolio was an AIGA award winner! As I recall, it was pretty stiff competition that year, too.</p>
-    </aside>
+    <div class="ff-wrap">
+      <aside class="funfact" aria-roledescription="carousel" aria-label="Fun facts">
+        <p class="tag">Fun fact:</p>
+        <p class="ff-text" id="ffText" aria-live="polite"></p>
+      </aside>
+      <div class="ff-dots" id="ffDots" role="group" aria-label="Choose a fun fact"></div>
+    </div>
   </div>
 </section>
 
