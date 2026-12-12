@@ -115,8 +115,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro .r-head::after { display: none; }
 .intro.ruled { border-bottom: 0; }
 .intro .special { border-bottom: var(--hairline); }
-.services.ruled, .featured.ruled { margin-top: clamp(56px, 8vw, 120px); }
-.band.services.ruled .r-head::before, .band.featured.ruled .r-head::before { display: block; }
+.services.ruled, .featured.ruled, .quotes.ruled, .gallery.ruled { margin-top: clamp(224px, 32vw, 480px); }
+.band.services.ruled .r-head::before, .band.featured.ruled .r-head::before, .band.quotes.ruled .r-head::before, .band.gallery.ruled .r-head::before { display: block; }
 .mission .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
 .mission .ln-i { display: block; transform: translateY(110%); transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .12s); }
 .mission.in .ln-i { transform: none; }
