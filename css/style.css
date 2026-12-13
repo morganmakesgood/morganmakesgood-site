@@ -74,9 +74,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* HERO */
 .hero { position: relative; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; overflow: hidden; }
-.hello { position: relative; z-index: 1; font-size: clamp(28px, 4vw, 48px); margin: 0 0 -.32em .9em; color: var(--red); transform: rotate(-3deg); transform-origin: left; }
+.hello { position: relative; z-index: 3; font-size: clamp(28px, 4vw, 48px); margin: 0 0 -.32em .9em; color: var(--red); transform: rotate(-3deg); transform-origin: left; }
 .hero-in { position: relative; }
-.mega { font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
+.mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
 .mega .line { display: block; }
 .cycle-wrap { white-space: nowrap; }
 @media (min-width: 700px) {
@@ -101,7 +101,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ff-dots { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 18px; }
 .ff-dots button { width: 40px; height: 40px; border: 0; background: none; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .ff-dots svg { width: 22px; height: 22px; overflow: visible; }
-.ff-dots .ring { fill: none; stroke: var(--ink); stroke-width: 1.6; transition: transform .25s; transform-origin: center; transform-box: fill-box; }
+.ff-dots .ring { fill: none; stroke: var(--stroke); stroke-width: 1; vector-effect: non-scaling-stroke; transition: transform .25s; transform-origin: center; transform-box: fill-box; }
 .ff-dots button:hover .ring { transform: scale(1.25); }
 .ff-dots .star { fill: var(--c); transform: scale(0) rotate(-90deg); transform-origin: center; transform-box: fill-box; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .ff-dots button[aria-current=true] .star { transform: scale(1) rotate(0); }
@@ -246,14 +246,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .q { margin: 0; padding: var(--py) var(--px); }
 .q + .q { border-left: var(--hairline); }
 .q-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.headshot { flex: none; width: 72px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); color: var(--black); display: grid; place-items: center; font: 400 26px/1 var(--display); }
+.q-photo { display: block; width: 100%; aspect-ratio: 680 / 750; object-fit: cover; border-radius: 4px; margin-bottom: 22px; }
+.q-icon { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); display: grid; place-items: center; }
+.q-icon svg { width: 60%; height: 60%; }
+.q-icon .a { fill: #1C1C1C; }
+.q-icon .b { fill: #FAF7F2; }
 .q .who { margin: 0; font: 400 24px/1 var(--display); text-transform: uppercase; }
 .q .who span { display: block; font: 700 13px/1.35 var(--body); margin-top: 6px; color: var(--soft); text-transform: none; }
 .q blockquote { margin: 0; }
 .q blockquote p { margin: 0 0 1em; }
 .q blockquote p:last-child { margin-bottom: 0; }
-.q blockquote p:first-child::before { content: "“"; }
-.q blockquote p:last-child::after { content: "”"; }
 
 /* RANGE GALLERY + DARK SIDE */
 .gallery { position: relative; overflow: clip; transition: background .6s, color .6s; }
