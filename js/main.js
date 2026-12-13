@@ -394,10 +394,11 @@
     <article class="svc">
       <div class="svc-cell-art" style="background:${PALETTE[s.color].hex}"><div class="svc-art">${DOODLES[s.doodle]}</div></div>
       <div class="svc-body">
-        <div class="svc-copy"><span class="n">${s.n}</span><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>
-        <div class="svc-hl"><h4 class="script">A recent example</h4>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</div>
+        <div class="svc-top"><span class="n">${s.n}</span><h3>${esc(s.title)}</h3></div>
+        <div class="svc-copy"><p class="svc-main">${esc(s.body)}</p>
+          <div class="svc-hl"><h4 class="script">A recent example</h4>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</div></div>
       </div>
-    </article>`).join('');
+    </article>`).join('<div class="svc-gap" aria-hidden="true"></div>');
   /* Chrome ignores pathLength on <rect>, so drawn rects become rounded-rect paths */
   $$('.svc-art rect.dr').forEach(r => {
     const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(a => +r.getAttribute(a));

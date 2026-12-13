@@ -174,10 +174,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .svc:last-child { border-bottom: 0; }
 .svc-body { --px: clamp(20px, 2.6vw, 40px); --py: clamp(24px, 2.8vw, 40px); border-left: var(--hairline); display: flex; flex-direction: column; }
 .svc .n { display: block; font: 700 13px/1 var(--body); letter-spacing: .08em; color: var(--soft); margin-bottom: 12px; }
-.svc h3 { font: 400 clamp(32px, 3.6vw, 52px)/.95 var(--display); text-transform: uppercase; margin: 0 0 18px; }
-.svc-copy { padding: var(--py) var(--px); }
-.svc-copy p { margin: 0; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.55; max-width: 60ch; }
-.svc-hl { margin: 0; padding: calc(var(--py) * .8) var(--px) var(--py); border-top: var(--hairline); flex: 1; }
+.svc h3 { font: 400 clamp(32px, 3.6vw, 52px)/.95 var(--display); text-transform: uppercase; margin: 0; }
+.svc-top { padding: var(--py) var(--px) calc(var(--py) * .8); border-bottom: var(--hairline); }
+.svc-gap { height: clamp(48px, 7vw, 104px); border-bottom: var(--hairline); }
+.svc-copy { padding: calc(var(--py) * .8) var(--px) var(--py); flex: 1; }
+.svc-copy .svc-main { margin: 0; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.55; max-width: 60ch; }
+.svc-hl { margin: clamp(22px, 2.4vw, 32px) 0 0; }
 .svc-hl h4 { font-size: clamp(22px, 2vw, 28px); font-weight: 400; line-height: 1; margin: 0 0 10px; }
 .svc-hl p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: var(--soft); max-width: 70ch; }
 .svc-hl p:last-child { margin-bottom: 0; }
