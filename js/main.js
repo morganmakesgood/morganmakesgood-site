@@ -437,7 +437,7 @@
   };
   $('#qTrack').innerHTML = TESTIMONIALS.map(t => `
     <figure class="q">
-      <img class="q-photo" src="${ph(680, 750, t.color, t.name, 'Headshot · 680 × 750')}" alt="Headshot of ${esc(t.name)} (placeholder)" loading="lazy">
+      <img class="q-photo" src="${t.photo || ph(680, 750, t.color, t.name, 'Headshot · 680 × 750')}" alt="Headshot of ${esc(t.name)}" width="800" height="882" loading="lazy">
       <div class="q-top">
         <span class="q-icon" style="--hc:${PALETTE[t.color].hex}" aria-hidden="true"><svg viewBox="0 0 24 24">${Q_ICONS[t.icon]}</svg></span>
         <figcaption class="who">${esc(t.name)}<span>${esc(t.role)}</span></figcaption>

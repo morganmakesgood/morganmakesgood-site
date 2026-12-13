@@ -89,15 +89,15 @@ const FEATURED = [
 
 const TESTIMONIALS = [
   {
-    name: 'Kasha Fahy', role: 'Brand & Consumer Marketing Director', color: 2, icon: 'cart',
+    name: 'Kasha Fahy', role: 'Brand & Consumer Marketing Director', color: 2, icon: 'cart', photo: 'img/people/kasha-fahy.webp',
     paras: ['Morgan combines artistic ability with practical judgment. We could talk through a creative idea, assess what was possible with the tools and resources available, and identify the best way forward. She is quick, sharp-witted, and perceptive, with an ability to assess a situation and make thoughtful decisions that keep projects moving.', 'While working with Morgan, her natural leadership was another quality I deeply respected. She recognized when to step in, how to prioritize competing needs, and when to delegate work across the team. In a department managing multiple projects each day, that combination of creative talent and clear judgment made her a valuable colleague.']
   },
   {
-    name: 'CJ Thompson', role: 'COO of Majority Strategies & Baker County Commissioner', color: 5, icon: 'briefcase',
+    name: 'CJ Thompson', role: 'COO of Majority Strategies & Baker County Commissioner', color: 5, icon: 'briefcase', photo: 'img/people/cj-thompson.webp',
     paras: ['I have been fortunate to get to work with Morgan from both sides of the desk, as her boss at Majority Strategies, and as a client during my successful campaign for county commissioner. I know Morgan to be a talented and reliable designer who consistently delivers high-quality work, handling complex and quick-turnaround web and print design projects with ease, all while helping her fellow designers whenever there is a problem to work through.', 'She is thoughtful about process and keen to step up and lead when something needs fixing. As an example, Morgan led the designers through a transition to using Figma; leading training, creating a sample project curriculum, helping designers one-on-one, and consulting with the dev team to create detailed template files to start each project with a structure in place that helps them bring sites live seamlessly. I know that Morgan will be a valuable asset to any creative team.']
   },
   {
-    name: 'Cody O’Brosky', role: 'Creative Director at Daigle Creative', color: 3, icon: 'torch',
+    name: 'Cody O’Brosky', role: 'Creative Director at Daigle Creative', color: 3, icon: 'torch', photo: 'img/people/cody-obrosky.webp',
     paras: ['I’ve had the honor and pleasure to call Morgan a friend for over a decade. We went through the Graphic Design program at the University of North Florida together and worked side by side as creatives in the 2020 political season. Morgan is an old soul with a quick wit and a sharp mind. Her mix of curiosity, tenacity, and ingenuity make her a potent force of creativity in any situation.', 'She has always impressed me with her ability to take the lead, clearly define process with logic and reason, and deliver a damned good product while she’s at it. She’s a talented creative, she’s loyal to the people she works with, and she’s unapologetically genuine. I’d be glad to have her on my team any day.']
   }
 ];
