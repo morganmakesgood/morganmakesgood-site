@@ -240,6 +240,24 @@
 
   /* HERO headline: one line on wider screens, sized so the longest word (plus its sticker) fits */
   const heroH = $('#hero-title');
+  /* "Hello, I'm Morgan" sits with its baseline a little below the top of the capitals in "I MAKE",
+     measured from whichever font loaded, so the overlap is the same in Salo and the stand-in */
+  const hello = $('.hello');
+  const tuckHello = () => {
+    if (!hello) return;
+    hello.style.marginBottom = '';
+    const cs = getComputedStyle(heroH), fs = parseFloat(cs.fontSize), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    const mt = ctx.measureText('IMAKE');
+    const lh = parseFloat(cs.lineHeight), fa = mt.fontBoundingBoxAscent, fd = mt.fontBoundingBoxDescent;
+    const capTop = heroH.getBoundingClientRect().top + (lh - fa - fd) / 2 + fa - mt.actualBoundingBoxAscent;
+    const mark = document.createElement('span');
+    mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    hello.prepend(mark);   // at the start, where the tilt pivots
+    const base = mark.getBoundingClientRect().top; mark.remove();
+    const target = capTop + parseFloat(getComputedStyle(hello).fontSize) * .2;
+    hello.style.marginBottom = (parseFloat(getComputedStyle(hello).marginBottom) - (target - base)) + 'px';
+  };
   const heroFit = () => {
     heroH.style.fontSize = '';
     const narrow = innerWidth < 700;   // phones: the longest word on its own line fills the container
@@ -262,6 +280,7 @@
       const gap = parseFloat(cs.lineHeight) - cap;
       if (gap > 0) second.style.marginTop = (-gap / 2) + 'px';
     }
+    tuckHello();
   };
   let hfW = 0;
   addEventListener("resize", () => { if (innerWidth !== hfW) { hfW = innerWidth; heroFit(); } });

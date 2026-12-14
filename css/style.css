@@ -419,7 +419,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .svc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
 }
 @media (max-width: 760px) {
-  .hello { margin-bottom: -.75em; }
+  .hello { font-size: 40px; }
   .menu-btn { display: block; }
   .nav > .logo { display: none; }
   .nav nav .nav-home { display: block; font-weight: 400; margin-bottom: 4px; }
