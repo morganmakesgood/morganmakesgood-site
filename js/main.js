@@ -111,11 +111,13 @@
   const field = document.createElement('div');
   field.className = 'good-field'; field.setAttribute('aria-hidden', 'true');
   heroIn.append(field);
-  // the field spans the full viewport width, as tall as the hero block, and uses the headline's size for em
+  // the field spans the full viewport width (wider on phones), as tall as the hero block, and uses the headline's size for em
   const syncField = () => {
     field.style.fontSize = getComputedStyle(mega).fontSize;
-    field.style.left = -heroIn.getBoundingClientRect().left + 'px';
-    field.style.width = document.documentElement.clientWidth + 'px';
+    // phones: 120% of the screen, so some stickers get cropped by the left and right edges
+    const vw = document.documentElement.clientWidth, extra = innerWidth < 700 ? vw * .1 : 0;
+    field.style.left = (-heroIn.getBoundingClientRect().left - extra) + 'px';
+    field.style.width = (vw + extra * 2) + 'px';
   };
   syncField(); new ResizeObserver(syncField).observe(mega);
   window.addEventListener('resize', syncField);
