@@ -163,7 +163,13 @@
       // first one: 70% along the word, hanging below it, then it stays put
       const b = rel(cyc.parentElement), c = rel(cyc);
       x = c.l + (c.r - c.l) * .7;
-      y = b.b + (innerWidth <= 760 ? .1 * parseFloat(field.style.fontSize) : 0);
+      y = b.b;
+      if (innerWidth < 700) {
+        // phones: hang it from the word's baseline, which a font's line box doesn't always match
+        const mark = document.createElement('span');
+        mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        cyc.append(mark); y = rel(mark).t; mark.remove();
+      }
       el.style.setProperty('--ty', '-30%');
     } else {
       const spot = edgeSpot(sw, sh);
@@ -241,7 +247,18 @@
     let m = 0;
     CYCLE_WORDS.forEach(w => { probe.textContent = (narrow ? '' : 'I make ') + w; m = Math.max(m, probe.offsetWidth); });
     probe.remove();
-    heroH.style.fontSize = (W / (m / cur)) * .995 + 'px';
+    const fs = (W / (m / cur)) * .995;
+    heroH.style.fontSize = fs + 'px';
+    // phones: halve the gap between the two lines, measured from the loaded font's cap height
+    const second = heroH.querySelectorAll('.line')[1];
+    second.style.marginTop = '';
+    if (narrow) {
+      const cs = getComputedStyle(heroH), ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+      const cap = ctx.measureText('IMAKEWEBSITES').actualBoundingBoxAscent;
+      const gap = parseFloat(cs.lineHeight) - cap;
+      if (gap > 0) second.style.marginTop = (-gap / 2) + 'px';
+    }
   };
   let hfW = 0;
   addEventListener("resize", () => { if (innerWidth !== hfW) { hfW = innerWidth; heroFit(); } });
