@@ -202,7 +202,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .holo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* film grain: a small random tile laid over the fill, drifting slowly (one tile per loop, so it is seamless) */
 .holo::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image: var(--grain); background-size: 160px 160px;
-  mix-blend-mode: overlay; opacity: .25; animation: grain 89s linear infinite; }
+  mix-blend-mode: overlay; opacity: .16; animation: grain 89s linear infinite; }
 @keyframes grain { to { background-position: 320px -160px; } }
 .holo.px .hl { display: none; }
 @keyframes holo1 { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(5%, 4%) rotate(16deg) scale(1.1); } 100% { transform: translate(-3%, 7%) rotate(-10deg) scale(1.04); } }
