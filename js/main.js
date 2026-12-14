@@ -108,9 +108,9 @@
   ];
   // stickers 6-10 swap to a second colour for each shape
   const ALT = [
-    { fill: 'var(--red)', ink: '#FAF7F2' },     // oval starburst
-    { fill: 'var(--purple)', ink: '#FAF7F2' },  // circle
-    { fill: 'var(--teal)', ink: '#FAF7F2' },    // wavy oval
+    { fill: 'var(--sky)', ink: '#1C1C1C' },     // oval starburst
+    { fill: 'var(--orange)', ink: '#1C1C1C' },  // circle
+    { fill: 'var(--purple)', ink: '#1C1C1C' },  // wavy oval
     { fill: 'var(--yellow)', ink: '#1C1C1C' },  // wavy circle
     { fill: 'var(--green)', ink: '#1C1C1C' }    // rounded tag
   ];
