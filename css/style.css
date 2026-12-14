@@ -199,7 +199,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(18% 14% at 22% 84%, rgba(90,44,14,.8), rgba(90,44,14,0) 100%),
     radial-gradient(12% 16% at 88% 52%, rgba(60,40,10,.75), rgba(60,40,10,0) 100%);
   filter: blur(16px); mix-blend-mode: multiply; animation: holo4 33s ease-in-out infinite alternate; }
-.holo canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: crisp-edges; image-rendering: pixelated; }
+.holo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* film grain: a small random tile laid over the fill, nudged a few times a second so it fizzes */
+.holo::after { content: ""; position: absolute; inset: -50%; z-index: 2; pointer-events: none; background-image: var(--grain); background-size: 160px 160px;
+  mix-blend-mode: overlay; opacity: .4; animation: grain .5s steps(1) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-7%, 4%); } 40% { transform: translate(5%, -9%); } 60% { transform: translate(-3%, 8%); } 80% { transform: translate(9%, 2%); } }
 .holo.px .hl { display: none; }
 @keyframes holo1 { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(5%, 4%) rotate(16deg) scale(1.1); } 100% { transform: translate(-3%, 7%) rotate(-10deg) scale(1.04); } }
 @keyframes holo2 { 0% { transform: translate(7%, 4%) rotate(0deg) scale(1.08); } 50% { transform: translate(-6%, -3%) rotate(-20deg) scale(.96); } 100% { transform: translate(2%, -7%) rotate(12deg) scale(1.12); } }
@@ -434,6 +438,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .track li[aria-hidden=true] { display: none; }
   .doodle path, .dr { stroke-dashoffset: 0; }
   .mission .ln-i { transform: none; }
-  .hl { animation: none !important; }
+  .hl, .holo::after { animation: none !important; }
   .spooky .bat, .fog { animation: none !important; }
 }

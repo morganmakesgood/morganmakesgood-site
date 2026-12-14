@@ -200,13 +200,18 @@
   const missionObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { mission.classList.add('in'); missionObs.disconnect(); } }), { threshold: .25 });
   missionObs.observe(mission);
 
-  /* GOLD HOLO FILL, PIXELATED: the same drifting blobs are painted onto a tiny canvas
-     (one canvas pixel per CELL screen pixels) and scaled up with crisp edges */
+  /* GOLD HOLO FILL WITH GRAIN: the drifting blobs are painted onto a small canvas
+     (one canvas pixel per CELL screen pixels), scaled up smoothly, with a noise layer on top */
   const holo = $('.holo');
   if (holo) {
-    const CELL = 12;
+    const CELL = 6;
     const cv = document.createElement('canvas');
     holo.appendChild(cv); holo.classList.add('px');
+    // grain tile: random gray speckle, made once and used as a CSS background
+    const gc = document.createElement('canvas'); gc.width = gc.height = 160;
+    const gx = gc.getContext('2d'), gd = gx.createImageData(160, 160);
+    for (let i = 0; i < gd.data.length; i += 4) { const v = Math.random() * 255 | 0; gd.data[i] = gd.data[i + 1] = gd.data[i + 2] = v; gd.data[i + 3] = 255; }
+    gx.putImageData(gd, 0, 0); holo.style.setProperty('--grain', `url(${gc.toDataURL()})`);
     const ctx = cv.getContext('2d');
     let W = 0, H = 0;
     const size = () => { W = Math.max(8, Math.round(holo.clientWidth / CELL)); H = Math.max(6, Math.round(holo.clientHeight / CELL)); cv.width = W; cv.height = H; };
