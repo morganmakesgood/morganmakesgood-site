@@ -8,7 +8,7 @@
   /* nav: same links as the main page, with the mobile menu and wavy underlines */
   const nav = document.querySelector('.nav'), menuBtn = nav.querySelector('.menu-btn');
   menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
-  nav.querySelectorAll('#navlinks a').forEach(a => a.insertAdjacentHTML('beforeend',
+  nav.querySelectorAll('#navlinks a:not(.nav-home)').forEach(a => a.insertAdjacentHTML('beforeend',
     '<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6"/></svg>'));
 
   const ft = document.getElementById('ft');

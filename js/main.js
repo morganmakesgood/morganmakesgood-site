@@ -30,6 +30,7 @@
   const nav = $('.nav'), menuBtn = $('.menu-btn');
   menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
   $$('#navlinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); menuBtn.focus(); } });
 
   /* Nav underlines: a wavy doodle on hover that straightens with a bounce on click.
      Drawn by script (amplitude 1 = wavy, 0 = straight) so it behaves the same in every browser. */
@@ -37,7 +38,7 @@
     const u = y => (6 + y * amp).toFixed(2), dn = u(6), up = u(-6);
     return `M2 6 C 10 ${up}, 18 ${dn}, 26 6 S 42 ${up}, 50 6 S 66 ${dn}, 74 6 S 90 ${up}, 98 6`;
   };
-  const navLinks = $$('#navlinks a');
+  const navLinks = $$('#navlinks a:not(.nav-home)');
   navLinks.forEach(a => a.insertAdjacentHTML('beforeend', `<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(1)}"/></svg>`));
   const straighten = path => {
     if (reduced) { path.setAttribute('d', waveD(0)); return; }
