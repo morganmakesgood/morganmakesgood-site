@@ -106,6 +106,14 @@
     { w: .86, r: '12deg', vb: '0 0 140 140', fill: 'var(--purple)', ink: '#FAF7F2', shape: ring(70, 70, 64, 64, 12, .07), size: 34 },          // wavy circle
     { w: 1.05, r: '-4deg', vb: '0 0 190 100', fill: 'var(--sky)', ink: '#1C1C1C', shape: '<rect x="2" y="2" width="186" height="96" rx="22"/>', size: 42 } // rounded tag
   ];
+  // stickers 6-10 swap to a second colour for each shape
+  const ALT = [
+    { fill: 'var(--red)', ink: '#FAF7F2' },     // oval starburst
+    { fill: 'var(--purple)', ink: '#FAF7F2' },  // circle
+    { fill: 'var(--teal)', ink: '#FAF7F2' },    // wavy oval
+    { fill: 'var(--yellow)', ink: '#1C1C1C' },  // wavy circle
+    { fill: 'var(--green)', ink: '#1C1C1C' }    // rounded tag
+  ];
   // the first sticker sits 70% along the word; each word after that pops a sticker up somewhere
   // around the edges of the hero (headline + fun fact). After ten they all pop off and it starts over.
   const PILE = 10, heroIn = $('.hero-in'), mega = $('#hero-title');
@@ -122,8 +130,8 @@
   };
   syncField(); new ResizeObserver(syncField).observe(mega);
   window.addEventListener('resize', syncField);
-  const makeSticker = (i, scale) => {
-    const st = STICKERS[i % STICKERS.length], [, , w, h] = st.vb.split(' ').map(Number);
+  const makeSticker = (i, scale, alt) => {
+    const k = i % STICKERS.length, st = alt ? { ...STICKERS[k], ...ALT[k] } : STICKERS[k], [, , w, h] = st.vb.split(' ').map(Number);
     const el = document.createElement('span');
     el.className = 'stk';
     el.style.width = (st.w * scale) + 'em';
@@ -159,7 +167,7 @@
   };
   let placed = 0;
   const addSticker = i => {
-    const [el, sw, sh] = makeSticker(i, placed ? .68 : .85);
+    const [el, sw, sh] = makeSticker(i, placed ? .68 : .85, placed >= STICKERS.length);
     const W = field.clientWidth, H = field.clientHeight;
     let x, y;
     if (!placed) {
