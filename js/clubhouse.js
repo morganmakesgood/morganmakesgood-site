@@ -5,6 +5,12 @@
    a "fortune:pick" event with the palette index; later it opens a random project
    in that color in the lightbox. */
 (() => {
+  /* nav: same links as the main page, with the mobile menu and wavy underlines */
+  const nav = document.querySelector('.nav'), menuBtn = nav.querySelector('.menu-btn');
+  menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+  nav.querySelectorAll('#navlinks a').forEach(a => a.insertAdjacentHTML('beforeend',
+    '<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6"/></svg>'));
+
   const ft = document.getElementById('ft');
   if (!ft) return;
   const frames = Object.fromEntries([...ft.querySelectorAll('.ft-frame')].map(f => [f.dataset.frame, f]));
