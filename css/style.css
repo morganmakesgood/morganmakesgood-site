@@ -169,29 +169,40 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* GOLD HOLO FILL: blurred gradient blobs drift on their own slow loops over a gold base,
    with a satin sheen sliding across, so the surface keeps shifting like holographic vinyl */
 .holo-demo.ruled { margin-top: clamp(224px, 32vw, 480px); border-top: var(--hairline); }
-.holo { position: relative; overflow: hidden; isolation: isolate; height: clamp(320px, 42vw, 600px); background: linear-gradient(135deg, #4F3E10, #9C7A1E 30%, #D4AF45 52%, #8A6C1A 74%, #5A4812); }
-.hl { position: absolute; inset: -40%; pointer-events: none; will-change: transform; }
+.holo { position: relative; overflow: hidden; isolation: isolate; height: clamp(320px, 42vw, 600px); background: radial-gradient(120% 90% at 30% 40%, #D9B34A, #A9802A 45%, #6E3F18 100%); }
+.hl { position: absolute; inset: -35%; pointer-events: none; will-change: transform; border-radius: 0; }
+/* warm layer: gold pools and dark copper */
 .hl1 { background:
-    radial-gradient(closest-side at 28% 34%, #FFF1BE 0%, rgba(255,241,190,0) 100%),
-    radial-gradient(closest-side at 72% 62%, #3E3009 0%, rgba(62,48,9,0) 100%),
-    radial-gradient(closest-side at 58% 24%, #C9D98E 0%, rgba(201,217,142,0) 90%),
-    radial-gradient(closest-side at 24% 76%, #6F7A2C 0%, rgba(111,122,44,0) 100%),
-    radial-gradient(closest-side at 85% 18%, #E6C25A 0%, rgba(230,194,90,0) 100%);
-  filter: blur(26px); animation: holo1 23s ease-in-out infinite alternate; }
+    radial-gradient(22% 28% at 26% 32%, #FFF0B8, rgba(255,240,184,0) 100%),
+    radial-gradient(26% 22% at 70% 64%, #5C2C10, rgba(92,44,16,0) 100%),
+    radial-gradient(18% 24% at 82% 30%, #B5612A, rgba(181,97,42,0) 100%),
+    radial-gradient(20% 16% at 40% 72%, #E7C15A, rgba(231,193,90,0) 100%),
+    radial-gradient(16% 20% at 56% 46%, #8A4520, rgba(138,69,32,0) 100%),
+    radial-gradient(14% 12% at 14% 58%, #F6DC8C, rgba(246,220,140,0) 100%);
+  filter: blur(18px); animation: holo1 21s ease-in-out infinite alternate; }
+/* cool layer: sage and lime-green pools */
 .hl2 { background:
-    radial-gradient(closest-side at 65% 30%, #F4D97A 0%, rgba(244,217,122,0) 100%),
-    radial-gradient(closest-side at 35% 55%, #7E9A55 0%, rgba(126,154,85,0) 100%),
-    radial-gradient(closest-side at 80% 85%, #FFF8DC 0%, rgba(255,248,220,0) 100%),
-    radial-gradient(closest-side at 45% 90%, #4A3A0C 0%, rgba(74,58,12,0) 100%);
-  filter: blur(32px); mix-blend-mode: hard-light; opacity: .55; animation: holo2 31s ease-in-out infinite alternate; }
-.hl3 { background: conic-gradient(from 20deg at 50% 50%, #B8902C, #B9CC86, #FFF1C4, #6E5414, #9DB56E, #F1D68A, #B8902C);
-  filter: blur(40px); mix-blend-mode: overlay; opacity: .45; animation: holo3 41s linear infinite; }
-.hl4 { inset: -20% -60%; background: repeating-linear-gradient(112deg, rgba(255,253,236,0) 0 6%, rgba(255,253,236,.7) 8.5%, rgba(255,253,236,0) 10.5%, rgba(40,30,5,0) 15%, rgba(40,30,5,.35) 18%, rgba(40,30,5,0) 21%, rgba(220,240,175,0) 26%, rgba(220,240,175,.45) 28%, rgba(220,240,175,0) 30.5%, rgba(255,253,236,0) 36%);
-  filter: blur(5px); mix-blend-mode: soft-light; animation: holo4 17s ease-in-out infinite alternate; }
-@keyframes holo1 { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(5%, 3%) rotate(14deg) scale(1.12); } 100% { transform: translate(-2%, 7%) rotate(-8deg) scale(1.04); } }
-@keyframes holo2 { 0% { transform: translate(6%, 4%) rotate(0deg) scale(1.1); } 50% { transform: translate(-7%, -2%) rotate(-18deg) scale(1); } 100% { transform: translate(3%, -6%) rotate(10deg) scale(1.15); } }
-@keyframes holo3 { to { transform: rotate(360deg); } }
-@keyframes holo4 { 0% { transform: translateX(-12%) skewX(-4deg); } 100% { transform: translateX(12%) skewX(4deg); } }
+    radial-gradient(20% 24% at 62% 26%, #CFE39A, rgba(207,227,154,0) 100%),
+    radial-gradient(18% 22% at 30% 58%, #7F9E54, rgba(127,158,84,0) 100%),
+    radial-gradient(16% 14% at 78% 80%, #B6D07C, rgba(182,208,124,0) 100%),
+    radial-gradient(14% 18% at 18% 22%, #9DB86A, rgba(157,184,106,0) 100%);
+  filter: blur(22px); opacity: .7; animation: holo2 27s ease-in-out infinite alternate; }
+/* highlights: bright creamy spots that glide around */
+.hl3 { background:
+    radial-gradient(15% 18% at 44% 38%, rgba(255,251,230,.95), rgba(255,251,230,0) 100%),
+    radial-gradient(12% 15% at 66% 56%, rgba(255,246,210,.8), rgba(255,246,210,0) 100%),
+    radial-gradient(16% 13% at 30% 66%, rgba(240,250,210,.7), rgba(240,250,210,0) 100%);
+  filter: blur(22px); mix-blend-mode: soft-light; opacity: .9; animation: holo3 19s ease-in-out infinite alternate; }
+/* shadows: deep copper pockets that keep it metallic */
+.hl4 { background:
+    radial-gradient(14% 18% at 52% 18%, rgba(70,32,10,.85), rgba(70,32,10,0) 100%),
+    radial-gradient(18% 14% at 22% 84%, rgba(90,44,14,.8), rgba(90,44,14,0) 100%),
+    radial-gradient(12% 16% at 88% 52%, rgba(60,40,10,.75), rgba(60,40,10,0) 100%);
+  filter: blur(16px); mix-blend-mode: multiply; animation: holo4 33s ease-in-out infinite alternate; }
+@keyframes holo1 { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(5%, 4%) rotate(16deg) scale(1.1); } 100% { transform: translate(-3%, 7%) rotate(-10deg) scale(1.04); } }
+@keyframes holo2 { 0% { transform: translate(7%, 4%) rotate(0deg) scale(1.08); } 50% { transform: translate(-6%, -3%) rotate(-20deg) scale(.96); } 100% { transform: translate(2%, -7%) rotate(12deg) scale(1.12); } }
+@keyframes holo3 { 0% { transform: translate(-10%, 6%) scale(1); } 50% { transform: translate(8%, -5%) scale(1.15); } 100% { transform: translate(4%, 9%) scale(.95); } }
+@keyframes holo4 { 0% { transform: translate(5%, -6%) rotate(0deg); } 50% { transform: translate(-7%, 4%) rotate(-14deg); } 100% { transform: translate(6%, 6%) rotate(8deg); } }
 
 /* SERVICES */
 .svc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
