@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav.open .menu-btn .b3 { transform: translateY(-8.25px) rotate(-45deg); }
 
 /* HERO */
-.hero { position: relative; z-index: 3; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; overflow-x: clip; }   /* stickers can hang off the sides without making the page scroll sideways */
+.hero { position: relative; z-index: 3; padding-top: calc(clamp(48px, 8vw, 112px) + clamp(7px, .8vw, 11px)); padding-bottom: 0; overflow-x: clip; }   /* stickers can hang off the sides without making the page scroll sideways */
 .hello { position: relative; z-index: 3; font-size: clamp(30px, 4.6vw, 64px); margin: 0 0 -.5em .9em; color: var(--red); }
 .hero-in { position: relative; }
 .mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ff-dots .star { fill: var(--c); transform: scale(0) rotate(-90deg); transform-origin: center; transform-box: fill-box; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .ff-dots button[aria-current=true] .star { transform: scale(1) rotate(0); }
 .ff-dots button[aria-current=true] .ring { transform: scale(0); }
-@media (min-width: 1000px) { .ff-text { max-width: 66.6%; } }
+@media (min-width: 1000px) { .ff-text { max-width: 66.6%; } .ff-wrap { max-width: 80%; margin-inline: auto; } }
 .ff-text.swap { opacity: 0; transform: translateY(6px); }
 
 /* INTRO */
