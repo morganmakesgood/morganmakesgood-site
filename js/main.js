@@ -255,7 +255,7 @@
     mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
     hello.prepend(mark);   // at the start, where the tilt pivots
     const base = mark.getBoundingClientRect().top; mark.remove();
-    const target = capTop + parseFloat(getComputedStyle(hello).fontSize) * .2;
+    const target = capTop + parseFloat(getComputedStyle(hello).fontSize) * .08;
     hello.style.marginBottom = (parseFloat(getComputedStyle(hello).marginBottom) - (target - base)) + 'px';
   };
   const heroFit = () => {
