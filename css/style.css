@@ -422,7 +422,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .menu-btn { display: block; }
   .nav > .logo { display: none; }
   .nav nav .nav-home { display: block; font-weight: 400; margin-bottom: 4px; }
-  .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 12px max(5vw, 18px) 18px; background: var(--paper); box-shadow: 0 12px 24px -16px rgba(0,0,0,.35); }
+  .menu-btn { z-index: 2; }
+  .nav nav { display: none; position: absolute; top: 0; left: 0; right: 0; z-index: 1; flex-direction: column; padding: 80px max(5vw, 18px) 18px; background: var(--paper); box-shadow: 0 12px 24px -16px rgba(0,0,0,.35); }
   .nav.open nav { display: flex; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .ff-dots { justify-content: flex-start; }
