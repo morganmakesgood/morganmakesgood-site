@@ -160,6 +160,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* TRUSTED BY */
+.intro .r-head, .trusted .r-body { border: 0; }
+.intro .r-head::before, .intro .r-head::after { display: none; }
+.intro.ruled, .trusted.ruled { border: 0; }
+.trusted.ruled { margin-top: clamp(40px, 6vw, 96px); }
+.trusted .marquee { margin-inline: calc(50% - 50vw); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .trusted { padding-block: 0; }
 .trusted .label { font-size: 15px; margin-bottom: 6px; }
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, #000 92%, transparent); }
