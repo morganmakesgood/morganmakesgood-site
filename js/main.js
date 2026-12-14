@@ -204,7 +204,7 @@
      (one canvas pixel per CELL screen pixels) and scaled up with crisp edges */
   const holo = $('.holo');
   if (holo) {
-    const CELL = 8;
+    const CELL = 12;
     const cv = document.createElement('canvas');
     holo.appendChild(cv); holo.classList.add('px');
     const ctx = cv.getContext('2d');
