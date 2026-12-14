@@ -188,7 +188,17 @@
   // the first sticker waits for the fonts and the headline sizing, so it lands in the right spot
   (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => { if (!placed) addSticker(0); }, 50));
   if (!reduced) {
+    // the word's box eases to the next word's width, so the centred "I make" glides instead of jumping
+    const wordEm = w => {
+      const pr = cyc.cloneNode(); pr.removeAttribute('id');
+      pr.className = 'cycle'; pr.style.cssText = 'position:absolute;visibility:hidden;width:auto;transition:none';
+      pr.textContent = w; cyc.parentElement.append(pr);
+      const em = pr.getBoundingClientRect().width / parseFloat(getComputedStyle(cyc).fontSize);
+      pr.remove(); return em;
+    };
     setInterval(() => {
+      if (!cyc.style.width) { cyc.style.width = wordEm(cyc.textContent) + 'em'; cyc.offsetWidth; }
+      cyc.style.width = wordEm(CYCLE_WORDS[(ci + 1) % CYCLE_WORDS.length]) + 'em';
       cyc.classList.add('out');
       const full = placed >= PILE, all = [...field.children];
       if (full) { all.reverse().forEach((el, k) => el.style.setProperty('--d', (k * .04) + 's')); heroIn.classList.add('clear'); }

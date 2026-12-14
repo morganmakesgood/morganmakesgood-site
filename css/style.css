@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .mega { white-space: nowrap; font-size: clamp(60px, 11vw, 190px); text-align: center; }
   .mega .line { display: inline; }
 }
-.cycle { display: inline-block; color: var(--ink); transition: transform .35s, opacity .35s; }
+.cycle { display: inline-block; color: var(--ink); text-align: left; white-space: nowrap; transition: transform .35s, opacity .35s, width .6s cubic-bezier(.45, 0, .2, 1); }
 .cycle.out { transform: translateY(-30%) rotate(-4deg); opacity: 0; }
 .cycle-box { position: relative; display: inline-block; }
 /* GOOD! stickers: the first under the word, the rest pop up around the hero's edges; after ten they pop off */
