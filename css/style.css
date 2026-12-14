@@ -29,7 +29,7 @@ LAYOUT  One long homepage, full-bleed bands, content max 1240px, everything stac
 :root[data-theme=dark] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: clip; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); overflow-x: clip; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu-btn { display: none; min-height: 44px; padding: 0 16px; border: var(--hairline); border-radius: 999px; background: none; font-weight: 800; }
 
 /* HERO */
-.hero { position: relative; z-index: 3; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; }
+.hero { position: relative; z-index: 3; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; overflow-x: clip; }   /* stickers can hang off the sides without making the page scroll sideways */
 .hello { position: relative; z-index: 3; font-size: clamp(28px, 4vw, 48px); margin: 0 0 -.32em .9em; color: var(--red); transform: rotate(-3deg); transform-origin: left; }
 .hero-in { position: relative; }
 .mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
