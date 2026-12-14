@@ -105,24 +105,35 @@
     { w: .86, r: '12deg', vb: '0 0 140 140', fill: 'var(--purple)', ink: '#FAF7F2', shape: ring(70, 70, 64, 64, 12, .07), size: 34 },          // wavy circle
     { w: 1.05, r: '-4deg', vb: '0 0 190 100', fill: 'var(--sky)', ink: '#1C1C1C', shape: '<rect x="2" y="2" width="186" height="96" rx="22"/>', size: 42 } // rounded tag
   ];
-  const setSticker = i => {
+  // each word slaps a new sticker onto one pile that sits 70% along the current word, with a little jitter
+  const PILE = 10;
+  const addSticker = i => {
     const st = STICKERS[i % STICKERS.length], [, , w, h] = st.vb.split(' ').map(Number);
-    good.style.width = (st.w * .85) + 'em';
-    good.style.setProperty('--r', st.r);
-    good.innerHTML = `<svg viewBox="${st.vb}" fill="${st.fill}">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    const jx = (Math.random() - .5) * .1, jy = (Math.random() - .5) * .06;
+    const el = document.createElement('span');
+    el.className = 'stk';
+    el.style.width = (st.w * .85) + 'em';
+    el.style.left = `calc(70% + ${jx.toFixed(3)}em)`;
+    el.style.marginTop = jy.toFixed(3) + 'em';
+    el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 10).toFixed(1) + 'deg');
+    el.innerHTML = `<svg viewBox="${st.vb}" fill="${st.fill}">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    good.append(el);
   };
   let ci = 0;
   cyc.textContent = CYCLE_WORDS[0];
-  setSticker(0);
+  addSticker(0);
   if (!reduced) {
     setInterval(() => {
-      cyc.classList.add('out'); good.classList.add('out');
+      cyc.classList.add('out');
+      const full = good.children.length >= PILE;
+      if (full) { [...good.children].reverse().forEach((el, k) => el.style.setProperty('--d', (k * .03) + 's')); good.classList.add('clear'); }
       setTimeout(() => {
+        if (full) { good.replaceChildren(); good.classList.remove('clear'); }
         ci = (ci + 1) % CYCLE_WORDS.length;
-        cyc.textContent = CYCLE_WORDS[ci]; setSticker(ci);
+        cyc.textContent = CYCLE_WORDS[ci];
         cyc.classList.remove('out');
-        setTimeout(() => good.classList.remove('out'), 220);
-      }, 350);
+        setTimeout(() => addSticker(ci), 220);
+      }, full ? 650 : 350);
     }, 2800);
   }
 

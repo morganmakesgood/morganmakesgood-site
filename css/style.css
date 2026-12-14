@@ -86,9 +86,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cycle { display: inline-block; color: var(--ink); transition: transform .35s, opacity .35s; }
 .cycle.out { transform: translateY(-30%) rotate(-4deg); opacity: 0; }
 .cycle-box { position: relative; display: inline-block; }
-.good { position: absolute; left: 70%; top: var(--gt, 100%); display: block; transform: translate(-50%, -30%) rotate(var(--r, -8deg)) scale(1); transform-origin: center; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; pointer-events: none; }
-.good.out { transform: translate(-50%, -30%) rotate(var(--r, -8deg)) scale(0); opacity: 0; transition-duration: .2s; }
-.good svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* GOOD! stickers pile up, one per word, then peel off after ten and start over */
+.good { position: absolute; inset: 0; pointer-events: none; }
+.stk { position: absolute; top: var(--gt, 100%); display: block; transform: translate(-50%, -30%) rotate(var(--r, -8deg)); animation: stk-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.stk svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .035em .045em rgba(0, 0, 0, .3)); }
+@keyframes stk-in { from { transform: translate(-50%, -30%) rotate(var(--r, -8deg)) scale(1.5); opacity: 0; } 40% { opacity: 1; } }
+.good.clear .stk { animation: stk-out .3s ease-in var(--d, 0s) both; }
+@keyframes stk-out { to { transform: translate(-50%, -30%) rotate(var(--r, -8deg)) scale(0); opacity: 0; } }
 .ff-wrap { position: relative; }
 .ff-row { display: grid; grid-template-columns: auto minmax(0, 1fr); border: var(--hairline); margin: clamp(10px, 1.6vw, 22px) 0 0; }
 .ff-n { display: grid; place-items: center; font: 400 clamp(28px, 3vw, 40px)/1 var(--display); border-right: var(--hairline); padding: 0 clamp(16px, 2vw, 26px); min-width: 72px; transition: opacity .3s; }
