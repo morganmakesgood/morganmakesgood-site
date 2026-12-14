@@ -253,9 +253,9 @@
     const capTop = heroH.getBoundingClientRect().top + (lh - fa - fd) / 2 + fa - mt.actualBoundingBoxAscent;
     const mark = document.createElement('span');
     mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-    hello.prepend(mark);   // at the start, where the tilt pivots
+    hello.prepend(mark);
     const base = mark.getBoundingClientRect().top; mark.remove();
-    const target = capTop + parseFloat(getComputedStyle(hello).fontSize) * .06;
+    const target = capTop + parseFloat(getComputedStyle(hello).fontSize) * -.14;
     hello.style.marginBottom = (parseFloat(getComputedStyle(hello).marginBottom) - (target - base)) + 'px';
   };
   const heroFit = () => {
