@@ -82,13 +82,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 700px) {
   .mega { white-space: nowrap; font-size: clamp(60px, 11vw, 190px); }
   .mega .line { display: inline; }
-  .good { right: -.42em; }
 }
 .cycle { display: inline-block; color: var(--ink); transition: transform .35s, opacity .35s; }
 .cycle.out { transform: translateY(-30%) rotate(-4deg); opacity: 0; }
 .cycle-box { position: relative; display: inline-block; }
-.good { position: absolute; right: -.58em; bottom: -.24em; display: block; transform: rotate(var(--r, -8deg)) scale(1); transform-origin: center; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; pointer-events: none; }
-.good.out { transform: rotate(var(--r, -8deg)) scale(0); opacity: 0; transition-duration: .2s; }
+.good { position: absolute; left: 70%; bottom: -.24em; display: block; transform: translateX(-50%) rotate(var(--r, -8deg)) scale(1); transform-origin: center; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; pointer-events: none; }
+.good.out { transform: translateX(-50%) rotate(var(--r, -8deg)) scale(0); opacity: 0; transition-duration: .2s; }
 .good svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ff-wrap { position: relative; }
 .ff-row { display: grid; grid-template-columns: auto minmax(0, 1fr); border: var(--hairline); margin: clamp(10px, 1.6vw, 22px) 0 0; }
@@ -97,7 +96,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ff-body { padding: 14px clamp(16px, 2vw, 24px); }
 .ff-body p { margin: 0; }
 .ff-body .tag { font: 900 15px/1.2 var(--body); text-transform: uppercase; margin-bottom: 4px; }
-.ff-text { font-size: 17px; line-height: 1.6; transition: opacity .3s, transform .3s; }
+.ff-text { font-size: 17px; line-height: 1.6; text-wrap: balance; transition: opacity .3s, transform .3s; }
 .ff-dots { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 18px; }
 .ff-dots button { width: 40px; height: 40px; border: 0; background: none; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .ff-dots svg { width: 22px; height: 22px; overflow: visible; }
@@ -412,7 +411,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ff-dots { justify-content: flex-start; }
   .special-cols { grid-template-columns: minmax(0, 1fr); }
   .special-cols p + p { border-left: 0; border-top: var(--hairline); }
-  .good { right: -.3em; bottom: -.26em; }
+  .good { bottom: -.26em; }
   .svc { grid-template-columns: minmax(0, 1fr); }
   .svc-body { --px: 16px; --py: 22px; border-left: 0; border-top: var(--hairline); }
   .svc-cell-art { min-height: 0; aspect-ratio: 16 / 10; }
