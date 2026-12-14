@@ -166,6 +166,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ruled + .ruled .r-head::before { display: none; }
 .sec-head.r-head { margin-bottom: clamp(8px, 2vw, 24px); }
 
+/* GOLD HOLO FILL: blurred gradient blobs drift on their own slow loops over a gold base,
+   with a satin sheen sliding across, so the surface keeps shifting like holographic vinyl */
+.holo-demo.ruled { margin-top: clamp(224px, 32vw, 480px); border-top: var(--hairline); }
+.holo { position: relative; overflow: hidden; isolation: isolate; height: clamp(320px, 42vw, 600px); background: linear-gradient(135deg, #4F3E10, #9C7A1E 30%, #D4AF45 52%, #8A6C1A 74%, #5A4812); }
+.hl { position: absolute; inset: -40%; pointer-events: none; will-change: transform; }
+.hl1 { background:
+    radial-gradient(closest-side at 28% 34%, #FFF1BE 0%, rgba(255,241,190,0) 100%),
+    radial-gradient(closest-side at 72% 62%, #3E3009 0%, rgba(62,48,9,0) 100%),
+    radial-gradient(closest-side at 58% 24%, #C9D98E 0%, rgba(201,217,142,0) 90%),
+    radial-gradient(closest-side at 24% 76%, #6F7A2C 0%, rgba(111,122,44,0) 100%),
+    radial-gradient(closest-side at 85% 18%, #E6C25A 0%, rgba(230,194,90,0) 100%);
+  filter: blur(26px); animation: holo1 23s ease-in-out infinite alternate; }
+.hl2 { background:
+    radial-gradient(closest-side at 65% 30%, #F4D97A 0%, rgba(244,217,122,0) 100%),
+    radial-gradient(closest-side at 35% 55%, #7E9A55 0%, rgba(126,154,85,0) 100%),
+    radial-gradient(closest-side at 80% 85%, #FFF8DC 0%, rgba(255,248,220,0) 100%),
+    radial-gradient(closest-side at 45% 90%, #4A3A0C 0%, rgba(74,58,12,0) 100%);
+  filter: blur(32px); mix-blend-mode: hard-light; opacity: .55; animation: holo2 31s ease-in-out infinite alternate; }
+.hl3 { background: conic-gradient(from 20deg at 50% 50%, #B8902C, #B9CC86, #FFF1C4, #6E5414, #9DB56E, #F1D68A, #B8902C);
+  filter: blur(40px); mix-blend-mode: overlay; opacity: .45; animation: holo3 41s linear infinite; }
+.hl4 { inset: -20% -60%; background: repeating-linear-gradient(112deg, rgba(255,253,236,0) 0 6%, rgba(255,253,236,.7) 8.5%, rgba(255,253,236,0) 10.5%, rgba(40,30,5,0) 15%, rgba(40,30,5,.35) 18%, rgba(40,30,5,0) 21%, rgba(220,240,175,0) 26%, rgba(220,240,175,.45) 28%, rgba(220,240,175,0) 30.5%, rgba(255,253,236,0) 36%);
+  filter: blur(5px); mix-blend-mode: soft-light; animation: holo4 17s ease-in-out infinite alternate; }
+@keyframes holo1 { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(5%, 3%) rotate(14deg) scale(1.12); } 100% { transform: translate(-2%, 7%) rotate(-8deg) scale(1.04); } }
+@keyframes holo2 { 0% { transform: translate(6%, 4%) rotate(0deg) scale(1.1); } 50% { transform: translate(-7%, -2%) rotate(-18deg) scale(1); } 100% { transform: translate(3%, -6%) rotate(10deg) scale(1.15); } }
+@keyframes holo3 { to { transform: rotate(360deg); } }
+@keyframes holo4 { 0% { transform: translateX(-12%) skewX(-4deg); } 100% { transform: translateX(12%) skewX(4deg); } }
+
 /* SERVICES */
 .svc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .svc-head .label { margin: 0; }
@@ -394,5 +421,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .track li[aria-hidden=true] { display: none; }
   .doodle path, .dr { stroke-dashoffset: 0; }
   .mission .ln-i { transform: none; }
+  .hl { animation: none !important; }
   .spooky .bat, .fog { animation: none !important; }
 }
