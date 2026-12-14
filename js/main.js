@@ -556,7 +556,7 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
 
-  /* FOOTER: copy email, contact form, clubhouse door */
+  /* FOOTER: copy email, contact form */
   $('#copyEmail').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('#email').textContent.trim()); toast('Email copied!'); }
     catch { toast('Couldn’t copy. The address is right there to select.'); }
@@ -568,5 +568,4 @@
     if (bad) { msg.textContent = 'Fill in your name, a real email and a message, please!'; bad.focus(); return; }
     msg.textContent = 'Preview only: the form isn’t connected yet, so nothing was sent.';
   });
-  $('#clubDoor').addEventListener('click', () => toast('Shh. The Secret Clubhouse is under construction.'));
 }
