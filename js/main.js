@@ -103,7 +103,7 @@
     { w: 1.2, r: '-10deg', vb: '0 0 200 124', fill: 'var(--yellow)', ink: '#1C1C1C', shape: ring(100, 62, 98, 60, 26, .84, true), size: 40 },  // oval starburst
     { w: .82, r: '9deg', vb: '0 0 140 140', fill: 'var(--green)', ink: '#1C1C1C', shape: '<circle cx="70" cy="70" r="68"/>', size: 36 },       // circle
     { w: 1.15, r: '-6deg', vb: '0 0 200 124', fill: 'var(--orange)', ink: '#1C1C1C', shape: ring(100, 62, 92, 56, 14, .06), size: 40 },        // wavy oval
-    { w: .86, r: '12deg', vb: '0 0 140 140', fill: 'var(--purple)', ink: '#FAF7F2', shape: ring(70, 70, 64, 64, 12, .07), size: 34 },          // wavy circle
+    { w: .86, r: '12deg', vb: '0 0 140 140', fill: 'var(--purple)', ink: '#1C1C1C', shape: ring(70, 70, 64, 64, 12, .07), size: 34 },          // wavy circle
     { w: 1.05, r: '-4deg', vb: '0 0 190 100', fill: 'var(--sky)', ink: '#1C1C1C', shape: '<rect x="2" y="2" width="186" height="96" rx="22"/>', size: 42 } // rounded tag
   ];
   // stickers 6-10 swap to a second colour for each shape
