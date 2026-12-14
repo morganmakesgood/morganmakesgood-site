@@ -233,8 +233,8 @@
   const heroH = $('#hero-title');
   const heroFit = () => {
     heroH.style.fontSize = '';
-    const narrow = innerWidth < 700;   // phones: "websites" on its own line fills about 70% of the screen
-    const W = narrow ? innerWidth * .7 : heroH.clientWidth, cur = parseFloat(getComputedStyle(heroH).fontSize);
+    const narrow = innerWidth < 700;   // phones: the longest word on its own line fills the container
+    const W = heroH.clientWidth, cur = parseFloat(getComputedStyle(heroH).fontSize);
     const probe = document.createElement('span');
     probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';
     heroH.appendChild(probe);
