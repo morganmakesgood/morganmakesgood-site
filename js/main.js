@@ -176,7 +176,8 @@
   };
   let ci = 0;
   cyc.textContent = CYCLE_WORDS[0];
-  addSticker(0);
+  // the first sticker waits for the fonts and the headline sizing, so it lands in the right spot
+  (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => { if (!placed) addSticker(0); }, 50));
   if (!reduced) {
     setInterval(() => {
       cyc.classList.add('out');
@@ -232,13 +233,13 @@
   const heroH = $('#hero-title');
   const heroFit = () => {
     heroH.style.fontSize = '';
-    if (innerWidth < 700) return;
-    const W = heroH.clientWidth, cur = parseFloat(getComputedStyle(heroH).fontSize);
+    const narrow = innerWidth < 700;   // phones: "websites" on its own line fills about 70% of the screen
+    const W = narrow ? innerWidth * .7 : heroH.clientWidth, cur = parseFloat(getComputedStyle(heroH).fontSize);
     const probe = document.createElement('span');
     probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';
     heroH.appendChild(probe);
     let m = 0;
-    CYCLE_WORDS.forEach(w => { probe.textContent = 'I make ' + w; m = Math.max(m, probe.offsetWidth); });
+    CYCLE_WORDS.forEach(w => { probe.textContent = (narrow ? '' : 'I make ') + w; m = Math.max(m, probe.offsetWidth); });
     probe.remove();
     heroH.style.fontSize = (W / (m / cur)) * .995 + 'px';
   };
