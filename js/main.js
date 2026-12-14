@@ -105,19 +105,54 @@
     { w: .86, r: '12deg', vb: '0 0 140 140', fill: 'var(--purple)', ink: '#FAF7F2', shape: ring(70, 70, 64, 64, 12, .07), size: 34 },          // wavy circle
     { w: 1.05, r: '-4deg', vb: '0 0 190 100', fill: 'var(--sky)', ink: '#1C1C1C', shape: '<rect x="2" y="2" width="186" height="96" rx="22"/>', size: 42 } // rounded tag
   ];
-  // each word slaps a new sticker onto one pile that sits 70% along the current word, with a little jitter
-  const PILE = 10;
-  const addSticker = i => {
+  // the first sticker sits 70% along the word; each word after that pops a sticker up somewhere
+  // around the edges of the hero (headline + fun fact). After ten they all pop off and it starts over.
+  const PILE = 10, heroIn = $('.hero-in'), mega = $('#hero-title');
+  const field = document.createElement('div');
+  field.className = 'good-field'; field.setAttribute('aria-hidden', 'true');
+  heroIn.append(field);
+  const syncField = () => { field.style.fontSize = getComputedStyle(mega).fontSize; };
+  syncField(); new ResizeObserver(syncField).observe(mega);
+  const makeSticker = i => {
     const st = STICKERS[i % STICKERS.length], [, , w, h] = st.vb.split(' ').map(Number);
-    const jx = (Math.random() - .5) * .1, jy = (Math.random() - .5) * .06;
     const el = document.createElement('span');
     el.className = 'stk';
-    el.style.width = (st.w * .85) + 'em';
-    el.style.left = `calc(70% + ${jx.toFixed(3)}em)`;
-    el.style.marginTop = jy.toFixed(3) + 'em';
-    el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 10).toFixed(1) + 'deg');
+    el.style.width = (st.w * (placed ? .68 : .85)) + 'em';
+    el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 14).toFixed(1) + 'deg');
     el.innerHTML = `<svg viewBox="${st.vb}" fill="${st.fill}">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
-    good.append(el);
+    return el;
+  };
+  // a random spot on the outline of the hero box, kept clear of stickers already there
+  const edgeSpot = () => {
+    const W = heroIn.clientWidth, H = heroIn.clientHeight, inset = W < 700 ? .07 : .015;
+    const taken = [...field.children, ...good.children].map(el => { const r = el.getBoundingClientRect(), o = heroIn.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; });
+    const gap = parseFloat(field.style.fontSize) * .9;
+    let best, bestD = -1;
+    for (let t = 0; t < 16; t++) {
+      const along = Math.random() * 2 * (W + H);
+      let x, y;
+      if (along < W) { x = along; y = 0; }
+      else if (along < W + H) { x = W; y = along - W; }
+      else if (along < 2 * W + H) { x = 2 * W + H - along; y = H; }
+      else { x = 0; y = 2 * (W + H) - along; }
+      x = Math.min(Math.max(x, W * inset), W * (1 - inset));
+      y = Math.min(Math.max(y, H * .04), H * .96);
+      const d = taken.length ? Math.min(...taken.map(([tx, ty]) => Math.hypot(tx - x, ty - y))) : Infinity;
+      if (d > gap) return [x / W, y / H];
+      if (d > bestD) { bestD = d; best = [x / W, y / H]; }
+    }
+    return best;
+  };
+  let placed = 0;
+  const addSticker = i => {
+    const el = makeSticker(i);
+    if (!placed) good.append(el);
+    else {
+      const [x, y] = edgeSpot();
+      el.style.left = (x * 100).toFixed(2) + '%'; el.style.top = (y * 100).toFixed(2) + '%';
+      field.append(el);
+    }
+    placed++;
   };
   let ci = 0;
   cyc.textContent = CYCLE_WORDS[0];
@@ -125,15 +160,15 @@
   if (!reduced) {
     setInterval(() => {
       cyc.classList.add('out');
-      const full = good.children.length >= PILE;
-      if (full) { [...good.children].reverse().forEach((el, k) => el.style.setProperty('--d', (k * .03) + 's')); good.classList.add('clear'); }
+      const full = placed >= PILE, all = [...good.children, ...field.children];
+      if (full) { all.reverse().forEach((el, k) => el.style.setProperty('--d', (k * .04) + 's')); heroIn.classList.add('clear'); }
       setTimeout(() => {
-        if (full) { good.replaceChildren(); good.classList.remove('clear'); }
+        if (full) { good.replaceChildren(); field.replaceChildren(); heroIn.classList.remove('clear'); placed = 0; }
         ci = (ci + 1) % CYCLE_WORDS.length;
         cyc.textContent = CYCLE_WORDS[ci];
         cyc.classList.remove('out');
         setTimeout(() => addSticker(ci), 220);
-      }, full ? 650 : 350);
+      }, full ? 750 : 350);
     }, 2800);
   }
 
