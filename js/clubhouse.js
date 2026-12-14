@@ -44,7 +44,6 @@
     if (busy) return;
     busy = true;
     ft.classList.add('busy'); ft.classList.remove('ready');
-    frames.closed.querySelectorAll('.ft-n').forEach(el => el.classList.toggle('picked', +el.dataset.n === n));
     msg.textContent = ''; again.hidden = true;
     step.textContent = `${n}… counting it out.`;
     const seq = [];
@@ -72,7 +71,6 @@
   const reset = () => {
     show('closed');
     ft.classList.remove('ready');
-    frames.closed.querySelectorAll('.ft-n').forEach(el => el.classList.remove('picked'));
     msg.textContent = ''; again.hidden = true;
     step.textContent = 'Pick a number to start.';
     frames.closed.querySelector('.ft-n').focus({ preventScroll: true });

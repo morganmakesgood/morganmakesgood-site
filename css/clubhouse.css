@@ -20,7 +20,6 @@
 .ft-n:hover text, .ft-n:focus-visible text { fill: var(--red); }
 .ft-n:focus-visible .ft-hit { fill: none; stroke: var(--sky); stroke-width: 3; }
 .ft.busy .ft-n { pointer-events: none; }
-.ft-n.picked text { fill: var(--red); }
 
 /* colors: tap targets on the open fortune teller */
 .ft-c { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center; transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
