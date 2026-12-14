@@ -86,8 +86,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cycle { display: inline-block; color: var(--ink); transition: transform .35s, opacity .35s; }
 .cycle.out { transform: translateY(-30%) rotate(-4deg); opacity: 0; }
 .cycle-box { position: relative; display: inline-block; }
-.good { position: absolute; left: 70%; bottom: -.24em; display: block; transform: translateX(-50%) rotate(var(--r, -8deg)) scale(1); transform-origin: center; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; pointer-events: none; }
-.good.out { transform: translateX(-50%) rotate(var(--r, -8deg)) scale(0); opacity: 0; transition-duration: .2s; }
+.good { position: absolute; left: 70%; top: var(--gt, 100%); display: block; transform: translate(-50%, -30%) rotate(var(--r, -8deg)) scale(1); transform-origin: center; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; pointer-events: none; }
+.good.out { transform: translate(-50%, -30%) rotate(var(--r, -8deg)) scale(0); opacity: 0; transition-duration: .2s; }
 .good svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ff-wrap { position: relative; }
 .ff-row { display: grid; grid-template-columns: auto minmax(0, 1fr); border: var(--hairline); margin: clamp(10px, 1.6vw, 22px) 0 0; }
@@ -404,6 +404,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .svc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
 }
 @media (max-width: 760px) {
+  .good { --gt: calc(100% + .1em); }
   .menu-btn { display: inline-flex; align-items: center; }
   .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 12px max(5vw, 18px) 18px; background: var(--paper); box-shadow: 0 12px 24px -16px rgba(0,0,0,.35); }
   .nav.open nav { display: flex; }
@@ -411,7 +412,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ff-dots { justify-content: flex-start; }
   .special-cols { grid-template-columns: minmax(0, 1fr); }
   .special-cols p + p { border-left: 0; border-top: var(--hairline); }
-  .good { bottom: -.26em; }
+
   .svc { grid-template-columns: minmax(0, 1fr); }
   .svc-body { --px: 16px; --py: 22px; border-left: 0; border-top: var(--hairline); }
   .svc-cell-art { min-height: 0; aspect-ratio: 16 / 10; }
