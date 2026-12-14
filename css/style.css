@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu-btn { display: none; min-height: 44px; padding: 0 16px; border: var(--hairline); border-radius: 999px; background: none; font-weight: 800; }
 
 /* HERO */
-.hero { position: relative; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; overflow: hidden; }
+.hero { position: relative; z-index: 3; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; }
 .hello { position: relative; z-index: 3; font-size: clamp(28px, 4vw, 48px); margin: 0 0 -.32em .9em; color: var(--red); transform: rotate(-3deg); transform-origin: left; }
 .hero-in { position: relative; }
 .mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* GOOD! stickers: the first under the word, the rest pop up around the hero's edges; after ten they pop off */
 .good { position: absolute; inset: 0; pointer-events: none; }
 .good .stk { left: 70%; top: var(--gt, 100%); }
-.good-field { position: absolute; inset: 0; z-index: 4; pointer-events: none; --ty: -50%; }
+.good-field { position: absolute; top: 0; bottom: 0; left: 0; width: 100vw; z-index: 4; pointer-events: none; --ty: -50%; }
 .stk { position: absolute; display: block; transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)); animation: stk-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
 .stk svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .035em .045em rgba(0, 0, 0, .3)); }
 @keyframes stk-in { from { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(1.5); opacity: 0; } 40% { opacity: 1; } }

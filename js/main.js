@@ -111,47 +111,67 @@
   const field = document.createElement('div');
   field.className = 'good-field'; field.setAttribute('aria-hidden', 'true');
   heroIn.append(field);
-  const syncField = () => { field.style.fontSize = getComputedStyle(mega).fontSize; };
+  // the field spans the full viewport width, as tall as the hero block, and uses the headline's size for em
+  const syncField = () => {
+    field.style.fontSize = getComputedStyle(mega).fontSize;
+    field.style.left = -heroIn.getBoundingClientRect().left + 'px';
+    field.style.width = document.documentElement.clientWidth + 'px';
+  };
   syncField(); new ResizeObserver(syncField).observe(mega);
-  const makeSticker = i => {
+  window.addEventListener('resize', syncField);
+  const makeSticker = (i, scale) => {
     const st = STICKERS[i % STICKERS.length], [, , w, h] = st.vb.split(' ').map(Number);
     const el = document.createElement('span');
     el.className = 'stk';
-    el.style.width = (st.w * (placed ? .68 : .85)) + 'em';
+    el.style.width = (st.w * scale) + 'em';
     el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 14).toFixed(1) + 'deg');
     el.innerHTML = `<svg viewBox="${st.vb}" fill="${st.fill}">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
-    return el;
+    return [el, st.w * scale * parseFloat(field.style.fontSize), st.w * scale * parseFloat(field.style.fontSize) * h / w];
   };
-  // a random spot on the outline of the hero box, kept clear of stickers already there
-  const edgeSpot = () => {
-    const W = heroIn.clientWidth, H = heroIn.clientHeight, inset = W < 700 ? .07 : .015;
-    const taken = [...field.children, ...good.children].map(el => { const r = el.getBoundingClientRect(), o = heroIn.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; });
-    const gap = parseFloat(field.style.fontSize) * .9;
+  const rel = el => { const r = el.getBoundingClientRect(), o = field.getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top }; };
+  // just the visible content of an element (the hello line and the dots row are full-width blocks)
+  const inked = el => { const g = document.createRange(); g.selectNodeContents(el); return rel(g); };
+  // a random spot on the outline of the field, fully on screen, clear of "Hello, I'm Morgan",
+  // the fun fact dots and the stickers already there
+  const edgeSpot = (sw, sh) => {
+    const fr = field.getBoundingClientRect(), W = fr.width, H = fr.height;
+    const keepOut = [$('.hello'), $('#ffDots')].filter(Boolean).map(inked);
+    const taken = [...field.children].map(el => { const q = rel(el); return [(q.l + q.r) / 2, (q.t + q.b) / 2]; });
+    const gap = Math.max(sw, sh) * .9, hx = sw / 2 + 8, hy = sh / 2;
     let best, bestD = -1;
-    for (let t = 0; t < 16; t++) {
+    for (let t = 0; t < 40; t++) {
       const along = Math.random() * 2 * (W + H);
       let x, y;
       if (along < W) { x = along; y = 0; }
       else if (along < W + H) { x = W; y = along - W; }
       else if (along < 2 * W + H) { x = 2 * W + H - along; y = H; }
       else { x = 0; y = 2 * (W + H) - along; }
-      x = Math.min(Math.max(x, W * inset), W * (1 - inset));
-      y = Math.min(Math.max(y, H * .04), H * .96);
+      x = Math.min(Math.max(x, hx), W - hx);
+      if (keepOut.some(k => x + sw / 2 > k.l - 6 && x - sw / 2 < k.r + 6 && y + hy > k.t - 6 && y - hy < k.b + 6)) continue;
       const d = taken.length ? Math.min(...taken.map(([tx, ty]) => Math.hypot(tx - x, ty - y))) : Infinity;
-      if (d > gap) return [x / W, y / H];
-      if (d > bestD) { bestD = d; best = [x / W, y / H]; }
+      if (d > gap) return [x, y];
+      if (d > bestD) { bestD = d; best = [x, y]; }
     }
     return best;
   };
   let placed = 0;
   const addSticker = i => {
-    const el = makeSticker(i);
-    if (!placed) good.append(el);
-    else {
-      const [x, y] = edgeSpot();
-      el.style.left = (x * 100).toFixed(2) + '%'; el.style.top = (y * 100).toFixed(2) + '%';
-      field.append(el);
+    const [el, sw, sh] = makeSticker(i, placed ? .68 : .85);
+    const W = field.clientWidth, H = field.clientHeight;
+    let x, y;
+    if (!placed) {
+      // first one: 70% along the word, hanging below it, then it stays put
+      const b = rel(cyc.parentElement), c = rel(cyc);
+      x = c.l + (c.r - c.l) * .7;
+      y = b.b + (innerWidth <= 760 ? .1 * parseFloat(field.style.fontSize) : 0);
+      el.style.setProperty('--ty', '-30%');
+    } else {
+      const spot = edgeSpot(sw, sh);
+      if (!spot) return;
+      [x, y] = spot;
     }
+    el.style.left = (x / W * 100).toFixed(2) + '%'; el.style.top = (y / H * 100).toFixed(2) + '%';
+    field.append(el);
     placed++;
   };
   let ci = 0;
@@ -160,10 +180,10 @@
   if (!reduced) {
     setInterval(() => {
       cyc.classList.add('out');
-      const full = placed >= PILE, all = [...good.children, ...field.children];
+      const full = placed >= PILE, all = [...field.children];
       if (full) { all.reverse().forEach((el, k) => el.style.setProperty('--d', (k * .04) + 's')); heroIn.classList.add('clear'); }
       setTimeout(() => {
-        if (full) { good.replaceChildren(); field.replaceChildren(); heroIn.classList.remove('clear'); placed = 0; }
+        if (full) { field.replaceChildren(); heroIn.classList.remove('clear'); placed = 0; }
         ci = (ci + 1) % CYCLE_WORDS.length;
         cyc.textContent = CYCLE_WORDS[ci];
         cyc.classList.remove('out');
