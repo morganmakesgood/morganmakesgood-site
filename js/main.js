@@ -328,13 +328,16 @@
   /* INTRO: the mission statement rises in one line at a time when it scrolls into view */
   const mission = $('.mission');
   const missionText = mission.textContent.trim();
+  // "WOW" keeps the gold holo fill: one span, moved into each rebuilt line so the gold painter keeps its reference
+  const wowEl = $('.gold', mission);
   const splitMission = () => {
     const words = missionText.split(/\s+/);
     mission.innerHTML = words.map(w => `<span class="w">${esc(w)}</span>`).join(' ');
     const lines = [];
     let top = null;
     $$('.w', mission).forEach(s => { if (s.offsetTop !== top) { top = s.offsetTop; lines.push([]); } lines[lines.length - 1].push(s.textContent); });
-    mission.innerHTML = lines.map((l, i) => `<span class="ln"><span class="ln-i" style="--i:${i}">${esc(l.join(' '))}</span></span>`).join('');
+    mission.innerHTML = lines.map((l, i) => `<span class="ln"><span class="ln-i" style="--i:${i}">${esc(l.join(' ')).replace('WOW', wowEl ? '<i data-wow></i>' : 'WOW')}</span></span>`).join('');
+    if (wowEl) $('[data-wow]', mission).replaceWith(wowEl);
   };
   splitMission();
   document.fonts?.ready.then(splitMission);
