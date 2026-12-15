@@ -516,3 +516,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .featured .r-head { border: 0; padding-inline: 0; }
 .featured .r-head::before, .featured .r-head::after { display: none !important; }
 .featured .feat-head + .r-body { border-top: var(--hairline); }
+.quotes .q-photo { width: calc(100% + 2 * var(--px)); max-width: none; margin: calc(-1 * var(--py)) calc(-1 * var(--px)) 22px; border-radius: 0; }
