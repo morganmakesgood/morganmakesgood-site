@@ -384,8 +384,10 @@
   }
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
-  const clientsHTML = CLIENTS.map(c => `<li>${esc(c)}</li>`).join('');
-  $('#clients').innerHTML = clientsHTML + CLIENTS.map(c => `<li aria-hidden="true">${esc(c)}</li>`).join('');
+  // each "+" gets a palette colour (used by some layouts); both copies match so the loop is seamless
+  const PLUS = ['red', 'orange', 'yellow', 'green', 'sky', 'purple', 'teal'];
+  const li = hidden => (c, i) => `<li style="--pc: var(--${PLUS[i % PLUS.length]})"${hidden ? ' aria-hidden="true"' : ''}>${esc(c)}</li>`;
+  $('#clients').innerHTML = CLIENTS.map(li(false)).join('') + CLIENTS.map(li(true)).join('');
   const marquee = $('.marquee');
   marquee.addEventListener('click', () => marquee.classList.toggle('paused'));
 
