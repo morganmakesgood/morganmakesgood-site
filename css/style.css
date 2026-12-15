@@ -702,7 +702,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 600px) { .foot .contact-form { grid-template-columns: minmax(0, 1fr); } }
 
 /* footer + nav: the rule, the links row, the door and the nav sit wider than the content, about 60px from the screen edges */
-.foot .contact-form { margin-top: clamp(28px, 4vw, 64px); }
+.foot .contact-form { margin-top: 0; }
+.foot .foot-grid { margin-top: clamp(40px, 5vw, 72px); }   /* room between the secret door and the heading/form row */
 @media (min-width: 901px) {
   .foot .foot-base { max-width: none; margin-inline: calc(60px - max(5vw, 18px)); }
   .foot .clubhouse-door { right: 60px; }
