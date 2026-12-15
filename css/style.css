@@ -513,3 +513,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .services .svc-gap { border: 0; }
 .quotes .q-grid { border: 0; gap: clamp(12px, 1.6vw, 24px); }
 .quotes .q, .quotes .q + .q { border: var(--hairline); }
+.featured .r-head { border: 0; padding-inline: 0; }
+.featured .r-head::before, .featured .r-head::after { display: none !important; }
+.featured .feat-head + .r-body { border-top: var(--hairline); }

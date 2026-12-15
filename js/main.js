@@ -274,7 +274,7 @@
     mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
     script.prepend(mark);
     const base = mark.getBoundingClientRect().top; mark.remove();
-    const target = capTop + parseFloat(getComputedStyle(script).fontSize) * -.2;
+    const target = capTop + parseFloat(getComputedStyle(script).fontSize) * -.35;
     script.style.marginBottom = (parseFloat(getComputedStyle(script).marginBottom) - (target - base)) + 'px';
   };
   // "Selected / Good work" copies the hero: same headline size, line gap and script tuck
