@@ -10,6 +10,7 @@ LAYOUT  One long homepage, full-bleed bands, content max 1240px, everything stac
 :root {
   color-scheme: light dark;
   --paper: light-dark(#FAF7F2, #151514);
+  --field: light-dark(#EEEBE6, #222220);
   --ink: light-dark(#1C1C1C, #E3E0DB);
   --soft: light-dark(#5A5752, #A9A49B);
   --line: light-dark(#1C1C1C, #E3E0DB);
@@ -418,7 +419,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .contact-form { display: grid; gap: 16px; }
 .contact-form label { display: grid; gap: 6px; font-weight: 800; font-size: 15px; }
-.contact-form input, .contact-form textarea { font: 16px/1.4 var(--body); padding: 14px 16px; border-radius: 12px; border: var(--hairline); background: light-dark(#fff, #222220); color: var(--ink); }
+.contact-form input, .contact-form textarea { font: 16px/1.4 var(--body); padding: 14px 16px; border-radius: 12px; border: var(--hairline); background: var(--field); color: var(--ink); }
 .contact-form input:focus, .contact-form textarea:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .big-btn { justify-self: start; background: var(--green) !important; color: var(--black) !important; border-color: var(--green); font-size: 18px; }
 .form-msg { margin: 0; min-height: 1.6em; font-weight: 800; color: var(--yellow); }
@@ -724,5 +725,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Gallery snap + filled dropdown */
 html { scroll-snap-type: y proximity; }
 .band.gallery.ruled { scroll-snap-align: start; scroll-margin-top: -16px; }
-.dd-btn { border: 0; background: light-dark(#fff, #222220); }
-.dd-list { border: 0; background: light-dark(#fff, #222220); }
+.dd-btn { border: 0; background: var(--field); }
+.dd-list { border: 0; background: var(--field); }
