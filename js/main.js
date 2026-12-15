@@ -408,6 +408,12 @@
     tx.putImageData(td, 0, 0);
     const grainURL = `url(${tile.toDataURL()})`;
     document.documentElement.style.setProperty('--gold-grain', grainURL);   // set once; only the small fill changes per frame
+    const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (document.documentElement.dataset.theme || (darkMQ.matches ? 'dark' : 'light')) === 'dark';
+    const repaints = [];
+    const repaintAll = () => repaints.forEach(f => f());
+    new MutationObserver(repaintAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    darkMQ.addEventListener('change', repaintAll);
     golds.forEach((el, n) => {
       const cv = document.createElement('canvas'), cx = cv.getContext('2d');
       let t = 8 + n * 5, live = false, last = 0;
@@ -415,6 +421,10 @@
         const W = Math.max(8, Math.round(el.offsetWidth / 6)), H = Math.max(4, Math.round(el.offsetHeight / 6));
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
         paintHolo(cx, W, H, t);
+        if (!isDark()) {   // on the light background, lean on the deeper golds so the thin script holds up
+          cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgba(150, 98, 38, .62)'; cx.fillRect(0, 0, W, H);
+          cx.globalCompositeOperation = 'source-over';
+        }
         el.style.setProperty('--gold-fill', `url(${cv.toDataURL()})`);
       };
       const loop = now => {
@@ -422,7 +432,7 @@
         if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
         requestAnimationFrame(loop);
       };
-      paint();
+      paint(); repaints.push(paint);
       new ResizeObserver(() => { if (!live) paint(); }).observe(el);
       if (!reduced) new IntersectionObserver(es => es.forEach(en => {
         if (en.isIntersecting && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); }

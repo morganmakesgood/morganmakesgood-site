@@ -87,6 +87,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* gold holo text: the fill is painted in by main.js; until then it shows plain gold */
 .gold { color: #C99A3A; background: #C99A3A; background-image: var(--gold-grain, none), var(--gold-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-block: .12em; margin-block-start: -.12em; }
+.sp-title .gold { margin-block: -.12em; }
 /* Selected / Good work mirrors the hero's Hello / I make */
 .feat-h { margin: 0; font-weight: 400; }
 .feat-sel, .feat-big { display: block; }
