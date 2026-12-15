@@ -174,10 +174,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .track li::after { content: "+"; color: var(--soft); }
 .marquee:hover .track, .marquee:focus-within .track, .marquee.paused .track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-/* Trusted by: dark tape strip, colourful hand-drawn plus signs, label on a yellow tag */
+/* Trusted by: dark tape strip with colourful hand-drawn plus signs */
 .trusted[data-v] .track li::after { font: 400 1.9em/.6 var(--script); color: var(--pc); -webkit-text-stroke: .05em var(--pc); }
-.trusted[data-v=c] .label { position: relative; z-index: 2; display: inline-block; background: var(--yellow); color: var(--black); font-size: clamp(30px, 4.6vw, 64px); line-height: 1; padding: .12em .3em .2em; border-radius: 8px; margin: 0 0 -.3em 8px; white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(0,0,0,.5); }
-.trusted[data-v=c] .track li[style*="teal"] { --pc: color-mix(in srgb, var(--teal), #fff 45%) !important; }   /* teal needs lifting on the dark strip */
+.trusted[data-v=c] .label { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.1; margin: 0 0 .15em; }   /* same size as "Hello, I'm Morgan" */
 .trusted[data-v=c] .marquee { background: var(--ink); color: var(--paper); padding-block: 16px 14px; transform: rotate(-1.2deg); mask-image: none; margin-inline: calc(50% - 50vw - 2vw); }
 
 /* WEBSITES CURVE */
@@ -449,7 +448,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 760px) {
   .hello, .trusted[data-v=c] .label { font-size: 40px; }
-  .trusted[data-v=c] .label { margin-left: 0; padding-inline: .2em; font-size: min(40px, 10.4vw); }   /* shrinks a touch below 385px so it stays on one line */
   .menu-btn { display: block; }
   .nav > .logo { display: none; }
   .nav nav .nav-home { display: block; font-weight: 400; margin-bottom: 4px; }
@@ -487,3 +485,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hl, .holo::after { animation: none !important; }
   .spooky .bat, .fog { animation: none !important; }
 }
+
+/* LIGHT / DARK SWITCH (fixed, bottom left) */
+.theme-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 90; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.theme-toggle:hover { transform: rotate(-12deg) scale(1.06); }
+.theme-toggle svg { width: 24px; height: 24px; fill: var(--yellow); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.theme-toggle .rays { stroke-width: 1.8; }
+@media (max-width: 760px) { .theme-toggle { left: 12px; bottom: 12px; width: 44px; height: 44px; } }
