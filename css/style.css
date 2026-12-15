@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ff-body { padding: 14px clamp(16px, 2vw, 24px); }
 .ff-body p { margin: 0; }
 .ff-body .tag { font: 900 15px/1.2 var(--body); text-transform: uppercase; margin-bottom: 4px; }
-.ff-text { font-size: 16px; line-height: 1.6; text-wrap: balance; white-space: pre-line; transition: opacity .3s, transform .3s; }
+.ff-text { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.55; text-wrap: balance; white-space: pre-line; transition: opacity .3s, transform .3s; }
 .ff-dots { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 18px; }
 .ff-dots button { width: 40px; height: 40px; border: 0; background: none; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .ff-dots svg { width: 22px; height: 22px; overflow: visible; }
@@ -535,7 +535,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .feat-text p { margin: 0 0 1em; max-width: 60ch; }
 /* tags: plain inline list with a colored dot between each */
 .feat-text .tags { display: flex; flex-wrap: wrap; gap: 0; margin: 18px 0 14px; padding: 0; list-style: none; }
-.feat-text .tags li { padding: 0; border: 0; border-radius: 0; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.feat-text .tags li { padding: 0; border: 0; border-radius: 0; font-size: 15px; line-height: 1.55; font-weight: 400; color: var(--soft); }
 .feat-text .tags li + li::before { content: "\2022"; margin: 0 .7em; font-size: 1.5em; line-height: 0; vertical-align: -.12em; color: var(--red); }
 .feat-text .tags li:nth-child(3)::before { color: var(--sky); }
 .feat-text .tags li:nth-child(4)::before { color: var(--green); }
