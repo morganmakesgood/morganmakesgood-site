@@ -572,3 +572,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .feat-grid .feat:nth-child(even) .feat-mark { right: calc(-1 * var(--px) - 1px - var(--over)); }
   .feat-grid .feat:nth-child(even) .feat-top { padding-right: calc(56px - var(--over, 37px)); }
 }
+
+/* testimonials, 3 across: matched heights (set by script), photos flex to fill */
+.q-grid.fit { align-items: start; }
+.q-grid.fit .q { height: var(--qh); display: flex; flex-direction: column; }
+.q-grid.fit .q-photo { flex: 1 1 0; min-height: 140px; height: auto; aspect-ratio: auto; }
+/* stacked on smaller screens: narrower cards */
+@media (max-width: 900px) { .quotes .q-grid { width: 80%; margin-inline: auto; } }

@@ -709,6 +709,21 @@
       <blockquote>${t.paras.map(p => `<p>${esc(p)}</p>`).join('')}</blockquote>
     </figure>`).join('');
 
+  /* 3 across: every card takes the height of the taller of the two shorter ones; the photo absorbs the difference
+     (so the longest quote gets a shorter photo instead of making the whole row taller) */
+  const qTrack = $('#qTrack'), qWide = matchMedia('(min-width: 901px)');
+  const fitQuotes = () => {
+    qTrack.classList.remove('fit'); qTrack.style.removeProperty('--qh');
+    if (!qWide.matches) return;
+    const hs = [...qTrack.children].map(q => q.offsetHeight).sort((a, b) => a - b);
+    if (hs.length < 2) return;
+    qTrack.style.setProperty('--qh', hs[hs.length - 2] + 'px');
+    qTrack.classList.add('fit');
+  };
+  fitQuotes();
+  if (document.fonts) document.fonts.ready.then(fitQuotes);
+  addEventListener('resize', fitQuotes);
+
   /* RANGE GALLERY + DARK SIDE */
   const gal = $('#gallery'), grid = $('#grid'), chipsEl = $('#chips'), moreBtn = $('#moreBtn'), darkToggle = $('#darkToggle');
   const PAGE = 12;
