@@ -39,10 +39,10 @@
     return `M2 6 C 10 ${up}, 18 ${dn}, 26 6 S 42 ${up}, 50 6 S 66 ${dn}, 74 6 S 90 ${up}, 98 6`;
   };
   /* the same wave, with n half-waves across the 100-unit box (the nav uses 4) */
-  const waveN = n => {
-    const L = 96 / n, f = v => v.toFixed(2);
-    let d = `M2 6 C ${f(2 + L / 3)} 0, ${f(2 + 2 * L / 3)} 12, ${f(2 + L)} 6`;
-    for (let k = 1; k < n; k++) d += ` S ${f(2 + k * L + 2 * L / 3)} ${k % 2 ? 0 : 12}, ${f(2 + (k + 1) * L)} 6`;
+  const waveN = (n, amp = 1) => {
+    const L = 96 / n, f = v => v.toFixed(2), hi = f(6 - 6 * amp), lo = f(6 + 6 * amp);
+    let d = `M2 6 C ${f(2 + L / 3)} ${hi}, ${f(2 + 2 * L / 3)} ${lo}, ${f(2 + L)} 6`;
+    for (let k = 1; k < n; k++) d += ` S ${f(2 + k * L + 2 * L / 3)} ${k % 2 ? hi : lo}, ${f(2 + (k + 1) * L)} 6`;
     return d;
   };
   const navLinks = $$('#navlinks a:not(.nav-home)');
@@ -691,7 +691,22 @@
       if (w) path.setAttribute('d', waveN(Math.max(4, Math.round(w / half))));
     });
   };
-  fitWaves();
+  /* Footer links: the nav's underline (same wave spacing), revealed on hover, straightened with a bounce on click */
+  const footLinks = $$('.foot-links a');
+  footLinks.forEach(a => a.insertAdjacentHTML('beforeend', `<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path/></svg>`));
+  const footN = a => Math.max(4, Math.round(a.querySelector('.ul').getBoundingClientRect().width / (navHalf() || 21)));
+  const navHalf = () => { const ws = navLinks.map(a => a.querySelector('.ul')?.getBoundingClientRect().width || 0).filter(w => w > 0); return ws.length ? ws.reduce((t, w) => t + w, 0) / ws.length / 4 : 21; };
+  const fitFoot = () => footLinks.forEach(a => { if (!a.classList.contains('active')) a.querySelector('path').setAttribute('d', waveN(footN(a))); });
+  footLinks.forEach(a => a.addEventListener('click', () => {
+    const path = a.querySelector('path'), n = footN(a);
+    a.classList.add('active');
+    if (reduced) path.setAttribute('d', waveN(n, 0));
+    else { const t0 = performance.now(); const frame = now => { const t = Math.min(1, (now - t0) / 650); path.setAttribute('d', waveN(n, t < 1 ? Math.exp(-5 * t) * Math.cos(t * Math.PI * 2.5) : 0)); if (t < 1) requestAnimationFrame(frame); }; requestAnimationFrame(frame); }
+    setTimeout(() => { a.classList.remove('active'); setTimeout(() => path.setAttribute('d', waveN(n)), 400); }, 1600);
+  }));
+  fitWaves(); fitFoot();
+  addEventListener('resize', fitFoot);
+  if (document.fonts) document.fonts.ready.then(fitFoot);
   if (document.fonts) document.fonts.ready.then(fitWaves);
   addEventListener('resize', fitWaves);
 
