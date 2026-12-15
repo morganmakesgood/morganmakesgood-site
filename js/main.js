@@ -771,6 +771,8 @@
   });
   grid.addEventListener('load', e => { if (e.target.tagName === 'IMG') { clearTimeout(grid._t); grid._t = setTimeout(sizeTracks, 120); } }, true);
   addEventListener('resize', () => { if (colCount() !== lastCols) renderGrid(); else sizeTracks(); });
+  // the images are fixed behind the page: only show and animate them while the gallery's window is on screen
+  new IntersectionObserver(es => es.forEach(en => gal.classList.toggle('on', en.isIntersecting))).observe(gal);
   const renderGal = () => { renderChips(); renderGrid(); };
   chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.cat = b.dataset.cat; renderGal(); });
   grid.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) lbOpen(visible(), +b.dataset.i, true); });
