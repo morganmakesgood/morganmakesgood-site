@@ -597,8 +597,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* THE RANGE: one screen tall, columns drifting slowly upward behind a panel that holds the heading, toggle and filters.
    The testimonials scroll away above it: the gallery sits stuck to the bottom of the screen, underneath, until it is fully revealed. */
-.quotes { position: relative; z-index: 2; background: var(--paper); padding-bottom: clamp(56px, 8vw, 120px); }
-.band.gallery.ruled { position: sticky; bottom: 0; z-index: 1; height: 100vh; height: 100svh; margin-top: 0; padding: 0; overflow: clip; }
+/* Layers: everything above the gallery sits on one solid sheet in front of it; the gallery stays pinned to the screen
+   (stuck to the bottom while that sheet scrolls away, then to the top while the footer slides up over it).
+   main is display: contents so the gallery and the footer share a parent, which keeps the gallery pinned through the footer. */
+main { display: contents; }
+.above { position: relative; z-index: 2; background: var(--paper); display: flow-root; }
+.foot { position: relative; z-index: 2; background: var(--paper); border-radius: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0 0; box-shadow: 0 -18px 50px -20px rgba(28,28,28,.4); }
+.band.gallery.ruled { position: sticky; top: 0; bottom: 0; z-index: 1; height: 100vh; height: 100svh; margin-top: 0; padding: 0; overflow: clip; }
 .band.gallery.ruled::after { display: none; }
 .gallery > * { max-width: none; }
 .gallery .gal-window { position: absolute; inset: 0; z-index: 0; margin: 0; display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: clamp(10px, 1.2vw, 18px); overflow: clip; }
