@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* NAV */
 .nav { position: relative; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px max(5vw, 18px); }
 .logo { font: 400 clamp(24px, 2.8vw, 32px)/1 var(--script); text-transform: uppercase; text-decoration: none; color: var(--ink); padding: 4px 0; white-space: nowrap; }
-.logo:hover { color: var(--red); }
+.logo:hover { color: var(--green); }
 .nav nav { display: flex; gap: clamp(16px, 2.5vw, 34px); flex-wrap: wrap; }
 .nav nav a { position: relative; text-decoration: none; font-weight: 800; padding: 10px 0; }
 /* doodle underline: wavy on hover, straightens with a bounce on click (SMIL, so Safari works too) */
@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .svc:last-child { border-bottom: 0; }
 .svc-body { --px: clamp(20px, 2.6vw, 40px); --py: clamp(24px, 2.8vw, 40px); border-left: var(--hairline); display: flex; flex-direction: column; }
 .svc .n { display: block; font: 700 13px/1 var(--body); letter-spacing: .08em; color: var(--soft); margin-bottom: 12px; }
-.svc h3 { font: 400 clamp(32px, 3.6vw, 52px)/.95 var(--display); text-transform: uppercase; margin: 0; }
+.svc h3 { font: 400 clamp(36px, 4.68vw, 67px)/.95 var(--display); text-transform: uppercase; margin: 0; }
 .svc-top { padding: var(--py) var(--px) calc(var(--py) * .8); border-bottom: var(--hairline); }
 .svc-gap { height: clamp(48px, 7vw, 104px); border-bottom: var(--hairline); }
 .svc-copy { padding: calc(var(--py) * .8) var(--px) var(--py); flex: 1; }
