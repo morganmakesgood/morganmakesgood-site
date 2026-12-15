@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes stk-out { to { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(0); opacity: 0; } }
 .ff-wrap { position: relative; }
 .ff-row { display: grid; grid-template-columns: auto minmax(0, 1fr); border: var(--hairline); margin: clamp(10px, 1.6vw, 22px) 0 0; }
-.ff-n { display: grid; place-items: center; font: 400 clamp(28px, 3vw, 40px)/1 var(--display); border-right: var(--hairline); padding: 0 clamp(16px, 2vw, 26px); min-width: 72px; transition: opacity .3s; }
+.ff-n { display: grid; place-items: center; font: 400 clamp(32px, 3vw, 44px)/1 var(--display); border-right: var(--hairline); padding: 0 clamp(16px, 2vw, 26px); min-width: 72px; transition: opacity .3s; }
 .ff-n.swap { opacity: 0; }
 .ff-body { padding: 14px clamp(16px, 2vw, 24px); }
 .ff-body p { margin: 0; }
@@ -464,8 +464,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .svc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
 }
 @media (max-width: 760px) {
-  .hello, .trusted[data-v=c] .label { font-size: 40px; }
-  .trusted[data-v=c] .label { font-size: min(40px, 9.4vw); white-space: nowrap; }   /* one line on phones */
+  .hello, .trusted[data-v=c] .label { font-size: min(40px, 9.4vw); }   /* shared script style: shrinks on narrow phones */
+  .trusted[data-v=c] .label { white-space: nowrap; }   /* one line on phones */
   .menu-btn { display: block; }
   .nav > .logo { display: none; }
   .nav nav .nav-home { display: block; font-weight: 400; margin-bottom: 4px; }
