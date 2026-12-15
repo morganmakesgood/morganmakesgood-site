@@ -610,7 +610,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* The Range bar: a slim strip near the top of the gallery, as wide as the other containers */
 .gal-panel { position: absolute; z-index: 2; left: 50%; top: clamp(18px, 3vw, 40px); translate: -50% 0; width: min(var(--max), calc(100% - 2 * max(5vw, 18px)));
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(16px, 2vw, 28px); padding: 10px 12px 10px clamp(18px, 2vw, 28px);
-  background: var(--paper); border: var(--hairline); border-radius: 999px; box-shadow: 0 16px 40px -20px rgba(28,28,28,.45); transition: background .6s, color .6s; }
+  background: var(--paper); border: 0; border-radius: 999px; box-shadow: 0 16px 40px -20px rgba(28,28,28,.45); transition: background .6s, color .6s; }
 .gal-id { min-width: 0; }
 .gal-title { margin: 0; font: 400 clamp(32px, 3vw, 44px)/.95 var(--display); text-transform: uppercase; padding-top: .08em; white-space: nowrap; }
 .gal-panel .gal-sub { display: none; margin: 6px 0 0; padding: 0; max-width: 60ch; font-size: 15px; line-height: 1.45; color: var(--soft); }
