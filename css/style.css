@@ -720,3 +720,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .foot .made { line-height: calc(16px * 1.6 + 16px + 6px); padding-top: 0; }
 }
 @media (max-width: 900px) { .foot .foot-lede { margin-bottom: 0; } .foot .foot-grid { row-gap: 26px; } .foot .contact-form { margin-top: 0; } }
+
+/* Gallery snap + filled dropdown */
+html { scroll-snap-type: y proximity; }
+.band.gallery.ruled { scroll-snap-align: start; scroll-margin-top: -16px; }
+.dd-btn { border: 0; background: light-dark(#fff, #222220); }
+.dd-list { border: 0; background: light-dark(#fff, #222220); }
