@@ -585,9 +585,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* What I do numbers: same 56px circle as the Good Work logomarks */
 .svc-top { display: flex; align-items: center; gap: 16px; }
-.svc .n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: 0; background: #1C1C1C; color: var(--c); font: 400 24px/1 var(--display); letter-spacing: .02em; padding-top: .06em; }
+.svc .n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: 0; background: var(--c); color: #1C1C1C; font: 400 24px/1 var(--display); letter-spacing: .02em; padding-top: .06em; }
 @media (max-width: 760px) { .svc .n { width: 48px; font-size: 21px; } }
 @media (min-width: 761px) {
   .svc-top { position: relative; padding-left: max(var(--px), calc(56px / 3 + 14px)); }
   .svc .n { position: absolute; z-index: 2; --over: calc(56px * 2 / 3); left: calc(-1px - var(--over)); top: calc(var(--py) + (100% - 1.8 * var(--py)) / 2); translate: 0 -50%; }
 }
+
+/* let the gold fill reach past the end quote's overhang */
+.mission .gold { padding-right: .12em; margin-right: -.12em; }

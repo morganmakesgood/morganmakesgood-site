@@ -659,7 +659,7 @@
     <article class="svc">
       <div class="svc-cell-art" style="background:${PALETTE[s.color].hex}"><div class="svc-art">${DOODLES[s.doodle]}</div></div>
       <div class="svc-body">
-        <div class="svc-top"><span class="n" style="--c:${PALETTE[s.color].hex}">${s.n}</span><h3>${esc(s.title)}</h3></div>
+        <div class="svc-top"><span class="n" style="--c:${PALETTE[s.badge].hex}">${s.n}</span><h3>${esc(s.title)}</h3></div>
         <div class="svc-copy"><p class="svc-main">${esc(s.body)}</p>
           <div class="svc-hl"><h4 class="script">Recent Example${s.highlight.length > 1 ? 's' : ''}</h4>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</div></div>
       </div>

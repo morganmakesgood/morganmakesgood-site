@@ -48,31 +48,31 @@ const WEBSITES = [
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
 const SERVICES = [
   {
-    n: '01', title: 'Web design + UX', doodle: 'web', color: 5,
+    n: '01', title: 'Web design + UX', doodle: 'web', color: 5, badge: 2,
     body: 'I strive to create thoughtful, engaging digital experiences that balance the functional and the fantastic. I’m well seasoned in making things work under tight turnaround times and/or limited client assets. I enjoy the satisfaction of creating a good system that is responsive, intuitive, accessible, visually cohesive, and works from first draft to future changes.',
     highlight: ['Consulted with the dev team to create multiple templates and asset libraries in Figma which made things easier for everyone.', 'These templates, besides being the uniform starting point for every project, also helped designers who were less comfortable in Figma, or web design in general, to get started confidently.'],
     cat: 'web'
   },
   {
-    n: '02', title: 'Brand + logo design', doodle: 'brand', color: 2,
+    n: '02', title: 'Brand + logo design', doodle: 'brand', color: 2, badge: 0,
     body: 'It is such a joy to get to work with clients to understand their needs, values, and vision, and then develop logos and brand identities that capture their vision, plus my expertise. From initial concepts to final brand elements, my goal is to create designs that are versatile, memorable, and meaningful.',
     highlight: ['Created a template and script to ensure that logos are posted seamlessly, with no embarrassing client handoff accidents like logoname_cmyk.png because someone needed caffeine.'],
     cat: 'brand'
   },
   {
-    n: '03', title: 'Graphics production', doodle: 'graphics', color: 0,
+    n: '03', title: 'Graphics production', doodle: 'graphics', color: 0, badge: 6,
     body: 'Whether animated or static, I enjoy creating polished digital assets for social media, google ads, email campaigns, and other online platforms. With an eye for detail and consistency, I ensure every graphic is visually engaging, on-brand, and optimized within specs for its intended use.',
     highlight: ['Updated the Photoshop templates used for animated and static digital ads to use linked smart objects, cutting file sizes by sometimes as much as 80% while making future edits and changes faster and easier.', 'Created templates in Figma for animated and static digital ads.'],
     cat: 'digital'
   },
   {
-    n: '04', title: 'Print design', doodle: 'print', color: 3,
+    n: '04', title: 'Print design', doodle: 'print', color: 6, badge: 3,
     body: 'From business cards to billboards, from simple flat pieces to complex folds and die cuts, I’ve made it all. Whether designing a quick one off piece or going in depth to create large on-brand booklets and promotional materials. I create polished, purposeful designs that communicate clearly, and capture attention. And mail design. Like so much mail design.',
     highlight: ['Cleaned up and reworked company InDesign templates for different sized mail pieces so that they have standard paragraph styles, no extraneous color swatches, and pre-styled legal disclaimers that flow and adjust with the text.'],
     cat: 'print'
   },
   {
-    n: '05', title: 'And the rest!', doodle: 'rest', color: 6,
+    n: '05', title: 'And the rest!', doodle: 'rest', color: 3, badge: 5,
     body: 'I love getting into the nitty gritty of the best way to organize a file, type system, or asset library. And I’m always excited by finding out the best ways to streamline processes to cut down on mistakes or repetitive tasks, as well as ways to incorporate new technologies that have measurable improvements.',
     highlight: ['Explored multiple web design tools to see what would be the best fit for the company’s workforce and workflow. Then led teaching and training to transition everyone over to designing in Figma.', 'Proud to be part of the exploratory team tasked with checking out new and different tools and technologies.'],
     cat: 'other'
