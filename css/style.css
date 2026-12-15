@@ -346,7 +346,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .q { margin: 0; padding: var(--py) var(--px); }
 .q + .q { border-left: var(--hairline); }
 .q-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.q-photo { display: block; width: 100%; height: auto; aspect-ratio: 680 / 750; object-fit: cover; border-radius: 4px; margin-bottom: 22px; }
+.q-photo { display: block; width: 100%; height: auto; aspect-ratio: 680 / 600; object-fit: cover; border-radius: 4px; margin-bottom: 22px; }
 .q-icon { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); display: grid; place-items: center; }
 .q-icon svg { width: 60%; height: 60%; }
 .q-icon .a { fill: #1C1C1C; }
@@ -578,4 +578,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .q-grid.fit .q { height: var(--qh); display: flex; flex-direction: column; }
 .q-grid.fit .q-photo { flex: 1 1 0; min-height: 140px; height: auto; aspect-ratio: auto; }
 /* stacked on smaller screens: narrower cards */
-@media (max-width: 900px) { .quotes .q-grid { width: 80%; margin-inline: auto; } }
+@media (max-width: 900px) {
+  .quotes .q-grid { width: 80%; margin-inline: auto; gap: clamp(48px, 7vw, 104px); }
+  .quotes .r-head { text-align: center; }
+}
