@@ -732,13 +732,22 @@
   const st = { cat: 'all', dark: false };
   const pool = () => GALLERY.filter(g => g.tone === (st.dark ? 'neg' : 'pos'));
   const visible = () => pool().filter(g => st.cat === 'all' || g.cat === st.cat);
+  /* Three filter styles to compare (?bar=a dropdown, ?bar=b arrows, ?bar=c text tabs); all stay in sync */
+  const catSel = $('#catSel'), cycLabel = $('#cycLabel');
+  const barV = new URLSearchParams(location.search).get('bar');
+  gal.dataset.bar = ['a', 'b', 'c'].includes(barV) ? barV : 'a';
+  const availCats = () => { const p = pool(); return CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => ({ ...c, n: c.id === 'all' ? p.length : p.filter(g => g.cat === c.id).length })); };
   const renderChips = () => {
-    const p = pool();
-    chipsEl.innerHTML = CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => {
-      const n = c.id === 'all' ? p.length : p.filter(g => g.cat === c.id).length;
-      return `<button class="chip" data-cat="${c.id}" aria-pressed="${st.cat === c.id}">${esc(c.label)}<small>${n}</small></button>`;
-    }).join('');
+    const cs = availCats();
+    chipsEl.innerHTML = cs.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${st.cat === c.id}">${esc(c.label)}<small>${c.n}</small></button>`).join('');
+    catSel.innerHTML = cs.map(c => `<option value="${c.id}"${st.cat === c.id ? ' selected' : ''}>${esc(c.label)} (${c.n})</option>`).join('');
+    const cur = cs.find(c => c.id === st.cat) || cs[0];
+    cycLabel.innerHTML = `${esc(cur.label)}<small>${cur.n}</small>`;
   };
+  catSel.addEventListener('change', () => { st.cat = catSel.value; renderGal(); });
+  const cycle = d => { const cs = availCats(); const i = cs.findIndex(c => c.id === st.cat); st.cat = cs[(i + d + cs.length) % cs.length].id; renderGal(); };
+  $('#cycPrev').addEventListener('click', () => cycle(-1));
+  $('#cycNext').addEventListener('click', () => cycle(1));
   /* The gallery is a full-width window of columns that drift slowly upward (paused on hover).
      Each column holds its pieces twice, so sliding it up by half loops without a seam.
      Only the first copy of each piece is focusable; the repeats are hidden from screen readers. */

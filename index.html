@@ -115,20 +115,24 @@
     <svg class="eyes e2" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
   </div>
   <div class="gal-panel">
-  <div class="r-head gal-top">
-  <div class="gal-head">
-    <h2 id="gal-title" class="big"><span class="light-t">The range</span><span class="dark-t">The dark side</span></h2>
+    <div class="gal-id">
+      <h2 id="gal-title" class="gal-title"><span class="light-t">More good stuff</span><span class="dark-t">The dark side</span></h2>
+      <p class="gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
+    </div>
+    <div class="gal-filter">
+      <div class="chips" role="toolbar" aria-label="Filter by category" id="chips"></div>
+      <label class="gal-select"><span class="vh">Filter by category</span><select id="catSel"></select></label>
+      <div class="cycler" role="group" aria-label="Filter by category">
+        <button class="cyc" id="cycPrev" aria-label="Previous category">&larr;</button>
+        <span class="cyc-label" id="cycLabel" aria-live="polite"></span>
+        <button class="cyc" id="cycNext" aria-label="Next category">&rarr;</button>
+      </div>
+    </div>
     <label class="switch">
       <input type="checkbox" id="darkToggle">
       <span class="track-s" aria-hidden="true"><span class="knob"></span></span>
-      <span class="switch-l">Show the dark side</span>
+      <span class="switch-l"><span class="light-t">Show the dark side</span><span class="dark-t">Back to the light</span></span>
     </label>
-  </div>
-  <p class="sub gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
-  </div>
-  <div class="r-body gal-body">
-  <div class="chips" role="toolbar" aria-label="Filter by category" id="chips"></div>
-  </div>
   </div>
   <div class="gal-window" id="grid"></div>
 </section>
