@@ -664,10 +664,12 @@
   $('#featGrid').innerHTML = FEATURED.map(f => `
     <a class="feat" href="#work" data-todo="the ${esc(f.title)} case study page">
       <div class="pic"><img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy"></div>
-      <h3>${esc(f.title)}</h3>
-      <p>${esc(f.line)}</p>
-      <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <span class="go">See the case study</span>
+      <div class="feat-text">
+        <div class="feat-top"><span class="feat-mark${f.logoFull ? ' full' : ''}" style="background:${f.logoBg}"${f.logo ? '' : ' data-todo="Sam’s Club logomark"'}>${f.logo ? `<img src="${f.logo}" alt="" width="56" height="56">` : '<span>SC</span>'}</span><h3>${esc(f.title)}</h3></div>
+        ${f.body.map(t => `<p>${esc(t)}</p>`).join('')}
+        <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <span class="go">See the case study</span>
+      </div>
     </a>`).join('');
 
   /* TESTIMONIALS */

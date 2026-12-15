@@ -81,10 +81,28 @@ const SERVICES = [
 
 /* Four featured case studies. `page` is where each case study will live. */
 const FEATURED = [
-  { slug: 'greenlight', title: 'Greenlight Analytics', line: 'A 6-page site for an entertainment data firm, with a looping CSS film-projector animation.', tags: ['Web design', 'UI design', 'Motion'], color: 3 },
-  { slug: 'gangplank', title: 'Gangplank Pub & Grub', line: 'A waterfront bar’s logo redesign that lets the parrot live on, flat and scalable.', tags: ['Logo design', 'Branding', 'Collateral'], color: 1 },
-  { slug: 'titanium-yoga', title: 'Titanium Yoga', line: 'Logo, branding, a 12+ page site and a big set of custom icons.', tags: ['Web design', 'UX design', 'Branding'], color: 6 },
-  { slug: 'sams-club', title: 'Sam’s Club', line: 'One campaign carried across landing pages, digital ads and mailers.', tags: ['Landing pages', 'Digital ads', 'Mail design'], color: 5 }
+  { slug: 'greenlight', title: 'Greenlight Analytics', logo: 'img/logos/greenlight.svg', logoBg: '#132638',
+    body: [
+      'Greenlight Analytics is a data analytics firm that focuses on the entertainment sector. That means the movies!',
+      'Ennio Morricone started with one sound to make a soundtrack, so I started with the pattern of thin parallel lines from their brand guide to make a 6 page website. I added an animation to loop in CSS that brings to life the buzzy and the scientific, like Greenlight’s data does. The lines are also used to emulate the shuddering frames of a film projector, bringing the story into clear focus once the lines clear the view, just like Greenlight’s data does.'
+    ],
+    tags: ['Web design', 'UI design', 'Motion'], color: 3 },
+  { slug: 'gangplank', title: 'Gangplank Pub & Grub', logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true,
+    body: [
+      'The Gangplank Pub & Grub in St. Ignace is a casual bar and grill along the waterfront, overlooking the marina and scenic Mackinac Island. The restaurant has a laid-back setting and a fun loving vibe, and deserved branding to match.',
+      'Their existing logo used a highly detailed pirate, complete with peg leg and parrot, along with over the top “pirate style” looking font. It simply didn’t work for modern use cases. I developed a new logo for them that pays homage to the old one, letting the parrot live on in a new flat color style, and pairing it with type that feels seafaring without becoming too salty to be scalable.'
+    ],
+    tags: ['Logo design', 'Branding', 'Collateral'], color: 1 },
+  { slug: 'titanium-yoga', title: 'Titanium Yoga', logo: 'img/logos/titanium-yoga.svg', logoBg: '#005677',
+    body: [
+      'Inspired by the founder’s journey to yoga after a devastating accident, I created a logo and branding that utilizes nuts and bolts and bold geometric type for strength, with lighter flowing accent fonts that emulate the beauty and quiet of yoga.',
+      'This large website includes more than 12 pages, a huge set of custom branded iconography, and drives users to book a class, or sign up as a new member.'
+    ],
+    tags: ['Web design', 'UX design', 'Branding'], color: 6 },
+  // TODO(Morgan): Sam's Club full description + logomark (not on the current site yet)
+  { slug: 'sams-club', title: 'Sam’s Club', logo: null, logoBg: '#52B1E8',
+    body: ['One campaign carried across landing pages, digital ads and mailers.'],
+    tags: ['Landing pages', 'Digital ads', 'Mail design'], color: 5 }
 ];
 
 const TESTIMONIALS = [
