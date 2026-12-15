@@ -100,7 +100,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .good .stk { left: 70%; top: var(--gt, 100%); }
 .good-field { position: absolute; top: 0; bottom: 0; left: 0; width: 100vw; z-index: 4; pointer-events: none; --ty: -50%; }
 .stk { position: absolute; display: block; transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)); animation: stk-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
-.stk svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .035em .045em rgba(0, 0, 0, .15)); }
+.stk svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .035em .045em light-dark(transparent, rgba(0, 0, 0, .15)))   /* shadow in dark mode only */; }
 @keyframes stk-in { from { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(1.5); opacity: 0; } 40% { opacity: 1; } }
 .clear .stk { animation: stk-out .3s ease-in var(--d, 0s) both; }
 @keyframes stk-out { to { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(0); opacity: 0; } }
@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mission .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
 .mission .ln-i { display: block; transform: translateY(110%); transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .12s); }
 .mission.in .ln-i { transform: none; }
-.mission { font: 400 clamp(36px, 4.68vw, 67px)/1.215 var(--display); margin: 0 !important; text-transform: none; text-wrap: pretty; }
+.mission { font: 400 clamp(40px, 4.68vw, 67px)/1.215 var(--display); margin: 0 !important; text-transform: none; text-wrap: pretty; }
 .trusted-in { padding: 20px var(--px) 18px; }
 
 /* THE MORGAN SPECIAL */
@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .svc:last-child { border-bottom: 0; }
 .svc-body { --px: clamp(20px, 2.6vw, 40px); --py: clamp(24px, 2.8vw, 40px); border-left: var(--hairline); display: flex; flex-direction: column; }
 .svc .n { display: block; font: 700 13px/1 var(--body); letter-spacing: .08em; color: var(--soft); margin-bottom: 12px; }
-.svc h3 { font: 400 clamp(36px, 4.68vw, 67px)/.95 var(--display); text-transform: uppercase; margin: 0; }
+.svc h3 { font: 400 clamp(40px, 4.68vw, 67px)/.95 var(--display); text-transform: uppercase; margin: 0; }
 .svc-top { padding: var(--py) var(--px) calc(var(--py) * .8); border-bottom: var(--hairline); }
 .svc-gap { height: clamp(48px, 7vw, 104px); border-bottom: var(--hairline); }
 .svc-copy { padding: calc(var(--py) * .8) var(--px) var(--py); flex: 1; }
