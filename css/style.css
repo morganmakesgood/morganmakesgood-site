@@ -134,7 +134,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro.ruled { margin-top: clamp(32px, 5vw, 72px); }
 .intro .r-head { padding-block: var(--py); border-bottom: var(--hairline); }
 .intro .r-head::after { display: none; }
-.intro.ruled { border-bottom: 0; }
+.intro.ruled::after { display: none; }
 .services.ruled, .featured.ruled, .quotes.ruled, .gallery.ruled { margin-top: clamp(224px, 32vw, 480px); }
 .band.services.ruled .r-head::before, .band.featured.ruled .r-head::before, .band.quotes.ruled .r-head::before, .band.gallery.ruled .r-head::before { display: block; }
 .mission .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
@@ -144,7 +144,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trusted-in { padding: 20px var(--px) 18px; }
 
 /* THE MORGAN SPECIAL */
-.special.ruled { margin-top: clamp(224px, 32vw, 480px); border-top: var(--hairline); }
+.special.ruled { margin-top: clamp(224px, 32vw, 480px); }
+.special.ruled::before { content: ""; display: block; max-width: var(--max); margin-inline: auto; border-top: var(--hairline); }
 .sp-title { margin: 0; font-weight: 400; }
 .sp-list { list-style: none; margin: 0; padding: 0; }
 .sp-list p { margin: 0; }
@@ -170,6 +171,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro .r-head, .trusted .r-body { border: 0; }
 .intro .r-head::before, .intro .r-head::after { display: none; }
 .intro.ruled, .trusted.ruled { border: 0; }
+.intro.ruled::after, .trusted.ruled::after { display: none; }
 .trusted.ruled { margin-top: clamp(40px, 6vw, 96px); }
 .trusted .marquee { margin-inline: calc(50% - 50vw); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .trusted { padding-block: 0; }
@@ -203,21 +205,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .websites { position: relative; }
 .curve-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; font-weight: 800; }
 
-/* RULED GRID: full-width lines at section edges, container-width lines inside, side lines on the container */
+/* RULED GRID: all lines run container width, with side lines on the container */
 .r-head, .r-body { --px: clamp(18px, 2.2vw, 32px); --py: clamp(22px, 2.6vw, 36px); border-left: var(--hairline); border-right: var(--hairline); }
 .r-head { position: relative; padding: 22px var(--px); margin-bottom: 0; }
 .r-head .big { margin: 0; }
-.r-head::before, .r-head::after { content: ""; position: absolute; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: var(--stroke); pointer-events: none; }
+.r-head::before, .r-head::after { content: ""; position: absolute; left: -1px; right: -1px; height: 1px; background: var(--stroke); pointer-events: none; }
 .r-head::before { top: -1px; }
 .r-head::after { bottom: -1px; }
 .r-body { position: relative; }
-.ruled { padding-block: 0; border-bottom: var(--hairline); }
+.ruled { padding-block: 0; }
+.ruled::after { content: ""; display: block; max-width: var(--max); margin-inline: auto; border-top: var(--hairline); }
 .ruled + .ruled .r-head::before { display: none; }
 .sec-head.r-head { margin-bottom: clamp(8px, 2vw, 24px); }
 
 /* GOLD HOLO FILL: blurred gradient blobs drift on their own slow loops over a gold base,
    with a satin sheen sliding across, so the surface keeps shifting like holographic vinyl */
-.holo-demo.ruled { margin-top: clamp(224px, 32vw, 480px); border-top: var(--hairline); }
 .holo { position: relative; overflow: hidden; isolation: isolate; height: clamp(320px, 42vw, 600px); background: radial-gradient(120% 90% at 30% 40%, #D9B34A, #A9802A 45%, #6E3F18 100%); }
 .hl { position: absolute; inset: -35%; pointer-events: none; will-change: transform; border-radius: 0; }
 /* warm layer: gold pools and dark copper */
