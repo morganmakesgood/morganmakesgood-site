@@ -564,3 +564,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .feat-grid .feat:nth-child(even) .feat-text { border-left: 0; border-right: var(--hairline); }
 }
 @media (max-width: 760px) { .feat-mark { width: 48px; } }
+/* wide screens: the logomark circle sits on the seam, 2/3 of it over the image; the title lines up with the text */
+@media (min-width: 1000px) {
+  .feat-top { position: relative; }
+  .feat-grid .feat .feat-mark { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; --over: calc(56px * 2 / 3); }
+  .feat-grid .feat:nth-child(odd) .feat-mark { left: calc(-1 * var(--px) - 1px - var(--over)); }
+  .feat-grid .feat:nth-child(even) .feat-mark { right: calc(-1 * var(--px) - 1px - var(--over)); }
+  .feat-grid .feat:nth-child(even) .feat-top { padding-right: calc(56px - var(--over, 37px)); }
+}
