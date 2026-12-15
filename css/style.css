@@ -713,5 +713,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 900px) { .foot .contact-form { margin-top: 8px; } }
 
 /* desktop: the résumé link and the copyright line share a baseline */
-@media (min-width: 901px) { .foot ul.foot-links, .foot .made { align-self: last baseline; } }
+/* desktop: "Made with" shares a baseline with LinkedIn and the email; the copyright line with the résumé
+   (the two lines are spaced at the same pitch as the stacked links: 16px text x 1.6 + 16px padding + 6px gap) */
+@media (min-width: 901px) {
+  .foot ul.foot-links, .foot .made, .foot .email-row { align-self: first baseline; }
+  .foot .made { line-height: calc(16px * 1.6 + 16px + 6px); padding-top: 0; }
+}
 @media (max-width: 900px) { .foot .foot-lede { margin-bottom: 0; } .foot .foot-grid { row-gap: 26px; } .foot .contact-form { margin-top: 0; } }
