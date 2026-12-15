@@ -354,7 +354,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .q .who { margin: 0; font: 400 clamp(32px, 3vw, 44px)/.95 var(--display); text-transform: uppercase; }
 .q .who span { display: block; font: 700 13px/1.35 var(--body); margin-top: 6px; color: var(--soft); text-transform: none; }
 .q blockquote { margin: 0; }
-.q blockquote p { margin: 0 0 1em; }
+.q blockquote p { margin: 0 0 1em; font-size: 15px; line-height: 1.55; }
 .q blockquote p:last-child { margin-bottom: 0; }
 
 /* RANGE GALLERY + DARK SIDE */
