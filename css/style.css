@@ -727,3 +727,6 @@ html { scroll-snap-type: y proximity; }
 .band.gallery.ruled { scroll-snap-align: start; scroll-margin-top: -16px; }
 .dd-btn { border: 0; background: var(--field); }
 .dd-list { border: 0; background: var(--field); }
+.gal-panel .track-s { border: 0; background: var(--field); }
+.gal-panel .knob { top: 4px; left: 4px; }
+.gallery.ds { --field: #222220; }
