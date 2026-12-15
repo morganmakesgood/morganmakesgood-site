@@ -57,10 +57,10 @@
 
   const bar = document.createElement('div');
   bar.className = 'ed-bar';
-  bar.innerHTML = '<span class="ed-n">Edit mode</span><button type="button" class="ed-copy">Copy my changes</button><button type="button" class="ed-ghost ed-exit">Exit</button>';
+  bar.innerHTML = '<span class="ed-n">Edit Mode</span><button type="button" class="ed-copy">Copy My Changes</button><button type="button" class="ed-ghost ed-exit">Exit</button>';
   document.body.append(bar);
   const n = bar.querySelector('.ed-n');
-  const count = () => { n.textContent = changes.size ? `${changes.size} change${changes.size > 1 ? 's' : ''}` : 'Edit mode'; };
+  const count = () => { n.textContent = changes.size ? `${changes.size} change${changes.size > 1 ? 's' : ''}` : 'Edit Mode'; };
   bar.querySelector('.ed-exit').onclick = () => { const u = new URL(location.href); u.searchParams.delete('edit'); location.href = u; };
   bar.querySelector('.ed-copy').onclick = async () => {
     if (!changes.size) { n.textContent = 'No changes yet'; return; }

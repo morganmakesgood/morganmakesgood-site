@@ -10,7 +10,7 @@ LAYOUT  One long homepage, full-bleed bands, content max 1240px, everything stac
 :root {
   color-scheme: light dark;
   --paper: light-dark(#FAF7F2, #151514);
-  --field: light-dark(#EEEBE6, #222220);
+  --field: light-dark(#E9E4DA, #222220);
   --ink: light-dark(#1C1C1C, #E3E0DB);
   --soft: light-dark(#5A5752, #A9A49B);
   --line: light-dark(#1C1C1C, #E3E0DB);

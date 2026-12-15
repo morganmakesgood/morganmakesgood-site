@@ -416,7 +416,7 @@
         <div class="feat-top"><span class="feat-mark${f.logoFull ? ' full' : ''}" style="background:${f.logoBg}"${f.logo ? '' : ' data-todo="Sam’s Club logomark"'}>${f.logo ? `<img src="${f.logo}" alt="" width="56" height="56">` : '<span>SC</span>'}</span><h3>${esc(f.title)}</h3></div>
         ${f.body.map(t => `<p>${esc(t)}</p>`).join('')}
         <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <span class="go" style="--c:${PALETTE[f.color].hex}">See the case <span class="nw">study<span class="go-arr gold" aria-hidden="true">→</span></span><svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(1)}"/></svg></span>
+        <span class="go" style="--c:${PALETTE[f.color].hex}">See The Case <span class="nw">Study<span class="go-arr gold" aria-hidden="true">→</span></span><svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(1)}"/></svg></span>
       </div>
     </a>`).join('');
 
@@ -483,7 +483,7 @@
     stage.innerHTML = `<img src="${ph(w, h, it.color, it.title, sub)}" alt="${esc(it.title)}, ${n > 1 ? 'view ' + (lbPage + 1) : 'full view'} (placeholder)">`;
     pagesEl.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button data-p="${i}" aria-current="${i === lbPage}" aria-label="View ${i + 1} of ${n}">${i + 1}</button>`).join('') : '';
     $('#lbTitle').textContent = it.title;
-    $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta, it.tone === 'neg' ? 'Negative' : '', 'My role: add here'].filter(Boolean).join(' · ');
+    $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta, it.tone === 'neg' ? 'Negative' : '', 'My Role: Add Here'].filter(Boolean).join(' · ');
     $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
     if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
   };
