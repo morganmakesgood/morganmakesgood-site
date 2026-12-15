@@ -56,7 +56,7 @@ const SERVICES = [
   {
     n: '02', title: 'Brand + logo design', doodle: 'brand', color: 2,
     body: 'It is such a joy to get to work with clients to understand their needs, values, and vision, and then develop logos and brand identities that capture their vision, plus my expertise. From initial concepts to final brand elements, my goal is to create designs that are versatile, memorable, and meaningful.',
-    highlight: ['Created a template and script to ensure that logos are posted seamlessly.', 'With no embarrassing client handoff accidents like logoname_cmyk.png because someone needed caffeine.'],
+    highlight: ['Created a template and script to ensure that logos are posted seamlessly, with no embarrassing client handoff accidents like logoname_cmyk.png because someone needed caffeine.'],
     cat: 'brand'
   },
   {
@@ -68,13 +68,13 @@ const SERVICES = [
   {
     n: '04', title: 'Print design', doodle: 'print', color: 3,
     body: 'From business cards to billboards, from simple flat pieces to complex folds and die cuts, I’ve made it all. Whether designing a quick one off piece or going in depth to create large on-brand booklets and promotional materials. I create polished, purposeful designs that communicate clearly, and capture attention. And mail design. Like so much mail design.',
-    highlight: ['A recent highlight was cleaning up and reworking company InDesign templates for different sized mail pieces so that they have standard paragraph styles, no extraneous color swatches, and pre-styled legal disclaimers that flow and adjust with the text.'],
+    highlight: ['Cleaned up and reworked company InDesign templates for different sized mail pieces so that they have standard paragraph styles, no extraneous color swatches, and pre-styled legal disclaimers that flow and adjust with the text.'],
     cat: 'print'
   },
   {
     n: '05', title: 'And the rest!', doodle: 'rest', color: 6,
     body: 'I love getting into the nitty gritty of the best way to organize a file, type system, or asset library. And I’m always excited by finding out the best ways to streamline processes to cut down on mistakes or repetitive tasks, as well as ways to incorporate new technologies that have measurable improvements.',
-    highlight: ['Explored multiple web design tools to see what would be the best fit for the company’s workforce and workflow.', 'Then led teaching and training to transition everyone over to designing in Figma.', 'Proud to be part of the exploratory team tasked with checking out new and different tools and technologies.'],
+    highlight: ['Explored multiple web design tools to see what would be the best fit for the company’s workforce and workflow. Then led teaching and training to transition everyone over to designing in Figma.', 'Proud to be part of the exploratory team tasked with checking out new and different tools and technologies.'],
     cat: 'other'
   }
 ];
