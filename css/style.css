@@ -84,6 +84,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* HERO */
 .hero { position: relative; z-index: 3; padding-top: calc(clamp(48px, 8vw, 112px) + clamp(7px, .8vw, 11px)); padding-bottom: 0; overflow-x: clip; }   /* stickers can hang off the sides without making the page scroll sideways */
 .hello { position: relative; z-index: 3; font-size: clamp(30px, 4.6vw, 64px); margin: 0 0 -.5em .9em; color: var(--red); }
+/* gold holo text: the fill is painted in by main.js; until then it shows plain gold */
+.gold { color: #C99A3A; background: #C99A3A; background-image: var(--gold-grain, none), var(--gold-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-block: .12em; margin-block-start: -.12em; }
+/* Selected / Good work mirrors the hero's Hello / I make */
+.feat-h { margin: 0; font-weight: 400; }
+.feat-sel, .feat-big { display: block; }
+@media (min-width: 700px) { .feat-h { display: table; margin-inline: auto; } }
 .hero-in { position: relative; }
 .mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
 .mega .line { display: block; }

@@ -261,20 +261,32 @@
   /* "Hello, I'm Morgan" sits with its baseline a little below the top of the capitals in "I MAKE",
      measured from whichever font loaded, so the overlap is the same in Salo and the stand-in */
   const hello = $('.hello');
-  const tuckHello = () => {
-    if (!hello) return;
-    hello.style.marginBottom = '';
-    const cs = getComputedStyle(heroH), fs = parseFloat(cs.fontSize), ctx = document.createElement('canvas').getContext('2d');
+  // the script line's baseline sits 20% of its own size above the cap tops of the big line under it
+  const tuck = (script, big) => {
+    if (!script || !big) return;
+    script.style.marginBottom = '';
+    const cs = getComputedStyle(big), fs = parseFloat(cs.fontSize), ctx = document.createElement('canvas').getContext('2d');
     ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
     const mt = ctx.measureText('IMAKE');
     const lh = parseFloat(cs.lineHeight), fa = mt.fontBoundingBoxAscent, fd = mt.fontBoundingBoxDescent;
-    const capTop = heroH.getBoundingClientRect().top + (lh - fa - fd) / 2 + fa - mt.actualBoundingBoxAscent;
+    const capTop = big.getBoundingClientRect().top + (lh - fa - fd) / 2 + fa - mt.actualBoundingBoxAscent;
     const mark = document.createElement('span');
     mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-    hello.prepend(mark);
+    script.prepend(mark);
     const base = mark.getBoundingClientRect().top; mark.remove();
-    const target = capTop + parseFloat(getComputedStyle(hello).fontSize) * -.2;
-    hello.style.marginBottom = (parseFloat(getComputedStyle(hello).marginBottom) - (target - base)) + 'px';
+    const target = capTop + parseFloat(getComputedStyle(script).fontSize) * -.2;
+    script.style.marginBottom = (parseFloat(getComputedStyle(script).marginBottom) - (target - base)) + 'px';
+  };
+  // "Selected / Good work" copies the hero: same headline size, line gap and script tuck
+  const featBig = $('.feat-big'), featSel = $('.feat-sel');
+  const tuckHello = () => {
+    tuck(hello, heroH);
+    if (featBig) {
+      featBig.style.fontSize = heroH.style.fontSize;
+      const l2 = featBig.querySelectorAll('.line')[1], h2 = heroH.querySelectorAll('.line')[1];
+      if (l2) l2.style.marginTop = h2.style.marginTop;
+      tuck(featSel, featBig);
+    }
   };
   const heroFit = () => {
     heroH.style.fontSize = '';
@@ -324,6 +336,38 @@
   const missionObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { mission.classList.add('in'); missionObs.disconnect(); } }), { threshold: .25 });
   missionObs.observe(mission);
 
+  /* GOLD HOLO painter, shared by the sample block and the gold text */
+  // x, y, radius x, radius y (share of the box), color, opacity, blend
+  const BLOBS = [
+    [.26, .32, .30, .38, '#FFF0B8', 1, 'source-over'], [.70, .64, .36, .30, '#5C2C10', 1, 'source-over'],
+    [.82, .30, .25, .33, '#B5612A', 1, 'source-over'], [.40, .72, .28, .22, '#E7C15A', 1, 'source-over'],
+    [.56, .46, .22, .28, '#8A4520', .9, 'source-over'], [.14, .58, .20, .17, '#F6DC8C', 1, 'source-over'],
+    [.62, .26, .28, .33, '#CFE39A', .7, 'source-over'], [.30, .58, .25, .30, '#7F9E54', .7, 'source-over'],
+    [.78, .80, .22, .20, '#B6D07C', .7, 'source-over'], [.18, .22, .20, .25, '#9DB86A', .7, 'source-over'],
+    [.44, .38, .20, .25, '#FFFBE6', .9, 'soft-light'], [.66, .56, .17, .20, '#FFF6D2', .8, 'soft-light'],
+    [.30, .66, .22, .18, '#F0FAD2', .7, 'soft-light'],
+    [.52, .18, .22, .28, '#5A2A0C', .5, 'multiply'], [.22, .84, .28, .22, '#6A340F', .5, 'multiply'],
+    [.88, .52, .20, .26, '#5A3A10', .45, 'multiply']
+  ].map((b, i) => ({ b, ax: .07 + (i * 37 % 7) / 100, ay: .05 + (i * 53 % 6) / 100, per: 18 + (i * 29 % 17), ph: i * 1.7 }));
+  const hex = (c, a) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+  const paintHolo = (ctx, W, H, t) => {
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    const g = ctx.createRadialGradient(W * .3, H * .4, 0, W * .3, H * .4, W * 1.1);
+    g.addColorStop(0, '#D9B34A'); g.addColorStop(.45, '#A9802A'); g.addColorStop(1, '#6E3F18');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    BLOBS.forEach(({ b: [x, y, rx, ry, col, a, mode], ax, ay, per, ph }) => {
+      const k = t / per * Math.PI * 2 + ph;
+      const cx = (x + ax * Math.sin(k)) * W, cy = (y + ay * Math.cos(k * .8)) * H;
+      const s = 1 + .12 * Math.sin(k * 1.3);
+      ctx.globalCompositeOperation = mode;
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(rx * W * s, ry * H * s);
+      const r = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      r.addColorStop(0, hex(col, a)); r.addColorStop(1, hex(col, 0));
+      ctx.fillStyle = r; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  };
+
   /* GOLD HOLO FILL WITH GRAIN: the drifting blobs are painted onto a small canvas
      (one canvas pixel per CELL screen pixels), scaled up smoothly, with a noise layer on top */
   const holo = $('.holo');
@@ -338,38 +382,9 @@
     gx.putImageData(gd, 0, 0); holo.style.setProperty('--grain', `url(${gc.toDataURL()})`);
     const ctx = cv.getContext('2d');
     let W = 0, H = 0;
+    const draw = t => paintHolo(ctx, W, H, t);
     const size = () => { W = Math.max(8, Math.round(holo.clientWidth / CELL)); H = Math.max(6, Math.round(holo.clientHeight / CELL)); cv.width = W; cv.height = H; };
     size(); new ResizeObserver(() => { size(); if (reduced || !hRun) draw(hT); }).observe(holo);
-    // x, y, radius x, radius y (share of the box), color, opacity, blend
-    const BLOBS = [
-      [.26, .32, .30, .38, '#FFF0B8', 1, 'source-over'], [.70, .64, .36, .30, '#5C2C10', 1, 'source-over'],
-      [.82, .30, .25, .33, '#B5612A', 1, 'source-over'], [.40, .72, .28, .22, '#E7C15A', 1, 'source-over'],
-      [.56, .46, .22, .28, '#8A4520', .9, 'source-over'], [.14, .58, .20, .17, '#F6DC8C', 1, 'source-over'],
-      [.62, .26, .28, .33, '#CFE39A', .7, 'source-over'], [.30, .58, .25, .30, '#7F9E54', .7, 'source-over'],
-      [.78, .80, .22, .20, '#B6D07C', .7, 'source-over'], [.18, .22, .20, .25, '#9DB86A', .7, 'source-over'],
-      [.44, .38, .20, .25, '#FFFBE6', .9, 'soft-light'], [.66, .56, .17, .20, '#FFF6D2', .8, 'soft-light'],
-      [.30, .66, .22, .18, '#F0FAD2', .7, 'soft-light'],
-      [.52, .18, .22, .28, '#5A2A0C', .5, 'multiply'], [.22, .84, .28, .22, '#6A340F', .5, 'multiply'],
-      [.88, .52, .20, .26, '#5A3A10', .45, 'multiply']
-    ].map((b, i) => ({ b, ax: .07 + (i * 37 % 7) / 100, ay: .05 + (i * 53 % 6) / 100, per: 18 + (i * 29 % 17), ph: i * 1.7 }));
-    const hex = (c, a) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
-    const draw = t => {
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-      const g = ctx.createRadialGradient(W * .3, H * .4, 0, W * .3, H * .4, W * 1.1);
-      g.addColorStop(0, '#D9B34A'); g.addColorStop(.45, '#A9802A'); g.addColorStop(1, '#6E3F18');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      BLOBS.forEach(({ b: [x, y, rx, ry, col, a, mode], ax, ay, per, ph }) => {
-        const k = t / per * Math.PI * 2 + ph;
-        const cx = (x + ax * Math.sin(k)) * W, cy = (y + ay * Math.cos(k * .8)) * H;
-        const s = 1 + .12 * Math.sin(k * 1.3);
-        ctx.globalCompositeOperation = mode;
-        ctx.save(); ctx.translate(cx, cy); ctx.scale(rx * W * s, ry * H * s);
-        const r = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-        r.addColorStop(0, hex(col, a)); r.addColorStop(1, hex(col, 0));
-        ctx.fillStyle = r; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
-      });
-      ctx.globalCompositeOperation = 'source-over';
-    };
     let hT = 8, hRun = false, hLast = 0;
     const tick = now => {
       if (!hRun) return;
@@ -381,6 +396,39 @@
       if (en.isIntersecting && !hRun) { hRun = true; hLast = performance.now(); requestAnimationFrame(tick); }
       else if (!en.isIntersecting) hRun = false;
     })).observe(holo);
+  }
+
+  /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
+     (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
+  const golds = $$('.gold');
+  if (golds.length) {
+    const tile = document.createElement('canvas'); tile.width = tile.height = 160;
+    const tx = tile.getContext('2d'), td = tx.createImageData(160, 160);
+    for (let i = 0; i < td.data.length; i += 4) { const v = Math.random() * 255 | 0; td.data[i] = td.data[i + 1] = td.data[i + 2] = v; td.data[i + 3] = 46; }
+    tx.putImageData(td, 0, 0);
+    const grainURL = `url(${tile.toDataURL()})`;
+    document.documentElement.style.setProperty('--gold-grain', grainURL);   // set once; only the small fill changes per frame
+    golds.forEach((el, n) => {
+      const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+      let t = 8 + n * 5, live = false, last = 0;
+      const paint = () => {
+        const W = Math.max(8, Math.round(el.offsetWidth / 6)), H = Math.max(4, Math.round(el.offsetHeight / 6));
+        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+        paintHolo(cx, W, H, t);
+        el.style.setProperty('--gold-fill', `url(${cv.toDataURL()})`);
+      };
+      const loop = now => {
+        if (!live) return;
+        if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
+        requestAnimationFrame(loop);
+      };
+      paint();
+      new ResizeObserver(() => { if (!live) paint(); }).observe(el);
+      if (!reduced) new IntersectionObserver(es => es.forEach(en => {
+        if (en.isIntersecting && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); }
+        else if (!en.isIntersecting) live = false;
+      })).observe(el);
+    });
   }
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
