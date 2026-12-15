@@ -120,12 +120,9 @@
       <p class="gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
     </div>
     <div class="gal-filter">
-      <div class="chips" role="toolbar" aria-label="Filter by category" id="chips"></div>
-      <label class="gal-select"><span class="vh">Filter by category</span><select id="catSel"></select></label>
-      <div class="cycler" role="group" aria-label="Filter by category">
-        <button class="cyc" id="cycPrev" aria-label="Previous category">&larr;</button>
-        <span class="cyc-label" id="cycLabel" aria-live="polite"></span>
-        <button class="cyc" id="cycNext" aria-label="Next category">&rarr;</button>
+      <div class="dd" id="catDD">
+        <button class="dd-btn" id="catBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="catList"><span class="vh">Filter by category: </span><span id="catCur"></span></button>
+        <ul class="dd-list" id="catList" role="listbox" aria-label="Filter by category" tabindex="-1" hidden></ul>
       </div>
     </div>
     <label class="switch">

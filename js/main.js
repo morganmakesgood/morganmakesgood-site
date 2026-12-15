@@ -728,26 +728,38 @@
   addEventListener('resize', fitQuotes);
 
   /* RANGE GALLERY + DARK SIDE */
-  const gal = $('#gallery'), grid = $('#grid'), chipsEl = $('#chips'), darkToggle = $('#darkToggle');
+  const gal = $('#gallery'), grid = $('#grid'), darkToggle = $('#darkToggle');
   const st = { cat: 'all', dark: false };
   const pool = () => GALLERY.filter(g => g.tone === (st.dark ? 'neg' : 'pos'));
   const visible = () => pool().filter(g => st.cat === 'all' || g.cat === st.cat);
-  /* Three filter styles to compare (?bar=a dropdown, ?bar=b arrows, ?bar=c text tabs); all stay in sync */
-  const catSel = $('#catSel'), cycLabel = $('#cycLabel');
-  const barV = new URLSearchParams(location.search).get('bar');
-  gal.dataset.bar = ['a', 'b', 'c'].includes(barV) ? barV : 'a';
+  /* Category filter: a custom dropdown (button + listbox) so the open list matches the site */
+  const ddBtn = $('#catBtn'), ddList = $('#catList'), ddCur = $('#catCur');
   const availCats = () => { const p = pool(); return CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => ({ ...c, n: c.id === 'all' ? p.length : p.filter(g => g.cat === c.id).length })); };
   const renderChips = () => {
     const cs = availCats();
-    chipsEl.innerHTML = cs.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${st.cat === c.id}">${esc(c.label)}<small>${c.n}</small></button>`).join('');
-    catSel.innerHTML = cs.map(c => `<option value="${c.id}"${st.cat === c.id ? ' selected' : ''}>${esc(c.label)} (${c.n})</option>`).join('');
     const cur = cs.find(c => c.id === st.cat) || cs[0];
-    cycLabel.innerHTML = `${esc(cur.label)}<small>${cur.n}</small>`;
+    ddCur.innerHTML = `${esc(cur.label)}<small>${cur.n}</small>`;
+    ddList.innerHTML = cs.map(c => `<li role="option" id="opt-${c.id}" data-cat="${c.id}" aria-selected="${c.id === cur.id}">${esc(c.label)}<small>${c.n}</small></li>`).join('');
   };
-  catSel.addEventListener('change', () => { st.cat = catSel.value; renderGal(); });
-  const cycle = d => { const cs = availCats(); const i = cs.findIndex(c => c.id === st.cat); st.cat = cs[(i + d + cs.length) % cs.length].id; renderGal(); };
-  $('#cycPrev').addEventListener('click', () => cycle(-1));
-  $('#cycNext').addEventListener('click', () => cycle(1));
+  let ddActive = 0;
+  const ddOpts = () => $$('[role=option]', ddList);
+  const ddMark = i => { const o = ddOpts(); ddActive = (i + o.length) % o.length; o.forEach((x, k) => x.classList.toggle('act', k === ddActive)); ddList.setAttribute('aria-activedescendant', o[ddActive].id); };
+  const ddOpen = () => { ddList.hidden = false; ddBtn.setAttribute('aria-expanded', 'true'); ddMark(Math.max(0, ddOpts().findIndex(o => o.dataset.cat === st.cat))); ddList.focus({ preventScroll: true }); };
+  const ddClose = (refocus = true) => { if (ddList.hidden) return; ddList.hidden = true; ddBtn.setAttribute('aria-expanded', 'false'); if (refocus) ddBtn.focus({ preventScroll: true }); };
+  const ddPick = cat => { st.cat = cat; renderGal(); ddClose(); };
+  ddBtn.addEventListener('click', () => ddList.hidden ? ddOpen() : ddClose());
+  ddBtn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); ddOpen(); } });
+  ddList.addEventListener('click', e => { const o = e.target.closest('[role=option]'); if (o) ddPick(o.dataset.cat); });
+  ddList.addEventListener('mousemove', e => { const o = e.target.closest('[role=option]'); if (o) ddMark(ddOpts().indexOf(o)); });
+  ddList.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); ddMark(ddActive + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); ddMark(ddActive - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); ddMark(0); }
+    else if (e.key === 'End') { e.preventDefault(); ddMark(-1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ddPick(ddOpts()[ddActive].dataset.cat); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { if (e.key === 'Escape') e.preventDefault(); ddClose(e.key === 'Escape'); }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#catDD')) ddClose(false); });
   /* The gallery is a full-width window of columns that drift slowly upward (paused on hover).
      Each column holds its pieces twice, so sliding it up by half loops without a seam.
      Only the first copy of each piece is focusable; the repeats are hidden from screen readers. */
@@ -783,7 +795,6 @@
   // the images are fixed behind the page: only show and animate them while the gallery's window is on screen
   new IntersectionObserver(es => es.forEach(en => gal.classList.toggle('on', en.isIntersecting))).observe(gal);
   const renderGal = () => { renderChips(); renderGrid(); };
-  chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.cat = b.dataset.cat; renderGal(); });
   grid.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) lbOpen(visible(), +b.dataset.i, true); });
   darkToggle.addEventListener('change', () => {
     st.dark = darkToggle.checked;

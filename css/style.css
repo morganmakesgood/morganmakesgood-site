@@ -620,31 +620,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gal-panel .knob { width: 22px; height: 22px; top: 3px; left: 3px; }
 .gal-panel .switch input:checked + .track-s .knob { transform: translateX(22px); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.gallery .gal-panel .chips, .gal-select, .cycler { display: none; }
-/* A: dropdown */
-.gallery[data-bar=a] .gal-select { display: block; position: relative; }
-.gal-select select { appearance: none; -webkit-appearance: none; font: 800 15px/1 var(--body); color: var(--ink); background: transparent; border: var(--hairline); border-radius: 999px; padding: 11px 40px 11px 16px; min-height: 42px; cursor: pointer; }
-.gal-select::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; translate: 0 -70%; rotate: 45deg; pointer-events: none; }
-.gal-select select:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-/* B: arrows */
-.gallery[data-bar=b] .cycler { display: flex; align-items: center; gap: 6px; }
-.cyc { width: 42px; height: 42px; border-radius: 50%; border: var(--hairline); background: transparent; color: var(--ink); font-size: 18px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
-.cyc:hover { background: var(--ink); color: var(--paper); }
-.cyc-label { min-width: 10.5em; text-align: center; font-weight: 800; font-size: 15px; white-space: nowrap; }
-.cyc-label small, .gal-panel .chip small { font-weight: 600; opacity: .6; margin-left: 5px; }
-/* C: text tabs + descriptor */
-.gallery[data-bar=c] .gal-panel { border-radius: 20px; padding: clamp(14px, 1.6vw, 20px) clamp(18px, 2vw, 28px); }
-.gallery[data-bar=c] .gal-panel .gal-sub { display: block; }
-.gallery[data-bar=c] .gal-panel .chips { display: flex; flex-wrap: wrap; gap: 4px 16px; position: static; border: 0; padding: 0; margin: 0; overflow: visible; background: none; }
-.gallery[data-bar=c] .gal-filter { order: 3; flex-basis: 100%; }
-.gallery[data-bar=c] .gal-panel .chip { min-height: 32px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-size: 15px; }
-.gallery[data-bar=c] .gal-panel .chip[aria-pressed=true] { text-decoration: underline wavy var(--red); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* desktop: title left, dropdown centered, toggle right */
+@media (min-width: 761px) { .gal-panel { display: grid; grid-template-columns: 1fr auto 1fr; } .gal-panel .switch { justify-self: end; } }
+.gal-panel .switch-l { order: -1; }
+.dd { position: relative; }
+.dd-btn { display: flex; align-items: center; gap: 6px; min-width: 13em; min-height: 42px; padding: 0 44px 0 16px; border: var(--hairline); border-radius: 0; background: transparent; color: var(--ink); font: 800 15px/1 var(--body); text-align: left; cursor: pointer; position: relative; }
+.dd-btn::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; translate: 0 -70%; rotate: 45deg; transition: rotate .2s, translate .2s; }
+.dd-btn[aria-expanded=true]::after { rotate: 225deg; translate: 0 -20%; }
+.dd-btn:focus { outline: none; }
+.dd-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.dd-btn small, .dd-list small { font-weight: 600; opacity: .6; margin-left: 5px; }
+.dd-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px 0; list-style: none; background: var(--paper); border: var(--hairline); box-shadow: 0 16px 40px -20px rgba(28,28,28,.45); }
+.dd-list:focus { outline: none; }
+.dd-list li { display: flex; align-items: center; gap: 6px; padding: 10px 16px; font: 800 15px/1.2 var(--body); cursor: pointer; }
+.dd-list li.act { background: var(--ink); color: var(--paper); }
+.dd-list li[aria-selected=true]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 4px; }
 @media (max-width: 760px) {
-  .gal-panel { border-radius: 18px; padding: 12px 14px; }
+  .gal-panel { border-radius: 0; padding: 12px 14px; }
   .gal-panel .gal-id { flex: 1 1 auto; }
   .gal-filter { order: 3; flex-basis: 100%; }
-  .gallery[data-bar=a] .gal-select, .gal-select select { width: 100%; }
-  .gallery[data-bar=b] .cycler { width: 100%; justify-content: space-between; }
+  .dd, .dd-btn { width: 100%; }
   .gal-panel .switch .switch-l { font-size: 13px; }
 }
 .g-col { flex: 1 1 0; min-width: 0; }
