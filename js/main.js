@@ -422,7 +422,7 @@
 
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
-  const golds = $$('.gold');
+  const golds = $$('.gold, .gold-fill');
   if (golds.length) {
     const tile = document.createElement('canvas'); tile.width = tile.height = 160;
     const tx = tile.getContext('2d'), td = tx.createImageData(160, 160);
@@ -443,7 +443,7 @@
         const W = Math.max(8, Math.round(el.offsetWidth / 6)), H = Math.max(4, Math.round(el.offsetHeight / 6));
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
         paintHolo(cx, W, H, t);
-        if (!isDark()) {   // on the light background, lean on the deeper golds so the thin script holds up
+        if (!isDark() && !el.classList.contains('gold-fill')) {   // on the light background, lean on the deeper golds so the thin script holds up
           cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgba(150, 98, 38, .62)'; cx.fillRect(0, 0, W, H);
           cx.globalCompositeOperation = 'source-over';
         }

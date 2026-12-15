@@ -420,7 +420,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .contact-form label { display: grid; gap: 6px; font-weight: 800; font-size: 15px; }
 .contact-form input, .contact-form textarea { font: 16px/1.4 var(--body); padding: 14px 16px; border-radius: 12px; border: var(--hairline); background: light-dark(#fff, #222220); color: var(--ink); }
 .contact-form input:focus, .contact-form textarea:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
-.big-btn { justify-self: start; background: var(--yellow) !important; color: var(--black) !important; border-color: var(--yellow); font-size: 18px; }
+.big-btn { justify-self: start; background: var(--green) !important; color: var(--black) !important; border-color: var(--green); font-size: 18px; }
 .form-msg { margin: 0; min-height: 1.6em; font-weight: 800; color: var(--yellow); }
 .foot-base { margin-top: clamp(40px, 6vw, 80px); padding-top: 24px; border-top: var(--hairline); display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
 .foot-base p { margin: 0; font-size: 14px; color: var(--soft); }
@@ -605,7 +605,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .band.gallery.ruled, .band.gallery.ruled.ds { position: relative; z-index: 1; height: 100vh; height: 100svh; margin-top: 0; padding: 0; overflow: clip; background: transparent; }
 .band.gallery.ruled::after { display: none; }
 .gallery > * { max-width: none; }
-.gallery .gal-window { position: fixed; inset: 0; z-index: 0; margin: 0; background: var(--paper); transition: background .6s; display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: clamp(10px, 1.2vw, 18px); overflow: clip; }
+.gallery .gal-window { position: fixed; inset: 0; z-index: 0; margin: 0; background: var(--paper); transition: background .6s; display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: 0; overflow: clip; }
 .gallery .spooky { z-index: 1; }
 /* The Range bar: a slim strip near the top of the gallery, as wide as the other containers */
 .gal-panel { position: absolute; z-index: 2; left: 50%; top: clamp(18px, 3vw, 40px); translate: -50% 0; width: min(var(--max), calc(100% - 2 * max(5vw, 18px)));
@@ -678,3 +678,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .contact-form input, .contact-form textarea { border-radius: 0; border: 2px solid transparent; transition: border-color .2s; }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--yellow); }
 @media (max-width: 900px) { .foot .foot-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Send it: green, gold holo fill on hover (the fill is painted by the same script as the gold text) */
+.big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { background: #C99A3A !important; background-image: var(--gold-grain, none), var(--gold-fill, linear-gradient(#C99A3A, #C99A3A)) !important;
+  background-size: 160px 160px, 100% 100% !important; background-blend-mode: overlay, normal; border-color: transparent; }
+/* tighter form: name + email side by side, slimmer fields */
+.foot .contact-form { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.foot .contact-form label { gap: 4px; }
+.foot .contact-form label:nth-of-type(n+3), .foot .contact-form .big-btn, .foot .contact-form .form-msg { grid-column: 1 / -1; }
+.foot .contact-form input, .foot .contact-form textarea { padding: 10px 14px; }
+.foot .contact-form .big-btn { margin-top: 4px; }
+.foot .contact-form .form-msg:empty { display: none; }
+@media (max-width: 600px) { .foot .contact-form { grid-template-columns: minmax(0, 1fr); } }
