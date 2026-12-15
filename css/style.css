@@ -595,17 +595,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* let the gold fill reach past the end quote's overhang */
 .mission .gold { padding-right: .12em; margin-right: -.2em; }
 
-/* THE RANGE: full-width window of slowly drifting columns (pauses on hover) */
-.gallery .gal-window { position: relative; z-index: 1; max-width: none; margin: 0 calc(-1 * max(5vw, 18px)); height: clamp(520px, 86vh, 980px); overflow: clip;
-  display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: clamp(10px, 1.2vw, 18px);
-  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
-.gallery .gal-body { border: 0; }
-.gallery .chips { border-bottom: 0; padding-inline: 0; margin-bottom: clamp(8px, 1.2vw, 16px); }
+/* THE RANGE: one screen tall, columns drifting slowly upward behind a panel that holds the heading, toggle and filters.
+   The testimonials scroll away above it: the gallery sits stuck to the bottom of the screen, underneath, until it is fully revealed. */
+.quotes { position: relative; z-index: 2; background: var(--paper); padding-bottom: clamp(56px, 8vw, 120px); }
+.band.gallery.ruled { position: sticky; bottom: 0; z-index: 1; height: 100vh; height: 100svh; margin-top: 0; padding: 0; overflow: clip; }
+.band.gallery.ruled::after { display: none; }
+.gallery > * { max-width: none; }
+.gallery .gal-window { position: absolute; inset: 0; z-index: 0; margin: 0; display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: clamp(10px, 1.2vw, 18px); overflow: clip; }
+.gallery .spooky { z-index: 1; }
+.gal-panel { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: min(760px, calc(100% - 2 * max(5vw, 18px)));
+  background: var(--paper); border: var(--hairline); border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(28,28,28,.45); padding: clamp(20px, 3vw, 40px); transition: background .6s, color .6s; }
+.gal-panel .r-head { border: 0; padding: 0; }
+.gal-panel .r-head::before, .gal-panel .r-head::after { display: none !important; }
+.gal-panel .gal-body { border: 0; padding: 0; margin-top: clamp(14px, 1.8vw, 22px); }
+.gal-panel .gal-sub { padding-right: 0; }
+.gallery .gal-panel .chips { position: static; border: 0; padding: 0; margin: 0; flex-wrap: wrap; overflow: visible; background: none; }
 .g-col { flex: 1 1 0; min-width: 0; }
 .g-track { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 18px); animation: g-drift 60s linear infinite; will-change: transform; }
 .g-track > .card:last-child { margin-bottom: clamp(10px, 1.2vw, 18px); }
 @keyframes g-drift { to { transform: translateY(calc(-50% - clamp(5px, .6vw, 9px))); } }
-.gal-window:hover .g-track, .gal-window:focus-within .g-track { animation-play-state: paused; }
 .gal-window .card { display: block; cursor: zoom-in; }
 .gal-window .card .thumb { display: block; aspect-ratio: auto; border-radius: 10px; transition: none; }
 .gal-window .card:hover .thumb { transform: none; }
@@ -615,8 +623,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gal-window .info b { display: block; margin: 0; font-weight: 800; line-height: 1.25; }
 .gal-window .info .m { display: block; font-size: 13px; color: rgba(250,247,242,.78); }
 .gal-window .card:hover .info, .gal-window .card:focus-visible .info { opacity: 1; translate: 0 0; }
-.gal-window .card:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.gal-window .card:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
 .gal-window .play-b { top: 8px; bottom: auto; }
 .gal-window .empty { margin: auto; }
-@media (max-width: 600px) { .gal-window .info { padding: 24px 10px 8px; } .gal-window .info b { font-size: 14px; } .gal-window .info .m { font-size: 12px; } }
+@media (max-width: 600px) {
+  .gal-window .info { padding: 24px 10px 8px; } .gal-window .info b { font-size: 14px; } .gal-window .info .m { font-size: 12px; }
+  .gal-panel { top: auto; bottom: 18px; translate: -50% 0; border-radius: 14px; }
+  .gallery .gal-panel .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * clamp(20px, 3vw, 40px)); padding-inline: clamp(20px, 3vw, 40px); }
+}
 @media (prefers-reduced-motion: reduce) { .gallery .gal-window { overflow-y: auto; } .g-track { animation: none; } .g-track > .card[aria-hidden] { display: none; } }
