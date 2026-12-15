@@ -166,10 +166,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trusted.ruled { margin-top: clamp(40px, 6vw, 96px); }
 .trusted .marquee { margin-inline: calc(50% - 50vw); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .trusted { padding-block: 0; }
-.trusted .label { font-size: 15px; margin-bottom: 6px; }
+.trusted .label { font: 400 clamp(22px, 2vw, 28px)/1 var(--script); text-transform: none; margin-bottom: 10px; }  /* matches "A recent example" */
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, #000 92%, transparent); }
 .track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 60s linear infinite; }
-.track li { font: 400 16px/1.6 var(--body); white-space: nowrap; padding-right: 18px; display: flex; align-items: center; gap: 18px; }
+.track li { font: 400 clamp(18px, 1.55vw, 21px)/1.55 var(--body);   /* matches the What I do body copy */
+  white-space: nowrap; padding-right: 18px; display: flex; align-items: center; gap: 18px; }
 .track li::after { content: "+"; color: var(--soft); }
 .marquee:hover .track, .marquee:focus-within .track, .marquee.paused .track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
