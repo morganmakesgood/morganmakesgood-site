@@ -671,7 +671,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot-intro .big { margin-top: 0; }
 .foot-lede { max-width: 46ch; }
 .foot .clubhouse-door { position: absolute; top: clamp(18px, 2.6vw, 40px); right: max(5vw, 18px); max-width: none; margin: 0; }
-.foot .foot-base { margin-top: clamp(48px, 6vw, 88px); padding-top: clamp(20px, 2vw, 28px); border-top: var(--hairline); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 16px 24px; }
+.foot .foot-base { margin-top: clamp(64px, 8vw, 128px); padding-top: clamp(20px, 2vw, 28px); border-top: var(--hairline); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 16px 24px; }
 .foot .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-weight: 800; }
 .foot-links a { position: relative; display: inline-block; text-decoration: none; font-weight: 800; color: var(--ink); padding: 8px 0; }
 .foot .made { margin: 0; text-align: center; font-size: 14px; line-height: 2; color: var(--soft); padding-top: 4px; }
@@ -705,9 +705,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot .contact-form { margin-top: 0; }
 .foot .foot-grid { margin-top: clamp(40px, 5vw, 72px); }   /* room between the secret door and the heading/form row */
 @media (min-width: 901px) {
-  .foot .foot-base { max-width: none; margin-inline: calc(60px - max(5vw, 18px)); }
-  .foot .clubhouse-door { right: 60px; }
-  .nav { padding-inline: 60px; }
+  .foot .foot-base { max-width: none; margin-inline: calc(40px - max(5vw, 18px)); }
+  .foot .clubhouse-door { right: 40px; }
+  .nav { padding-inline: 40px; }
 }
 @media (max-width: 900px) { .foot .email-row { order: -1; } }
 @media (max-width: 900px) { .foot .contact-form { margin-top: 8px; } }
+
+/* desktop: the résumé link and the copyright line share a baseline */
+@media (min-width: 901px) { .foot ul.foot-links, .foot .made { align-self: last baseline; } }
+@media (max-width: 900px) { .foot .foot-lede { margin-bottom: 0; } .foot .foot-grid { row-gap: 26px; } .foot .contact-form { margin-top: 0; } }
