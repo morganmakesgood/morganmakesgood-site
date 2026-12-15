@@ -502,7 +502,7 @@
   $('#lbClose').addEventListener('click', () => lb.close());
   pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lbPage = +b.dataset.p; lbRender(); } });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
-  lb.addEventListener('close', () => { if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.(); });
+  lb.addEventListener('close', () => { if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.({ preventScroll: true }); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbPageStep(1); if (e.key === 'ArrowLeft') lbPageStep(-1); });
   let sx = null, sy = null;
   stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
@@ -728,9 +728,8 @@
   addEventListener('resize', fitQuotes);
 
   /* RANGE GALLERY + DARK SIDE */
-  const gal = $('#gallery'), grid = $('#grid'), chipsEl = $('#chips'), moreBtn = $('#moreBtn'), darkToggle = $('#darkToggle');
-  const PAGE = 12;
-  const st = { cat: 'all', dark: false, shown: PAGE };
+  const gal = $('#gallery'), grid = $('#grid'), chipsEl = $('#chips'), darkToggle = $('#darkToggle');
+  const st = { cat: 'all', dark: false };
   const pool = () => GALLERY.filter(g => g.tone === (st.dark ? 'neg' : 'pos'));
   const visible = () => pool().filter(g => st.cat === 'all' || g.cat === st.cat);
   const renderChips = () => {
@@ -740,28 +739,49 @@
       return `<button class="chip" data-cat="${c.id}" aria-pressed="${st.cat === c.id}">${esc(c.label)}<small>${n}</small></button>`;
     }).join('');
   };
+  /* The gallery is a full-width window of columns that drift slowly upward (paused on hover).
+     Each column holds its pieces twice, so sliding it up by half loops without a seam.
+     Only the first copy of each piece is focusable; the repeats are hidden from screen readers. */
+  const SHAPES = [1000, 800, 1067, 640, 1000, 900];   // placeholder heights (width 800) so the columns stagger
+  const colCount = () => innerWidth >= 1280 ? 5 : innerWidth >= 960 ? 4 : innerWidth >= 600 ? 3 : 2;
+  const card = (g, i, copy) => `
+      <button class="card" data-i="${i}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>
+        <span class="thumb"><img src="${ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
+          <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>
+      </button>`;
+  let lastCols = 0;
   const renderGrid = () => {
     const v = visible();
-    grid.innerHTML = v.length ? v.slice(0, st.shown).map((g, i) => `
-      <li><button class="card" data-i="${i}">
-        <div class="thumb"><img src="${ph(800, 1000, g.color, g.title, CAT_LABEL[g.cat])}" alt="" loading="lazy">${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}</div>
-        <b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span>
-      </button></li>`).join('') : `<li class="empty">Nothing in this category on the ${st.dark ? 'dark' : 'light'} side yet.</li>`;
-    moreBtn.parentElement.hidden = v.length <= st.shown;
-    moreBtn.textContent = `Show more (${v.length - st.shown})`;
+    lastCols = colCount();
+    if (!v.length) { grid.innerHTML = `<p class="empty">Nothing in this category on the ${st.dark ? 'dark' : 'light'} side yet.</p>`; return; }
+    // repeat short lists so every column has enough pieces to keep moving
+    const seq = [];
+    while (seq.length < Math.max(v.length, lastCols * 4)) v.forEach((g, i) => seq.push({ g, i, copy: seq.length >= v.length }));
+    const cols = Array.from({ length: lastCols }, () => []);
+    seq.forEach((x, k) => cols[k % lastCols].push(x));
+    grid.innerHTML = cols.map(c => `<div class="g-col"><div class="g-track">${
+      c.map(x => card(x.g, x.i, x.copy)).join('') + c.map(x => card(x.g, x.i, true)).join('')}</div></div>`).join('');
+    sizeTracks();
   };
+  const SPEED = 22;   // px per second
+  const sizeTracks = () => $$('.g-track', grid).forEach((t, n) => {
+    const dur = t.scrollHeight / 2 / SPEED;
+    t.style.animationDuration = dur + 's';
+    t.style.animationDelay = -(dur * ((n * .37) % 1)) + 's';   // each column starts at a different point
+  });
+  grid.addEventListener('load', e => { if (e.target.tagName === 'IMG') { clearTimeout(grid._t); grid._t = setTimeout(sizeTracks, 120); } }, true);
+  addEventListener('resize', () => { if (colCount() !== lastCols) renderGrid(); else sizeTracks(); });
   const renderGal = () => { renderChips(); renderGrid(); };
-  chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.cat = b.dataset.cat; st.shown = PAGE; renderGal(); });
-  moreBtn.addEventListener('click', () => { st.shown += PAGE; renderGrid(); });
+  chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.cat = b.dataset.cat; renderGal(); });
   grid.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) lbOpen(visible(), +b.dataset.i, true); });
   darkToggle.addEventListener('change', () => {
-    st.dark = darkToggle.checked; st.shown = PAGE;
+    st.dark = darkToggle.checked;
     gal.classList.toggle('ds', st.dark);
     if (!pool().some(g => st.cat === 'all' || g.cat === st.cat)) st.cat = 'all';
     renderGal();
   });
   $$('.see').forEach(a => a.addEventListener('click', () => {
-    st.cat = a.dataset.cat; st.shown = PAGE;
+    st.cat = a.dataset.cat;
     if (st.dark) { st.dark = false; darkToggle.checked = false; gal.classList.remove('ds'); }
     renderGal();
   }));
@@ -773,7 +793,7 @@
     const g = GALLERY.find(x => x.id === id);
     if (!g) return;
     st.dark = g.tone === 'neg'; darkToggle.checked = st.dark; gal.classList.toggle('ds', st.dark);
-    st.cat = 'all'; st.shown = GALLERY.length; renderGal();
+    st.cat = 'all'; renderGal();
     const v = visible();
     lbOpen(v, v.indexOf(g), true);
   };
