@@ -630,7 +630,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dd-btn:focus { outline: none; }
 .dd-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .dd-btn small, .dd-list small { font-weight: 600; opacity: .6; margin-left: 5px; }
-.dd-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px 0; list-style: none; background: var(--paper); border: var(--hairline); box-shadow: 0 16px 40px -20px rgba(28,28,28,.45); }
+.dd-list { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: var(--paper); border: var(--hairline); border-top: 0; box-shadow: 0 16px 40px -20px rgba(28,28,28,.45); }
 .dd-list:focus { outline: none; }
 .dd-list li { display: flex; align-items: center; gap: 6px; padding: 10px 16px; font: 800 15px/1.2 var(--body); cursor: pointer; }
 .dd-list li.act { background: var(--ink); color: var(--paper); }
