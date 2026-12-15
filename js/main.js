@@ -398,6 +398,18 @@
     })).observe(holo);
   }
 
+  /* FEATURED WORK */
+  $('#featGrid').innerHTML = FEATURED.map(f => `
+    <a class="feat" href="#work" data-todo="the ${esc(f.title)} case study page">
+      <div class="pic"><img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy"></div>
+      <div class="feat-text">
+        <div class="feat-top"><span class="feat-mark${f.logoFull ? ' full' : ''}" style="background:${f.logoBg}"${f.logo ? '' : ' data-todo="Sam’s Club logomark"'}>${f.logo ? `<img src="${f.logo}" alt="" width="56" height="56">` : '<span>SC</span>'}</span><h3>${esc(f.title)}</h3></div>
+        ${f.body.map(t => `<p>${esc(t)}</p>`).join('')}
+        <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <span class="go" style="--c:${PALETTE[f.color].hex}">See the case <span class="nw">study<span class="go-arr gold" aria-hidden="true">→</span></span><svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(1)}"/></svg></span>
+      </div>
+    </a>`).join('');
+
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
   const golds = $$('.gold');
@@ -659,18 +671,6 @@
     art.addEventListener('mouseenter', replay);
     art.addEventListener('click', replay);
   });
-
-  /* FEATURED WORK */
-  $('#featGrid').innerHTML = FEATURED.map(f => `
-    <a class="feat" href="#work" data-todo="the ${esc(f.title)} case study page">
-      <div class="pic"><img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy"></div>
-      <div class="feat-text">
-        <div class="feat-top"><span class="feat-mark${f.logoFull ? ' full' : ''}" style="background:${f.logoBg}"${f.logo ? '' : ' data-todo="Sam’s Club logomark"'}>${f.logo ? `<img src="${f.logo}" alt="" width="56" height="56">` : '<span>SC</span>'}</span><h3>${esc(f.title)}</h3></div>
-        ${f.body.map(t => `<p>${esc(t)}</p>`).join('')}
-        <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <span class="go">See the case study</span>
-      </div>
-    </a>`).join('');
 
   /* TESTIMONIALS */
   /* icons from Morgan's current site, redrawn in two tones: .a is ink, .b is paper */
