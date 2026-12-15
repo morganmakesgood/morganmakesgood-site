@@ -38,6 +38,13 @@
     const u = y => (6 + y * amp).toFixed(2), dn = u(6), up = u(-6);
     return `M2 6 C 10 ${up}, 18 ${dn}, 26 6 S 42 ${up}, 50 6 S 66 ${dn}, 74 6 S 90 ${up}, 98 6`;
   };
+  /* the same wave, with n half-waves across the 100-unit box (the nav uses 4) */
+  const waveN = n => {
+    const L = 96 / n, f = v => v.toFixed(2);
+    let d = `M2 6 C ${f(2 + L / 3)} 0, ${f(2 + 2 * L / 3)} 12, ${f(2 + L)} 6`;
+    for (let k = 1; k < n; k++) d += ` S ${f(2 + k * L + 2 * L / 3)} ${k % 2 ? 0 : 12}, ${f(2 + (k + 1) * L)} 6`;
+    return d;
+  };
   const navLinks = $$('#navlinks a:not(.nav-home)');
   navLinks.forEach(a => a.insertAdjacentHTML('beforeend', `<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(1)}"/></svg>`));
   const straighten = path => {
@@ -671,6 +678,19 @@
     art.addEventListener('mouseenter', replay);
     art.addEventListener('click', replay);
   });
+
+  /* "See the case study" underlines: keep the nav's wave spacing (px per half-wave), so longer links get more waves */
+  const fitWaves = () => {
+    const navW = navLinks.map(a => a.querySelector('.ul')?.getBoundingClientRect().width || 0).filter(w => w > 0);
+    const half = navW.length ? navW.reduce((s, w) => s + w, 0) / navW.length / 4 : 21;
+    $$('.feat .go .ul path').forEach(path => {
+      const w = path.ownerSVGElement.getBoundingClientRect().width;
+      if (w) path.setAttribute('d', waveN(Math.max(4, Math.round(w / half))));
+    });
+  };
+  fitWaves();
+  if (document.fonts) document.fonts.ready.then(fitWaves);
+  addEventListener('resize', fitWaves);
 
   /* TESTIMONIALS */
   /* icons from Morgan's current site, redrawn in two tones: .a is ink, .b is paper */
