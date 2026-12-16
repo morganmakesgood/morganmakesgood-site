@@ -753,3 +753,11 @@ html { scroll-snap-type: y proximity; }
 @media (max-width: 760px) { [data-v=c] .sp-title { border-bottom: 0; } }
 /* Theme button: filled, no stroke */
 .theme-toggle { background: var(--field); border: 0; }
+/* Dividers inside filled cards use the page color */
+.ff-n::after { width: 2px; background: var(--paper); }
+.svc-top { border-bottom: 2px solid var(--paper); }
+/* Morgan Special: title centered beside the list on wide screens; numbers in text color with an inset divider */
+@media (min-width: 761px) { [data-v=c] .sp-body { align-items: center; } [data-v=c] .sp-title { align-self: center; position: static; } }
+[data-v=c] .sp-n { color: var(--ink); align-self: stretch; display: grid; align-items: center; position: relative; padding-right: clamp(16px, 2vw, 28px); }
+[data-v=c] .sp-n::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--paper); }
+[data-v=c] .sp-n { box-sizing: border-box; width: calc(1.3em + clamp(16px, 2vw, 28px)); min-width: 0; }
