@@ -608,7 +608,7 @@
   const DOODLES = {
     web: `<svg class="loop wl" viewBox="0 0 200 160" aria-hidden="true">
       <g class="wl-mon">
-        <g transform="translate(-4 16) scale(.8)">
+        <g transform="translate(22 6) scale(.85)">
           <rect x="90" y="120" width="20" height="16" fill="#d1d0cf"/>
           <rect x="64" y="134" width="72" height="8" rx="4" fill="#e0dfde"/>
           <rect x="14" y="14" width="172" height="108" rx="8" fill="#e0dfde"/>
@@ -624,7 +624,7 @@
           <rect class="wl-c3" x="128" y="79" width="42" height="21" rx="2" fill="#904FDC"/>
           <g class="wl-cur"><path transform="translate(146 59)" d="M0 0 L0 20 L5 15 L9 23.5 L13 21.5 L9 13.5 L15.5 13.5 Z" fill="#1C1C1C" stroke="#ededeb" stroke-width="1.6" stroke-linejoin="round"/></g>
         </g>
-        <g class="wl-phone">
+        <g class="wl-phone" transform="translate(-134 12)">
           <rect x="152" y="58" width="38" height="72" rx="6" fill="#e0dfde"/>
           <rect x="155" y="64" width="32" height="57" rx="2" fill="#f7f6f3"/>
           <rect x="165" y="60.4" width="12" height="1.8" rx=".9" fill="#a2a2a3"/>
