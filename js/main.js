@@ -990,4 +990,18 @@
     if (bad) { msg.textContent = 'Fill in your name, a real email and a message, please!'; bad.focus(); return; }
     msg.textContent = 'Preview only: the form isn’t connected yet, so nothing was sent.';
   });
+
+  /* Gallery snap, done gently: CSS scroll snap was catching long free-spin scrolls, so instead this only
+     settles the page onto the gallery when a scroll comes to rest just above or below its top edge. */
+  const galSnap = $('#gallery');
+  if (galSnap) {
+    let snapT;
+    addEventListener('scroll', () => {
+      clearTimeout(snapT);
+      snapT = setTimeout(() => {
+        const off = galSnap.getBoundingClientRect().top;
+        if (Math.abs(off) > 2 && Math.abs(off) < 90) scrollTo({ top: scrollY + off, behavior: reduced ? 'auto' : 'smooth' });
+      }, 160);
+    }, { passive: true });
+  }
 }
