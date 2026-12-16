@@ -737,17 +737,22 @@
       <g class="pd-all">
         <rect class="pd-pole" x="96" y="80" width="8" height="66" fill="#d1d0cf"/>
         <g class="pd-sheet">
-          <rect class="pd-m" x="89.5" y="41" width="21" height="78" fill="#ededeb"/>
-          <rect class="pd-r" x="110" y="41" width="20" height="78" fill="#ededeb"/>
-          <rect class="pd-l" x="70" y="41" width="20" height="78" fill="#ededeb"/>
+          <rect class="pd-base" x="70" y="41" width="60" height="78" fill="#ededeb"/>
+          <g class="pd-fold">
+            <rect class="pd-m" x="70" y="67" width="60" height="26" fill="#ededeb"/>
+            <rect class="pd-b" x="70" y="93" width="60" height="26" fill="#ededeb"/>
+            <rect class="pd-t" x="70" y="41" width="60" height="26" fill="#ededeb"/>
+          </g>
+          <rect class="pd-h1" x="70" y="67" width="30" height="26" fill="#e0dfde"/>
+          <rect class="pd-h2" x="100" y="67" width="30" height="26" fill="#e0dfde"/>
+          <rect class="pd-h0" x="70" y="67" width="60" height="26" fill="#e0dfde"/>
         </g>
-        <rect class="pd-flap" x="58" y="39.5" width="84" height="27" fill="#ededeb"/>
         <g class="pd-tw" transform="rotate(-45 56.5 23.5)"><rect class="pd-tape pd-t1" x="47.5" y="20" width="18" height="7" fill="#F2C345"/></g>
         <g class="pd-tw" transform="rotate(45 143.5 23.5)"><rect class="pd-tape pd-t2" x="134.5" y="20" width="18" height="7" fill="#57BE57"/></g>
         <g class="pd-tw" transform="rotate(45 56.5 136.5)"><rect class="pd-tape pd-t3" x="47.5" y="133" width="18" height="7" fill="#52B1E8"/></g>
         <g class="pd-tw" transform="rotate(-45 143.5 136.5)"><rect class="pd-tape pd-t4" x="134.5" y="133" width="18" height="7" fill="#ED6933"/></g>
-        <g class="pd-stamp"><rect x="125" y="70" width="12" height="14" fill="#E03B4B"/><rect x="127.5" y="72.5" width="7" height="9" fill="#F2C345"/></g>
-        <path class="pd-cancel" pathLength="1" d="M101 74 C103 71.5 105 71.5 107 74 S111 76.5 113 74 S117 71.5 119 74 S123 76.5 125 74 M101 79.5 C103 77 105 77 107 79.5 S111 82 113 79.5 S117 77 119 79.5 S123 82 125 79.5"/>
+        <g class="pd-stamp"><rect x="118" y="59" width="12" height="14" fill="#57BE57"/><rect x="120.5" y="61.5" width="7" height="9" fill="#F2C345"/></g>
+        <path class="pd-cancel" pathLength="1" transform="translate(-7 -11)" d="M101 74 C103 71.5 105 71.5 107 74 S111 76.5 113 74 S117 71.5 119 74 S123 76.5 125 74 M101 79.5 C103 77 105 77 107 79.5 S111 82 113 79.5 S117 77 119 79.5 S123 82 125 79.5"/>
       </g>
     </svg>`,
     rest: `<svg viewBox="0 0 200 160" aria-hidden="true">
