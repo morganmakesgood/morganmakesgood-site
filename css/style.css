@@ -777,24 +777,24 @@ html { scroll-snap-type: y proximity; }
 .wl .wl-c1, .wl .wl-c2, .wl .wl-c3 { transform-origin: center bottom; }
 .wl .wl-btn { transform-origin: center; }
 .wl .wl-cur { visibility: hidden; }
-.play .wl .wl-mon  { animation: wl-mon 9s cubic-bezier(.6, 0, .3, 1) infinite; }
-.play .wl .wl-logo { animation: wl-logo 9s ease-out infinite; }
-.play .wl .wl-nav  { animation: wl-nav 9s ease-out infinite; }
-.play .wl .wl-hero { animation: wl-hero 9s cubic-bezier(.3, .8, .3, 1) infinite; }
-.play .wl .wl-copy { animation: wl-copy 9s ease-out infinite; }
-.play .wl .wl-btn  { animation: wl-btn 9s cubic-bezier(.3, 1.6, .5, 1) infinite; }
-.play .wl .wl-c1   { animation: wl-c1 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
-.play .wl .wl-c2   { animation: wl-c2 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
-.play .wl .wl-c3   { animation: wl-c3 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
-.play .wl .wl-cur  { animation: wl-cur 9s ease-in-out infinite; }
-@keyframes wl-mon  { 0% { transform: translateX(260px); } 10%, 78% { transform: translateX(0); } 90%, 100% { transform: translateX(-260px); } }
-@keyframes wl-logo { 0%, 11% { stroke-dashoffset: 1.05; } 17%, 100% { stroke-dashoffset: 0; } }
-@keyframes wl-nav  { 0%, 14% { stroke-dashoffset: 1.05; } 22%, 100% { stroke-dashoffset: 0; } }
-@keyframes wl-hero { 0%, 20% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
-@keyframes wl-copy { 0%, 27% { stroke-dashoffset: 1.05; } 34%, 100% { stroke-dashoffset: 0; } }
-@keyframes wl-btn  { 0%, 33% { transform: scale(0); } 38%, 100% { transform: scale(1); } }
-@keyframes wl-c1   { 0%, 37% { transform: scaleY(0); } 42%, 100% { transform: scaleY(1); } }
-@keyframes wl-c2   { 0%, 40% { transform: scaleY(0); } 45%, 100% { transform: scaleY(1); } }
-@keyframes wl-c3   { 0%, 43% { transform: scaleY(0); } 48%, 100% { transform: scaleY(1); } }
-@keyframes wl-cur  { 0%, 49% { visibility: hidden; transform: translate(44px, 52px); } 50% { visibility: visible; transform: translate(40px, 48px); } 59% { transform: translate(0, 0) scale(1); } 61.5% { transform: translate(0, 0) scale(.75); } 68% { visibility: visible; transform: translate(0, 0) scale(1); } 68.5%, 100% { visibility: hidden; transform: translate(0, 0) scale(1); } }
+.play .wl .wl-mon  { animation: wl-mon 7.9s cubic-bezier(.6, 0, .3, 1) infinite; }
+.play .wl .wl-logo { animation: wl-logo 7.9s ease-out infinite; }
+.play .wl .wl-nav  { animation: wl-nav 7.9s ease-out infinite; }
+.play .wl .wl-hero { animation: wl-hero 7.9s cubic-bezier(.3, .8, .3, 1) infinite; }
+.play .wl .wl-copy { animation: wl-copy 7.9s ease-out infinite; }
+.play .wl .wl-btn  { animation: wl-btn 7.9s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.play .wl .wl-c1   { animation: wl-c1 7.9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .wl .wl-c2   { animation: wl-c2 7.9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .wl .wl-c3   { animation: wl-c3 7.9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .wl .wl-cur  { animation: wl-cur 7.9s ease-in-out infinite; }
+@keyframes wl-mon  { 0% { transform: translateX(260px); } 11.4%, 75.2% { transform: translateX(0); } 88.9%, 100% { transform: translateX(-260px); } }
+@keyframes wl-logo { 0%, 12.5% { stroke-dashoffset: 1.05; } 19.4%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-nav  { 0%, 15.9% { stroke-dashoffset: 1.05; } 25.1%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-hero { 0%, 22.8% { transform: scaleX(0); } 31.9%, 100% { transform: scaleX(1); } }
+@keyframes wl-copy { 0%, 30.8% { stroke-dashoffset: 1.05; } 38.7%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-btn  { 0%, 37.6% { transform: scale(0); } 43.3%, 100% { transform: scale(1); } }
+@keyframes wl-c1   { 0%, 42.2% { transform: scaleY(0); } 47.8%, 100% { transform: scaleY(1); } }
+@keyframes wl-c2   { 0%, 45.6% { transform: scaleY(0); } 51.3%, 100% { transform: scaleY(1); } }
+@keyframes wl-c3   { 0%, 49.0% { transform: scaleY(0); } 54.7%, 100% { transform: scaleY(1); } }
+@keyframes wl-cur  { 0%, 55.8% { visibility: hidden; transform: translate(44px, 52px); } 57.0% { visibility: visible; transform: translate(40px, 48px); } 67.2% { transform: translate(0, 0) scale(1); } 70.1% { transform: translate(0, 0) scale(.75); } 77.5% { visibility: visible; transform: translate(0, 0) scale(1); } 78.0%, 100% { visibility: hidden; transform: translate(0, 0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .wl * { animation: none !important; } .wl .wl-cur { visibility: visible; } }
