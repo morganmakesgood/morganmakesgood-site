@@ -761,3 +761,10 @@ html { scroll-snap-type: y proximity; }
 [data-v=c] .sp-n { color: var(--ink); align-self: stretch; display: grid; align-items: center; position: relative; padding-right: clamp(16px, 2vw, 28px); }
 [data-v=c] .sp-n::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--paper); }
 [data-v=c] .sp-n { box-sizing: border-box; width: calc(1.3em + clamp(16px, 2vw, 28px)); min-width: 0; }
+/* Morgan Special: number centered between the fill's left edge and the divider */
+[data-v=c] .sp-list li { padding-left: 0; }
+[data-v=c] .sp-n { width: calc(1.3em + 2 * var(--px)); padding: 0; justify-content: center; justify-items: center; }
+/* Footer rule and Copy Email in the tan field color */
+.foot .foot-base { border-top: 2px solid var(--field); }
+#copyEmail { background: var(--field); border-color: transparent; }
+#copyEmail:hover, #copyEmail:focus-visible { background: var(--yellow); color: var(--black); }
