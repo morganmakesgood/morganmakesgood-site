@@ -42,7 +42,9 @@ const WEBSITES = [
     loop: 'img/sites/reichert-home',                                             // .webm + .mp4 + .jpg still
     shots: { desktop: 'img/sites/reichert-desktop.webp', mobile: 'img/sites/reichert-mobile.webp' } },   // full home page
   { title: 'Campaign Website', meta: '6 Pages · Congressional', color: 1 },
-  { title: 'Special Feature', meta: '1 Page · Animation', color: 2 },
+  { title: 'Agency Website', meta: '8 Pages · Advertising Agency', color: 5, tags: [5, 2],   // blue + yellow, for the Secret Clubhouse
+    loop: 'img/sites/majority-home',
+    shots: { desktop: 'img/sites/majority-desktop.webp', mobile: 'img/sites/majority-mobile.webp' } },   // Digital services page
   { title: 'Advocacy Landing Page', meta: '1 Page · America 250', color: 0,      // red, for the Secret Clubhouse
     loop: 'img/sites/glac-home',
     shots: { desktop: 'img/sites/glac-desktop.webp', mobile: 'img/sites/glac-mobile.webp' } },
