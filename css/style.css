@@ -890,90 +890,94 @@ html { scroll-snap-type: y proximity; }
   .pd .pd-cancel { stroke-dashoffset: 0; }
 }
 
-/* WHAT I DO, brand: a logo is sketched, goes clean and in color, then lands on brand pieces (loops) */
+/* WHAT I DO, brand: a pencil sketch goes clean and in color, then the logo lands on a tote, letterhead, button and cards (loops) */
 .br .br-page { transform-box: view-box; transform-origin: 100px 80px; }
-.br .br-card, .br .br-stick, .br .br-bag, .br .br-dot { transform-origin: center; transform: scale(0); }
+.br .br-bag { transform-origin: center bottom; transform: scale(0); }
+.br .br-card, .br .br-btn, .br .br-dot { transform-origin: center; transform: scale(0); }
 .br .br-sk, .br .br-wave, .br .br-tx { fill: none; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
-.br .br-sk { stroke: #1C1C1C; stroke-width: 1.6; }
+.br .br-sk { stroke: #a2a2a3; stroke-width: 1.6; }
 .br .br-wave { stroke: #f7f6f3; stroke-width: 4.5; }
 .br .br-tx { stroke: #1C1C1C; stroke-width: 3; }
-.play .br .br-page { animation: br-page 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-card { animation: br-card 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-stick { animation: br-stick 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-bag { animation: br-bag 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-dot { animation: br-dot 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-sk1 { animation: br-sk1 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-sk2 { animation: br-sk2 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-wave { animation: br-wave 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .br .br-tx { animation: br-tx 9.0s cubic-bezier(.45, 0, .3, 1) infinite; }
-@keyframes br-page { 0%, 47.778% { transform: translate(0, 0) scale(1); } 55.556%, 84.444% { transform: translate(-45px, -10px) scale(.6); } 92.222%, 100% { transform: translate(0, 0) scale(1); } }
-@keyframes br-sk1 { 0%, 3.333% { stroke-dashoffset: 1.05; visibility: visible; } 13.333%, 30.556% { stroke-dashoffset: 0; visibility: visible; } 30.667%, 100% { stroke-dashoffset: 1.05; visibility: hidden; } }
-@keyframes br-sk2 { 0%, 12.222% { stroke-dashoffset: 1.05; visibility: visible; } 18.889%, 30.556% { stroke-dashoffset: 0; visibility: visible; } 30.667%, 100% { stroke-dashoffset: 1.05; visibility: hidden; } }
-@keyframes br-dot { 0%, 25.556% { transform: scale(0); } 30.556%, 84.444% { transform: scale(1); } 84.556%, 100% { transform: scale(0); } }
-@keyframes br-wave { 0%, 31.111% { stroke-dashoffset: 1.05; } 36.667%, 84.444% { stroke-dashoffset: 0; } 84.556%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes br-tx { 0%, 35.556% { stroke-dashoffset: 1.05; } 41.111%, 84.444% { stroke-dashoffset: 0; } 84.556%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes br-card { 0%, 53.333% { transform: scale(0); } 57.778%, 84.444% { transform: scale(1); } 87.778%, 100% { transform: scale(0); } }
-@keyframes br-stick { 0%, 56.667% { transform: scale(0); } 61.111%, 84.444% { transform: scale(1); } 87.778%, 100% { transform: scale(0); } }
-@keyframes br-bag { 0%, 60.0% { transform: scale(0); } 64.444%, 84.444% { transform: scale(1); } 87.778%, 100% { transform: scale(0); } }
+.play .br .br-page { animation: br-page 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-bag { animation: br-bag 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-card { animation: br-card 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-btn { animation: br-btn 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-dot { animation: br-dot 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-sk1 { animation: br-sk1 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-sk2 { animation: br-sk2 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-wave { animation: br-wave 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .br .br-tx { animation: br-tx 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes br-page { 0%, 45.263% { transform: translate(0, 0) scale(1); } 52.632%, 84.211% { transform: translate(51px, 28px) scale(.52); } 91.579%, 100% { transform: translate(0, 0) scale(1); } }
+@keyframes br-sk1 { 0%, 3.158% { stroke-dashoffset: 1.05; visibility: visible; } 12.632%, 28.947% { stroke-dashoffset: 0; visibility: visible; } 29.053%, 100% { stroke-dashoffset: 1.05; visibility: hidden; } }
+@keyframes br-sk2 { 0%, 11.579% { stroke-dashoffset: 1.05; visibility: visible; } 17.895%, 28.947% { stroke-dashoffset: 0; visibility: visible; } 29.053%, 100% { stroke-dashoffset: 1.05; visibility: hidden; } }
+@keyframes br-dot { 0%, 24.211% { transform: scale(0); } 28.947%, 84.211% { transform: scale(1); } 84.316%, 100% { transform: scale(0); } }
+@keyframes br-wave { 0%, 29.474% { stroke-dashoffset: 1.05; } 34.737%, 84.211% { stroke-dashoffset: 0; } 84.316%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes br-tx { 0%, 33.684% { stroke-dashoffset: 1.05; } 38.947%, 84.211% { stroke-dashoffset: 0; } 84.316%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes br-bag { 0%, 50.526% { transform: scale(0); } 56.316%, 84.211% { transform: scale(1); } 87.368%, 100% { transform: scale(0); } }
+@keyframes br-card { 0%, 55.789% { transform: scale(0); } 60.0%, 84.211% { transform: scale(1); } 87.368%, 100% { transform: scale(0); } }
+@keyframes br-btn { 0%, 58.421% { transform: scale(0); } 62.632%, 84.211% { transform: scale(1); } 87.368%, 100% { transform: scale(0); } }
 @media (prefers-reduced-motion: reduce) {
   .br * { animation: none !important; }
-  .br .br-page { transform: translate(-45px, -10px) scale(.6); }
-  .br .br-card, .br .br-stick, .br .br-bag, .br .br-dot { transform: scale(1); }
+  .br .br-page { transform: translate(51px, 28px) scale(.52); }
+  .br .br-sk { visibility: hidden; }
+  .br .br-bag, .br .br-card, .br .br-btn, .br .br-dot { transform: scale(1); }
   .br .br-wave, .br .br-tx { stroke-dashoffset: 0; }
 }
 
-/* WHAT I DO, the rest: scattered files snap into a tidy grid, get color coded, then checked off (loops) */
-.rs .rs-t { transform-box: view-box; }
+/* WHAT I DO, the rest: messy files slide in, snap into a tidy grid, get color coded, get checked off, slide away (loops) */
+.rs .rs-all, .rs .rs-t { transform-box: view-box; }
 .rs .rs-sw, .rs .rs-badge { transform-origin: center; transform: scale(0); }
-.rs .rs-ln, .rs .rs-ck { fill: none; stroke: #1C1C1C; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
-.rs .rs-ln { stroke-width: 2.2; }
-.rs .rs-ck { stroke-width: 3.2; }
+.rs .rs-ln, .rs .rs-ck { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+.rs .rs-ln { stroke-width: 2.4; }
+.rs .rs-ck { stroke: #f7f6f3; stroke-width: 3.2; }
 .rs .rs-t1 { transform-origin: 52px 61px; transform: translate(-14px, -24px) rotate(-18deg); }
 .rs .rs-t2 { transform-origin: 100px 61px; transform: translate(6px, -32px) rotate(12deg); }
 .rs .rs-t3 { transform-origin: 148px 61px; transform: translate(20px, -14px) rotate(24deg); }
 .rs .rs-t4 { transform-origin: 52px 99px; transform: translate(-22px, 22px) rotate(15deg); }
 .rs .rs-t5 { transform-origin: 100px 99px; transform: translate(-4px, 30px) rotate(-20deg); }
 .rs .rs-t6 { transform-origin: 148px 99px; transform: translate(18px, 24px) rotate(-10deg); }
-.play .rs .rs-t1 { animation: rs-t1 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-t2 { animation: rs-t2 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-t3 { animation: rs-t3 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-t4 { animation: rs-t4 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-t5 { animation: rs-t5 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-t6 { animation: rs-t6 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-sw1 { animation: rs-sw1 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-sw2 { animation: rs-sw2 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-sw3 { animation: rs-sw3 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-sw4 { animation: rs-sw4 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-sw5 { animation: rs-sw5 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-sw6 { animation: rs-sw6 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ln1 { animation: rs-ln1 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ln2 { animation: rs-ln2 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ln3 { animation: rs-ln3 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ln4 { animation: rs-ln4 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ln5 { animation: rs-ln5 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ln6 { animation: rs-ln6 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-badge { animation: rs-badge 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.play .rs .rs-ck { animation: rs-ck 7.6s cubic-bezier(.45, 0, .3, 1) infinite; }
-@keyframes rs-t1 { 0%, 6.579% { transform: translate(-14px, -24px) rotate(-18deg); } 14.474%, 73.684% { transform: translate(0px, 0px) rotate(0deg); } 82.895%, 100% { transform: translate(-14px, -24px) rotate(-18deg); } }
-@keyframes rs-sw1 { 0%, 19.737% { transform: scale(0); } 23.684%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ln1 { 0%, 21.711% { stroke-dashoffset: 1.05; } 26.316%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes rs-t2 { 0%, 7.632% { transform: translate(6px, -32px) rotate(12deg); } 15.526%, 74.474% { transform: translate(0px, 0px) rotate(0deg); } 83.684%, 100% { transform: translate(6px, -32px) rotate(12deg); } }
-@keyframes rs-sw2 { 0%, 21.053% { transform: scale(0); } 25.0%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ln2 { 0%, 23.026% { stroke-dashoffset: 1.05; } 27.632%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes rs-t3 { 0%, 8.684% { transform: translate(20px, -14px) rotate(24deg); } 16.579%, 75.263% { transform: translate(0px, 0px) rotate(0deg); } 84.474%, 100% { transform: translate(20px, -14px) rotate(24deg); } }
-@keyframes rs-sw3 { 0%, 22.368% { transform: scale(0); } 26.316%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ln3 { 0%, 24.342% { stroke-dashoffset: 1.05; } 28.947%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes rs-t4 { 0%, 9.737% { transform: translate(-22px, 22px) rotate(15deg); } 17.632%, 76.053% { transform: translate(0px, 0px) rotate(0deg); } 85.263%, 100% { transform: translate(-22px, 22px) rotate(15deg); } }
-@keyframes rs-sw4 { 0%, 23.684% { transform: scale(0); } 27.632%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ln4 { 0%, 25.658% { stroke-dashoffset: 1.05; } 30.263%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes rs-t5 { 0%, 10.789% { transform: translate(-4px, 30px) rotate(-20deg); } 18.684%, 76.842% { transform: translate(0px, 0px) rotate(0deg); } 86.053%, 100% { transform: translate(-4px, 30px) rotate(-20deg); } }
-@keyframes rs-sw5 { 0%, 25.0% { transform: scale(0); } 28.947%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ln5 { 0%, 26.974% { stroke-dashoffset: 1.05; } 31.579%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes rs-t6 { 0%, 11.842% { transform: translate(18px, 24px) rotate(-10deg); } 19.737%, 77.632% { transform: translate(0px, 0px) rotate(0deg); } 86.842%, 100% { transform: translate(18px, 24px) rotate(-10deg); } }
-@keyframes rs-sw6 { 0%, 26.316% { transform: scale(0); } 30.263%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ln6 { 0%, 28.289% { stroke-dashoffset: 1.05; } 32.895%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
-@keyframes rs-badge { 0%, 35.526% { transform: scale(0); } 39.474%, 71.053% { transform: scale(1); } 74.342%, 100% { transform: scale(0); } }
-@keyframes rs-ck { 0%, 39.474% { stroke-dashoffset: 1.05; } 44.737%, 71.053% { stroke-dashoffset: 0; } 71.184%, 100% { stroke-dashoffset: 1.05; } }
+.play .rs .rs-all { animation: rs-all 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-t1 { animation: rs-t1 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-t2 { animation: rs-t2 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-t3 { animation: rs-t3 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-t4 { animation: rs-t4 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-t5 { animation: rs-t5 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-t6 { animation: rs-t6 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-sw1 { animation: rs-sw1 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-sw2 { animation: rs-sw2 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-sw3 { animation: rs-sw3 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-sw4 { animation: rs-sw4 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-sw5 { animation: rs-sw5 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-sw6 { animation: rs-sw6 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ln1 { animation: rs-ln1 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ln2 { animation: rs-ln2 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ln3 { animation: rs-ln3 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ln4 { animation: rs-ln4 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ln5 { animation: rs-ln5 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ln6 { animation: rs-ln6 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-badge { animation: rs-badge 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .rs .rs-ck { animation: rs-ck 7.2s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes rs-all { 0% { transform: translateX(230px); } 11.111%, 77.778% { transform: translateX(0); } 91.667%, 100% { transform: translateX(-230px); } }
+@keyframes rs-t1 { 0%, 12.5% { transform: translate(-14px, -24px) rotate(-18deg); } 20.833%, 91.667% { transform: translate(0px, 0px) rotate(0deg); } 91.806%, 100% { transform: translate(-14px, -24px) rotate(-18deg); } }
+@keyframes rs-sw1 { 0%, 26.389% { transform: scale(0); } 30.556%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ln1 { 0%, 28.472% { stroke-dashoffset: 1.05; } 33.333%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes rs-t2 { 0%, 13.611% { transform: translate(6px, -32px) rotate(12deg); } 21.944%, 91.667% { transform: translate(0px, 0px) rotate(0deg); } 91.806%, 100% { transform: translate(6px, -32px) rotate(12deg); } }
+@keyframes rs-sw2 { 0%, 27.778% { transform: scale(0); } 31.944%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ln2 { 0%, 29.861% { stroke-dashoffset: 1.05; } 34.722%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes rs-t3 { 0%, 14.722% { transform: translate(20px, -14px) rotate(24deg); } 23.056%, 91.667% { transform: translate(0px, 0px) rotate(0deg); } 91.806%, 100% { transform: translate(20px, -14px) rotate(24deg); } }
+@keyframes rs-sw3 { 0%, 29.167% { transform: scale(0); } 33.333%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ln3 { 0%, 31.25% { stroke-dashoffset: 1.05; } 36.111%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes rs-t4 { 0%, 15.833% { transform: translate(-22px, 22px) rotate(15deg); } 24.167%, 91.667% { transform: translate(0px, 0px) rotate(0deg); } 91.806%, 100% { transform: translate(-22px, 22px) rotate(15deg); } }
+@keyframes rs-sw4 { 0%, 30.556% { transform: scale(0); } 34.722%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ln4 { 0%, 32.639% { stroke-dashoffset: 1.05; } 37.5%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes rs-t5 { 0%, 16.944% { transform: translate(-4px, 30px) rotate(-20deg); } 25.278%, 91.667% { transform: translate(0px, 0px) rotate(0deg); } 91.806%, 100% { transform: translate(-4px, 30px) rotate(-20deg); } }
+@keyframes rs-sw5 { 0%, 31.944% { transform: scale(0); } 36.111%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ln5 { 0%, 34.028% { stroke-dashoffset: 1.05; } 38.889%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes rs-t6 { 0%, 18.056% { transform: translate(18px, 24px) rotate(-10deg); } 26.389%, 91.667% { transform: translate(0px, 0px) rotate(0deg); } 91.806%, 100% { transform: translate(18px, 24px) rotate(-10deg); } }
+@keyframes rs-sw6 { 0%, 33.333% { transform: scale(0); } 37.5%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ln6 { 0%, 35.417% { stroke-dashoffset: 1.05; } 40.278%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes rs-badge { 0%, 43.056% { transform: scale(0); } 47.222%, 91.667% { transform: scale(1); } 91.806%, 100% { transform: scale(0); } }
+@keyframes rs-ck { 0%, 47.222% { stroke-dashoffset: 1.05; } 52.778%, 91.667% { stroke-dashoffset: 0; } 91.806%, 100% { stroke-dashoffset: 1.05; } }
 @media (prefers-reduced-motion: reduce) {
   .rs * { animation: none !important; }
   .rs .rs-t { transform: none; }

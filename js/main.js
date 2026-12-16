@@ -641,9 +641,16 @@
       </g>
     </svg>`,
     brand: `<svg class="loop br" viewBox="0 0 200 160" aria-hidden="true">
-      <g class="br-card"><rect x="108" y="30" width="64" height="38" fill="#ededeb"/><circle cx="122" cy="49" r="8" fill="#E03B4B"/><path d="M115.8 49.0 C118.8 45.4 121.6 45.4 122.0 49.0 S125.2 52.6 128.2 49.0" fill="none" stroke="#f7f6f3" stroke-width="1.6" stroke-linecap="round"/><path d="M136 44 H162 M136 51 H156 M136 58 H160" stroke="#1C1C1C" stroke-width="2.2" stroke-linecap="round"/></g>
-      <g class="br-stick"><circle cx="114" cy="112" r="19" fill="#e0dfde"/><circle cx="114" cy="112" r="11" fill="#E03B4B"/><path d="M105.4 112.0 C109.6 107.0 113.5 107.0 114.0 112.0 S118.4 117.0 122.6 112.0" fill="none" stroke="#f7f6f3" stroke-width="2.2" stroke-linecap="round"/></g>
-      <g class="br-bag"><path d="M157 100 C157 88 175 88 175 100" fill="none" stroke="#a2a2a3" stroke-width="3"/><rect x="148" y="98" width="36" height="38" fill="#d1d0cf"/><circle cx="166" cy="117" r="9" fill="#E03B4B"/><path d="M159.0 117.0 C162.4 113.0 165.6 113.0 166.0 117.0 S169.6 121.0 173.0 117.0" fill="none" stroke="#f7f6f3" stroke-width="1.8" stroke-linecap="round"/></g>
+      <g class="br-bag">
+        <path d="M86 50 C86 24 122 24 122 50" fill="none" stroke="#a2a2a3" stroke-width="4"/>
+        <path d="M74 50 C74 20 114 20 114 50" fill="none" stroke="#d1d0cf" stroke-width="4"/>
+        <path d="M138 48 L150 53 V142 H138 Z" fill="#d1d0cf"/>
+        <rect x="58" y="48" width="80" height="94" fill="#e0dfde"/>
+        <rect x="58" y="48" width="80" height="9" fill="#d1d0cf"/>
+        <circle cx="74" cy="52.5" r="2" fill="#a2a2a3"/><circle cx="114" cy="52.5" r="2" fill="#a2a2a3"/>
+        <circle cx="100" cy="84" r="17" fill="#E03B4B"/><path d="M86.7 84.0 C93.2 76.3 99.2 76.3 100.0 84.0 S106.8 91.7 113.3 84.0" fill="none" stroke="#f7f6f3" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M86 110 H114 M91 117 H109" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+      </g>
       <g class="br-page">
         <rect x="55" y="25" width="90" height="110" fill="#ededeb"/>
         <path class="br-sk br-sk1" pathLength="1" d="M101 47 C86 46 75 58 76 73 C77 88 90 97 103 96 C117 95 126 83 124 69 C122 56 111 48 97 49 C88 50 81 55 79 62"/>
@@ -651,6 +658,16 @@
         <circle class="br-dot" cx="100" cy="72" r="23" fill="#E03B4B"/>
         <path class="br-wave" pathLength="1" d="M82 72 C88 62 95 62 100 72 S112 82 118 72"/>
         <path class="br-tx" pathLength="1" d="M76 110 H124 M84 118 H116"/>
+      </g>
+      <g class="br-card">
+        <rect x="33" y="111" width="56" height="33" fill="#d1d0cf"/>
+        <rect x="29" y="107" width="56" height="33" fill="#f7f6f3"/>
+        <circle cx="73" cy="119" r="6" fill="#E03B4B"/><path d="M68.3 119.0 C70.6 116.3 72.7 116.3 73.0 119.0 S75.4 121.7 77.7 119.0" fill="none" stroke="#f7f6f3" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M37 127 H61 M37 133 H54" stroke="#1C1C1C" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g class="br-btn">
+        <circle cx="37" cy="96" r="17" fill="#d1d0cf"/>
+        <circle cx="37" cy="96" r="13.5" fill="#E03B4B"/><path d="M26.5 96.0 C31.6 89.9 36.3 89.9 37.0 96.0 S42.4 102.1 47.5 96.0" fill="none" stroke="#f7f6f3" stroke-width="2.7" stroke-linecap="round"/>
       </g>
     </svg>`,
     graphics: `<svg class="loop gp" viewBox="0 0 200 160" aria-hidden="true">
@@ -762,14 +779,16 @@
       </g>
     </svg>`,
     rest: `<svg class="loop rs" viewBox="0 0 200 160" aria-hidden="true">
-      <g class="rs-t rs-t1"><rect x="32" y="46" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw1" x="37" y="52" width="9" height="18" fill="#E03B4B"/><path class="rs-ln rs-ln1" pathLength="1" d="M51 57 H66 M51 65 H61"/></g>
-      <g class="rs-t rs-t2"><rect x="80" y="46" width="40" height="30" fill="#e0dfde"/><rect class="rs-sw rs-sw2" x="85" y="52" width="9" height="18" fill="#ED6933"/><path class="rs-ln rs-ln2" pathLength="1" d="M99 57 H114 M99 65 H109"/></g>
-      <g class="rs-t rs-t3"><rect x="128" y="46" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw3" x="133" y="52" width="9" height="18" fill="#52B1E8"/><path class="rs-ln rs-ln3" pathLength="1" d="M147 57 H162 M147 65 H157"/></g>
-      <g class="rs-t rs-t4"><rect x="32" y="84" width="40" height="30" fill="#d1d0cf"/><rect class="rs-sw rs-sw4" x="37" y="90" width="9" height="18" fill="#904FDC"/><path class="rs-ln rs-ln4" pathLength="1" d="M51 95 H66 M51 103 H61"/></g>
-      <g class="rs-t rs-t5"><rect x="80" y="84" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw5" x="85" y="90" width="9" height="18" fill="#306A59"/><path class="rs-ln rs-ln5" pathLength="1" d="M99 95 H114 M99 103 H109"/></g>
-      <g class="rs-t rs-t6"><rect x="128" y="84" width="40" height="30" fill="#e0dfde"/><rect class="rs-sw rs-sw6" x="133" y="90" width="9" height="18" fill="#F2C345"/><path class="rs-ln rs-ln6" pathLength="1" d="M147 95 H162 M147 103 H157"/></g>
-      <g class="rs-badge"><circle cx="166" cy="44" r="13" fill="#f7f6f3"/></g>
-      <path class="rs-ck" pathLength="1" d="M160 44.5 L164.5 49 L172.5 39.5"/>
+      <g class="rs-all">
+        <g class="rs-t rs-t1"><rect x="32" y="46" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw1" x="37" y="52" width="9" height="18" fill="#E03B4B"/><path class="rs-ln rs-ln1" pathLength="1" stroke="#a2a2a3" d="M51 57 H66 M51 65 H61"/></g>
+        <g class="rs-t rs-t2"><rect x="80" y="46" width="40" height="30" fill="#e0dfde"/><rect class="rs-sw rs-sw2" x="85" y="52" width="9" height="18" fill="#ED6933"/><path class="rs-ln rs-ln2" pathLength="1" stroke="#a2a2a3" d="M99 57 H114 M99 65 H109"/></g>
+        <g class="rs-t rs-t3"><rect x="128" y="46" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw3" x="133" y="52" width="9" height="18" fill="#52B1E8"/><path class="rs-ln rs-ln3" pathLength="1" stroke="#a2a2a3" d="M147 57 H162 M147 65 H157"/></g>
+        <g class="rs-t rs-t4"><rect x="32" y="84" width="40" height="30" fill="#d1d0cf"/><rect class="rs-sw rs-sw4" x="37" y="90" width="9" height="18" fill="#904FDC"/><path class="rs-ln rs-ln4" pathLength="1" stroke="#f7f6f3" d="M51 95 H66 M51 103 H61"/></g>
+        <g class="rs-t rs-t5"><rect x="80" y="84" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw5" x="85" y="90" width="9" height="18" fill="#57BE57"/><path class="rs-ln rs-ln5" pathLength="1" stroke="#a2a2a3" d="M99 95 H114 M99 103 H109"/></g>
+        <g class="rs-t rs-t6"><rect x="128" y="84" width="40" height="30" fill="#e0dfde"/><rect class="rs-sw rs-sw6" x="133" y="90" width="9" height="18" fill="#F2C345"/><path class="rs-ln rs-ln6" pathLength="1" stroke="#a2a2a3" d="M147 95 H162 M147 103 H157"/></g>
+        <circle class="rs-badge" cx="166" cy="44" r="13" fill="#1C1C1C"/>
+        <path class="rs-ck" pathLength="1" d="M160 44.5 L164.5 49 L172.5 39.5"/>
+      </g>
     </svg>`
   };
   $('#svcList').innerHTML = SERVICES.map(s => `
