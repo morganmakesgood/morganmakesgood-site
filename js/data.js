@@ -40,7 +40,7 @@ const WEBSITES = [
   { title: 'Sam’s Club Landing Page', meta: 'Landing Page', color: 5, caseStudy: 'sams-club' },
   { title: 'Campaign Website', meta: '10 Pages · Governor’s Race', color: 5,   // blue, for the Secret Clubhouse
     loop: 'img/sites/reichert-home',                                             // .webm + .mp4 + .jpg still
-    shots: { desktop: 'img/sites/reichert-desktop.webp', mobile: '' } },         // full home page; mobile still to come
+    shots: { desktop: 'img/sites/reichert-desktop.webp', mobile: 'img/sites/reichert-mobile.webp' } },   // full home page
   { title: 'Campaign Website', meta: '6 Pages · Congressional', color: 1 },
   { title: 'Special Feature', meta: '1 Page · Animation', color: 2 },
   { title: 'Website 7', meta: 'Placeholder', color: 4 },
