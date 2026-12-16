@@ -11,6 +11,7 @@ LAYOUT  One long homepage, full-bleed bands, content max 1240px, everything stac
   color-scheme: light dark;
   --paper: light-dark(#FAF7F2, #151514);
   --field: light-dark(#E9E4DA, #222220);
+  --card: light-dark(#F1EDE6, #222220);
   --ink: light-dark(#1C1C1C, #E3E0DB);
   --soft: light-dark(#5A5752, #A9A49B);
   --line: light-dark(#1C1C1C, #E3E0DB);
@@ -730,4 +731,8 @@ html { scroll-snap-type: y proximity; }
 .gal-panel .track-s { border: 0; background: var(--field); }
 .gal-panel .knob { top: 4px; left: 4px; }
 .gallery.ds { --field: #222220; }
-.quotes .q, .quotes .q + .q { border: 0; background: light-dark(#F1EDE6, #222220); }
+.quotes .q, .quotes .q + .q { border: 0; background: var(--card); }
+.feat-grid .feat { border: 0 !important; }
+.feat-grid .feat .feat-text, .feat-grid .feat:nth-child(even) .feat-text { border: 0; background: var(--card); }
+.ff-row { border: 0; background: var(--card); }
+.ff-n { border-right: 0; }
