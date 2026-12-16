@@ -642,7 +642,7 @@
     </svg>`,
     brand: `<svg class="loop br" viewBox="0 0 200 160" aria-hidden="true">
       <g class="br-bag">
-        <g class="br-art" transform="translate(58 24) scale(.165) translate(-110 -123)">
+        <g class="br-art" transform="translate(60 18) scale(.15) translate(-110 -123)">
           <path d="M264 233 V152 Q264 123 293 123 H408 Q437 123 437 152 V233 H409 V160 Q409 150 399 150 H302 Q292 150 292 160 V233 Z" fill="#d1d0cf"/>
           <path d="M300 123 H401 L407 150 H296 Z" fill="#ededeb"/>
           <path d="M110 233 H575 L590 258 V288 H176 L150 257 Z" fill="#a2a2a3"/>
@@ -654,8 +654,8 @@
           <path d="M317 322 V201 Q317 172 346 172 H460 Q489 172 489 201 V322 H461 V209 Q461 199 451 199 H355 Q345 199 345 209 V322 Z" fill="#d1d0cf"/>
           <path d="M353 172 H454 L459 199 H349 Z" fill="#ededeb"/>
         </g>
-        <circle cx="111" cy="88" r="16" fill="#E03B4B"/><path d="M98.5 88.0 C104.6 80.8 110.2 80.8 111.0 88.0 S117.4 95.2 123.5 88.0" fill="none" stroke="#f7f6f3" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M98 113 H124 M102 120 H120" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="105" cy="70" r="14" fill="#E03B4B"/><path d="M94.1 70.0 C99.4 63.7 104.3 63.7 105.0 70.0 S110.6 76.3 115.9 70.0" fill="none" stroke="#f7f6f3" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M93 92 H117 M97 98 H113" stroke="#1C1C1C" stroke-width="2.4" stroke-linecap="round"/>
       </g>
       <g class="br-page">
         <rect x="55" y="25" width="90" height="110" fill="#f7f6f3"/>
@@ -666,14 +666,13 @@
         <path class="br-tx" pathLength="1" d="M76 110 H124 M84 118 H116"/>
       </g>
       <g class="br-card">
-        <rect x="33" y="111" width="56" height="33" fill="#d1d0cf"/>
-        <rect x="29" y="107" width="56" height="33" fill="#f7f6f3"/>
-        <circle cx="73" cy="119" r="6" fill="#E03B4B"/><path d="M68.3 119.0 C70.6 116.3 72.7 116.3 73.0 119.0 S75.4 121.7 77.7 119.0" fill="none" stroke="#f7f6f3" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M37 127 H61 M37 133 H54" stroke="#1C1C1C" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="68" y="116" width="50" height="30" fill="#f7f6f3"/>
+        <circle cx="108" cy="125" r="5.5" fill="#E03B4B"/><path d="M103.7 125.0 C105.8 122.5 107.7 122.5 108.0 125.0 S110.2 127.5 112.3 125.0" fill="none" stroke="#f7f6f3" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M75 133 H97 M75 139 H90" stroke="#1C1C1C" stroke-width="2.2" stroke-linecap="round"/>
       </g>
       <g class="br-btn">
-        <circle cx="37" cy="96" r="17" fill="#d1d0cf"/>
-        <circle cx="37" cy="96" r="13.5" fill="#E03B4B"/><path d="M26.5 96.0 C31.6 89.9 36.3 89.9 37.0 96.0 S42.4 102.1 47.5 96.0" fill="none" stroke="#f7f6f3" stroke-width="2.7" stroke-linecap="round"/>
+        <circle cx="50" cy="132" r="14" fill="#d1d0cf"/>
+        <circle cx="50" cy="132" r="11" fill="#E03B4B"/><path d="M41.4 132.0 C45.6 127.0 49.5 127.0 50.0 132.0 S54.4 136.9 58.6 132.0" fill="none" stroke="#f7f6f3" stroke-width="2.2" stroke-linecap="round"/>
       </g>
     </svg>`,
     graphics: `<svg class="loop gp" viewBox="0 0 200 160" aria-hidden="true">
