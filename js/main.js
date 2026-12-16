@@ -780,12 +780,12 @@
     </svg>`,
     rest: `<svg class="loop rs" viewBox="0 0 200 160" aria-hidden="true">
       <g class="rs-all">
-        <g class="rs-t rs-t1"><rect x="32" y="46" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw1" x="37" y="52" width="9" height="18" fill="#E03B4B"/><path class="rs-ln rs-ln1" pathLength="1" stroke="#a2a2a3" d="M51 57 H66 M51 65 H61"/></g>
-        <g class="rs-t rs-t2"><rect x="80" y="46" width="40" height="30" fill="#e0dfde"/><rect class="rs-sw rs-sw2" x="85" y="52" width="9" height="18" fill="#ED6933"/><path class="rs-ln rs-ln2" pathLength="1" stroke="#a2a2a3" d="M99 57 H114 M99 65 H109"/></g>
-        <g class="rs-t rs-t3"><rect x="128" y="46" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw3" x="133" y="52" width="9" height="18" fill="#52B1E8"/><path class="rs-ln rs-ln3" pathLength="1" stroke="#a2a2a3" d="M147 57 H162 M147 65 H157"/></g>
-        <g class="rs-t rs-t4"><rect x="32" y="84" width="40" height="30" fill="#d1d0cf"/><rect class="rs-sw rs-sw4" x="37" y="90" width="9" height="18" fill="#904FDC"/><path class="rs-ln rs-ln4" pathLength="1" stroke="#f7f6f3" d="M51 95 H66 M51 103 H61"/></g>
-        <g class="rs-t rs-t5"><rect x="80" y="84" width="40" height="30" fill="#ededeb"/><rect class="rs-sw rs-sw5" x="85" y="90" width="9" height="18" fill="#57BE57"/><path class="rs-ln rs-ln5" pathLength="1" stroke="#a2a2a3" d="M99 95 H114 M99 103 H109"/></g>
-        <g class="rs-t rs-t6"><rect x="128" y="84" width="40" height="30" fill="#e0dfde"/><rect class="rs-sw rs-sw6" x="133" y="90" width="9" height="18" fill="#F2C345"/><path class="rs-ln rs-ln6" pathLength="1" stroke="#a2a2a3" d="M147 95 H162 M147 103 H157"/></g>
+        <g class="rs-t rs-t1"><rect x="32" y="46" width="40" height="30" fill="#f7f6f3"/><rect class="rs-sw rs-sw1" x="37" y="52" width="9" height="18" fill="#E03B4B"/><path class="rs-ln rs-ln1" pathLength="1" stroke="#E9E4DA" d="M51 57 H66 M51 65 H61"/></g>
+        <g class="rs-t rs-t2"><rect x="80" y="46" width="40" height="30" fill="#f7f6f3"/><rect class="rs-sw rs-sw2" x="85" y="52" width="9" height="18" fill="#ED6933"/><path class="rs-ln rs-ln2" pathLength="1" stroke="#E9E4DA" d="M99 57 H114 M99 65 H109"/></g>
+        <g class="rs-t rs-t3"><rect x="128" y="46" width="40" height="30" fill="#f7f6f3"/><rect class="rs-sw rs-sw3" x="133" y="52" width="9" height="18" fill="#52B1E8"/><path class="rs-ln rs-ln3" pathLength="1" stroke="#E9E4DA" d="M147 57 H162 M147 65 H157"/></g>
+        <g class="rs-t rs-t4"><rect x="32" y="84" width="40" height="30" fill="#f7f6f3"/><rect class="rs-sw rs-sw4" x="37" y="90" width="9" height="18" fill="#904FDC"/><path class="rs-ln rs-ln4" pathLength="1" stroke="#E9E4DA" d="M51 95 H66 M51 103 H61"/></g>
+        <g class="rs-t rs-t5"><rect x="80" y="84" width="40" height="30" fill="#f7f6f3"/><rect class="rs-sw rs-sw5" x="85" y="90" width="9" height="18" fill="#57BE57"/><path class="rs-ln rs-ln5" pathLength="1" stroke="#E9E4DA" d="M99 95 H114 M99 103 H109"/></g>
+        <g class="rs-t rs-t6"><rect x="128" y="84" width="40" height="30" fill="#f7f6f3"/><rect class="rs-sw rs-sw6" x="133" y="90" width="9" height="18" fill="#F2C345"/><path class="rs-ln rs-ln6" pathLength="1" stroke="#E9E4DA" d="M147 95 H162 M147 103 H157"/></g>
         <circle class="rs-badge" cx="166" cy="44" r="13" fill="#1C1C1C"/>
         <path class="rs-ck" pathLength="1" d="M160 44.5 L164.5 49 L172.5 39.5"/>
       </g>
