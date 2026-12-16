@@ -43,10 +43,9 @@
 
 .club-foot [hidden] { display: none; }
 
-/* desktop: words on the left, fortune teller on the right, all above the fold */
-@media (min-width: 1000px) {
-  .club-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 80px); align-items: center; justify-items: start; text-align: left; min-height: calc(100svh - 64px); padding-block: clamp(24px, 4vw, 56px); }
-  .club-head { grid-column: 1; grid-row: 1; align-self: end; margin-inline: 0; }
-  .club-foot { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; justify-items: start; text-align: left; margin-inline: 0; }
-  .ft { grid-column: 2; grid-row: 1 / 3; width: min(100%, 640px, calc((100svh - 140px) * 1.06)); justify-self: center; }
-}
+/* everything stacked and centered: hello, the big title, the fortune teller, then the step text and messages */
+.club-head { max-width: none; width: 100%; }
+.club-title { font: 400 clamp(76px, 13.4vw, 193px)/.9 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.club-hello { margin-bottom: 0; }
+.ft { width: min(100%, 640px); justify-self: center; }
+.club-foot .club-step { margin: 0; }
