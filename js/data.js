@@ -50,7 +50,13 @@ const WEBSITES = [
     shots: { desktop: 'img/sites/glac-desktop.webp', mobile: 'img/sites/glac-mobile.webp' } },
   { title: 'Advocacy Website', meta: '1 Page · Grand Penn Plan', color: 7,       // black, for the Secret Clubhouse
     loop: 'img/sites/grandpenn-home',
-    shots: { desktop: 'img/sites/grandpenn-desktop.webp', mobile: 'img/sites/grandpenn-mobile.webp' } }   // mobile page rebuilt from the desktop design
+    shots: { desktop: 'img/sites/grandpenn-desktop.webp', mobile: 'img/sites/grandpenn-mobile.webp' } },  // mobile page rebuilt from the desktop design
+  { title: 'Agency Website', meta: '8 Pages · Advertising Agency', color: 1, tags: [1, 4],   // orange + teal, for the Secret Clubhouse
+    loop: 'img/sites/parable-home',
+    shots: { desktop: 'img/sites/parable-desktop.webp', mobile: 'img/sites/parable-mobile.webp' },   // Data page, as designed
+    // the Custom Audiences animation plays on top of the still, placed by fractions of the page image (x, y, width)
+    anim: { src: 'img/sites/parable-audiences',
+      desktop: { x: .13194, y: .60411, w: .375 }, mobile: { x: .16667, y: .52157, w: .79487 } } }
 ];
 
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */

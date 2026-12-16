@@ -458,6 +458,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-stage:has(.lb-scroll) { place-items: stretch center; }
 .lb-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; max-height: 100%; scrollbar-width: thin; scrollbar-color: #5a5753 transparent; }
 .lb-scroll img { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; }
+.lb-page { position: relative; }
+.lb-anim { position: absolute; aspect-ratio: 1; height: auto; display: block; pointer-events: none; }
 .lb-desktop { width: min(100%, 1200px); }
 .lb-mobile { width: min(100%, 390px); }
 .lightbox .round { border-color: #F3EFE8; }
