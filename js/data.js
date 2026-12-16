@@ -48,7 +48,7 @@ const WEBSITES = [
     shots: { desktop: 'img/sites/glac-desktop.webp', mobile: 'img/sites/glac-mobile.webp' } },
   { title: 'Advocacy Website', meta: '1 Page · Grand Penn Plan', color: 7,       // black, for the Secret Clubhouse
     loop: 'img/sites/grandpenn-home',
-    shots: { desktop: 'img/sites/grandpenn-desktop.webp' } }                    // mobile page still to come
+    shots: { desktop: 'img/sites/grandpenn-desktop.webp', mobile: 'img/sites/grandpenn-mobile.webp' } }   // mobile page rebuilt from the desktop design
 ];
 
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
