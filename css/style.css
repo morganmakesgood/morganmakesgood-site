@@ -736,3 +736,20 @@ html { scroll-snap-type: y proximity; }
 .feat-grid .feat .feat-text, .feat-grid .feat:nth-child(even) .feat-text { border: 0; background: var(--card); }
 .ff-row { border: 0; background: var(--card); }
 .ff-n { border-right: 0; }
+/* Fun facts: inset divider between number and text */
+.ff-n { position: relative; }
+.ff-n::after { content: ""; position: absolute; right: 0; top: 18px; bottom: 18px; width: 1px; background: var(--stroke); }
+/* Good Work: no closing rule under the last card */
+.featured.ruled::after { display: none; }
+/* What I Do: no box lines, text side filled, one line under each title */
+.services .svc, .services .svc:last-child { border: 0; }
+.svc-body { border-left: 0; background: var(--card); }
+@media (max-width: 760px) { .svc-body { border-top: 0; } }
+/* Morgan Special: no lines, each numbered section filled */
+.special.ruled::before, .special.ruled::after { display: none; }
+.special .r-body { border: 0; }
+[data-v=c] .sp-list { border-left: 0; display: grid; gap: clamp(12px, 1.6vw, 24px); }
+[data-v=c] .sp-list li, [data-v=c] .sp-list li + li { border: 0; background: var(--card); }
+@media (max-width: 760px) { [data-v=c] .sp-title { border-bottom: 0; } }
+/* Theme button: filled, no stroke */
+.theme-toggle { background: var(--field); border: 0; }
