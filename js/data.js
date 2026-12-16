@@ -28,9 +28,9 @@ const FUN_FACTS = [
 const CLIENTS = [
   'Farm Credit', 'Ford', 'The Cato Institute', 'Chemours', 'Causeway Solutions', 'Artist’s Equity',
   'Cummins', 'ASG Chemie', 'Sam’s Club', 'Veo', 'Parable', 'KwikTrip',
-  'Nationwide Political Campaigns And Causes', 'Statewide Political Campaigns And Causes',
-  'Local Political Campaigns And Causes', 'Advocacy Organizations Of All Levels',
-  'Charities And Non-Profits Of All Levels'
+  'Nationwide Political Campaigns and Causes', 'Statewide Political Campaigns and Causes',
+  'Local Political Campaigns and Causes', 'Advocacy Organizations of All Levels',
+  'Charities and Non-Profits of All Levels'
 ];
 
 /* 8 sites for the curved carousel. Replace with real names, a poster image and a 6-10 s MP4 each. */
