@@ -768,3 +768,34 @@ html { scroll-snap-type: y proximity; }
 .foot .foot-base { border-top: 2px solid var(--field); }
 #copyEmail { background: var(--field); border-color: transparent; }
 #copyEmail:hover, #copyEmail:focus-visible { background: var(--yellow); color: var(--black); }
+
+/* WHAT I DO, web: flat off-white monitor slides in, a layout is drawn on, a click, then it slides away (loops) */
+.wl .wl-ink { fill: none; stroke: #1C1C1C; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wl .wl-hero { transform-origin: left center; }
+.wl .wl-c1, .wl .wl-c2, .wl .wl-c3 { transform-origin: center bottom; }
+.wl .wl-btn, .wl .wl-logo, .wl .wl-ring { transform-origin: center; }
+.wl .wl-ring { opacity: 0; }
+.wl .wl-cur { opacity: 0; }
+.play .wl .wl-mon  { animation: wl-mon 9s cubic-bezier(.6, 0, .3, 1) infinite; }
+.play .wl .wl-logo { animation: wl-logo 9s ease-out infinite; }
+.play .wl .wl-nav  { animation: wl-nav 9s ease-out infinite; }
+.play .wl .wl-hero { animation: wl-hero 9s cubic-bezier(.3, .8, .3, 1) infinite; }
+.play .wl .wl-copy { animation: wl-copy 9s ease-out infinite; }
+.play .wl .wl-btn  { animation: wl-btn 9s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.play .wl .wl-c1   { animation: wl-c1 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .wl .wl-c2   { animation: wl-c2 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .wl .wl-c3   { animation: wl-c3 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .wl .wl-cur  { animation: wl-cur 9s ease-in-out infinite; }
+.play .wl .wl-ring { animation: wl-ring 9s ease-out infinite; }
+@keyframes wl-mon  { 0% { transform: translateX(260px); } 10%, 78% { transform: translateX(0); } 90%, 100% { transform: translateX(-260px); } }
+@keyframes wl-logo { 0%, 11% { transform: scale(0); } 15%, 100% { transform: scale(1); } }
+@keyframes wl-nav  { 0%, 13% { stroke-dashoffset: 1; } 21%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-hero { 0%, 20% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
+@keyframes wl-copy { 0%, 27% { stroke-dashoffset: 1; } 34%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-btn  { 0%, 33% { transform: scale(0); } 38% { transform: scale(1); } 61% { transform: scale(1); } 63% { transform: scale(.8); } 66%, 100% { transform: scale(1); } }
+@keyframes wl-c1   { 0%, 37% { transform: scaleY(0); } 42%, 100% { transform: scaleY(1); } }
+@keyframes wl-c2   { 0%, 40% { transform: scaleY(0); } 45%, 100% { transform: scaleY(1); } }
+@keyframes wl-c3   { 0%, 43% { transform: scaleY(0); } 48%, 100% { transform: scaleY(1); } }
+@keyframes wl-cur  { 0%, 48% { opacity: 0; transform: translate(40px, 50px); } 51% { opacity: 1; } 59% { transform: translate(0, 0) scale(1); } 61% { transform: translate(0, 0) scale(.82); } 64% { transform: translate(0, 0) scale(1); opacity: 1; } 72%, 100% { transform: translate(14px, 24px); opacity: 0; } }
+@keyframes wl-ring { 0%, 61% { opacity: 0; transform: scale(.3); } 62% { opacity: 1; } 70%, 100% { opacity: 0; transform: scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .wl * { animation: none !important; } .wl .wl-cur { opacity: 1; } }

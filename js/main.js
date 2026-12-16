@@ -606,16 +606,24 @@
 
   /* WHAT I DO: copy + animated doodle per service */
   const DOODLES = {
-    web: `<svg viewBox="0 0 200 160" aria-hidden="true">
-      <rect class="ink dr" pathLength="1" x="20" y="18" width="160" height="120" rx="10" fill="#fff"/>
-      <path class="ink dr" pathLength="1" style="--dl:.5s" d="M20 40 H180"/>
-      <circle class="pop" style="--dl:.7s" cx="33" cy="29" r="4" fill="#E03B4B"/><circle class="pop" style="--dl:.8s" cx="46" cy="29" r="4" fill="#F2C345"/><circle class="pop" style="--dl:.9s" cx="59" cy="29" r="4" fill="#57BE57"/>
-      <rect class="ink dr" pathLength="1" style="--dl:.9s" x="34" y="52" width="132" height="36" rx="6"/>
-      <path class="ink dr" pathLength="1" style="--dl:1.1s" d="M44 64 H96 M44 76 H80"/>
-      <rect class="ink dr" pathLength="1" style="--dl:1.2s" x="34" y="98" width="60" height="28" rx="6"/>
-      <rect class="ink dr" pathLength="1" style="--dl:1.35s" x="106" y="98" width="60" height="28" rx="6"/>
-      <g class="press"><rect class="pop" style="--dl:1.5s" x="112" y="63" width="44" height="15" rx="7.5" fill="#F2C345" stroke="#1C1C1C" stroke-width="3"/></g>
-      <g class="cursor"><path transform="translate(136 72)" d="M0 0 L0 24 L6 18 L11 28 L16 26 L11 16 L19 16 Z" fill="#fff" stroke="#1C1C1C" stroke-width="2.5" stroke-linejoin="round"/></g>
+    web: `<svg class="loop wl" viewBox="0 0 200 160" aria-hidden="true">
+      <g class="wl-mon">
+        <rect x="90" y="120" width="20" height="16" fill="#d1d0cf"/>
+        <rect x="64" y="134" width="72" height="8" rx="4" fill="#e0dfde"/>
+        <rect x="14" y="14" width="172" height="108" rx="8" fill="#e0dfde"/>
+        <rect x="22" y="22" width="156" height="84" rx="3" fill="#f7f6f3"/>
+        <circle cx="100" cy="114" r="2.5" fill="#a2a2a3"/>
+        <circle class="wl-logo" cx="34" cy="30" r="3.5" fill="#E03B4B"/>
+        <path class="wl-ink wl-nav" pathLength="1" d="M124 30 H138 M146 30 H160 M30 37 H170"/>
+        <rect class="wl-hero" x="30" y="43" width="140" height="30" rx="2" fill="#F2C345"/>
+        <path class="wl-ink wl-copy" pathLength="1" d="M38 53 H92 M38 62 H76"/>
+        <rect class="wl-btn" x="132" y="54" width="28" height="11" rx="5.5" fill="#ED6933"/>
+        <rect class="wl-c1" x="30" y="79" width="42" height="21" rx="2" fill="#E03B4B"/>
+        <rect class="wl-c2" x="79" y="79" width="42" height="21" rx="2" fill="#57BE57"/>
+        <rect class="wl-c3" x="128" y="79" width="42" height="21" rx="2" fill="#904FDC"/>
+        <circle class="wl-ring" cx="146" cy="59.5" r="9" fill="none" stroke="#1C1C1C" stroke-width="2"/>
+        <g class="wl-cur"><path transform="translate(146 59.5)" d="M0 0 L0 20 L5 15 L9 23.5 L13 21.5 L9 13.5 L15.5 13.5 Z" fill="#1C1C1C" stroke="#ededeb" stroke-width="1.6" stroke-linejoin="round"/></g>
+      </g>
     </svg>`,
     brand: `<svg viewBox="0 0 200 160" aria-hidden="true">
       <path class="ink scribble" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1" d="M40 110 C 60 30, 90 150, 110 60 S 160 30, 162 112 S 70 140, 58 70 S 150 40, 152 96"/>
@@ -677,7 +685,7 @@
   $$('.svc').forEach(el => {
     svcObs.observe(el);
     const art = $('.svc-art', el);
-    const replay = () => { if (reduced) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); };
+    const replay = () => { if (reduced || art.querySelector('.loop')) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); };
     art.addEventListener('mouseenter', replay);
     art.addEventListener('click', replay);
   });
