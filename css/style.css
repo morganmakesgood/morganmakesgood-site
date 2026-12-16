@@ -987,3 +987,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* "Good Work Starts Here" uses the Morgan Special title size */
 .foot-intro #contact-title { font-size: clamp(64px, 10vw, 150px); line-height: .86; }
 @media (max-width: 760px) { .foot-intro #contact-title { font-size: clamp(44px, 13.5vw, 96px); } }
+@media (min-width: 901px) {
+  .foot .foot-grid { align-items: center; }
+  .foot-intro #contact-title { margin-bottom: 24px; }
+}
+
+/* Fun fact indicator: empty circles are a flat tan fill, no outline */
+.ff-dots .ring { fill: var(--field); stroke: none; }
