@@ -477,15 +477,13 @@
   const lbRender = () => {
     const it = lbList[lbIdx];
     const n = it.views || 1;
-    if (it.shots) {   // a full web page: Desktop / Mobile, scrolled inside the stage
-      const views = lbShotOrder(it);
-      const v = views[lbPage] || views[0];
-      const src = it.shots[v] || ph(v === 'mobile' ? 780 : 1440, v === 'mobile' ? 1690 : 900, it.color, it.title, v === 'mobile' ? 'Mobile view coming soon' : 'Desktop view');
-      stage.innerHTML = `<div class="lb-scroll lb-${v}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async"></div>`;
-      pagesEl.innerHTML = views.map((x, i) => `<button data-p="${i}" aria-current="${i === lbPage}">${x === 'mobile' ? 'Mobile' : 'Desktop'}</button>`).join('');
+    if (it.shots) {   // a full web page: Desktop / Mobile tabs (nav-link style), page scrolls inside the stage
+      const views = lbShotOrder();
+      const c = it.color === 7 ? 'var(--yellow)' : PALETTE[it.color].hex;   // black would vanish on the dark lightbox
+      lbShotStage(it);
+      pagesEl.innerHTML = views.map((x, i) => `<button class="lb-tab${i === lbPage ? ' active' : ''}" data-p="${i}" aria-current="${i === lbPage}" style="--c: ${c}">${x === 'mobile' ? 'Mobile' : 'Desktop'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(i === lbPage ? 0 : 1)}"/></svg></button>`).join('');
       $('#lbTitle').textContent = it.title;
       $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta].filter(Boolean).join(' · ');
-      $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
       if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
       return;
     }
@@ -496,8 +494,24 @@
     pagesEl.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button data-p="${i}" aria-current="${i === lbPage}" aria-label="View ${i + 1} of ${n}">${i + 1}</button>`).join('') : '';
     $('#lbTitle').textContent = it.title;
     $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta, it.tone === 'neg' ? 'Negative' : '', 'My Role: Add Here'].filter(Boolean).join(' · ');
-    $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
     if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
+  };
+  const lbShotStage = it => {
+    const v = lbShotOrder()[lbPage];
+    const src = it.shots[v] || ph(v === 'mobile' ? 780 : 1440, v === 'mobile' ? 1690 : 900, it.color, it.title, v === 'mobile' ? 'Mobile view coming soon' : 'Desktop view');
+    stage.innerHTML = `<div class="lb-scroll lb-${v}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async"></div>`;
+  };
+  /* switch views; Desktop/Mobile tabs keep their buttons so the underline can straighten with a bounce */
+  const lbGo = p => {
+    const it = lbList[lbIdx];
+    if (p === lbPage) return;
+    if (!it.shots) { lbPage = p; lbRender(); return; }
+    $$('.lb-tab', pagesEl).forEach((b, i) => {
+      const on = i === p, path = b.querySelector('path');
+      b.classList.toggle('active', on); b.setAttribute('aria-current', on);
+      if (on) straighten(path); else path.setAttribute('d', waveD(1));
+    });
+    lbPage = p; lbShotStage(it);
   };
   // desktop first on wide screens, mobile first on phones
   const lbShotOrder = () => matchMedia('(max-width: 760px)').matches ? ['mobile', 'desktop'] : ['desktop', 'mobile'];
@@ -506,15 +520,12 @@
     lbRender();
     if (!lb.open) lb.showModal();
   };
-  const lbStep = d => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbPage = 0; lbRender(); };
   const lbPageStep = d => {
     const n = lbList[lbIdx].shots ? 2 : lbList[lbIdx].views || 1;
-    if (lbPage + d >= 0 && lbPage + d < n) { lbPage += d; lbRender(); } else lbStep(d);
+    if (lbPage + d >= 0 && lbPage + d < n) lbGo(lbPage + d);   // stays within this piece
   };
-  $('#lbPrev').addEventListener('click', () => lbStep(-1));
-  $('#lbNext').addEventListener('click', () => lbStep(1));
   $('#lbClose').addEventListener('click', () => lb.close());
-  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lbPage = +b.dataset.p; lbRender(); } });
+  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) lbGo(+b.dataset.p); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
   lb.addEventListener('close', () => { if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.({ preventScroll: true }); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbPageStep(1); if (e.key === 'ArrowLeft') lbPageStep(-1); });

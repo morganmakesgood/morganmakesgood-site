@@ -169,17 +169,13 @@
 <!-- LIGHTBOX -->
 <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
   <div class="lb-inner">
-    <button class="lb-close round" id="lbClose" aria-label="Close">✕</button>
-    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <div class="lb-stage" id="lbStage" tabindex="-1" autofocus></div>
     <div class="lb-pages" id="lbPages"></div>
     <div class="lb-cap">
       <div>
         <h3 id="lbTitle"></h3>
         <p id="lbMeta"></p>
-      </div>
-      <div class="lb-nav">
-        <button class="round" id="lbPrev" aria-label="Previous piece">←</button>
-        <button class="round" id="lbNext" aria-label="Next piece">→</button>
       </div>
     </div>
   </div>

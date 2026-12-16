@@ -437,16 +437,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(12,12,11,.985); color: #F3EFE8; }
 .lightbox::backdrop { background: rgba(0,0,0,.6); }
 .lb-inner { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: clamp(12px, 3vw, 32px); gap: 12px; }
-.lb-close { position: absolute; top: 14px; right: 14px; border-color: #F3EFE8; z-index: 2; background: rgba(0,0,0,.4); }
-.lb-stage { display: grid; place-items: center; min-height: 0; touch-action: pan-y; }
+.lb-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #F3EFE8; font-size: 22px; line-height: 1; opacity: .6; transition: opacity .2s; }
+.lb-close:hover, .lb-close:focus-visible { opacity: 1; }
+.lb-stage { outline: none; display: grid; place-items: center; min-height: 0; touch-action: pan-y; }
 .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
 .lb-pages { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .lb-pages button { min-width: 44px; min-height: 36px; border-radius: 999px; border: 1px solid #F3EFE8; background: none; font-weight: 800; font-size: 13px; }
 .lb-pages button[aria-current=true] { background: #F3EFE8; color: #1C1C1C; }
-.lb-cap { order: -1; padding-right: 60px; display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: var(--max); width: 100%; margin: 0 auto; }
+.lb-cap { order: -1; padding-right: 48px; display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: var(--max); width: 100%; margin: 0 auto; }
 .lb-cap h3 { margin: 0; font: 400 26px/1 var(--display); text-transform: uppercase; }
 .lb-cap p { margin: 4px 0 0; color: #B9B3A8; font-size: 14px; }
-.lb-nav { display: flex; gap: 10px; flex: none; }
+/* Desktop / Mobile: styled like the nav links; the showing one keeps its (straightened) underline */
+.lb-pages:has(.lb-tab) { gap: clamp(20px, 4vw, 36px); }
+.lb-pages .lb-tab { position: relative; min-width: 0; min-height: 0; border: 0; border-radius: 0; background: none; color: #F3EFE8; font-size: 16px; font-weight: 800; padding: 10px 0; }
+.lb-pages .lb-tab[aria-current=true] { background: none; color: #F3EFE8; }
+.lb-tab .ul { position: absolute; left: -2px; bottom: 0; width: calc(100% + 4px); height: 12px; overflow: visible; pointer-events: none; clip-path: inset(-6px calc(100% + 6px) -6px -6px); transition: clip-path .35s cubic-bezier(.6, 0, .3, 1); }
+.lb-tab .ul path { fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lb-tab:hover .ul, .lb-tab:focus-visible .ul, .lb-tab.active .ul { clip-path: inset(-6px -6px -6px -6px); }
 /* full web pages: the page scrolls inside the stage */
 .lb-stage:has(.lb-scroll) { place-items: stretch center; }
 .lb-scroll { overflow-y: auto; overscroll-behavior: contain; border-radius: 8px; min-height: 0; max-height: 100%; scrollbar-width: thin; scrollbar-color: #5a5753 transparent; }
