@@ -197,8 +197,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .curve { --pw: clamp(200px, 27vw, 480px); position: relative; max-width: none; margin-inline: calc(-1 * max(5vw, 18px)); overflow: hidden; padding: calc(var(--pw) * .22) 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .curve.dragging { cursor: grabbing; }
 /* the wall: panels sit on the inside of a cylinder, viewer near its centre */
-.ctrack { position: relative; height: calc(var(--pw) * .625); transform-style: preserve-3d; }
-.screen { position: absolute; left: 50%; top: 0; width: var(--pw); margin-left: calc(var(--pw) / -2); border: 0; padding: 0; background: none; transform-style: preserve-3d; will-change: transform; backface-visibility: hidden; }
+.ctrack { position: relative; height: calc(var(--pw) * .625); transform-style: preserve-3d; pointer-events: none; }  /* the flat track sits in front of the curved-back screens; let taps reach them */
+.screen { pointer-events: auto; position: absolute; left: 50%; top: 0; width: var(--pw); margin-left: calc(var(--pw) / -2); border: 0; padding: 0; background: none; transform-style: preserve-3d; will-change: transform; backface-visibility: hidden; }
 .screen img, .screen video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; pointer-events: none; box-shadow: 0 20px 40px -18px rgba(0,0,0,.35); }
 .screen:focus-visible img, .screen:focus-visible video { outline: 3px solid var(--yellow); outline-offset: 4px; }
 .websites { padding-block: 0 clamp(8px, 2vw, 24px); }
