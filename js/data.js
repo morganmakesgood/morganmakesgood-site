@@ -46,7 +46,7 @@ const WEBSITES = [
   { title: 'Advocacy Landing Page', meta: '1 Page · America 250', color: 0,      // red, for the Secret Clubhouse
     loop: 'img/sites/glac-home',
     shots: { desktop: 'img/sites/glac-desktop.webp', mobile: 'img/sites/glac-mobile.webp' } },
-  { title: 'Advocacy Website', meta: '1 Page · Grand Penn Plan', color: 4,       // teal, for the Secret Clubhouse
+  { title: 'Advocacy Website', meta: '1 Page · Grand Penn Plan', color: 7,       // black, for the Secret Clubhouse
     loop: 'img/sites/grandpenn-home',
     shots: { desktop: 'img/sites/grandpenn-desktop.webp' } }                    // mobile page still to come
 ];
