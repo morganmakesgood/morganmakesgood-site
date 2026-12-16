@@ -49,3 +49,7 @@
 .club-hello { margin-bottom: 0; }
 .ft { width: min(100%, 640px); justify-self: center; }
 .club-foot .club-step { margin: 0; }
+/* phones: hero size (98px at 390 wide), and the title box spans the full screen width */
+@media (max-width: 760px) {
+  .club-title { font-size: 25vw; width: 100vw; margin-inline: calc(50% - 50vw); }
+}
