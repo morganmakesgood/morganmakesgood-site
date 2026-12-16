@@ -983,3 +983,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .rs .rs-sw, .rs .rs-badge { transform: scale(1); }
   .rs .rs-ln, .rs .rs-ck { stroke-dashoffset: 0; }
 }
+
+/* "Good Work Starts Here" uses the Morgan Special title size */
+.foot-intro #contact-title { font-size: clamp(64px, 10vw, 150px); line-height: .86; }
+@media (max-width: 760px) { .foot-intro #contact-title { font-size: clamp(44px, 13.5vw, 96px); } }
