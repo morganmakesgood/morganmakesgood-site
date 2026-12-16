@@ -642,7 +642,7 @@
     </svg>`,
     brand: `<svg class="loop br" viewBox="0 0 200 160" aria-hidden="true">
       <g class="br-bag">
-        <g class="br-art" transform="translate(54 18) scale(.15) translate(-110 -123)">
+        <g class="br-art" transform="translate(38.1 12) scale(.18) translate(-110 -123)">
           <path d="M264 233 V152 Q264 123 293 123 H408 Q437 123 437 152 V233 H409 V160 Q409 150 399 150 H302 Q292 150 292 160 V233 Z" fill="#d1d0cf"/>
           <path d="M300 123 H401 L407 150 H296 Z" fill="#ededeb"/>
           <path d="M110 233 H575 L590 258 V288 H176 L150 257 Z" fill="#a2a2a3"/>
@@ -654,8 +654,8 @@
           <path d="M317 322 V201 Q317 172 346 172 H460 Q489 172 489 201 V322 H461 V209 Q461 199 451 199 H355 Q345 199 345 209 V322 Z" fill="#d1d0cf"/>
           <path d="M353 172 H454 L459 199 H349 Z" fill="#ededeb"/>
         </g>
-        <circle cx="99" cy="70" r="14" fill="#E03B4B"/><path d="M88.1 70.0 C93.4 63.7 98.3 63.7 99.0 70.0 S104.6 76.3 109.9 70.0" fill="none" stroke="#f7f6f3" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M87 92 H111 M91 98 H107" stroke="#1C1C1C" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="92" cy="68" r="16" fill="#E03B4B"/><path d="M79.5 68.0 C85.6 60.8 91.2 60.8 92.0 68.0 S98.4 75.2 104.5 68.0" fill="none" stroke="#f7f6f3" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M78 94 H106 M83 101 H101" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round"/>
       </g>
       <g class="br-page">
         <rect x="55" y="25" width="90" height="110" fill="#f7f6f3"/>
