@@ -477,6 +477,18 @@
   const lbRender = () => {
     const it = lbList[lbIdx];
     const n = it.views || 1;
+    if (it.shots) {   // a full web page: Desktop / Mobile, scrolled inside the stage
+      const views = lbShotOrder(it);
+      const v = views[lbPage] || views[0];
+      const src = it.shots[v] || ph(v === 'mobile' ? 780 : 1440, v === 'mobile' ? 1690 : 900, it.color, it.title, v === 'mobile' ? 'Mobile view coming soon' : 'Desktop view');
+      stage.innerHTML = `<div class="lb-scroll lb-${v}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async"></div>`;
+      pagesEl.innerHTML = views.map((x, i) => `<button data-p="${i}" aria-current="${i === lbPage}">${x === 'mobile' ? 'Mobile' : 'Desktop'}</button>`).join('');
+      $('#lbTitle').textContent = it.title;
+      $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta].filter(Boolean).join(' · ');
+      $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
+      if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
+      return;
+    }
     const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
     const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];
     const sub = it.video ? '▶ Video loop goes here (MP4, muted)' : n > 1 ? `View ${lbPage + 1} of ${n}` : 'Full view';
@@ -487,6 +499,8 @@
     $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
     if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
   };
+  // desktop first on wide screens, mobile first on phones
+  const lbShotOrder = () => matchMedia('(max-width: 760px)').matches ? ['mobile', 'desktop'] : ['desktop', 'mobile'];
   const lbOpen = (list, i, hashable = false) => {
     lbList = list; lbIdx = i; lbPage = 0; lbHash = hashable; lbReturn = document.activeElement;
     lbRender();
@@ -494,7 +508,7 @@
   };
   const lbStep = d => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbPage = 0; lbRender(); };
   const lbPageStep = d => {
-    const n = lbList[lbIdx].views || 1;
+    const n = lbList[lbIdx].shots ? 2 : lbList[lbIdx].views || 1;
     if (lbPage + d >= 0 && lbPage + d < n) { lbPage += d; lbRender(); } else lbStep(d);
   };
   $('#lbPrev').addEventListener('click', () => lbStep(-1));
@@ -519,7 +533,9 @@
   const sites = WEBSITES.map((s, i) => ({ ...s, id: 'site-' + (i + 1), cat: 'web', views: 3, video: false }));
   ctrack.innerHTML = sites.map((s, i) => `
     <button class="screen" data-i="${i}" aria-label="${esc(s.title)}, ${esc(s.meta)}">
-      <img src="${ph(1280, 800, s.color, s.title, 'Screen recording goes here (6–10 s loop)')}" alt="" loading="lazy" draggable="false">
+      ${s.loop
+        ? `<video muted loop playsinline preload="none" poster="${s.loop}.jpg" draggable="false"><source src="${s.loop}.webm" type="video/webm"><source src="${s.loop}.mp4" type="video/mp4"></video>`
+        : `<img src="${ph(1280, 800, s.color, s.title, 'Screen recording goes here (6–10 s loop)')}" alt="" loading="lazy" draggable="false">`}
     </button>`).join('');
   const screens = $$('.screen', ctrack);
   const BASE = 34;   // px per second along the wall, the slow drift
@@ -560,7 +576,12 @@
     if (!visibleNow || paused) return;
     boost = Math.max(-1600, Math.min(1600, boost + dy * 9));
   }, { passive: true });
-  new IntersectionObserver(es => { visibleNow = es[0].isIntersecting; last = performance.now(); }).observe(curve);
+  // site loops play only while the wall is on screen and not paused (never with reduced motion: the still shows)
+  const loops = $$('video', ctrack);
+  const syncLoops = () => loops.forEach(v => {
+    if (visibleNow && !paused && !reduced) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  });
+  new IntersectionObserver(es => { visibleNow = es[0].isIntersecting; last = performance.now(); syncLoops(); }).observe(curve);
   new ResizeObserver(() => { measure(); paint(); }).observe(curve);
   curve.addEventListener('mouseenter', () => { hover = true; });
   curve.addEventListener('mouseleave', () => { hover = false; });
@@ -568,6 +589,7 @@
     paused = !paused; boost = 0;
     pauseBtn.textContent = paused ? 'Play' : 'Pause';
     pauseBtn.setAttribute('aria-pressed', paused);
+    syncLoops();
   });
   if (reduced) { pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', true); }
   let dragging = false, dLast = 0, dT = 0, moved = 0;
