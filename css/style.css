@@ -908,7 +908,7 @@ html { scroll-snap-type: y proximity; }
 .play .br .br-sk2 { animation: br-sk2 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
 .play .br .br-wave { animation: br-wave 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
 .play .br .br-tx { animation: br-tx 9.5s cubic-bezier(.45, 0, .3, 1) infinite; }
-@keyframes br-page { 0%, 45.263% { transform: translate(0, 0) scale(1); } 52.632%, 84.211% { transform: translate(44px, 41.8px) scale(.44); } 91.579%, 100% { transform: translate(0, 0) scale(1); } }
+@keyframes br-page { 0%, 45.263% { transform: translate(0, 0) scale(1); } 52.632%, 84.211% { transform: translate(41.7px, 32.1px) scale(.616); } 91.579%, 100% { transform: translate(0, 0) scale(1); } }
 @keyframes br-sk1 { 0%, 3.158% { stroke-dashoffset: 1.05; visibility: visible; } 12.632%, 28.947% { stroke-dashoffset: 0; visibility: visible; } 29.053%, 100% { stroke-dashoffset: 1.05; visibility: hidden; } }
 @keyframes br-sk2 { 0%, 11.579% { stroke-dashoffset: 1.05; visibility: visible; } 17.895%, 28.947% { stroke-dashoffset: 0; visibility: visible; } 29.053%, 100% { stroke-dashoffset: 1.05; visibility: hidden; } }
 @keyframes br-dot { 0%, 24.211% { transform: scale(0); } 28.947%, 84.211% { transform: scale(1); } 84.316%, 100% { transform: scale(0); } }
@@ -919,7 +919,7 @@ html { scroll-snap-type: y proximity; }
 @keyframes br-btn { 0%, 58.421% { transform: scale(0); } 62.632%, 84.211% { transform: scale(1); } 87.368%, 100% { transform: scale(0); } }
 @media (prefers-reduced-motion: reduce) {
   .br * { animation: none !important; }
-  .br .br-page { transform: translate(44px, 41.8px) scale(.44); }
+  .br .br-page { transform: translate(41.7px, 32.1px) scale(.616); }
   .br .br-sk { visibility: hidden; }
   .br .br-bag, .br .br-card, .br .br-btn, .br .br-dot { transform: scale(1); }
   .br .br-wave, .br .br-tx { stroke-dashoffset: 0; }
