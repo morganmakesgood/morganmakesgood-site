@@ -831,3 +831,39 @@ html { scroll-snap-type: y proximity; }
 .play .gp .gp-d6 { animation: gp-d6 8.9s cubic-bezier(.3, 1.25, .5, 1) infinite; }
 @keyframes gp-d6 { 0%, 61.8% { transform: translate(var(--fx), var(--fy)) scale(0); } 68.54%, 88.76% { transform: translate(0, 0) scale(1); } 96.63%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
 @media (prefers-reduced-motion: reduce) { .gp * { animation: none !important; } }
+
+/* WHAT I DO, print: one sheet becomes a poster, a brochure, a billboard and a mailer (loops) */
+.pd .pd-all, .pd .pd-sheet { transform-box: view-box; transform-origin: 100px 80px; }
+.pd .pd-sheet { transform: translate(0, 0) rotate(0deg) scale(.75, .75); }
+.pd .pd-r { transform-origin: left center; }
+.pd .pd-l { transform-origin: right center; }
+.pd .pd-flap, .pd .pd-pole { transform-origin: center bottom; }
+.pd .pd-tape, .pd .pd-stamp { transform-origin: center; }
+.pd .pd-pole, .pd .pd-flap, .pd .pd-tape, .pd .pd-stamp { transform: scale(0); }
+.pd .pd-cancel { fill: none; stroke: #1C1C1C; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+.play .pd .pd-all { animation: pd-all 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-sheet { animation: pd-sheet 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-r { animation: pd-r 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-l { animation: pd-l 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-pole { animation: pd-pole 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-flap { animation: pd-flap 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-stamp { animation: pd-stamp 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-cancel { animation: pd-cancel 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-t1 { animation: pd-t1 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-t2 { animation: pd-t2 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-t3 { animation: pd-t3 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+.play .pd .pd-t4 { animation: pd-t4 12.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes pd-sheet { 0%, 4.84% { transform: translate(0px, 0px) rotate(0deg) scale(0.75, 0.75); } 11.29%, 26.61% { transform: translate(0px, 0px) rotate(0deg) scale(1.45, 1.45); } 33.06%, 50.0% { transform: translate(0px, 0px) rotate(0deg) scale(1.65, 0.975); } 56.45%, 69.35% { transform: translate(0px, -18px) rotate(90deg) scale(2.06, 1.22); } 75.0%, 76.61% { transform: translate(0px, -13.5px) rotate(90deg) scale(0.9, 1.077); } 76.69% { transform: translate(0px, 0px) rotate(90deg) scale(0.45, 1.077); } 92.34% { transform: translate(0px, 0px) rotate(90deg) scale(0.45, 1.077); } 92.42% { transform: translate(0px, 0px) rotate(0deg) scale(1.4, 0.346); } 94.35% { transform: translate(0px, 0px) rotate(0deg) scale(1.4, 0.346); } 100% { transform: translate(0px, 0px) rotate(0deg) scale(0.75, 0.75); } }
+@keyframes pd-r { 0%, 34.68% { transform: scaleX(1); fill: #ededeb; } 37.42% { fill: #ededeb; } 37.5% { fill: #d1d0cf; } 40.32%, 69.35% { transform: scaleX(-1); fill: #d1d0cf; } 72.1% { fill: #d1d0cf; } 72.18% { fill: #ededeb; } 75.0%, 100% { transform: scaleX(1); fill: #ededeb; } }
+@keyframes pd-l { 0%, 40.32% { transform: scaleX(1); fill: #ededeb; } 43.06% { fill: #ededeb; } 43.15% { fill: #e0dfde; } 45.97%, 69.35% { transform: scaleX(-1); fill: #e0dfde; } 72.1% { fill: #e0dfde; } 72.18% { fill: #ededeb; } 75.0%, 100% { transform: scaleX(1); fill: #ededeb; } }
+@keyframes pd-pole { 0%, 56.45% { transform: scaleY(0); } 60.48%, 66.94% { transform: scaleY(1); } 68.95%, 100% { transform: scaleY(0); } }
+@keyframes pd-flap { 0%, 76.61% { transform: scaleY(0); fill: #ededeb; } 76.69% { transform: scaleY(1); fill: #ededeb; } 79.03% { fill: #ededeb; } 79.11% { fill: #e0dfde; } 81.45%, 92.34% { transform: scaleY(-1); fill: #e0dfde; } 92.42%, 100% { transform: scaleY(0); fill: #e0dfde; } }
+@keyframes pd-stamp { 0%, 81.45% { transform: scale(0); } 84.27%, 92.34% { transform: scale(1); } 92.42%, 100% { transform: scale(0); } }
+@keyframes pd-cancel { 0%, 84.27% { stroke-dashoffset: 1.05; } 88.31%, 92.34% { stroke-dashoffset: 0; } 92.42%, 100% { stroke-dashoffset: 1.05; } }
+@keyframes pd-all { 0%, 90.32% { transform: scaleX(1); } 92.34% { transform: scaleX(0); } 94.35%, 100% { transform: scaleX(1); } }
+@keyframes pd-t1 { 0%, 11.29% { transform: scale(0); } 14.11%, 24.19% { transform: scale(1); } 26.21%, 100% { transform: scale(0); } }
+@keyframes pd-t2 { 0%, 12.5% { transform: scale(0); } 15.32%, 24.19% { transform: scale(1); } 26.21%, 100% { transform: scale(0); } }
+@keyframes pd-t3 { 0%, 13.71% { transform: scale(0); } 16.53%, 24.19% { transform: scale(1); } 26.21%, 100% { transform: scale(0); } }
+@keyframes pd-t4 { 0%, 14.92% { transform: scale(0); } 17.74%, 24.19% { transform: scale(1); } 26.21%, 100% { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .pd * { animation: none !important; } }
+.pd .pd-tw { transform-box: view-box; transform-origin: 0 0; }
