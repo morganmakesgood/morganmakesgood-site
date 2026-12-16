@@ -642,17 +642,23 @@
     </svg>`,
     brand: `<svg class="loop br" viewBox="0 0 200 160" aria-hidden="true">
       <g class="br-bag">
-        <path d="M86 50 C86 24 122 24 122 50" fill="none" stroke="#a2a2a3" stroke-width="4"/>
-        <path d="M74 50 C74 20 114 20 114 50" fill="none" stroke="#d1d0cf" stroke-width="4"/>
-        <path d="M138 48 L150 53 V142 H138 Z" fill="#d1d0cf"/>
-        <rect x="58" y="48" width="80" height="94" fill="#e0dfde"/>
-        <rect x="58" y="48" width="80" height="9" fill="#d1d0cf"/>
-        <circle cx="74" cy="52.5" r="2" fill="#a2a2a3"/><circle cx="114" cy="52.5" r="2" fill="#a2a2a3"/>
-        <circle cx="100" cy="84" r="17" fill="#E03B4B"/><path d="M86.7 84.0 C93.2 76.3 99.2 76.3 100.0 84.0 S106.8 91.7 113.3 84.0" fill="none" stroke="#f7f6f3" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M86 110 H114 M91 117 H109" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+        <g class="br-art" transform="translate(58 24) scale(.165) translate(-110 -123)">
+          <path d="M264 233 V152 Q264 123 293 123 H408 Q437 123 437 152 V233 H409 V160 Q409 150 399 150 H302 Q292 150 292 160 V233 Z" fill="#d1d0cf"/>
+          <path d="M300 123 H401 L407 150 H296 Z" fill="#ededeb"/>
+          <path d="M110 233 H575 L590 258 V288 H176 L150 257 Z" fill="#a2a2a3"/>
+          <path d="M575 233 L590 258 V288 H575 Z" fill="#d1d0cf"/>
+          <path d="M590 258 L640 288 H590 Z" fill="#e0dfde"/>
+          <path d="M110 233 L150 257 V808 L110 784 Z" fill="#ededeb"/>
+          <path d="M150 257 L176 288 V838 L150 808 Z" fill="#e0dfde"/>
+          <rect x="176" y="288" width="464" height="550" fill="#ededeb"/>
+          <path d="M317 322 V201 Q317 172 346 172 H460 Q489 172 489 201 V322 H461 V209 Q461 199 451 199 H355 Q345 199 345 209 V322 Z" fill="#d1d0cf"/>
+          <path d="M353 172 H454 L459 199 H349 Z" fill="#ededeb"/>
+        </g>
+        <circle cx="111" cy="88" r="16" fill="#E03B4B"/><path d="M98.5 88.0 C104.6 80.8 110.2 80.8 111.0 88.0 S117.4 95.2 123.5 88.0" fill="none" stroke="#f7f6f3" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M98 113 H124 M102 120 H120" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round"/>
       </g>
       <g class="br-page">
-        <rect x="55" y="25" width="90" height="110" fill="#ededeb"/>
+        <rect x="55" y="25" width="90" height="110" fill="#f7f6f3"/>
         <path class="br-sk br-sk1" pathLength="1" d="M101 47 C86 46 75 58 76 73 C77 88 90 97 103 96 C117 95 126 83 124 69 C122 56 111 48 97 49 C88 50 81 55 79 62"/>
         <path class="br-sk br-sk2" pathLength="1" d="M79 73 C85 63 92 63 99 72 C106 81 114 81 121 70"/>
         <circle class="br-dot" cx="100" cy="72" r="23" fill="#E03B4B"/>
