@@ -50,3 +50,11 @@
   .club-foot { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; justify-items: start; text-align: left; margin-inline: 0; }
   .ft { grid-column: 2; grid-row: 1 / 3; width: min(100%, 640px, calc((100svh - 140px) * 1.06)); justify-self: center; }
 }
+
+/* gold holo page background (painted by js/clubhouse.js), fixed behind everything */
+.club-holo { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 30% 40%, #D9B34A, #A9802A 45%, #6E3F18 100%); }
+.club-holo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.club-holo::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 160px 160px; mix-blend-mode: overlay; opacity: .16; }
+/* on the gold, keep the light-theme inks (dark text) in either theme, and darken the small text so it holds up */
+body.club { color-scheme: light !important; background: transparent; }
+.club .club-hello, .club .club-step { color: var(--ink); }
