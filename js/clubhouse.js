@@ -11,27 +11,6 @@
   nav.querySelectorAll('#navlinks a:not(.nav-home)').forEach(a => a.insertAdjacentHTML('beforeend',
     '<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6"/></svg>'));
 
-  /* page background: the gold holo fill, painted small (one canvas pixel per 8 screen pixels),
-     scaled up smoothly with grain on top; it drifts slowly unless motion is turned off */
-  const bgEl = document.querySelector('.club-holo');
-  if (bgEl && window.paintHolo) {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cv = document.createElement('canvas'), cx = cv.getContext('2d');
-    bgEl.appendChild(cv);
-    const gc = document.createElement('canvas'); gc.width = gc.height = 160;
-    const gx = gc.getContext('2d'), gd = gx.createImageData(160, 160);
-    for (let i = 0; i < gd.data.length; i += 4) { const v = Math.random() * 255 | 0; gd.data[i] = gd.data[i + 1] = gd.data[i + 2] = v; gd.data[i + 3] = 255; }
-    gx.putImageData(gd, 0, 0); bgEl.style.setProperty('--grain', `url(${gc.toDataURL()})`);
-    let t = 8, last = 0;
-    const size = () => { cv.width = Math.max(8, Math.round(innerWidth / 8)); cv.height = Math.max(6, Math.round(innerHeight / 8)); window.paintHolo(cx, cv.width, cv.height, t); };
-    size(); addEventListener('resize', size);
-    const tick = now => {
-      if (!document.hidden && now - last > 40) { t += Math.min(now - last, 100) / 1000; last = now; window.paintHolo(cx, cv.width, cv.height, t); }
-      requestAnimationFrame(tick);
-    };
-    if (!still) requestAnimationFrame(n => { last = n; tick(n); });
-  }
-
   const ft = document.getElementById('ft');
   if (!ft) return;
   const frames = Object.fromEntries([...ft.querySelectorAll('.ft-frame')].map(f => [f.dataset.frame, f]));
