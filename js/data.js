@@ -59,7 +59,10 @@ const WEBSITES = [
       desktop: { x: .13194, y: .60411, w: .375 }, mobile: { x: .16667, y: .52157, w: .79487 } } },
   { title: 'Coalition Website', meta: '2 Pages · Governor’s Race', color: 0, tags: [0, 5],   // red + blue, for the Secret Clubhouse
     loop: 'img/sites/dems-home',
-    shots: { desktop: 'img/sites/dems-desktop.webp', mobile: 'img/sites/dems-mobile.webp' } }   // Democrats for Joe, form and testimonials restored
+    shots: { desktop: 'img/sites/dems-desktop.webp', mobile: 'img/sites/dems-mobile.webp' } },  // Democrats for Joe, form and testimonials restored
+  { title: 'Advocacy Landing Page', meta: '1 Page · Bitcoin Voter Project', color: 1, tags: [1, 5],   // orange + blue, for the Secret Clubhouse
+    loop: 'img/sites/bvp-home',
+    shots: { desktop: 'img/sites/bvp-desktop.webp', mobile: 'img/sites/bvp-mobile.webp' } }   // from Morgan's PDFs, lock shown closed
 ];
 
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
