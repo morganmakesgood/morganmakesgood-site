@@ -60,7 +60,7 @@ const WEBSITES = [
   { title: 'Coalition Website', meta: '2 Pages · Governor’s Race', color: 0, tags: [0, 5],   // red + blue, for the Secret Clubhouse
     loop: 'img/sites/dems-home',
     shots: { desktop: 'img/sites/dems-desktop.webp', mobile: 'img/sites/dems-mobile.webp' } },  // Democrats for Joe, form and testimonials restored
-  { title: 'Advocacy Landing Page', meta: '1 Page · Bitcoin Voter Project', color: 1, tags: [1, 5],   // orange + blue, for the Secret Clubhouse
+  { title: 'Advocacy Landing Page', meta: '1 Page · Email Sending Campaign', color: 1, tags: [1, 5],   // orange + blue, for the Secret Clubhouse
     loop: 'img/sites/bvp-home',
     shots: { desktop: 'img/sites/bvp-desktop.webp', mobile: 'img/sites/bvp-mobile.webp' } }   // from Morgan's PDFs, lock shown closed
 ];
