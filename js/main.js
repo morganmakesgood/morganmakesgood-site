@@ -647,14 +647,91 @@
       <circle cx="100" cy="86" r="9" fill="#52B1E8" stroke="#1C1C1C" stroke-width="3"/></g>
       <path class="ink dr" pathLength="1" style="--dl:2.1s" d="M156 34 L166 24 M162 48 L176 46 M146 26 L148 12"/>
     </svg>`,
-    graphics: `<svg viewBox="0 0 200 160" aria-hidden="true">
-      <rect class="ink dr" pathLength="1" x="80" y="20" width="40" height="124" rx="9" fill="#fff"/>
-      <path class="ink dr" pathLength="1" style="--dl:.5s" d="M94 30 H106"/>
-      <rect class="fly ink" style="--tx:-56px;--ty:-36px;--rot:-14deg;--dl:.8s" x="85" y="68" width="30" height="25" rx="3" fill="#F2C345"/>
-      <rect class="fly ink" style="--tx:60px;--ty:-44px;--rot:10deg;--dl:1s" x="72" y="76" width="56" height="10" rx="3" fill="#52B1E8"/>
-      <rect class="fly ink" style="--tx:-62px;--ty:34px;--rot:12deg;--dl:1.2s" x="88" y="68" width="24" height="24" rx="3" fill="#57BE57"/>
-      <rect class="fly ink" style="--tx:58px;--ty:30px;--rot:-10deg;--dl:1.4s" x="93" y="66" width="14" height="26" rx="3" fill="#904FDC"/>
-      <path class="ink dr" pathLength="1" style="--dl:1.8s" d="M40 20 L46 30 M160 132 L168 140 M30 128 L38 122"/>
+    graphics: `<svg class="loop gp" viewBox="0 0 200 160" aria-hidden="true">
+      <g class="gp-ad gp-dup gp-d1" style="--fx:65px;--fy:18px">
+        <clipPath id="gpc1"><rect x="20" y="18" width="30" height="88" rx="2"/></clipPath>
+        <g clip-path="url(#gpc1)">
+          <rect x="20" y="18" width="30" height="88" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="22.4" y="33.2" width="8.4" height="2.4" rx="1.2"/><circle cx="24.68" cy="33.2" r="1.8"/><circle cx="27.5" cy="32.6" r="2.52"/><rect x="36.8" y="44.24" width="6.72" height="1.92" rx="0.96"/><circle cx="38.62" cy="44.24" r="1.44"/><circle cx="40.88" cy="43.76" r="2.02"/><rect x="52.4" y="33.2" width="8.4" height="2.4" rx="1.2"/><circle cx="54.68" cy="33.2" r="1.8"/><circle cx="57.5" cy="32.6" r="2.52"/><rect x="66.8" y="44.24" width="6.72" height="1.92" rx="0.96"/><circle cx="68.62" cy="44.24" r="1.44"/><circle cx="70.88" cy="43.76" r="2.02"/></g></g>
+          <path class="gp-grass" d="M20 106 V92.8 Q25 84 30 92.8 Q35 84 40 92.8 Q45 84 50 92.8 V106 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M27.5 54.96 C28.75 53.16 30 53.16 31.25 54.96 S33.75 56.76 35 54.96 S37.5 53.16 38.75 54.96 S41.25 56.76 42.5 54.96" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M25.4 60.36 H44.6 M28.4 63.66 H41.6" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g class="gp-ad gp-dup gp-d2" style="--fx:0px;--fy:54px">
+        <clipPath id="gpc2"><rect x="62" y="16" width="76" height="20" rx="2"/></clipPath>
+        <g clip-path="url(#gpc2)">
+          <rect x="62" y="16" width="76" height="20" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-76px;animation-duration:8.44s"><rect x="68.08" y="20.4" width="5.6" height="1.6" rx="0.8"/><circle cx="69.6" cy="20.4" r="1.2"/><circle cx="71.48" cy="20" r="1.68"/><rect x="104.56" y="24.32" width="4.48" height="1.28" rx="0.64"/><circle cx="105.78" cy="24.32" r="0.96"/><circle cx="107.28" cy="24" r="1.34"/><rect x="144.08" y="20.4" width="5.6" height="1.6" rx="0.8"/><circle cx="145.6" cy="20.4" r="1.2"/><circle cx="147.48" cy="20" r="1.68"/><rect x="180.56" y="24.32" width="4.48" height="1.28" rx="0.64"/><circle cx="181.78" cy="24.32" r="0.96"/><circle cx="183.28" cy="24" r="1.34"/></g></g>
+          <path class="gp-grass" d="M62 36 V32.4 Q64.11 30 66.22 32.4 Q68.33 30 70.44 32.4 Q72.56 30 74.67 32.4 Q76.78 30 78.89 32.4 Q81 30 83.11 32.4 Q85.22 30 87.33 32.4 Q89.44 30 91.56 32.4 Q93.67 30 95.78 32.4 Q97.89 30 100 32.4 Q102.11 30 104.22 32.4 Q106.33 30 108.44 32.4 Q110.56 30 112.67 32.4 Q114.78 30 116.89 32.4 Q119 30 121.11 32.4 Q123.22 30 125.33 32.4 Q127.44 30 129.56 32.4 Q131.67 30 133.78 32.4 Q135.89 30 138 32.4 V36 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M67 24.4 C68.25 22.3 69.5 22.3 70.75 24.4 S73.25 26.5 74.5 24.4 S77 22.3 78.25 24.4 S80.75 26.5 82 24.4" stroke-width="1.8"/>
+          <path class="gp-text" pathLength="1" d="M89 22.4 H130 M89 27 H117.7" stroke-width="1.5"/>
+        </g>
+      </g>
+      <g class="gp-ad gp-dup gp-d3" style="--fx:-65px;--fy:47px">
+        <clipPath id="gpc3"><rect x="150" y="18" width="30" height="30" rx="2"/></clipPath>
+        <g clip-path="url(#gpc3)">
+          <rect x="150" y="18" width="30" height="30" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="152.4" y="21.6" width="8.4" height="2.4" rx="1.2"/><circle cx="154.68" cy="21.6" r="1.8"/><circle cx="157.5" cy="21" r="2.52"/><rect x="166.8" y="25.68" width="6.72" height="1.92" rx="0.96"/><circle cx="168.62" cy="25.68" r="1.44"/><circle cx="170.88" cy="25.2" r="2.02"/><rect x="182.4" y="21.6" width="8.4" height="2.4" rx="1.2"/><circle cx="184.68" cy="21.6" r="1.8"/><circle cx="187.5" cy="21" r="2.52"/><rect x="196.8" y="25.68" width="6.72" height="1.92" rx="0.96"/><circle cx="198.62" cy="25.68" r="1.44"/><circle cx="200.88" cy="25.2" r="2.02"/></g></g>
+          <path class="gp-grass" d="M150 48 V43.5 Q152.5 40.5 155 43.5 Q157.5 40.5 160 43.5 Q162.5 40.5 165 43.5 Q167.5 40.5 170 43.5 Q172.5 40.5 175 43.5 Q177.5 40.5 180 43.5 V48 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M157.5 30.6 C158.75 28.8 160 28.8 161.25 30.6 S163.75 32.4 165 30.6 S167.5 28.8 168.75 30.6 S171.25 32.4 172.5 30.6" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M155.4 36 H174.6 M158.4 39.3 H171.6" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g class="gp-ad gp-dup gp-d4" style="--fx:-65px;--fy:-18px">
+        <clipPath id="gpc4"><rect x="150" y="54" width="30" height="88" rx="2"/></clipPath>
+        <g clip-path="url(#gpc4)">
+          <rect x="150" y="54" width="30" height="88" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="152.4" y="69.2" width="8.4" height="2.4" rx="1.2"/><circle cx="154.68" cy="69.2" r="1.8"/><circle cx="157.5" cy="68.6" r="2.52"/><rect x="166.8" y="80.24" width="6.72" height="1.92" rx="0.96"/><circle cx="168.62" cy="80.24" r="1.44"/><circle cx="170.88" cy="79.76" r="2.02"/><rect x="182.4" y="69.2" width="8.4" height="2.4" rx="1.2"/><circle cx="184.68" cy="69.2" r="1.8"/><circle cx="187.5" cy="68.6" r="2.52"/><rect x="196.8" y="80.24" width="6.72" height="1.92" rx="0.96"/><circle cx="198.62" cy="80.24" r="1.44"/><circle cx="200.88" cy="79.76" r="2.02"/></g></g>
+          <path class="gp-grass" d="M150 142 V128.8 Q155 120 160 128.8 Q165 120 170 128.8 Q175 120 180 128.8 V142 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M157.5 90.96 C158.75 89.16 160 89.16 161.25 90.96 S163.75 92.76 165 90.96 S167.5 89.16 168.75 90.96 S171.25 92.76 172.5 90.96" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M155.4 96.36 H174.6 M158.4 99.66 H171.6" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g class="gp-ad gp-dup gp-d5" style="--fx:0px;--fy:-54px">
+        <clipPath id="gpc5"><rect x="62" y="124" width="76" height="20" rx="2"/></clipPath>
+        <g clip-path="url(#gpc5)">
+          <rect x="62" y="124" width="76" height="20" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-76px;animation-duration:8.44s"><rect x="68.08" y="128.4" width="5.6" height="1.6" rx="0.8"/><circle cx="69.6" cy="128.4" r="1.2"/><circle cx="71.48" cy="128" r="1.68"/><rect x="104.56" y="132.32" width="4.48" height="1.28" rx="0.64"/><circle cx="105.78" cy="132.32" r="0.96"/><circle cx="107.28" cy="132" r="1.34"/><rect x="144.08" y="128.4" width="5.6" height="1.6" rx="0.8"/><circle cx="145.6" cy="128.4" r="1.2"/><circle cx="147.48" cy="128" r="1.68"/><rect x="180.56" y="132.32" width="4.48" height="1.28" rx="0.64"/><circle cx="181.78" cy="132.32" r="0.96"/><circle cx="183.28" cy="132" r="1.34"/></g></g>
+          <path class="gp-grass" d="M62 144 V140.4 Q64.11 138 66.22 140.4 Q68.33 138 70.44 140.4 Q72.56 138 74.67 140.4 Q76.78 138 78.89 140.4 Q81 138 83.11 140.4 Q85.22 138 87.33 140.4 Q89.44 138 91.56 140.4 Q93.67 138 95.78 140.4 Q97.89 138 100 140.4 Q102.11 138 104.22 140.4 Q106.33 138 108.44 140.4 Q110.56 138 112.67 140.4 Q114.78 138 116.89 140.4 Q119 138 121.11 140.4 Q123.22 138 125.33 140.4 Q127.44 138 129.56 140.4 Q131.67 138 133.78 140.4 Q135.89 138 138 140.4 V144 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M67 132.4 C68.25 130.3 69.5 130.3 70.75 132.4 S73.25 134.5 74.5 132.4 S77 130.3 78.25 132.4 S80.75 134.5 82 132.4" stroke-width="1.8"/>
+          <path class="gp-text" pathLength="1" d="M89 130.4 H130 M89 135 H117.7" stroke-width="1.5"/>
+        </g>
+      </g>
+      <g class="gp-ad gp-dup gp-d6" style="--fx:65px;--fy:-47px">
+        <clipPath id="gpc6"><rect x="20" y="112" width="30" height="30" rx="2"/></clipPath>
+        <g clip-path="url(#gpc6)">
+          <rect x="20" y="112" width="30" height="30" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="22.4" y="115.6" width="8.4" height="2.4" rx="1.2"/><circle cx="24.68" cy="115.6" r="1.8"/><circle cx="27.5" cy="115" r="2.52"/><rect x="36.8" y="119.68" width="6.72" height="1.92" rx="0.96"/><circle cx="38.62" cy="119.68" r="1.44"/><circle cx="40.88" cy="119.2" r="2.02"/><rect x="52.4" y="115.6" width="8.4" height="2.4" rx="1.2"/><circle cx="54.68" cy="115.6" r="1.8"/><circle cx="57.5" cy="115" r="2.52"/><rect x="66.8" y="119.68" width="6.72" height="1.92" rx="0.96"/><circle cx="68.62" cy="119.68" r="1.44"/><circle cx="70.88" cy="119.2" r="2.02"/></g></g>
+          <path class="gp-grass" d="M20 142 V137.5 Q22.5 134.5 25 137.5 Q27.5 134.5 30 137.5 Q32.5 134.5 35 137.5 Q37.5 134.5 40 137.5 Q42.5 134.5 45 137.5 Q47.5 134.5 50 137.5 V142 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M27.5 124.6 C28.75 122.8 30 122.8 31.25 124.6 S33.75 126.4 35 124.6 S37.5 122.8 38.75 124.6 S41.25 126.4 42.5 124.6" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M25.4 130 H44.6 M28.4 133.3 H41.6" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g class="gp-ad gp-main">
+        <clipPath id="gpc0"><rect x="65" y="45" width="70" height="70" rx="2"/></clipPath>
+        <g clip-path="url(#gpc0)">
+          <rect x="65" y="45" width="70" height="70" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-70px;animation-duration:7.78s"><rect x="70.6" y="53.4" width="19.6" height="5.6" rx="2.8"/><circle cx="75.92" cy="53.4" r="4.2"/><circle cx="82.5" cy="52" r="5.88"/><rect x="104.2" y="62.92" width="15.68" height="4.48" rx="2.24"/><circle cx="108.46" cy="62.92" r="3.36"/><circle cx="113.72" cy="61.8" r="4.7"/><rect x="140.6" y="53.4" width="19.6" height="5.6" rx="2.8"/><circle cx="145.92" cy="53.4" r="4.2"/><circle cx="152.5" cy="52" r="5.88"/><rect x="174.2" y="62.92" width="15.68" height="4.48" rx="2.24"/><circle cx="178.46" cy="62.92" r="3.36"/><circle cx="183.72" cy="61.8" r="4.7"/></g></g>
+          <path class="gp-grass" d="M65 115 V104.5 Q70.83 97.5 76.67 104.5 Q82.5 97.5 88.33 104.5 Q94.17 97.5 100 104.5 Q105.83 97.5 111.67 104.5 Q117.5 97.5 123.33 104.5 Q129.17 97.5 135 104.5 V115 Z" fill="#57BE57"/>
+        </g>
+        <g class="gp-front">
+          <path class="gp-logo" pathLength="1" d="M82.5 74.4 C85.42 70.2 88.33 70.2 91.25 74.4 S97.08 78.6 100 74.4 S105.83 70.2 108.75 74.4 S114.58 78.6 117.5 74.4" stroke-width="3.5"/>
+          <path class="gp-text" pathLength="1" d="M77.6 87 H122.4 M84.6 94.7 H115.4" stroke-width="2.8"/>
+        </g>
+      </g>
     </svg>`,
     print: `<svg viewBox="0 0 200 160" aria-hidden="true">
       <g class="paper"><g class="pop">

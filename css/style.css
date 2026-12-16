@@ -798,3 +798,34 @@ html { scroll-snap-type: y proximity; }
 @keyframes wl-c3   { 0%, 49.0% { transform: scaleY(0); } 54.7%, 100% { transform: scaleY(1); } }
 @keyframes wl-cur  { 0%, 55.8% { visibility: hidden; transform: translate(44px, 52px); } 57.0% { visibility: visible; transform: translate(40px, 48px); } 67.2% { transform: translate(0, 0) scale(1); } 70.1% { transform: translate(0, 0) scale(.75); } 77.5% { visibility: visible; transform: translate(0, 0) scale(1); } 78.0%, 100% { visibility: hidden; transform: translate(0, 0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .wl * { animation: none !important; } .wl .wl-cur { visibility: visible; } }
+
+/* WHAT I DO, graphics: a square sky ad builds, multiplies into other ad sizes, then folds back (loops) */
+.gp .gp-ad, .gp .gp-ad * { transform-origin: center; }
+.gp .gp-grass { transform-origin: center bottom; }
+.gp .gp-logo { fill: none; stroke: #F2C345; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.gp .gp-text { fill: none; stroke: #f7f6f3; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.play .gp .gp-drift { animation: gp-drift 6s linear infinite; }
+@keyframes gp-drift { to { transform: translateX(var(--dw)); } }
+.play .gp .gp-main .gp-grass { animation: gp-grass 10s cubic-bezier(.3, 1.3, .5, 1) infinite; }
+.play .gp .gp-main .gp-cl    { animation: gp-cl 10s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.play .gp .gp-main .gp-logo  { animation: gp-logo 10s ease-out infinite; }
+.play .gp .gp-main .gp-text  { animation: gp-text 10s ease-out infinite; }
+.play .gp .gp-main .gp-front { animation: gp-front 10s ease-in infinite; }
+@keyframes gp-grass { 0%, 5% { transform: scaleY(0); } 12%, 89% { transform: scaleY(1); } 95%, 100% { transform: scaleY(0); } }
+@keyframes gp-cl    { 0%, 13% { transform: scale(0); } 20%, 89% { transform: scale(1); } 95%, 100% { transform: scale(0); } }
+@keyframes gp-logo  { 0%, 21% { stroke-dashoffset: 1.05; } 29%, 100% { stroke-dashoffset: 0; } }
+@keyframes gp-text  { 0%, 28% { stroke-dashoffset: 1.05; } 36%, 100% { stroke-dashoffset: 0; } }
+@keyframes gp-front { 0%, 89% { transform: scale(1); } 94%, 100% { transform: scale(0); } }
+.play .gp .gp-d1 { animation: gp-d1 10s cubic-bezier(.3, 1.25, .5, 1) infinite; }
+@keyframes gp-d1 { 0%, 43% { transform: translate(var(--fx), var(--fy)) scale(0); } 49%, 82% { transform: translate(0, 0) scale(1); } 89%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
+.play .gp .gp-d2 { animation: gp-d2 10s cubic-bezier(.3, 1.25, .5, 1) infinite; }
+@keyframes gp-d2 { 0%, 46% { transform: translate(var(--fx), var(--fy)) scale(0); } 52%, 82% { transform: translate(0, 0) scale(1); } 89%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
+.play .gp .gp-d3 { animation: gp-d3 10s cubic-bezier(.3, 1.25, .5, 1) infinite; }
+@keyframes gp-d3 { 0%, 49% { transform: translate(var(--fx), var(--fy)) scale(0); } 55%, 82% { transform: translate(0, 0) scale(1); } 89%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
+.play .gp .gp-d4 { animation: gp-d4 10s cubic-bezier(.3, 1.25, .5, 1) infinite; }
+@keyframes gp-d4 { 0%, 52% { transform: translate(var(--fx), var(--fy)) scale(0); } 58%, 82% { transform: translate(0, 0) scale(1); } 89%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
+.play .gp .gp-d5 { animation: gp-d5 10s cubic-bezier(.3, 1.25, .5, 1) infinite; }
+@keyframes gp-d5 { 0%, 55% { transform: translate(var(--fx), var(--fy)) scale(0); } 61%, 82% { transform: translate(0, 0) scale(1); } 89%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
+.play .gp .gp-d6 { animation: gp-d6 10s cubic-bezier(.3, 1.25, .5, 1) infinite; }
+@keyframes gp-d6 { 0%, 58% { transform: translate(var(--fx), var(--fy)) scale(0); } 64%, 82% { transform: translate(0, 0) scale(1); } 89%, 100% { transform: translate(var(--fx), var(--fy)) scale(0); } }
+@media (prefers-reduced-motion: reduce) { .gp * { animation: none !important; } }
