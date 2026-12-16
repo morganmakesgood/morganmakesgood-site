@@ -56,7 +56,10 @@ const WEBSITES = [
     shots: { desktop: 'img/sites/parable-desktop.webp', mobile: 'img/sites/parable-mobile.webp' },   // Data page, as designed
     // the Custom Audiences animation plays on top of the still, placed by fractions of the page image (x, y, width)
     anim: { src: 'img/sites/parable-audiences',
-      desktop: { x: .13194, y: .60411, w: .375 }, mobile: { x: .16667, y: .52157, w: .79487 } } }
+      desktop: { x: .13194, y: .60411, w: .375 }, mobile: { x: .16667, y: .52157, w: .79487 } } },
+  { title: 'Coalition Website', meta: '2 Pages · Governor’s Race', color: 0, tags: [0, 5],   // red + blue, for the Secret Clubhouse
+    loop: 'img/sites/dems-home',
+    shots: { desktop: 'img/sites/dems-desktop.webp', mobile: 'img/sites/dems-mobile.jpg' } }   // Democrats for Joe, form and testimonials restored
 ];
 
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
