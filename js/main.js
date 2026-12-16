@@ -648,16 +648,16 @@
       <path class="ink dr" pathLength="1" style="--dl:2.1s" d="M156 34 L166 24 M162 48 L176 46 M146 26 L148 12"/>
     </svg>`,
     graphics: `<svg class="loop gp" viewBox="0 0 200 160" aria-hidden="true">
-      <g class="gp-ad gp-dup gp-d1" style="--fx:65px;--fy:18px">
-        <clipPath id="gpc1"><rect x="20" y="18" width="30" height="88" rx="2"/></clipPath>
+      <g class="gp-ad gp-dup gp-d1" style="--fx:65px;--fy:19.5px">
+        <clipPath id="gpc1"><rect x="20" y="16" width="30" height="89" rx="2"/></clipPath>
         <g clip-path="url(#gpc1)">
-          <rect x="20" y="18" width="30" height="88" fill="#52B1E8"/>
-          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="22.4" y="33.2" width="8.4" height="2.4" rx="1.2"/><circle cx="24.68" cy="33.2" r="1.8"/><circle cx="27.5" cy="32.6" r="2.52"/><rect x="36.8" y="44.24" width="6.72" height="1.92" rx="0.96"/><circle cx="38.62" cy="44.24" r="1.44"/><circle cx="40.88" cy="43.76" r="2.02"/><rect x="52.4" y="33.2" width="8.4" height="2.4" rx="1.2"/><circle cx="54.68" cy="33.2" r="1.8"/><circle cx="57.5" cy="32.6" r="2.52"/><rect x="66.8" y="44.24" width="6.72" height="1.92" rx="0.96"/><circle cx="68.62" cy="44.24" r="1.44"/><circle cx="70.88" cy="43.76" r="2.02"/></g></g>
-          <path class="gp-grass" d="M20 106 V92.8 Q25 84 30 92.8 Q35 84 40 92.8 Q45 84 50 92.8 V106 Z" fill="#57BE57"/>
+          <rect x="20" y="16" width="30" height="89" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="22.4" y="31.4" width="8.4" height="2.4" rx="1.2"/><circle cx="24.68" cy="31.4" r="1.8"/><circle cx="27.5" cy="30.8" r="2.52"/><rect x="36.8" y="42.56" width="6.72" height="1.92" rx="0.96"/><circle cx="38.62" cy="42.56" r="1.44"/><circle cx="40.88" cy="42.08" r="2.02"/><rect x="52.4" y="31.4" width="8.4" height="2.4" rx="1.2"/><circle cx="54.68" cy="31.4" r="1.8"/><circle cx="57.5" cy="30.8" r="2.52"/><rect x="66.8" y="42.56" width="6.72" height="1.92" rx="0.96"/><circle cx="68.62" cy="42.56" r="1.44"/><circle cx="70.88" cy="42.08" r="2.02"/></g></g>
+          <path class="gp-grass" d="M20 105 V91.65 Q25 82.75 30 91.65 Q35 82.75 40 91.65 Q45 82.75 50 91.65 V105 Z" fill="#57BE57"/>
         </g>
         <g class="gp-front">
-          <path class="gp-logo" pathLength="1" d="M27.5 54.96 C28.75 53.16 30 53.16 31.25 54.96 S33.75 56.76 35 54.96 S37.5 53.16 38.75 54.96 S41.25 56.76 42.5 54.96" stroke-width="1.5"/>
-          <path class="gp-text" pathLength="1" d="M25.4 60.36 H44.6 M28.4 63.66 H41.6" stroke-width="1.2"/>
+          <path class="gp-logo" pathLength="1" d="M27.5 53.38 C28.75 51.58 30 51.58 31.25 53.38 S33.75 55.18 35 53.38 S37.5 51.58 38.75 53.38 S41.25 55.18 42.5 53.38" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M25.4 58.78 H44.6 M28.4 62.08 H41.6" stroke-width="1.2"/>
         </g>
       </g>
       <g class="gp-ad gp-dup gp-d2" style="--fx:0px;--fy:54px">
@@ -672,28 +672,28 @@
           <path class="gp-text" pathLength="1" d="M89 22.4 H130 M89 27 H117.7" stroke-width="1.5"/>
         </g>
       </g>
-      <g class="gp-ad gp-dup gp-d3" style="--fx:-65px;--fy:47px">
-        <clipPath id="gpc3"><rect x="150" y="18" width="30" height="30" rx="2"/></clipPath>
+      <g class="gp-ad gp-dup gp-d3" style="--fx:-65px;--fy:49px">
+        <clipPath id="gpc3"><rect x="150" y="16" width="30" height="30" rx="2"/></clipPath>
         <g clip-path="url(#gpc3)">
-          <rect x="150" y="18" width="30" height="30" fill="#52B1E8"/>
-          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="152.4" y="21.6" width="8.4" height="2.4" rx="1.2"/><circle cx="154.68" cy="21.6" r="1.8"/><circle cx="157.5" cy="21" r="2.52"/><rect x="166.8" y="25.68" width="6.72" height="1.92" rx="0.96"/><circle cx="168.62" cy="25.68" r="1.44"/><circle cx="170.88" cy="25.2" r="2.02"/><rect x="182.4" y="21.6" width="8.4" height="2.4" rx="1.2"/><circle cx="184.68" cy="21.6" r="1.8"/><circle cx="187.5" cy="21" r="2.52"/><rect x="196.8" y="25.68" width="6.72" height="1.92" rx="0.96"/><circle cx="198.62" cy="25.68" r="1.44"/><circle cx="200.88" cy="25.2" r="2.02"/></g></g>
-          <path class="gp-grass" d="M150 48 V43.5 Q152.5 40.5 155 43.5 Q157.5 40.5 160 43.5 Q162.5 40.5 165 43.5 Q167.5 40.5 170 43.5 Q172.5 40.5 175 43.5 Q177.5 40.5 180 43.5 V48 Z" fill="#57BE57"/>
+          <rect x="150" y="16" width="30" height="30" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="152.4" y="19.6" width="8.4" height="2.4" rx="1.2"/><circle cx="154.68" cy="19.6" r="1.8"/><circle cx="157.5" cy="19" r="2.52"/><rect x="166.8" y="23.68" width="6.72" height="1.92" rx="0.96"/><circle cx="168.62" cy="23.68" r="1.44"/><circle cx="170.88" cy="23.2" r="2.02"/><rect x="182.4" y="19.6" width="8.4" height="2.4" rx="1.2"/><circle cx="184.68" cy="19.6" r="1.8"/><circle cx="187.5" cy="19" r="2.52"/><rect x="196.8" y="23.68" width="6.72" height="1.92" rx="0.96"/><circle cx="198.62" cy="23.68" r="1.44"/><circle cx="200.88" cy="23.2" r="2.02"/></g></g>
+          <path class="gp-grass" d="M150 46 V41.5 Q152.5 38.5 155 41.5 Q157.5 38.5 160 41.5 Q162.5 38.5 165 41.5 Q167.5 38.5 170 41.5 Q172.5 38.5 175 41.5 Q177.5 38.5 180 41.5 V46 Z" fill="#57BE57"/>
         </g>
         <g class="gp-front">
-          <path class="gp-logo" pathLength="1" d="M157.5 30.6 C158.75 28.8 160 28.8 161.25 30.6 S163.75 32.4 165 30.6 S167.5 28.8 168.75 30.6 S171.25 32.4 172.5 30.6" stroke-width="1.5"/>
-          <path class="gp-text" pathLength="1" d="M155.4 36 H174.6 M158.4 39.3 H171.6" stroke-width="1.2"/>
+          <path class="gp-logo" pathLength="1" d="M157.5 28.6 C158.75 26.8 160 26.8 161.25 28.6 S163.75 30.4 165 28.6 S167.5 26.8 168.75 28.6 S171.25 30.4 172.5 28.6" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M155.4 34 H174.6 M158.4 37.3 H171.6" stroke-width="1.2"/>
         </g>
       </g>
-      <g class="gp-ad gp-dup gp-d4" style="--fx:-65px;--fy:-18px">
-        <clipPath id="gpc4"><rect x="150" y="54" width="30" height="88" rx="2"/></clipPath>
+      <g class="gp-ad gp-dup gp-d4" style="--fx:-65px;--fy:-19.5px">
+        <clipPath id="gpc4"><rect x="150" y="55" width="30" height="89" rx="2"/></clipPath>
         <g clip-path="url(#gpc4)">
-          <rect x="150" y="54" width="30" height="88" fill="#52B1E8"/>
-          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="152.4" y="69.2" width="8.4" height="2.4" rx="1.2"/><circle cx="154.68" cy="69.2" r="1.8"/><circle cx="157.5" cy="68.6" r="2.52"/><rect x="166.8" y="80.24" width="6.72" height="1.92" rx="0.96"/><circle cx="168.62" cy="80.24" r="1.44"/><circle cx="170.88" cy="79.76" r="2.02"/><rect x="182.4" y="69.2" width="8.4" height="2.4" rx="1.2"/><circle cx="184.68" cy="69.2" r="1.8"/><circle cx="187.5" cy="68.6" r="2.52"/><rect x="196.8" y="80.24" width="6.72" height="1.92" rx="0.96"/><circle cx="198.62" cy="80.24" r="1.44"/><circle cx="200.88" cy="79.76" r="2.02"/></g></g>
-          <path class="gp-grass" d="M150 142 V128.8 Q155 120 160 128.8 Q165 120 170 128.8 Q175 120 180 128.8 V142 Z" fill="#57BE57"/>
+          <rect x="150" y="55" width="30" height="89" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="152.4" y="70.4" width="8.4" height="2.4" rx="1.2"/><circle cx="154.68" cy="70.4" r="1.8"/><circle cx="157.5" cy="69.8" r="2.52"/><rect x="166.8" y="81.56" width="6.72" height="1.92" rx="0.96"/><circle cx="168.62" cy="81.56" r="1.44"/><circle cx="170.88" cy="81.08" r="2.02"/><rect x="182.4" y="70.4" width="8.4" height="2.4" rx="1.2"/><circle cx="184.68" cy="70.4" r="1.8"/><circle cx="187.5" cy="69.8" r="2.52"/><rect x="196.8" y="81.56" width="6.72" height="1.92" rx="0.96"/><circle cx="198.62" cy="81.56" r="1.44"/><circle cx="200.88" cy="81.08" r="2.02"/></g></g>
+          <path class="gp-grass" d="M150 144 V130.65 Q155 121.75 160 130.65 Q165 121.75 170 130.65 Q175 121.75 180 130.65 V144 Z" fill="#57BE57"/>
         </g>
         <g class="gp-front">
-          <path class="gp-logo" pathLength="1" d="M157.5 90.96 C158.75 89.16 160 89.16 161.25 90.96 S163.75 92.76 165 90.96 S167.5 89.16 168.75 90.96 S171.25 92.76 172.5 90.96" stroke-width="1.5"/>
-          <path class="gp-text" pathLength="1" d="M155.4 96.36 H174.6 M158.4 99.66 H171.6" stroke-width="1.2"/>
+          <path class="gp-logo" pathLength="1" d="M157.5 92.38 C158.75 90.58 160 90.58 161.25 92.38 S163.75 94.18 165 92.38 S167.5 90.58 168.75 92.38 S171.25 94.18 172.5 92.38" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M155.4 97.78 H174.6 M158.4 101.08 H171.6" stroke-width="1.2"/>
         </g>
       </g>
       <g class="gp-ad gp-dup gp-d5" style="--fx:0px;--fy:-54px">
@@ -708,16 +708,16 @@
           <path class="gp-text" pathLength="1" d="M89 130.4 H130 M89 135 H117.7" stroke-width="1.5"/>
         </g>
       </g>
-      <g class="gp-ad gp-dup gp-d6" style="--fx:65px;--fy:-47px">
-        <clipPath id="gpc6"><rect x="20" y="112" width="30" height="30" rx="2"/></clipPath>
+      <g class="gp-ad gp-dup gp-d6" style="--fx:65px;--fy:-49px">
+        <clipPath id="gpc6"><rect x="20" y="114" width="30" height="30" rx="2"/></clipPath>
         <g clip-path="url(#gpc6)">
-          <rect x="20" y="112" width="30" height="30" fill="#52B1E8"/>
-          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="22.4" y="115.6" width="8.4" height="2.4" rx="1.2"/><circle cx="24.68" cy="115.6" r="1.8"/><circle cx="27.5" cy="115" r="2.52"/><rect x="36.8" y="119.68" width="6.72" height="1.92" rx="0.96"/><circle cx="38.62" cy="119.68" r="1.44"/><circle cx="40.88" cy="119.2" r="2.02"/><rect x="52.4" y="115.6" width="8.4" height="2.4" rx="1.2"/><circle cx="54.68" cy="115.6" r="1.8"/><circle cx="57.5" cy="115" r="2.52"/><rect x="66.8" y="119.68" width="6.72" height="1.92" rx="0.96"/><circle cx="68.62" cy="119.68" r="1.44"/><circle cx="70.88" cy="119.2" r="2.02"/></g></g>
-          <path class="gp-grass" d="M20 142 V137.5 Q22.5 134.5 25 137.5 Q27.5 134.5 30 137.5 Q32.5 134.5 35 137.5 Q37.5 134.5 40 137.5 Q42.5 134.5 45 137.5 Q47.5 134.5 50 137.5 V142 Z" fill="#57BE57"/>
+          <rect x="20" y="114" width="30" height="30" fill="#52B1E8"/>
+          <g class="gp-cl"><g class="gp-drift" fill="#ededeb" style="--dw:-30px;animation-duration:4s"><rect x="22.4" y="117.6" width="8.4" height="2.4" rx="1.2"/><circle cx="24.68" cy="117.6" r="1.8"/><circle cx="27.5" cy="117" r="2.52"/><rect x="36.8" y="121.68" width="6.72" height="1.92" rx="0.96"/><circle cx="38.62" cy="121.68" r="1.44"/><circle cx="40.88" cy="121.2" r="2.02"/><rect x="52.4" y="117.6" width="8.4" height="2.4" rx="1.2"/><circle cx="54.68" cy="117.6" r="1.8"/><circle cx="57.5" cy="117" r="2.52"/><rect x="66.8" y="121.68" width="6.72" height="1.92" rx="0.96"/><circle cx="68.62" cy="121.68" r="1.44"/><circle cx="70.88" cy="121.2" r="2.02"/></g></g>
+          <path class="gp-grass" d="M20 144 V139.5 Q22.5 136.5 25 139.5 Q27.5 136.5 30 139.5 Q32.5 136.5 35 139.5 Q37.5 136.5 40 139.5 Q42.5 136.5 45 139.5 Q47.5 136.5 50 139.5 V144 Z" fill="#57BE57"/>
         </g>
         <g class="gp-front">
-          <path class="gp-logo" pathLength="1" d="M27.5 124.6 C28.75 122.8 30 122.8 31.25 124.6 S33.75 126.4 35 124.6 S37.5 122.8 38.75 124.6 S41.25 126.4 42.5 124.6" stroke-width="1.5"/>
-          <path class="gp-text" pathLength="1" d="M25.4 130 H44.6 M28.4 133.3 H41.6" stroke-width="1.2"/>
+          <path class="gp-logo" pathLength="1" d="M27.5 126.6 C28.75 124.8 30 124.8 31.25 126.6 S33.75 128.4 35 126.6 S37.5 124.8 38.75 126.6 S41.25 128.4 42.5 126.6" stroke-width="1.5"/>
+          <path class="gp-text" pathLength="1" d="M25.4 132 H44.6 M28.4 135.3 H41.6" stroke-width="1.2"/>
         </g>
       </g>
       <g class="gp-ad gp-main">
