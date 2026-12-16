@@ -2,6 +2,8 @@
    Without a saved choice the site follows the device setting. */
 (() => {
   const root = document.documentElement, KEY = 'mmg-theme';
+  // a page can lock its theme (the secret clubhouse is always dark): no toggle, and the saved choice is left alone
+  if (root.dataset.lockTheme) { root.dataset.theme = root.dataset.lockTheme; return; }
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
