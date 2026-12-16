@@ -608,20 +608,36 @@
   const DOODLES = {
     web: `<svg class="loop wl" viewBox="0 0 200 160" aria-hidden="true">
       <g class="wl-mon">
-        <rect x="90" y="120" width="20" height="16" fill="#d1d0cf"/>
-        <rect x="64" y="134" width="72" height="8" rx="4" fill="#e0dfde"/>
-        <rect x="14" y="14" width="172" height="108" rx="8" fill="#e0dfde"/>
-        <rect x="22" y="22" width="156" height="84" rx="3" fill="#f7f6f3"/>
-        <circle cx="100" cy="114" r="2.5" fill="#a2a2a3"/>
-        <path class="wl-logo" pathLength="1" d="M28 31.5 C30 26.5 32 26.5 34 30 S38 33.5 40 28.5" fill="none" stroke="#E03B4B" stroke-width="2.6" stroke-linecap="round"/>
-        <path class="wl-ink wl-nav" pathLength="1" d="M124 30 H138 M146 30 H160 M30 37 H170"/>
-        <rect class="wl-hero" x="30" y="43" width="140" height="30" rx="2" fill="#F2C345"/>
-        <path class="wl-ink wl-copy" pathLength="1" d="M38 53 H92 M38 62 H76"/>
-        <rect class="wl-btn" x="132" y="54" width="28" height="11" rx="5.5" fill="#ED6933"/>
-        <rect class="wl-c1" x="30" y="79" width="42" height="21" rx="2" fill="#E03B4B"/>
-        <rect class="wl-c2" x="79" y="79" width="42" height="21" rx="2" fill="#57BE57"/>
-        <rect class="wl-c3" x="128" y="79" width="42" height="21" rx="2" fill="#904FDC"/>
-        <g class="wl-cur"><path transform="translate(146 59.5)" d="M0 0 L0 20 L5 15 L9 23.5 L13 21.5 L9 13.5 L15.5 13.5 Z" fill="#1C1C1C" stroke="#ededeb" stroke-width="1.6" stroke-linejoin="round"/></g>
+        <g transform="translate(-4 16) scale(.8)">
+          <rect x="90" y="120" width="20" height="16" fill="#d1d0cf"/>
+          <rect x="64" y="134" width="72" height="8" rx="4" fill="#e0dfde"/>
+          <rect x="14" y="14" width="172" height="108" rx="8" fill="#e0dfde"/>
+          <rect x="22" y="22" width="156" height="84" rx="3" fill="#f7f6f3"/>
+          <circle cx="100" cy="114" r="2.5" fill="#a2a2a3"/>
+          <path class="wl-sq wl-logo" pathLength="1" d="M28 31 C30 26 32 26 34 30 S38 34 40 30 S44 26 46 30 S50 34 52 30"/>
+          <path class="wl-ink wl-nav" pathLength="1" d="M134 30 H148 M156 30 H170 M30 38 H170"/>
+          <rect class="wl-hero" x="30" y="44" width="140" height="29" rx="2" fill="#F2C345"/>
+          <path class="wl-ink wl-copy" pathLength="1" d="M38 53 H92 M38 62 H76"/>
+          <rect class="wl-btn" x="132" y="53.5" width="28" height="11" rx="5.5" fill="#ED6933"/>
+          <rect class="wl-c1" x="30" y="79" width="42" height="21" rx="2" fill="#E03B4B"/>
+          <rect class="wl-c2" x="79" y="79" width="42" height="21" rx="2" fill="#57BE57"/>
+          <rect class="wl-c3" x="128" y="79" width="42" height="21" rx="2" fill="#904FDC"/>
+          <g class="wl-cur"><path transform="translate(146 59)" d="M0 0 L0 20 L5 15 L9 23.5 L13 21.5 L9 13.5 L15.5 13.5 Z" fill="#1C1C1C" stroke="#ededeb" stroke-width="1.6" stroke-linejoin="round"/></g>
+        </g>
+        <g class="wl-phone">
+          <rect x="152" y="58" width="38" height="72" rx="6" fill="#e0dfde"/>
+          <rect x="155" y="64" width="32" height="57" rx="2" fill="#f7f6f3"/>
+          <rect x="165" y="60.4" width="12" height="1.8" rx=".9" fill="#a2a2a3"/>
+          <circle cx="171" cy="125.5" r="1.8" fill="#a2a2a3"/>
+          <path class="wl-sq wl-sm wl-logo" pathLength="1" d="M158 69 C159 66.5 160 66.5 161 68.5 S163 71 164 69 S166 66.5 167 68.5 S169 71 170 69"/>
+          <path class="wl-ink wl-sm wl-nav" pathLength="1" d="M178 67.5 H184 M178 70.5 H184 M158 74.5 H184"/>
+          <rect class="wl-hero" x="158" y="77.5" width="26" height="20" rx="1" fill="#F2C345"/>
+          <path class="wl-ink wl-sm wl-copy" pathLength="1" d="M161 82 H176 M161 86 H171"/>
+          <rect class="wl-btn" x="161" y="90" width="14" height="4.5" rx="2.25" fill="#ED6933"/>
+          <rect class="wl-c1" x="158" y="100" width="26" height="5" rx="1" fill="#E03B4B"/>
+          <rect class="wl-c2" x="158" y="107" width="26" height="5" rx="1" fill="#57BE57"/>
+          <rect class="wl-c3" x="158" y="114" width="26" height="5" rx="1" fill="#904FDC"/>
+        </g>
       </g>
     </svg>`,
     brand: `<svg viewBox="0 0 200 160" aria-hidden="true">

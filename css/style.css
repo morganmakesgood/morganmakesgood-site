@@ -770,8 +770,9 @@ html { scroll-snap-type: y proximity; }
 #copyEmail:hover, #copyEmail:focus-visible { background: var(--yellow); color: var(--black); }
 
 /* WHAT I DO, web: flat off-white monitor slides in, a layout is drawn on, a click, then it slides away (loops) */
-.wl .wl-ink { fill: none; stroke: #E9E4DA; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.wl .wl-logo { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wl .wl-ink { fill: none; stroke: #E9E4DA; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.wl .wl-sq { fill: none; stroke: #E03B4B; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.wl .wl-sm { stroke-width: 1.7; }
 .wl .wl-hero { transform-origin: left center; }
 .wl .wl-c1, .wl .wl-c2, .wl .wl-c3 { transform-origin: center bottom; }
 .wl .wl-btn { transform-origin: center; }
@@ -787,13 +788,13 @@ html { scroll-snap-type: y proximity; }
 .play .wl .wl-c3   { animation: wl-c3 9s cubic-bezier(.3, 1.5, .5, 1) infinite; }
 .play .wl .wl-cur  { animation: wl-cur 9s ease-in-out infinite; }
 @keyframes wl-mon  { 0% { transform: translateX(260px); } 10%, 78% { transform: translateX(0); } 90%, 100% { transform: translateX(-260px); } }
-@keyframes wl-logo { 0%, 11% { stroke-dashoffset: 1; } 17%, 100% { stroke-dashoffset: 0; } }
-@keyframes wl-nav  { 0%, 14% { stroke-dashoffset: 1; } 22%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-logo { 0%, 11% { stroke-dashoffset: 1.05; } 17%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-nav  { 0%, 14% { stroke-dashoffset: 1.05; } 22%, 100% { stroke-dashoffset: 0; } }
 @keyframes wl-hero { 0%, 20% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
-@keyframes wl-copy { 0%, 27% { stroke-dashoffset: 1; } 34%, 100% { stroke-dashoffset: 0; } }
+@keyframes wl-copy { 0%, 27% { stroke-dashoffset: 1.05; } 34%, 100% { stroke-dashoffset: 0; } }
 @keyframes wl-btn  { 0%, 33% { transform: scale(0); } 38%, 100% { transform: scale(1); } }
 @keyframes wl-c1   { 0%, 37% { transform: scaleY(0); } 42%, 100% { transform: scaleY(1); } }
 @keyframes wl-c2   { 0%, 40% { transform: scaleY(0); } 45%, 100% { transform: scaleY(1); } }
 @keyframes wl-c3   { 0%, 43% { transform: scaleY(0); } 48%, 100% { transform: scaleY(1); } }
-@keyframes wl-cur  { 0%, 49% { visibility: hidden; transform: translate(44px, 52px); } 50% { visibility: visible; transform: translate(40px, 48px); } 59% { transform: translate(0, 0) scale(1); } 61.5% { transform: translate(0, 0) scale(.75); } 64% { visibility: visible; transform: translate(0, 0) scale(1); } 66%, 100% { visibility: hidden; transform: translate(0, 0) scale(1); } }
+@keyframes wl-cur  { 0%, 49% { visibility: hidden; transform: translate(44px, 52px); } 50% { visibility: visible; transform: translate(40px, 48px); } 59% { transform: translate(0, 0) scale(1); } 61.5% { transform: translate(0, 0) scale(.75); } 68% { visibility: visible; transform: translate(0, 0) scale(1); } 68.5%, 100% { visibility: hidden; transform: translate(0, 0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .wl * { animation: none !important; } .wl .wl-cur { visibility: visible; } }
