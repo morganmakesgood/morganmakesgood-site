@@ -613,7 +613,7 @@
         <rect x="14" y="14" width="172" height="108" rx="8" fill="#e0dfde"/>
         <rect x="22" y="22" width="156" height="84" rx="3" fill="#f7f6f3"/>
         <circle cx="100" cy="114" r="2.5" fill="#a2a2a3"/>
-        <circle class="wl-logo" cx="34" cy="30" r="3.5" fill="#E03B4B"/>
+        <path class="wl-logo" pathLength="1" d="M28 31.5 C30 26.5 32 26.5 34 30 S38 33.5 40 28.5" fill="none" stroke="#E03B4B" stroke-width="2.6" stroke-linecap="round"/>
         <path class="wl-ink wl-nav" pathLength="1" d="M124 30 H138 M146 30 H160 M30 37 H170"/>
         <rect class="wl-hero" x="30" y="43" width="140" height="30" rx="2" fill="#F2C345"/>
         <path class="wl-ink wl-copy" pathLength="1" d="M38 53 H92 M38 62 H76"/>
@@ -621,7 +621,6 @@
         <rect class="wl-c1" x="30" y="79" width="42" height="21" rx="2" fill="#E03B4B"/>
         <rect class="wl-c2" x="79" y="79" width="42" height="21" rx="2" fill="#57BE57"/>
         <rect class="wl-c3" x="128" y="79" width="42" height="21" rx="2" fill="#904FDC"/>
-        <circle class="wl-ring" cx="146" cy="59.5" r="9" fill="none" stroke="#1C1C1C" stroke-width="2"/>
         <g class="wl-cur"><path transform="translate(146 59.5)" d="M0 0 L0 20 L5 15 L9 23.5 L13 21.5 L9 13.5 L15.5 13.5 Z" fill="#1C1C1C" stroke="#ededeb" stroke-width="1.6" stroke-linejoin="round"/></g>
       </g>
     </svg>`,
