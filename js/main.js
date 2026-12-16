@@ -751,8 +751,8 @@
         <g class="pd-tw" transform="rotate(45 143.5 23.5)"><rect class="pd-tape pd-t2" x="134.5" y="20" width="18" height="7" fill="#57BE57"/></g>
         <g class="pd-tw" transform="rotate(45 56.5 136.5)"><rect class="pd-tape pd-t3" x="47.5" y="133" width="18" height="7" fill="#52B1E8"/></g>
         <g class="pd-tw" transform="rotate(-45 143.5 136.5)"><rect class="pd-tape pd-t4" x="134.5" y="133" width="18" height="7" fill="#ED6933"/></g>
-        <g class="pd-stamp"><rect x="118" y="59" width="12" height="14" fill="#57BE57"/><rect x="120.5" y="61.5" width="7" height="9" fill="#F2C345"/></g>
-        <path class="pd-cancel" pathLength="1" transform="translate(-7 -11)" d="M101 74 C103 71.5 105 71.5 107 74 S111 76.5 113 74 S117 71.5 119 74 S123 76.5 125 74 M101 79.5 C103 77 105 77 107 79.5 S111 82 113 79.5 S117 77 119 79.5 S123 82 125 79.5"/>
+        <g class="pd-stamp"><rect x="113" y="61.5" width="12" height="14" fill="#57BE57"/><rect x="115.5" y="64" width="7" height="9" fill="#F2C345"/></g>
+        <path class="pd-cancel" pathLength="1" transform="translate(-13 -9)" d="M101 74 C103 71.5 105 71.5 107 74 S111 76.5 113 74 S117 71.5 119 74 S123 76.5 125 74 M101 79.5 C103 77 105 77 107 79.5 S111 82 113 79.5 S117 77 119 79.5 S123 82 125 79.5"/>
       </g>
     </svg>`,
     rest: `<svg viewBox="0 0 200 160" aria-hidden="true">
