@@ -39,7 +39,6 @@ const WEBSITES = [
   { title: 'Campaign Website', meta: '10 Pages · Governor’s Race', color: 5,   // blue, for the Secret Clubhouse
     loop: 'img/sites/reichert-home',                                             // .webm + .mp4 + .jpg still
     shots: { desktop: 'img/sites/reichert-desktop.webp', mobile: 'img/sites/reichert-mobile.webp' } },   // full home page
-  { title: 'Campaign Website', meta: '6 Pages · Congressional', color: 1 },
   { title: 'Agency Website', meta: '8 Pages · Advertising Agency', color: 5, tags: [5, 2],   // blue + yellow, for the Secret Clubhouse
     loop: 'img/sites/majority-home',
     shots: { desktop: 'img/sites/majority-desktop.webp', mobile: 'img/sites/majority-mobile.webp' } },   // Digital services page
