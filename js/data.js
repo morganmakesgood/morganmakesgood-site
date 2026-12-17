@@ -65,7 +65,7 @@ const WEBSITES = [
     shots: { desktop: 'img/sites/bvp-desktop.webp', mobile: 'img/sites/bvp-mobile.webp' } },  // from Morgan's PDFs, lock shown closed
   { title: 'Charitable Landing Page', meta: '1 Page · Driving Donations', color: 2, tags: [2, 5],   // yellow + blue, for the Secret Clubhouse
     loop: 'img/sites/pms-home',
-    shots: { desktop: 'img/sites/pms-desktop.webp' } }   // Seminarian page; mobile PDF still to come
+    shots: { desktop: 'img/sites/pms-desktop.webp', mobile: 'img/sites/pms-mobile.webp' } }   // Seminarian page, from Morgan's PDFs
 ];
 
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
