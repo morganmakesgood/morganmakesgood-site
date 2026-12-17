@@ -109,7 +109,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .good .stk { left: 70%; top: var(--gt, 100%); }
 .good-field { position: absolute; top: 0; bottom: 0; left: 0; width: 100vw; z-index: 4; pointer-events: none; --ty: -50%; }
 .stk { position: absolute; display: block; transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)); animation: stk-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
-.stk svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .035em .045em light-dark(transparent, rgba(0, 0, 0, .15)))   /* shadow in dark mode only */; }
+.stk { filter: drop-shadow(0 .035em .045em light-dark(transparent, rgba(0, 0, 0, .15)))   /* shadow in dark mode only */; }
+.stk svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+/* the sticker's fill: the gold holo (painted by main.js into --stk-fill) with grain, masked to the sticker shape */
+.stk-holo { position: absolute; inset: 0; background: #C99A3A; background-image: var(--gold-grain, none), var(--stk-fill, linear-gradient(#C99A3A, #C99A3A));
+  background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 @keyframes stk-in { from { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(1.5); opacity: 0; } 40% { opacity: 1; } }
 .clear .stk { animation: stk-out .3s ease-in var(--d, 0s) both; }
 @keyframes stk-out { to { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(0); opacity: 0; } }

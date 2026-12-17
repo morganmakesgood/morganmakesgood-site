@@ -143,7 +143,10 @@
     el.className = 'stk';
     el.style.width = (st.w * scale) + 'em';
     el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 14).toFixed(1) + 'deg');
-    el.innerHTML = `<svg viewBox="${st.vb}" fill="${st.fill}">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    // the shape is filled with the gold holo: a layer masked to the shape sits under the svg, which only draws the label
+    const mask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${st.vb}'>${st.shape}</svg>`)}")`;
+    el.innerHTML = `<span class="stk-holo"></span><svg viewBox="${st.vb}" fill="none">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    el.firstChild.style.webkitMaskImage = el.firstChild.style.maskImage = mask;
     return [el, st.w * scale * parseFloat(field.style.fontSize), st.w * scale * parseFloat(field.style.fontSize) * h / w];
   };
   const rel = el => { const r = el.getBoundingClientRect(), o = field.getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top }; };
@@ -461,6 +464,24 @@
         else if (!en.isIntersecting) live = false;
       })).observe(el);
     });
+  }
+
+  /* GOOD! STICKERS: one small holo painted for all of them, shared through --stk-fill, live while the hero is on screen */
+  {
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.width = 40; cv.height = 26;
+    let t = 3, live = false, last = 0;
+    const paint = () => { paintHolo(cx, cv.width, cv.height, t); document.documentElement.style.setProperty('--stk-fill', `url(${cv.toDataURL()})`); };
+    const loop = now => {
+      if (!live) return;
+      if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
+      requestAnimationFrame(loop);
+    };
+    paint();
+    const hero = $('.hero-in');
+    if (hero && !reduced) new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); }
+      else if (!en.isIntersecting) live = false;
+    })).observe(hero);
   }
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
