@@ -880,15 +880,40 @@
       </g>
     </svg>`
   };
-  $('#svcList').innerHTML = SERVICES.map(s => `
+  // each title strip hangs at its own slight angle
+  const TILTS = [-2.4, 1.7, -1.3, 2.2, -1.9];
+  $('#svcList').innerHTML = SERVICES.map((s, si) => `
     <article class="svc">
       <div class="svc-cell-art" style="background:${PALETTE[s.color].hex}"><div class="svc-art">${DOODLES[s.doodle]}</div></div>
       <div class="svc-body">
-        <div class="svc-top"><span class="n" style="--c:${PALETTE[s.badge].hex}">${s.n}</span><h3>${esc(s.title)}</h3></div>
+        <div class="svc-top"><span class="n" style="--c:${PALETTE[s.badge].hex}">${s.n}</span><h3 style="--tilt:${TILTS[si % TILTS.length]}deg">${esc(s.title)}</h3></div>
         <div class="svc-copy"><p class="svc-main">${esc(s.body)}</p>
           <div class="svc-hl"><h4 class="script">Recent Example${s.highlight.length > 1 ? 's' : ''}</h4>${s.highlight.map(h => `<p>${esc(h)}</p>`).join('')}</div></div>
       </div>
     </article>`).join('<div class="svc-gap" aria-hidden="true"></div>');
+  /* WHAT I DO strips: each title is pinned at its left end (behind the number) and its free end lags as the page
+     moves. A damped spring follows the scroll speed, so when scrolling stops the strip swings past level and settles. */
+  {
+    const strips = $$('#svcList .svc h3');
+    let ang = 0, vel = 0, lastY = scrollY, lastT = performance.now(), sv = 0, running = false, seen = false;
+    const K = 140, C = 7.5, GAIN = .0016, MAX = 4.5;   // spring stiffness, damping, deg per px/s of scroll, cap
+    const step = now => {
+      const dt = Math.min(.034, (now - lastT) / 1000); lastT = now;
+      const y = scrollY, v = (y - lastY) / Math.max(dt, .001); lastY = y;
+      sv += (v - sv) * Math.min(1, dt * 18);                    // smoothed scroll speed (px/s)
+      const target = Math.max(-MAX, Math.min(MAX, sv * GAIN));  // scrolling down: free end trails low
+      vel += ((target - ang) * K - vel * C) * dt; ang += vel * dt;
+      strips.forEach(h => h.style.setProperty('--swing', ang.toFixed(3) + 'deg'));
+      if (seen || Math.abs(ang) > .01 || Math.abs(vel) > .01 || Math.abs(sv) > 1) requestAnimationFrame(step);
+      else { running = false; strips.forEach(h => h.style.setProperty('--swing', '0deg')); }
+    };
+    const wake = () => { if (!running) { running = true; lastT = performance.now(); lastY = scrollY; requestAnimationFrame(step); } };
+    if (strips.length && !reduced) {
+      new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting) || strips.some(h => { const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (seen) wake(); }).observe($('#svcList'));
+      addEventListener('scroll', () => { if (seen) wake(); }, { passive: true });
+    }
+  }
+
   /* Chrome ignores pathLength on <rect>, so drawn rects become rounded-rect paths */
   $$('.svc-art rect.dr').forEach(r => {
     const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(a => +r.getAttribute(a));
