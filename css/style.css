@@ -1027,7 +1027,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: var(--py) var(--px) 0 var(--px); }
 .svc .n { position: relative; z-index: 2; left: auto; top: auto; translate: none; flex: none;
   box-shadow: 0 .12em .3em rgba(0, 0, 0, .28); }
-.svc h3 { position: relative; z-index: 1; margin-left: -22px; padding: .17em .45em .07em calc(22px + .4em);
+.svc h3 { position: relative; z-index: 1; margin-left: -22px; padding: .135em .45em .105em calc(22px + .4em);
   background: var(--ink); color: var(--paper); line-height: .95; text-wrap: balance;
   transform-origin: 0 50%; transform: rotate(calc(var(--tilt, -2deg) + var(--swing, 0deg)));
   box-shadow: 0 .03em .07em rgba(0, 0, 0, .09); will-change: transform; }
@@ -1038,29 +1038,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 760px) {
   .svc h3 { margin-left: -18px; padding-left: calc(18px + .35em); }
-  .svc-top { padding-top: calc(var(--py) * 1.2); }
-}
-@media (prefers-reduced-motion: reduce) { .svc h3 { will-change: auto; } }
-
-/* WHAT I DO, paper strips: no fill behind the text. Each title sits on an ink strip, like a strip of paper
-   pinned up by its gold holo number; the strip hangs at its own small angle (--tilt) and swings a little
-   (--swing, set by main.js) when the page stops scrolling. Earlier look: .svc-body { background: var(--card); } */
-.svc-body { background: none; }
-.svc-top, .services .svc-top { border-bottom: 0; position: relative; display: flex; align-items: center; gap: 0;
-  padding: var(--py) var(--px) 0 var(--px); }
-.svc .n { position: relative; z-index: 2; left: auto; top: auto; translate: none; flex: none;
-  box-shadow: 0 .12em .3em rgba(0, 0, 0, .28); }
-.svc h3 { position: relative; z-index: 1; margin-left: -22px; padding: .17em .45em .07em calc(22px + .4em);
-  background: var(--ink); color: var(--paper); line-height: .95;
-  transform-origin: 0 50%; transform: rotate(calc(var(--tilt, -2deg) + var(--swing, 0deg)));
-  box-shadow: 0 .06em .14em rgba(0, 0, 0, .18); will-change: transform; }
-.svc-copy { padding-top: calc(var(--py) * 1.1); }
-@media (min-width: 761px) {
-  .svc-top { padding-left: calc(var(--px) * .6); }
-  .svc { column-gap: clamp(24px, 4vw, 64px); }
-}
-@media (max-width: 760px) {
-  .svc h3 { font-size: clamp(30px, 8.4vw, 40px); margin-left: -18px; padding-left: calc(18px + .35em); }
-  .svc-top { padding-top: calc(var(--py) * 1.2); }
+  .services .svc-top { padding-top: calc(var(--py) + 10px); }
 }
 @media (prefers-reduced-motion: reduce) { .svc h3 { will-change: auto; } }
