@@ -65,7 +65,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* NAV */
 .nav { position: relative; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px max(5vw, 18px); }
 .logo { font: 400 clamp(24px, 2.8vw, 32px)/1 var(--script); text-transform: uppercase; text-decoration: none; color: var(--ink); padding: 4px 0; white-space: nowrap; }
-.logo:hover { color: var(--green); }
+/* hover: the name takes the gold holo fill (main.js paints --holo-text; plain gold until then). Was: color: var(--green) */
+.logo:hover, .logo:focus-visible { color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-text, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%;
+  background-blend-mode: overlay, normal; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .nav nav { display: flex; gap: clamp(16px, 2.5vw, 34px); flex-wrap: wrap; }
 .nav nav a { position: relative; text-decoration: none; font-weight: 800; padding: 10px 0; }
 /* doodle underline: wavy on hover, straightens with a bounce on click (SMIL, so Safari works too) */
@@ -111,8 +113,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stk { position: absolute; display: block; transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)); animation: stk-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
 .stk { filter: drop-shadow(0 .035em .045em light-dark(transparent, rgba(0, 0, 0, .15)))   /* shadow in dark mode only */; }
 .stk svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
-/* the sticker's fill: the gold holo (painted by main.js into --stk-fill) with grain, masked to the sticker shape */
-.stk-holo { position: absolute; inset: 0; background: #C99A3A; background-image: var(--gold-grain, none), var(--stk-fill, linear-gradient(#C99A3A, #C99A3A));
+/* the sticker's fill: the gold holo (painted by main.js into --holo-fill) with grain, masked to the sticker shape */
+.stk-holo { position: absolute; inset: 0; background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
   background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 @keyframes stk-in { from { transform: translate(-50%, var(--ty, -30%)) rotate(var(--r, -8deg)) scale(1.5); opacity: 0; } 40% { opacity: 1; } }
@@ -607,7 +609,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* What I do numbers: same 56px circle as the Good Work logomarks */
 .svc-top { display: flex; align-items: center; gap: 16px; }
-.svc .n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: 0; background: var(--c); color: #1C1C1C; font: 400 24px/1 var(--display); letter-spacing: .02em; padding-top: .06em; }
+.svc .n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: 0; color: #1C1C1C;
+  /* gold holo fill (main.js paints --holo-fill). Each circle still carries its old palette colour as --c: swap back with background: var(--c) */
+  background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; font: 400 24px/1 var(--display); letter-spacing: .02em; padding-top: .06em; }
 @media (max-width: 760px) { .svc .n { width: 48px; font-size: 21px; } }
 @media (min-width: 761px) {
   .svc-top { position: relative; padding-left: max(var(--px), calc(56px / 3 + 14px)); }

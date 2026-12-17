@@ -466,22 +466,39 @@
     });
   }
 
-  /* GOOD! STICKERS: one small holo painted for all of them, shared through --stk-fill, live while the hero is on screen */
+  /* SHARED HOLO: one small gold holo painted for the GOOD! stickers, the What I Do number circles and the nav name's hover.
+     --holo-fill is the plain holo; --holo-text is deepened on light backgrounds so the thin script name holds up.
+     It only animates while one of them is on screen (or the name is hovered). */
   {
     const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.width = 40; cv.height = 26;
-    let t = 3, live = false, last = 0;
-    const paint = () => { paintHolo(cx, cv.width, cv.height, t); document.documentElement.style.setProperty('--stk-fill', `url(${cv.toDataURL()})`); };
+    const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (document.documentElement.dataset.theme || (darkMQ.matches ? 'dark' : 'light')) === 'dark';
+    const root = document.documentElement.style;
+    let t = 3, last = 0, running = false;
+    const why = new Set();
+    const paint = () => {
+      paintHolo(cx, cv.width, cv.height, t);
+      const plain = cv.toDataURL(); root.setProperty('--holo-fill', `url(${plain})`);
+      if (isDark()) { root.setProperty('--holo-text', `url(${plain})`); return; }
+      cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgba(150, 98, 38, .62)'; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.globalCompositeOperation = 'source-over';
+      root.setProperty('--holo-text', `url(${cv.toDataURL()})`);
+    };
     const loop = now => {
-      if (!live) return;
+      if (!why.size) { running = false; return; }
       if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
       requestAnimationFrame(loop);
     };
+    const on = k => { why.add(k); if (!running && !reduced) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+    const off = k => why.delete(k);
     paint();
-    const hero = $('.hero-in');
-    if (hero && !reduced) new IntersectionObserver(es => es.forEach(en => {
-      if (en.isIntersecting && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); }
-      else if (!en.isIntersecting) live = false;
-    })).observe(hero);
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    darkMQ.addEventListener('change', paint);
+    [['hero', $('.hero-in')], ['svc', $('#svcList')]].forEach(([k, el]) => el && new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? on(k) : off(k))).observe(el));
+    $$('.logo').forEach(el => {
+      el.addEventListener('pointerenter', () => on('logo')); el.addEventListener('pointerleave', () => off('logo'));
+      el.addEventListener('focus', () => on('logo')); el.addEventListener('blur', () => off('logo'));
+    });
   }
 
   /* TRUSTED BY: plain text loop, two copies for a seamless scroll; tap toggles pause on touch */
