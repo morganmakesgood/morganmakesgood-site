@@ -1057,12 +1057,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .peg-board { position: relative; width: calc(845 * var(--u)); height: calc(620 * var(--u)); flex: none; }
 .peg-board > * { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
   transform-origin: 0 0; rotate: var(--r, 0deg); }
-.peg-board img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.peg-board img, .peg-board video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .pg-tab, .pg-phone { background: #1C1C1C; box-shadow: 0 calc(2.5 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, .22); }
 .pg-tab { border-radius: calc(13 * var(--u)); padding: calc(7.6 * var(--u)); }
-.pg-tab img { border-radius: calc(5 * var(--u)); }
+.pg-tab img, .pg-tab video { border-radius: calc(5 * var(--u)); }
 .pg-phone { border-radius: calc(16 * var(--u)); padding: calc(5.7 * var(--u)); z-index: 4; }
-.pg-phone img { border-radius: calc(10.5 * var(--u)); }
+.pg-phone img, .pg-phone video { border-radius: calc(10.5 * var(--u)); }
 .pg-ad, .pg-mailer > img { box-shadow: 0 calc(2 * var(--u)) calc(4.5 * var(--u)) rgba(0, 0, 0, .2); }
 .pg-ad { z-index: 3; }
 .pg-ad img { object-fit: fill; }
@@ -1093,3 +1093,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pg-tag { z-index: 8; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: auto; height: auto; translate: -50% -50%; transform-origin: 50% 50%;
   background: #303030; color: #FAF7F2; font: 400 calc(27 * var(--u))/1 var(--display); text-transform: uppercase; white-space: nowrap;
   padding: calc(3 * var(--u)) calc(9.5 * var(--u)) calc(2 * var(--u)); }
+/* Greenlight extras: an ink strip of line icons, a pinned video strip, and a pinned dropdown card that opens on hover
+   (the open state's header shows at once, then its panel slides down; on touch screens main.js toggles .open on a timer) */
+.pg-icons, .pg-strip, .pg-dd { z-index: 3; box-shadow: 0 calc(2 * var(--u)) calc(4.5 * var(--u)) rgba(0, 0, 0, .2); }
+.pg-icons { display: flex; align-items: center; justify-content: space-between; padding: 0 calc(7 * var(--u)); }
+.peg-board .pg-icons img { width: auto; height: calc(var(--ih) * var(--u)); flex: none; }
+.pg-strip { background: #F7F7F7; overflow: hidden; }
+.pg-strip video { object-position: center; }
+.pg-dd { overflow: hidden; background: #CDCDCB; }
+.pg-dd .exp { position: absolute; inset: 0; opacity: 0; clip-path: inset(0 0 57.8% 0); transition: clip-path .4s cubic-bezier(.4, 0, .2, 1), opacity 0s .4s; }
+.pic:hover .pg-dd .exp, .pg-dd.open .exp { opacity: 1; clip-path: inset(0); transition: clip-path .5s cubic-bezier(.3, 0, .2, 1), opacity 0s; }
+@media (prefers-reduced-motion: reduce) { .pg-dd .exp, .pic:hover .pg-dd .exp, .pg-dd.open .exp { transition: none; } }

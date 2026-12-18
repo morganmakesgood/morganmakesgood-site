@@ -112,7 +112,7 @@ const FEATURED = [
       'Greenlight Analytics is a data analytics firm that focuses on the entertainment sector. That means the movies!',
       'Ennio Morricone started with one sound to make a soundtrack, so I started with the pattern of thin parallel lines from their brand guide to make a 6 page website. I added an animation to loop in CSS that brings to life the buzzy and the scientific, like Greenlight’s data does. The lines are also used to emulate the shuddering frames of a film projector, bringing the story into clear focus once the lines clear the view, just like Greenlight’s data does.'
     ],
-    tags: ['Web Design', 'UI Design', 'Motion'], color: 3 },
+    tags: ['Web Design', 'UI Design', 'Motion'], color: 0, peg: 'greenlight' },   // was color 3 (green) before the pegboard
   { slug: 'gangplank', title: 'Gangplank Pub & Grub', logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true,
     body: [
       'The Gangplank Pub & Grub in St. Ignace is a casual bar and grill along the waterfront, overlooking the marina and scenic Mackinac Island. The restaurant has a laid-back setting and a fun loving vibe, and deserved branding to match.',
@@ -132,13 +132,41 @@ const FEATURED = [
 ];
 
 /* PEGBOARDS: each case study's image is a pegboard laid out on an 845 × 620 grid (Morgan's mockup, in its points).
-   Items: tab (tablet), phone, mailer (a singlefold: cover stacked on its inside), ad (pinned GIF).
+   Items: tab (tablet), phone, mailer (a singlefold: cover stacked on its inside), ad (pinned GIF),
+   icons (an ink strip of line icons), strip (a pinned video strip), dropdown (a pinned card that opens on hover).
+   A tab, phone or strip takes `video` (a path without extension: .webm, .mp4 and a .jpg poster) instead of `src`.
    x, y = top-left corner, w, h = size, r = tilt in degrees around that corner.
    Holders are the gold pegboard accessories: tabL (big tablet cradle), tabS (small tablet tab),
    phone (the phone ledge, a back piece behind the phone and a front piece over it), clip, pin. flip: 'x' or 'y'.
    Tags are the ink labels: [text, center x, center y, tilt]. */
 const SAMS = 'img/work/sams/';
+const GL = 'img/work/greenlight/';
 const PEGBOARDS = {
+  greenlight: {
+    items: [
+      { t: 'tab', x: 39.7, y: 43.7, w: 407.5, h: 305.9, video: GL + 'home-large' },
+      { t: 'tab', x: 154, y: 378.1, w: 257.5, h: 192.8, video: GL + 'capabilities-med' },
+      { t: 'tab', x: 441, y: 378.1, w: 257.5, h: 192.8, video: GL + 'tracking-med' },
+      { t: 'phone', x: 477.2, y: 46, w: 97, h: 208.1, video: GL + 'home-small' },
+      { t: 'phone', x: 597.2, y: 46, w: 97, h: 208.1, video: GL + 'pulse-small' },
+      { t: 'phone', x: 717.2, y: 46, w: 97, h: 208.1, video: GL + 'contact-small' },
+      { t: 'phone', x: 715.2, y: 370, w: 97, h: 208.1, video: GL + 'tracking-small' },
+      { t: 'phone', x: 38.4, y: 370, w: 97, h: 208.1, video: GL + 'capabilities-small' },
+      { t: 'icons', x: 476, y: 272, w: 216.2, h: 38, bg: '#112230',
+        icons: [['map', 24], ['brain', 24], ['glass', 21], ['genres', 24], ['target', 24], ['star', 24]].map(([n, h]) => [GL + 'icon-' + n + '.svg', h]) },
+      { t: 'strip', x: 476, y: 322, w: 216, h: 31, video: GL + 'lines' },
+      { t: 'dropdown', x: 706.6, y: 275.66, w: 113.9, h: 78.6, r: 2.39, src: GL + 'dropdown-default.webp', open: GL + 'dropdown-expanded.webp' }
+    ],
+    holders: [
+      { s: 'tabL', x: 32, y: 269, w: 38, h: 88 }, { s: 'tabL', x: 419, y: 269, w: 37, h: 88, flip: 'x' },
+      { s: 'tabS', x: 192, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 347, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 272, y: 370, w: 21, h: 22, flip: 'y' },
+      { s: 'tabS', x: 479, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 634, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 559, y: 370, w: 21, h: 22, flip: 'y' },
+      { s: 'phone', x: 472, y: 231, w: 108, h: 26 }, { s: 'phone', x: 592, y: 231, w: 108, h: 26 }, { s: 'phone', x: 712, y: 231, w: 108, h: 26 },
+      { s: 'phone', x: 710, y: 555, w: 108, h: 26 }, { s: 'phone', x: 33, y: 555, w: 108, h: 26 },
+      { s: 'pin', x: 577, y: 265, w: 14.5, h: 14.5 }, { s: 'pin', x: 571, y: 315, w: 14.5, h: 14.5 }, { s: 'pin', x: 757, y: 270, w: 14.5, h: 14.5 }
+    ],
+    tags: [['5 Page Website', 206.65, 35.8, -4.2], ['Icons', 641.05, 260.15, 1.15], ['Animations', 680, 355.4, -3.44]]
+  },
   sams: {
     items: [
       { t: 'tab', x: 39.7, y: 43.7, w: 407.5, h: 305.9, src: SAMS + 'lp-bulk.webp' },

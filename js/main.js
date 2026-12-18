@@ -416,9 +416,16 @@
   const N = v => +v.toFixed(2);
   const pos = (o, z) => `--x:${N(o.x)};--y:${N(o.y)};--w:${N(o.w)};--h:${N(o.h)};--r:${o.r || 0}deg${z ? ';z-index:' + z : ''}`;
   const pegboard = (b, color) => {
+    // videos load only once the board is on screen (preload none; the observer below plays and pauses them)
+    const media = o => o.video
+      ? `<video muted loop playsinline preload="none" poster="${o.video}.jpg"><source src="${o.video}.webm" type="video/webm"><source src="${o.video}.mp4" type="video/mp4"></video>`
+      : `<img src="${o.src}" alt="" loading="lazy" decoding="async">`;
     const items = b.items.map(o => {
-      if (o.t === 'tab') return `<span class="pg-tab" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
-      if (o.t === 'phone') return `<span class="pg-phone" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'tab') return `<span class="pg-tab" style="${pos(o)}">${media(o)}</span>`;
+      if (o.t === 'phone') return `<span class="pg-phone" style="${pos(o)}">${media(o)}</span>`;
+      if (o.t === 'strip') return `<span class="pg-strip" style="${pos(o)}">${media(o)}</span>`;
+      if (o.t === 'icons') return `<span class="pg-icons" style="${pos(o)};background:${o.bg}">${o.icons.map(([src, h]) => `<img src="${src}" alt="" style="--ih:${h}" loading="lazy">`).join('')}</span>`;
+      if (o.t === 'dropdown') return `<span class="pg-dd" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"><img class="exp" src="${o.open}" alt="" loading="lazy" decoding="async"></span>`;
       if (o.t === 'mailer') return `<span class="pg-mailer" style="${pos(o)};--d:${o.delay || 0}s"><img src="${o.inside}" alt="" loading="lazy" decoding="async"><img class="cover" src="${o.cover}" alt="" loading="lazy" decoding="async"></span>`;
       return `<span class="pg-ad" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
     }).join('');
@@ -439,8 +446,23 @@
       </div>
     </a>`).join('');
 
-  /* pegboards only animate while on screen */
-  $$('.peg').forEach(el => new IntersectionObserver(es => es.forEach(en => el.classList.toggle('in', en.isIntersecting))).observe(el));
+  /* pegboards only animate while on screen: mailer covers, videos, and (on touch screens) the dropdown card,
+     which opens and closes on a timer there since there is no hover */
+  const touchOnly = matchMedia('(hover: none)');
+  $$('.peg').forEach(el => {
+    const vids = $$('video', el), dds = $$('.pg-dd', el);
+    let timer = 0;
+    new IntersectionObserver(es => es.forEach(en => {
+      el.classList.toggle('in', en.isIntersecting);
+      if (en.isIntersecting) {
+        if (!reduced) vids.forEach(v => v.play().catch(() => {}));
+        if (dds.length && touchOnly.matches && !timer) timer = setInterval(() => dds.forEach(d => d.classList.toggle('open')), 2600);
+      } else {
+        vids.forEach(v => v.pause());
+        clearInterval(timer); timer = 0;
+      }
+    }), { rootMargin: '200px 0px' }).observe(el);
+  });
 
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
