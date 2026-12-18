@@ -1066,7 +1066,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pg-ad, .pg-mailer > img { box-shadow: 0 calc(2 * var(--u)) calc(4.5 * var(--u)) rgba(0, 0, 0, .2); }
 .pg-ad { z-index: 3; }
 .pg-ad img { object-fit: fill; }
-.pg-mailer { z-index: 3; perspective: calc(900 * var(--u)); }
+.pg-mailer { z-index: 3; perspective: calc(2200 * var(--u)); }
 .pg-mailer > img { position: absolute; inset: 0; }
 /* the cover of the singlefold is hinged at the top and lifts a little now and then, showing the inside */
 .pg-mailer .cover { transform-origin: 50% 0; backface-visibility: hidden; }
@@ -1075,7 +1075,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @keyframes pg-fold {
   0%, 52%, 100% { transform: none; box-shadow: 0 calc(2 * var(--u)) calc(4.5 * var(--u)) rgba(0, 0, 0, .2); }
-  66%, 80% { transform: rotateX(-34deg) skewX(-2.5deg); box-shadow: 0 calc(12 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, .28); }
+  66%, 80% { transform: rotateX(26deg); box-shadow: 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, .24); }   /* bottom edge lifts toward the viewer: up a little, a little wider */
 }
 /* gold holders: the shared holo (main.js paints --holo-fill) with grain, cut to each accessory's shape */
 .pg-h { z-index: 5; filter: drop-shadow(0 calc(1.5 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, .25)); }
