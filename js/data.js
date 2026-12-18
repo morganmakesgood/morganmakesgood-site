@@ -125,10 +125,12 @@ const FEATURED = [
       'This large website includes more than 12 pages, a huge set of custom branded iconography, and drives users to book a class, or sign up as a new member.'
     ],
     tags: ['Web Design', 'UX Design', 'Branding'], color: 6 },
-  // TODO(Morgan): Sam's Club full description + logomark (not on the current site yet)
   { slug: 'sams-club', title: 'Sam’s Club', logo: null, logoBg: '#52B1E8',
-    body: ['One campaign carried across landing pages, digital ads and mailers.'],
-    tags: ['Landing Pages', 'Digital Ads', 'Mail Design'], color: 5, peg: 'sams' }
+    body: [
+      'For this campaign targeting bulk shoppers in the lead up to the holidays, I designed mailers, flights of social and digital ads, and landing pages that drove sign ups for new users.',
+      'Predictive modeling was used to identify persuadable prospective new members, who were divided into three categories, convince motivated, price conscious, and one-stop shoppers. Then different messaging and designs were test within these audiences. Comparing the audience we reached to the control group, our audience joined at a 2.25x higher rate without increasing the CPA for acquiring a new member.'
+    ],
+    tags: ['Web Design', 'Digital Ads', 'Mail Design'], color: 5, peg: 'sams' }
 ];
 
 /* PEGBOARDS: each case study's image is a pegboard laid out on an 845 × 620 grid (Morgan's mockup, in its points).
