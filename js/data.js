@@ -128,8 +128,41 @@ const FEATURED = [
   // TODO(Morgan): Sam's Club full description + logomark (not on the current site yet)
   { slug: 'sams-club', title: 'Sam’s Club', logo: null, logoBg: '#52B1E8',
     body: ['One campaign carried across landing pages, digital ads and mailers.'],
-    tags: ['Landing Pages', 'Digital Ads', 'Mail Design'], color: 5 }
+    tags: ['Landing Pages', 'Digital Ads', 'Mail Design'], color: 5, peg: 'sams' }
 ];
+
+/* PEGBOARDS: each case study's image is a pegboard laid out on an 845 × 620 grid (Morgan's mockup, in its points).
+   Items: tab (tablet), phone, mailer (a singlefold: cover stacked on its inside), ad (pinned GIF).
+   x, y = top-left corner, w, h = size, r = tilt in degrees around that corner.
+   Holders are the gold pegboard accessories: tabL (big tablet cradle), tabS (small tablet tab),
+   phone (the phone ledge, a back piece behind the phone and a front piece over it), clip, pin. flip: 'x' or 'y'.
+   Tags are the ink labels: [text, center x, center y, tilt]. */
+const SAMS = 'img/work/sams/';
+const PEGBOARDS = {
+  sams: {
+    items: [
+      { t: 'tab', x: 39.7, y: 43.7, w: 407.5, h: 305.9, src: SAMS + 'lp-bulk.webp' },
+      { t: 'tab', x: 562, y: 378.1, w: 257.5, h: 192.8, src: SAMS + 'lp-hh.webp' },
+      { t: 'phone', x: 478.2, y: 145.3, w: 97, h: 208.1, src: SAMS + 'lp-costco-m.webp' },
+      { t: 'mailer', x: 18.1, y: 385.9, w: 297.5, h: 192.4, r: -1.885, cover: SAMS + 'mailer-hh-cover.webp', inside: SAMS + 'mailer-hh-inside.webp' },
+      { t: 'mailer', x: 499.85, y: 36.47, w: 297.6, h: 192.7, r: 1.724, cover: SAMS + 'mailer-costco-cover.webp', inside: SAMS + 'mailer-costco-inside.webp', delay: 2.6 },
+      { t: 'ad', x: 343.56, y: 378.66, w: 94.05, h: 188.1, r: .445, src: SAMS + 'ad-crackers-tall.gif' },
+      { t: 'ad', x: 444.7, y: 380.13, w: 94.05, h: 188.1, r: -1.31, src: SAMS + 'ad-diapers-tall.gif' },
+      { t: 'ad', x: 596.95, y: 257.84, w: 96.07, h: 80.06, r: 2.27, src: SAMS + 'ad-crackers-rect.gif' },
+      { t: 'ad', x: 706.7, y: 267.82, w: 95.91, h: 79.92, r: -.14, src: SAMS + 'ad-diapers-rect.gif' }
+    ],
+    holders: [
+      { s: 'tabL', x: 32, y: 269, w: 38, h: 88 }, { s: 'tabL', x: 419, y: 269, w: 37, h: 88, flip: 'x' },
+      { s: 'tabS', x: 600, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 755, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 680, y: 370, w: 21, h: 22, flip: 'y' },
+      { s: 'phone', x: 473, y: 330, w: 108, h: 27 },
+      { s: 'clip', x: 119.85, y: 357.2, w: 109, h: 31 }, { s: 'clip', x: 599.4, y: 20, w: 109, h: 31 },
+      { s: 'pin', x: 382, y: 372, w: 14.5, h: 14.5 }, { s: 'pin', x: 487, y: 372, w: 14.5, h: 14.5 },
+      { s: 'pin', x: 640, y: 250, w: 14.5, h: 14.5 }, { s: 'pin', x: 752, y: 261, w: 14.5, h: 14.5 }
+    ],
+    tags: [['Landing Page', 321.25, 350.4, 4.07], ['LP', 475.2, 193.2, -9.3], ['LP', 814.4, 441.7, 9.1],
+           ['Mailer', 255.1, 579, 1.6], ['Mailer', 513.1, 67, 1.6], ['Digital Ads', 441.4, 580.6, -.7], ['Digital Ads', 659.4, 354.6, -.7]]
+  }
+};
 
 const TESTIMONIALS = [
   {

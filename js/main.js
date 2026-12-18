@@ -411,17 +411,36 @@
     })).observe(holo);
   }
 
-  /* FEATURED WORK */
+  /* FEATURED WORK. A case study with a `peg` gets its pegboard (see PEGBOARDS in data.js); the rest keep a placeholder.
+     Earlier look: a round logomark (f.logo on f.logoBg) sat on the seam beside the title. */
+  const N = v => +v.toFixed(2);
+  const pos = (o, z) => `--x:${N(o.x)};--y:${N(o.y)};--w:${N(o.w)};--h:${N(o.h)};--r:${o.r || 0}deg${z ? ';z-index:' + z : ''}`;
+  const pegboard = (b, color) => {
+    const items = b.items.map(o => {
+      if (o.t === 'tab') return `<span class="pg-tab" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'phone') return `<span class="pg-phone" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'mailer') return `<span class="pg-mailer" style="${pos(o)};--d:${o.delay || 0}s"><img src="${o.inside}" alt="" loading="lazy" decoding="async"><img class="cover" src="${o.cover}" alt="" loading="lazy" decoding="async"></span>`;
+      return `<span class="pg-ad" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+    }).join('');
+    const holders = b.holders.map(o => o.s === 'phone'
+      ? `<span class="pg-h pg-phone-back" style="${pos(o)}"><i></i></span><span class="pg-h pg-phone-front" style="${pos(o)}"><i></i></span>`
+      : `<span class="pg-h pg-${o.s}${o.flip ? ' flip-' + o.flip : ''}" style="${pos(o)}"><i></i></span>`).join('');
+    const tags = b.tags.map(([t, x, y, r]) => `<span class="pg-tag" style="--x:${x};--y:${y};--r:${r}deg">${esc(t)}</span>`).join('');
+    return `<div class="peg" style="--pc:${color}" aria-hidden="true"><div class="peg-board">${items}${holders}${tags}</div></div>`;
+  };
   $('#featGrid').innerHTML = FEATURED.map(f => `
     <a class="feat" href="#work" data-todo="the ${esc(f.title)} case study page">
-      <div class="pic"><img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy"></div>
+      <div class="pic${f.peg ? ' has-peg' : ''}">${f.peg && PEGBOARDS[f.peg] ? pegboard(PEGBOARDS[f.peg], PALETTE[f.color].hex) : `<img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy">`}</div>
       <div class="feat-text">
-        <div class="feat-top"><span class="feat-mark${f.logoFull ? ' full' : ''}" style="background:${f.logoBg}"${f.logo ? '' : ' data-todo="Sam’s Club logomark"'}>${f.logo ? `<img src="${f.logo}" alt="" width="56" height="56">` : '<span>SC</span>'}</span><h3>${esc(f.title)}</h3></div>
+        <div class="feat-top"><h3>${esc(f.title)}</h3></div>
         ${f.body.map(t => `<p>${esc(t)}</p>`).join('')}
         <ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         <span class="go" style="--c:${PALETTE[f.color].hex}">See The Case <span class="nw">Study<span class="go-arr gold" aria-hidden="true">→</span></span><svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(1)}"/></svg></span>
       </div>
     </a>`).join('');
+
+  /* pegboards only animate while on screen */
+  $$('.peg').forEach(el => new IntersectionObserver(es => es.forEach(en => el.classList.toggle('in', en.isIntersecting))).observe(el));
 
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
@@ -494,7 +513,7 @@
     paint();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     darkMQ.addEventListener('change', paint);
-    [['hero', $('.hero-in')], ['svc', $('#svcList')]].forEach(([k, el]) => el && new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? on(k) : off(k))).observe(el));
+    [['hero', $('.hero-in')], ['svc', $('#svcList')], ['work', $('#featGrid')]].forEach(([k, el]) => el && new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? on(k) : off(k))).observe(el));
     $$('.logo').forEach(el => {
       el.addEventListener('pointerenter', () => on('logo')); el.addEventListener('pointerleave', () => off('logo'));
       el.addEventListener('focus', () => on('logo')); el.addEventListener('blur', () => off('logo'));
