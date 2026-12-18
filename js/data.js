@@ -113,7 +113,7 @@ const FEATURED = [
       'Ennio Morricone started with one sound to make a soundtrack, so I started with the pattern of thin parallel lines from their brand guide to make a 6 page website. I added an animation to loop in CSS that brings to life the buzzy and the scientific, like Greenlight’s data does. The lines are also used to emulate the shuddering frames of a film projector, bringing the story into clear focus once the lines clear the view, just like Greenlight’s data does.'
     ],
     tags: ['Web Design', 'UI Design', 'Motion'], color: 0, peg: 'greenlight' },   // was color 3 (green) before the pegboard
-  { slug: 'gangplank', title: 'Gangplank Pub & Grub', logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true,
+  { slug: 'gangplank', title: 'Gangplank Pub & Grub', peg: 'gangplank', logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true,
     body: [
       'The Gangplank Pub & Grub in St. Ignace is a casual bar and grill along the waterfront, overlooking the marina and scenic Mackinac Island. The restaurant has a laid-back setting and a fun loving vibe, and deserved branding to match.',
       'Their existing logo used a highly detailed pirate, complete with peg leg and parrot, along with over the top “pirate style” looking font. It simply didn’t work for modern use cases. I developed a new logo for them that pays homage to the old one, letting the parrot live on in a new flat color style, and pairing it with type that feels seafaring without becoming too salty to be scalable.'
@@ -135,7 +135,9 @@ const FEATURED = [
 
 /* PEGBOARDS: each case study's image is a pegboard laid out on an 845 × 620 grid (Morgan's mockup, in its points).
    Items: tab (tablet), phone, mailer (a singlefold: cover stacked on its inside), ad (pinned GIF),
-   icons (an ink strip of line icons), strip (a pinned video strip), dropdown (a pinned card that opens on hover).
+   icons (an ink strip of line icons), strip (a pinned video strip), dropdown (a pinned card that opens on hover),
+   polaroid (a photo in a white instant-print frame), sticker (a die-cut image, shadow follows its shape),
+   note (a small ink caption: `lines` of text). Anything else is a flat print (a sheet, card or ad) with a soft shadow.
    A tab, phone or strip takes `video` (a path without extension: .webm, .mp4 and a .jpg poster) instead of `src`.
    x, y = top-left corner, w, h = size, r = tilt in degrees around that corner.
    Holders are the gold pegboard accessories: tabL (big tablet cradle), tabS (small tablet tab),
@@ -143,6 +145,7 @@ const FEATURED = [
    Tags are the ink labels: [text, center x, center y, tilt]. */
 const SAMS = 'img/work/sams/';
 const GL = 'img/work/greenlight/';
+const GP = 'img/work/gangplank/';
 const PEGBOARDS = {
   greenlight: {
     items: [
@@ -168,6 +171,26 @@ const PEGBOARDS = {
       { s: 'pin', x: 577, y: 265, w: 14.5, h: 14.5 }, { s: 'pin', x: 571, y: 315, w: 14.5, h: 14.5 }, { s: 'pin', x: 757, y: 270, w: 14.5, h: 14.5 }
     ],
     tags: [['5 Page Website', 206.65, 35.8, -4.2], ['Icons', 641.05, 260.15, 1.15], ['Animations', 680, 355.4, -3.44]]
+  },
+  gangplank: {
+    items: [
+      { t: 'print', x: 32.82, y: 44, w: 362.35, h: 280, src: GP + 'logos-dark.webp' },
+      { t: 'print', x: 421.93, y: 84.57, w: 168.53, h: 96.3, r: -2.917, src: GP + 'card-dark.webp' },
+      { t: 'print', x: 416.59, y: 170.88, w: 168.53, h: 96.3, r: 3.925, src: GP + 'card-light.webp' },
+      { t: 'polaroid', x: 95.49, y: 352.76, w: 211.6, h: 235.2, r: -1.776, src: GP + 'shirts.webp' },
+      { t: 'print', x: 620.99, y: 43.43, w: 180.72, h: 251.13, r: -1.496, src: GP + 'tabletop.webp' },
+      { t: 'print', x: 338.82, y: 301.67, w: 362.35, h: 280, r: 2.358, src: GP + 'logos-light.webp' },
+      { t: 'sticker', x: 24, y: 373.9, w: 108.1, h: 108.1, src: GP + 'sticker.svg' },
+      { t: 'phone', x: 711.5, y: 340.3, w: 108.3, h: 219.5, src: GP + 'menu.webp' },
+      { t: 'note', x: 707, y: 565, w: 117.3, h: 27.5, r: .15, lines: ['This Project Was Created', 'For A Design Challenge'] }
+    ],
+    holders: [
+      { s: 'clip', x: 160, y: 19, w: 109, h: 31 }, { s: 'clip', x: 660, y: 16, w: 110, h: 31 }, { s: 'clip', x: 461, y: 284, w: 109, h: 31 },
+      { s: 'pin', x: 495.75, y: 168.25, w: 14.5, h: 14.5 }, { s: 'pin', x: 190.75, y: 342.75, w: 14.5, h: 14.5 },
+      { s: 'phone', x: 712, y: 531, w: 108, h: 26 }
+    ],
+    tags: [['Dark Bg Logo', 228.6, 322.15, 4.08], ['Business Cards', 504.6, 56.9, 2.19], ['Tabletop Special', 746.75, 290.05, 2.19],
+      ['Menu', 763.75, 332.05, -.59], ['T-Shirts', 88.7, 554.95, 4.08], ['Sticker', 72.05, 492.9, -5.84], ['Light Bg Logo', 525.75, 592.25, -2.29]]
   },
   sams: {
     items: [

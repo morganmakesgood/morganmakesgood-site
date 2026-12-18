@@ -1104,3 +1104,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pg-dd .exp { position: absolute; inset: 0; opacity: 0; clip-path: inset(0 0 57.8% 0); transition: clip-path .4s cubic-bezier(.4, 0, .2, 1), opacity 0s .4s; }
 .pic:hover .pg-dd .exp, .pg-dd.open .exp { opacity: 1; clip-path: inset(0); transition: clip-path .5s cubic-bezier(.3, 0, .2, 1), opacity 0s; }
 @media (prefers-reduced-motion: reduce) { .pg-dd .exp, .pic:hover .pg-dd .exp, .pg-dd.open .exp { transition: none; } }
+/* Gangplank extras: a polaroid (white frame, deeper bottom lip), a die-cut sticker whose shadow follows the circle,
+   and a small ink caption */
+.pg-pola { z-index: 3; background: #FCFBF8; padding: calc(5.85 * var(--u)) calc(5.85 * var(--u)) calc(29.4 * var(--u));
+  box-shadow: 0 calc(2 * var(--u)) calc(4.5 * var(--u)) rgba(0, 0, 0, .2); }
+.pg-sticker { z-index: 3; filter: drop-shadow(0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .25)); }
+.peg-board .pg-sticker img { object-fit: contain; }
+.pg-note { z-index: 8; background: #303030; color: #FAF7F2; font: 700 calc(9 * var(--u))/calc(10 * var(--u)) var(--body);
+  padding: calc(2.4 * var(--u)) calc(4.4 * var(--u)); white-space: nowrap; }

@@ -427,6 +427,9 @@
       if (o.t === 'icons') return `<span class="pg-icons" style="${pos(o)};background:${o.bg}">${o.icons.map(([src, h]) => `<img src="${src}" alt="" style="--ih:${h}" loading="lazy">`).join('')}</span>`;
       if (o.t === 'dropdown') return `<span class="pg-dd" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"><img class="exp" src="${o.open}" alt="" loading="lazy" decoding="async"></span>`;
       if (o.t === 'mailer') return `<span class="pg-mailer" style="${pos(o)};--d:${o.delay || 0}s"><img src="${o.inside}" alt="" loading="lazy" decoding="async"><img class="cover" src="${o.cover}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'polaroid') return `<span class="pg-pola" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'sticker') return `<span class="pg-sticker" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'note') return `<span class="pg-note" style="${pos(o)}">${o.lines.map(esc).join('<br>')}</span>`;
       return `<span class="pg-ad" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
     }).join('');
     const holders = b.holders.map(o => o.s === 'phone'
