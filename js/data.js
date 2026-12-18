@@ -128,7 +128,7 @@ const FEATURED = [
   { slug: 'sams-club', title: 'Sam’s Club', logo: null, logoBg: '#52B1E8',
     body: [
       'For this campaign targeting bulk shoppers in the lead up to the holidays, I designed mailers, flights of social and digital ads, and landing pages that drove sign ups for new users.',
-      'Predictive modeling was used to identify persuadable prospective new members, who were divided into three categories, convince motivated, price conscious, and one-stop shoppers. Then different messaging and designs were test within these audiences. Comparing the audience we reached to the control group, our audience joined at a 2.25x higher rate without increasing the CPA for acquiring a new member.'
+      'Predictive modeling was used to identify persuadable prospective new members, who were divided into three categories, convenience motivated, price conscious, and one-stop shoppers. Then different messaging and designs were tested within these audiences. Comparing the audience we reached to the control group, our audience joined at a 2.25x higher rate without increasing the CPA for acquiring a new member.'
     ],
     tags: ['Web Design', 'Digital Ads', 'Mail Design'], color: 5, peg: 'sams' }
 ];
