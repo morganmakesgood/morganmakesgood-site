@@ -21,7 +21,7 @@ const FUN_FACTS = [
   'My college portfolio was an AIGA award winner! As I recall, it was pretty stiff competition that year, too.',
   'That reminds me... As a kid, I was a 2x science fair winner. Was it mostly razzle dazzle from having the best designed boards and decks? Who can say??',
   'Affectionately known as The Lord of The Shapes. As in, Q: Why isn’t this layout working... A: You must seek counsel from The Lord of the Shapes.',
-  'ITC Serif Gothic is my love language. That and anything in green.',
+  'ITC Serif Gothic is my love language.\nThat and anything in green.',
   'Do you know what they call a Quarter Pounder with cheese in Paris... Just kidding, Tarantino has plenty of sites, back to facts about me.'
 ];
 
@@ -30,74 +30,204 @@ const CLIENTS = [
   'Cummins', 'ASG Chemie', 'Sam’s Club', 'Veo', 'Parable', 'KwikTrip',
   'Nationwide Political Campaigns and Causes', 'Statewide Political Campaigns and Causes',
   'Local Political Campaigns and Causes', 'Advocacy Organizations of All Levels',
-  'Charities and Non-Profits of all Levels'
+  'Charities and Non-Profits of All Levels'
 ];
 
-/* 8 sites for the curved carousel. Replace with real names, a poster image and a 6-10 s MP4 each. */
+/* Sites for the curved carousel: a looping screen recording (.webm/.mp4/.jpg) and full-page shots for the lightbox.
+   Greenlight, Titanium Yoga and Sam's Club are case studies further down the page, so they are not repeated here. */
 const WEBSITES = [
-  { title: 'Greenlight Analytics', meta: '6 pages · CSS animation', color: 3, url: 'https://greenlightanalytics.com', caseStudy: 'greenlight' },
-  { title: 'Titanium Yoga', meta: '12+ pages · custom icons', color: 6, caseStudy: 'titanium-yoga' },
-  { title: 'Sam’s Club landing page', meta: 'Landing page', color: 5, caseStudy: 'sams-club' },
-  { title: 'Campaign website', meta: '10 pages · Governor’s race', color: 0 },
-  { title: 'Campaign website', meta: '6 pages · Congressional', color: 1 },
-  { title: 'Special feature', meta: '1 page · animation', color: 2 },
-  { title: 'Website 7', meta: 'Placeholder', color: 4 },
-  { title: 'Website 8', meta: 'Placeholder', color: 7 }
+  { title: 'Campaign Website', meta: '10 Pages · Governor’s Race', color: 5,   // blue, for the Secret Clubhouse
+    loop: 'img/sites/reichert-home',                                             // .webm + .mp4 + .jpg still
+    shots: { desktop: 'img/sites/reichert-desktop.webp', mobile: 'img/sites/reichert-mobile.webp' } },   // full home page
+  { title: 'Agency Website', meta: '8 Pages · Advertising Agency', color: 5, tags: [5, 2],   // blue + yellow, for the Secret Clubhouse
+    loop: 'img/sites/majority-home',
+    shots: { desktop: 'img/sites/majority-desktop.webp', mobile: 'img/sites/majority-mobile.webp' } },   // Digital services page
+  { title: 'Advocacy Landing Page', meta: '1 Page · America 250', color: 0,      // red, for the Secret Clubhouse
+    loop: 'img/sites/glac-home',
+    shots: { desktop: 'img/sites/glac-desktop.webp', mobile: 'img/sites/glac-mobile.webp' } },
+  { title: 'Advocacy Website', meta: '1 Page · Grand Penn Plan', color: 7,       // black, for the Secret Clubhouse
+    loop: 'img/sites/grandpenn-home',
+    shots: { desktop: 'img/sites/grandpenn-desktop.webp', mobile: 'img/sites/grandpenn-mobile.webp' } },  // mobile page rebuilt from the desktop design
+  { title: 'Agency Website', meta: '8 Pages · Advertising Agency', color: 1, tags: [1, 4],   // orange + teal, for the Secret Clubhouse
+    loop: 'img/sites/parable-home',
+    shots: { desktop: 'img/sites/parable-desktop.webp', mobile: 'img/sites/parable-mobile.webp' },   // Data page, as designed
+    // the Custom Audiences animation plays on top of the still, placed by fractions of the page image (x, y, width)
+    anim: { src: 'img/sites/parable-audiences',
+      desktop: { x: .13194, y: .60411, w: .375 }, mobile: { x: .16667, y: .52157, w: .79487 } } },
+  { title: 'Coalition Website', meta: '2 Pages · Governor’s Race', color: 0, tags: [0, 5],   // red + blue, for the Secret Clubhouse
+    loop: 'img/sites/dems-home',
+    shots: { desktop: 'img/sites/dems-desktop.webp', mobile: 'img/sites/dems-mobile.webp' } },  // Democrats for Joe, form and testimonials restored
+  { title: 'Advocacy Landing Page', meta: '1 Page · Email Sending Campaign', color: 1, tags: [1, 5],   // orange + blue, for the Secret Clubhouse
+    loop: 'img/sites/bvp-home',
+    shots: { desktop: 'img/sites/bvp-desktop.webp', mobile: 'img/sites/bvp-mobile.webp' } },  // from Morgan's PDFs, lock shown closed
+  { title: 'Charitable Landing Page', meta: '1 Page · Driving Donations', color: 2, tags: [2, 5],   // yellow + blue, for the Secret Clubhouse
+    loop: 'img/sites/pms-home',
+    shots: { desktop: 'img/sites/pms-desktop.webp', mobile: 'img/sites/pms-mobile.webp' } },  // Seminarian page, from Morgan's PDFs
+  { title: 'Organization Landing Page', meta: '1 Page · Issue Advocacy', color: 3, tags: [3, 6, 5],   // green + purple + blue, for the Secret Clubhouse
+    loop: 'img/sites/wra-home',
+    shots: { desktop: 'img/sites/wra-desktop.webp', mobile: 'img/sites/wra-mobile.webp' } },  // attainable housing page; mobile built from the desktop PDF
+  { title: 'Campaign Website', meta: '1 Page · Countywide Race', color: 2, tags: [2, 5],   // yellow + blue, for the Secret Clubhouse
+    loop: 'img/sites/cjt-home',
+    shots: { desktop: 'img/sites/cjt-desktop.webp', mobile: 'img/sites/cjt-mobile.webp' } }   // CJ Thompson, from Morgan's PDFs; reveals match the live site
 ];
 
 /* What I do. Copy from the current site. Each gets an animated doodle (see DOODLES in main.js). */
 const SERVICES = [
   {
-    n: '01', title: 'Web design + UX', doodle: 'web', color: 5,
+    n: '01', title: 'Web Design + UX', doodle: 'web', color: 5, badge: 2,
     body: 'I strive to create thoughtful, engaging digital experiences that balance the functional and the fantastic. I’m well seasoned in making things work under tight turnaround times and/or limited client assets. I enjoy the satisfaction of creating a good system that is responsive, intuitive, accessible, visually cohesive, and works from first draft to future changes.',
     highlight: ['Consulted with the dev team to create multiple templates and asset libraries in Figma which made things easier for everyone.', 'These templates, besides being the uniform starting point for every project, also helped designers who were less comfortable in Figma, or web design in general, to get started confidently.'],
     cat: 'web'
   },
   {
-    n: '02', title: 'Brand + logo design', doodle: 'brand', color: 2,
+    n: '02', title: 'Brand + Logo Design', doodle: 'brand', color: 2, badge: 0,
     body: 'It is such a joy to get to work with clients to understand their needs, values, and vision, and then develop logos and brand identities that capture their vision, plus my expertise. From initial concepts to final brand elements, my goal is to create designs that are versatile, memorable, and meaningful.',
-    highlight: ['Created a template and script to ensure that logos are posted seamlessly.', 'With no embarrassing client handoff accidents like logoname_cmyk.png because someone needed caffeine.'],
+    highlight: ['Created a template and script to ensure that logos are posted seamlessly, with no embarrassing client handoff accidents like logoname_cmyk.png because someone needed caffeine.'],
     cat: 'brand'
   },
   {
-    n: '03', title: 'Graphics production', doodle: 'graphics', color: 0,
+    n: '03', title: 'Graphics Production', doodle: 'graphics', color: 0, badge: 6,
     body: 'Whether animated or static, I enjoy creating polished digital assets for social media, google ads, email campaigns, and other online platforms. With an eye for detail and consistency, I ensure every graphic is visually engaging, on-brand, and optimized within specs for its intended use.',
     highlight: ['Updated the Photoshop templates used for animated and static digital ads to use linked smart objects, cutting file sizes by sometimes as much as 80% while making future edits and changes faster and easier.', 'Created templates in Figma for animated and static digital ads.'],
     cat: 'digital'
   },
   {
-    n: '04', title: 'Print design', doodle: 'print', color: 3,
+    n: '04', title: 'Print Design', doodle: 'print', color: 6, badge: 3,
     body: 'From business cards to billboards, from simple flat pieces to complex folds and die cuts, I’ve made it all. Whether designing a quick one off piece or going in depth to create large on-brand booklets and promotional materials. I create polished, purposeful designs that communicate clearly, and capture attention. And mail design. Like so much mail design.',
-    highlight: ['A recent highlight was cleaning up and reworking company InDesign templates for different sized mail pieces so that they have standard paragraph styles, no extraneous color swatches, and pre-styled legal disclaimers that flow and adjust with the text.'],
+    highlight: ['Cleaned up and reworked company InDesign templates for different sized mail pieces so that they have standard paragraph styles, no extraneous color swatches, and pre-styled legal disclaimers that flow and adjust with the text.'],
     cat: 'print'
   },
   {
-    n: '05', title: 'And the rest!', doodle: 'rest', color: 6,
+    n: '05', title: 'And The Rest!', doodle: 'rest', color: 3, badge: 5,
     body: 'I love getting into the nitty gritty of the best way to organize a file, type system, or asset library. And I’m always excited by finding out the best ways to streamline processes to cut down on mistakes or repetitive tasks, as well as ways to incorporate new technologies that have measurable improvements.',
-    highlight: ['Explored multiple web design tools to see what would be the best fit for the company’s workforce and workflow.', 'Then led teaching and training to transition everyone over to designing in Figma.', 'Proud to be part of the exploratory team tasked with checking out new and different tools and technologies.'],
+    highlight: ['Explored multiple web design tools to see what would be the best fit for the company’s workforce and workflow. Then led teaching and training to transition everyone over to designing in Figma.', 'Proud to be part of the exploratory team tasked with checking out new and different tools and technologies.'],
     cat: 'other'
   }
 ];
 
 /* Four featured case studies. `page` is where each case study will live. */
 const FEATURED = [
-  { slug: 'greenlight', title: 'Greenlight Analytics', line: 'A 6-page site for an entertainment data firm, with a looping CSS film-projector animation.', tags: ['Web design', 'UI design', 'Motion'], color: 3 },
-  { slug: 'gangplank', title: 'Gangplank Pub & Grub', line: 'A waterfront bar’s logo redesign that lets the parrot live on, flat and scalable.', tags: ['Logo design', 'Branding', 'Collateral'], color: 1 },
-  { slug: 'titanium-yoga', title: 'Titanium Yoga', line: 'Logo, branding, a 12+ page site and a big set of custom icons.', tags: ['Web design', 'UX design', 'Branding'], color: 6 },
-  { slug: 'sams-club', title: 'Sam’s Club', line: 'One campaign carried across landing pages, digital ads and mailers.', tags: ['Landing pages', 'Digital ads', 'Mail design'], color: 5 }
+  { slug: 'greenlight', title: 'Greenlight Analytics', logo: 'img/logos/greenlight.svg', logoBg: '#132638',
+    body: [
+      'Greenlight Analytics is a data analytics firm that focuses on the entertainment sector. That means the movies!',
+      'Ennio Morricone started with one sound to make a soundtrack, so I started with the pattern of thin parallel lines from their brand guide to make a 6 page website. I added an animation to loop in CSS that brings to life the buzzy and the scientific, like Greenlight’s data does. The lines are also used to emulate the shuddering frames of a film projector, bringing the story into clear focus once the lines clear the view, just like Greenlight’s data does.'
+    ],
+    tags: ['Web Design', 'UI Design', 'Motion'], color: 0, peg: 'greenlight' },   // was color 3 (green) before the pegboard
+  { slug: 'gangplank', title: 'Gangplank Pub & Grub', peg: 'gangplank', logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true,
+    body: [
+      'The Gangplank Pub & Grub in St. Ignace is a casual bar and grill along the waterfront, overlooking the marina and scenic Mackinac Island. The restaurant has a laid-back setting and a fun loving vibe, and deserved branding to match.',
+      'Their existing logo used a highly detailed pirate, complete with peg leg and parrot, along with over the top “pirate style” looking font. It simply didn’t work for modern use cases. I developed a new logo for them that pays homage to the old one, letting the parrot live on in a new flat color style, and pairing it with type that feels seafaring without becoming too salty to be scalable.'
+    ],
+    tags: ['Logo Design', 'Branding', 'Collateral'], color: 1 },
+  { slug: 'titanium-yoga', title: 'Titanium Yoga', logo: 'img/logos/titanium-yoga.svg', logoBg: '#005677',
+    body: [
+      'Inspired by the founder’s journey to yoga after a devastating accident, I created a logo and branding that utilizes nuts and bolts and bold geometric type for strength, with lighter flowing accent fonts that emulate the beauty and quiet of yoga.',
+      'This large website includes more than 12 pages, a huge set of custom branded iconography, and drives users to book a class, or sign up as a new member.'
+    ],
+    tags: ['Web Design', 'UX Design', 'Branding'], color: 6 },
+  { slug: 'sams-club', title: 'Sam’s Club', logo: null, logoBg: '#52B1E8',
+    body: [
+      'For this campaign targeting bulk shoppers in the lead up to the holidays, I designed mailers, flights of social and digital ads, and landing pages that drove sign ups for new users.',
+      'Predictive modeling was used to identify persuadable prospective new members, who were divided into three categories, convenience motivated, price conscious, and one-stop shoppers. Then different messaging and designs were tested within these audiences. Comparing the audience we reached to the control group, our audience joined at a 2.25x higher rate without increasing the CPA for acquiring a new member.'
+    ],
+    tags: ['Web Design', 'Digital Ads', 'Mail Design'], color: 5, peg: 'sams' }
 ];
+
+/* PEGBOARDS: each case study's image is a pegboard laid out on an 845 × 620 grid (Morgan's mockup, in its points).
+   Items: tab (tablet), phone, mailer (a singlefold: cover stacked on its inside), ad (pinned GIF),
+   icons (an ink strip of line icons), strip (a pinned video strip), dropdown (a pinned card that opens on hover),
+   polaroid (a photo in a white instant-print frame), sticker (a die-cut image, shadow follows its shape),
+   note (a small ink caption: `lines` of text). Anything else is a flat print (a sheet, card or ad) with a soft shadow.
+   A tab, phone or strip takes `video` (a path without extension: .webm, .mp4 and a .jpg poster) instead of `src`.
+   x, y = top-left corner, w, h = size, r = tilt in degrees around that corner.
+   Holders are the gold pegboard accessories: tabL (big tablet cradle), tabS (small tablet tab),
+   phone (the phone ledge, a back piece behind the phone and a front piece over it), clip, pin. flip: 'x' or 'y'.
+   Tags are the ink labels: [text, center x, center y, tilt]. */
+const SAMS = 'img/work/sams/';
+const GL = 'img/work/greenlight/';
+const GP = 'img/work/gangplank/';
+const PEGBOARDS = {
+  greenlight: {
+    items: [
+      { t: 'tab', x: 39.7, y: 43.7, w: 407.5, h: 305.9, video: GL + 'home-large' },
+      { t: 'tab', x: 154, y: 378.1, w: 257.5, h: 192.8, video: GL + 'capabilities-med' },
+      { t: 'tab', x: 441, y: 378.1, w: 257.5, h: 192.8, video: GL + 'tracking-med' },
+      { t: 'phone', x: 477.2, y: 46, w: 97, h: 208.1, video: GL + 'home-small' },
+      { t: 'phone', x: 597.2, y: 46, w: 97, h: 208.1, video: GL + 'pulse-small' },
+      { t: 'phone', x: 717.2, y: 46, w: 97, h: 208.1, video: GL + 'contact-small' },
+      { t: 'phone', x: 715.2, y: 370, w: 97, h: 208.1, video: GL + 'tracking-small' },
+      { t: 'phone', x: 38.4, y: 370, w: 97, h: 208.1, video: GL + 'capabilities-small' },
+      { t: 'icons', x: 476, y: 272, w: 216.2, h: 38, bg: '#112230',
+        icons: [['map', 24], ['brain', 24], ['glass', 21], ['genres', 24], ['target', 24], ['star', 24]].map(([n, h]) => [GL + 'icon-' + n + '.svg', h]) },
+      { t: 'strip', x: 476, y: 322, w: 216, h: 31, video: GL + 'lines' },
+      { t: 'dropdown', x: 706.6, y: 275.66, w: 113.9, h: 78.6, r: 2.39, src: GL + 'dropdown-default.webp', open: GL + 'dropdown-expanded.webp' }
+    ],
+    holders: [
+      { s: 'tabL', x: 32, y: 269, w: 38, h: 88 }, { s: 'tabL', x: 419, y: 269, w: 37, h: 88, flip: 'x' },
+      { s: 'tabS', x: 192, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 347, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 272, y: 370, w: 21, h: 22, flip: 'y' },
+      { s: 'tabS', x: 479, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 634, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 559, y: 370, w: 21, h: 22, flip: 'y' },
+      { s: 'phone', x: 472, y: 231, w: 108, h: 26 }, { s: 'phone', x: 592, y: 231, w: 108, h: 26 }, { s: 'phone', x: 712, y: 231, w: 108, h: 26 },
+      { s: 'phone', x: 710, y: 555, w: 108, h: 26 }, { s: 'phone', x: 33, y: 555, w: 108, h: 26 },
+      { s: 'pin', x: 577, y: 265, w: 14.5, h: 14.5 }, { s: 'pin', x: 571, y: 315, w: 14.5, h: 14.5 }, { s: 'pin', x: 757, y: 270, w: 14.5, h: 14.5 }
+    ],
+    tags: [['5 Page Website', 206.65, 35.8, -4.2], ['Icons', 641.05, 260.15, 1.15], ['Animations', 680, 355.4, -3.44]]
+  },
+  gangplank: {
+    items: [
+      { t: 'print', x: 32.82, y: 44, w: 362.35, h: 280, src: GP + 'logos-dark.webp' },
+      { t: 'print', x: 421.93, y: 84.57, w: 168.53, h: 96.3, r: -2.917, src: GP + 'card-dark.webp' },
+      { t: 'print', x: 416.59, y: 170.88, w: 168.53, h: 96.3, r: 3.925, src: GP + 'card-light.webp' },
+      { t: 'polaroid', x: 95.49, y: 352.76, w: 211.6, h: 235.2, r: -1.776, src: GP + 'shirts.webp' },
+      { t: 'print', x: 620.99, y: 43.43, w: 180.72, h: 251.13, r: -1.496, src: GP + 'tabletop.webp' },
+      { t: 'print', x: 338.82, y: 301.67, w: 362.35, h: 280, r: 2.358, src: GP + 'logos-light.webp' },
+      { t: 'sticker', x: 24, y: 373.9, w: 108.1, h: 108.1, src: GP + 'sticker.svg' },
+      { t: 'phone', x: 711.5, y: 340.3, w: 108.3, h: 219.5, src: GP + 'menu.webp' },
+      { t: 'note', x: 707, y: 565, w: 117.3, h: 27.5, r: .15, lines: ['This Project Was Created', 'For A Design Challenge'] }
+    ],
+    holders: [
+      { s: 'clip', x: 160, y: 19, w: 109, h: 31 }, { s: 'clip', x: 660, y: 16, w: 110, h: 31 }, { s: 'clip', x: 461, y: 284, w: 109, h: 31 },
+      { s: 'pin', x: 495.75, y: 168.25, w: 14.5, h: 14.5 }, { s: 'pin', x: 190.75, y: 342.75, w: 14.5, h: 14.5 },
+      { s: 'phone', x: 712, y: 531, w: 108, h: 26 }
+    ],
+    tags: [['Dark Bg Logo', 228.6, 322.15, 4.08], ['Business Cards', 504.6, 56.9, 2.19], ['Tabletop Special', 746.75, 290.05, 2.19],
+      ['Menu', 763.75, 332.05, -.59], ['T-Shirts', 88.7, 554.95, 4.08], ['Sticker', 72.05, 492.9, -5.84], ['Light Bg Logo', 525.75, 592.25, -2.29]]
+  },
+  sams: {
+    items: [
+      { t: 'tab', x: 39.7, y: 43.7, w: 407.5, h: 305.9, src: SAMS + 'lp-bulk.webp' },
+      { t: 'tab', x: 562, y: 378.1, w: 257.5, h: 192.8, src: SAMS + 'lp-hh.webp' },
+      { t: 'phone', x: 478.2, y: 145.3, w: 97, h: 208.1, src: SAMS + 'lp-costco-m.webp' },
+      { t: 'mailer', x: 18.1, y: 385.9, w: 297.5, h: 192.4, r: -1.885, cover: SAMS + 'mailer-hh-cover.webp', inside: SAMS + 'mailer-hh-inside.webp' },
+      { t: 'mailer', x: 499.85, y: 36.47, w: 297.6, h: 192.7, r: 1.724, cover: SAMS + 'mailer-costco-cover.webp', inside: SAMS + 'mailer-costco-inside.webp', delay: 2.6 },
+      { t: 'ad', x: 343.56, y: 378.66, w: 94.05, h: 188.1, r: .445, src: SAMS + 'ad-crackers-tall.gif' },
+      { t: 'ad', x: 444.7, y: 380.13, w: 94.05, h: 188.1, r: -1.31, src: SAMS + 'ad-diapers-tall.gif' },
+      { t: 'ad', x: 596.95, y: 257.84, w: 96.07, h: 80.06, r: 2.27, src: SAMS + 'ad-crackers-rect.gif' },
+      { t: 'ad', x: 706.7, y: 267.82, w: 95.91, h: 79.92, r: -.14, src: SAMS + 'ad-diapers-rect.gif' }
+    ],
+    holders: [
+      { s: 'tabL', x: 32, y: 269, w: 38, h: 88 }, { s: 'tabL', x: 419, y: 269, w: 37, h: 88, flip: 'x' },
+      { s: 'tabS', x: 600, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 755, y: 557, w: 21, h: 22 }, { s: 'tabS', x: 680, y: 370, w: 21, h: 22, flip: 'y' },
+      { s: 'phone', x: 473, y: 330, w: 108, h: 27 },
+      { s: 'clip', x: 119.85, y: 357.2, w: 109, h: 31 }, { s: 'clip', x: 599.4, y: 20, w: 109, h: 31 },
+      { s: 'pin', x: 382, y: 372, w: 14.5, h: 14.5 }, { s: 'pin', x: 487, y: 372, w: 14.5, h: 14.5 },
+      { s: 'pin', x: 640, y: 250, w: 14.5, h: 14.5 }, { s: 'pin', x: 752, y: 261, w: 14.5, h: 14.5 }
+    ],
+    tags: [['Landing Page', 321.25, 350.4, 4.07], ['LP', 475.2, 193.2, -9.3], ['LP', 814.4, 441.7, 9.1],
+           ['Mailer', 255.1, 579, 1.6], ['Mailer', 513.1, 67, 1.6], ['Digital Ads', 441.4, 580.6, -.7], ['Digital Ads', 659.4, 354.6, -.7]]
+  }
+};
 
 const TESTIMONIALS = [
   {
-    name: 'Kasha Fahy', role: 'Brand & Consumer Marketing Director', color: 2,
+    name: 'Kasha Fahy', role: 'Brand & Consumer Marketing Director', color: 2, icon: 'cart', photo: 'img/people/kasha-fahy.webp',
     paras: ['Morgan combines artistic ability with practical judgment. We could talk through a creative idea, assess what was possible with the tools and resources available, and identify the best way forward. She is quick, sharp-witted, and perceptive, with an ability to assess a situation and make thoughtful decisions that keep projects moving.', 'While working with Morgan, her natural leadership was another quality I deeply respected. She recognized when to step in, how to prioritize competing needs, and when to delegate work across the team. In a department managing multiple projects each day, that combination of creative talent and clear judgment made her a valuable colleague.']
   },
   {
-    name: 'CJ Thompson', role: 'COO of Majority Strategies & Baker County Commissioner', color: 5,
+    name: 'CJ Thompson', role: 'COO of Majority Strategies & Baker County Commissioner', color: 5, icon: 'briefcase', photo: 'img/people/cj-thompson.webp',
     paras: ['I have been fortunate to get to work with Morgan from both sides of the desk, as her boss at Majority Strategies, and as a client during my successful campaign for county commissioner. I know Morgan to be a talented and reliable designer who consistently delivers high-quality work, handling complex and quick-turnaround web and print design projects with ease, all while helping her fellow designers whenever there is a problem to work through.', 'She is thoughtful about process and keen to step up and lead when something needs fixing. As an example, Morgan led the designers through a transition to using Figma; leading training, creating a sample project curriculum, helping designers one-on-one, and consulting with the dev team to create detailed template files to start each project with a structure in place that helps them bring sites live seamlessly. I know that Morgan will be a valuable asset to any creative team.']
   },
   {
-    name: 'Cody O’Brosky', role: 'Creative Director at Daigle Creative', color: 3,
+    name: 'Cody O’Brosky', role: 'Creative Director at Daigle Creative', color: 3, icon: 'torch', photo: 'img/people/cody-obrosky.webp',
     paras: ['I’ve had the honor and pleasure to call Morgan a friend for over a decade. We went through the Graphic Design program at the University of North Florida together and worked side by side as creatives in the 2020 political season. Morgan is an old soul with a quick wit and a sharp mind. Her mix of curiosity, tenacity, and ingenuity make her a potent force of creativity in any situation.', 'She has always impressed me with her ability to take the lead, clearly define process with logic and reason, and deliver a damned good product while she’s at it. She’s a talented creative, she’s loyal to the people she works with, and she’s unapologetically genuine. I’d be glad to have her on my team any day.']
   }
 ];
@@ -107,48 +237,48 @@ const CATS = [
   { id: 'web', label: 'Web' },
   { id: 'brand', label: 'Branding' },
   { id: 'print', label: 'Print' },
-  { id: 'digital', label: 'Digital & motion' },
+  { id: 'digital', label: 'Digital & Motion' },
   { id: 'other', label: 'Other' }
 ];
 
 /* 36 gallery pieces. The first 24 mirror the cards on the current site; the rest are placeholders. */
 const GALLERY = [
-  ['Booklet, badges + coin', 'print', 'pos', 'Collateral · Inauguration', 4],
-  ['Campaign website', 'web', 'pos', '6 pages · Congressional', 3],
-  ['8.5×11 flat mailer', 'print', 'neg', '2 sides', 2],
-  ['Music poster', 'other', 'pos', 'Illustration · 1 side', 1],
-  ['Interactive game', 'web', 'neg', '3 pages · animation', 3, true],
-  ['Social ads', 'digital', 'pos', '1080 square · 2 sizes', 2],
-  ['Mock travel site', 'web', 'neg', '2 pages · Governor’s race', 2],
-  ['8.5×11 singlefold mailer', 'print', 'neg', '2 panels', 2],
-  ['Logo design', 'brand', 'pos', 'Tech advocacy org', 2],
-  ['Special feature', 'web', 'pos', '1 page · animation', 1, true],
-  ['Social ad flight', 'digital', 'pos', '2 sizes · Majority Strategies', 2],
-  ['Music poster', 'other', 'neg', 'Illustration · 1 side', 1],
-  ['Blog post art', 'other', 'pos', 'Illustration · 16:9 · animation', 1, true],
-  ['Presentation deck', 'other', 'pos', '13 slides · Sports / NIL deals', 5],
-  ['Presentation deck', 'other', 'pos', '15 slides · Beauty brand', 5],
-  ['5.5×11 flat mailer', 'print', 'neg', '2 sides', 2],
-  ['Logo design', 'brand', 'pos', 'Hospitality startup', 2],
-  ['22.5×11 singlefold mailer', 'print', 'pos', '2 sides', 2],
-  ['Campaign website', 'web', 'pos', '10 pages · Governor’s race', 3],
-  ['Die-cut singlefold mailer', 'print', 'pos', '8.5×11 · die cut', 3],
-  ['Google ad flight', 'digital', 'pos', '320×480 · KwikTrip', 3, true],
-  ['Manual cover', 'other', 'pos', 'Illustration · 8.5×11 booklet', 1],
-  ['Social ads', 'digital', 'pos', '1080 square · 2 sizes', 2],
-  ['Résumé attack site', 'web', 'neg', '1 page · State Senate', 1],
-  ['Animated banner set', 'digital', 'pos', 'Placeholder · 300×250, 728×90', 2, true],
-  ['Email campaign', 'digital', 'pos', 'Placeholder', 2],
-  ['Brand guide', 'brand', 'pos', 'Placeholder', 4],
+  ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
+  ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
+  ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
+  ['Music Poster', 'other', 'pos', 'Illustration · 1 Side', 1],
+  ['Interactive Game', 'web', 'neg', '3 Pages · Animation', 3, true],
+  ['Social Ads', 'digital', 'pos', '1080 Square · 2 Sizes', 2],
+  ['Mock Travel Site', 'web', 'neg', '2 Pages · Governor’s Race', 2],
+  ['8.5×11 Singlefold Mailer', 'print', 'neg', '2 Panels', 2],
+  ['Logo Design', 'brand', 'pos', 'Tech Advocacy Org', 2],
+  ['Special Feature', 'web', 'pos', '1 Page · Animation', 1, true],
+  ['Social Ad Flight', 'digital', 'pos', '2 Sizes · Majority Strategies', 2],
+  ['Music Poster', 'other', 'neg', 'Illustration · 1 Side', 1],
+  ['Blog Post Art', 'other', 'pos', 'Illustration · 16:9 · Animation', 1, true],
+  ['Presentation Deck', 'other', 'pos', '13 Slides · Sports / NIL Deals', 5],
+  ['Presentation Deck', 'other', 'pos', '15 Slides · Beauty Brand', 5],
+  ['5.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
+  ['Logo Design', 'brand', 'pos', 'Hospitality Startup', 2],
+  ['22.5×11 Singlefold Mailer', 'print', 'pos', '2 Sides', 2],
+  ['Campaign Website', 'web', 'pos', '10 Pages · Governor’s Race', 3],
+  ['Die-Cut Singlefold Mailer', 'print', 'pos', '8.5×11 · Die Cut', 3],
+  ['Google Ad Flight', 'digital', 'pos', '320×480 · KwikTrip', 3, true],
+  ['Manual Cover', 'other', 'pos', 'Illustration · 8.5×11 Booklet', 1],
+  ['Social Ads', 'digital', 'pos', '1080 Square · 2 Sizes', 2],
+  ['Résumé Attack Site', 'web', 'neg', '1 Page · State Senate', 1],
+  ['Animated Banner Set', 'digital', 'pos', 'Placeholder · 300×250, 728×90', 2, true],
+  ['Email Campaign', 'digital', 'pos', 'Placeholder', 2],
+  ['Brand Guide', 'brand', 'pos', 'Placeholder', 4],
   ['Proposal', 'other', 'pos', 'Placeholder', 4],
   ['Billboard', 'print', 'pos', 'Placeholder', 1],
-  ['Die-cut invitation', 'print', 'pos', 'Placeholder', 2],
-  ['Motion social video', 'digital', 'pos', 'Placeholder · 1080×1920', 1, true],
-  ['Logo refresh', 'brand', 'pos', 'Placeholder', 2],
-  ['Contrast social ads', 'digital', 'neg', 'Placeholder', 2],
-  ['Oversized contrast mailer', 'print', 'neg', 'Placeholder', 2],
-  ['Contrast animated ad', 'digital', 'neg', 'Placeholder', 1, true],
-  ['Contrast landing page', 'web', 'neg', 'Placeholder', 1]
+  ['Die-Cut Invitation', 'print', 'pos', 'Placeholder', 2],
+  ['Motion Social Video', 'digital', 'pos', 'Placeholder · 1080×1920', 1, true],
+  ['Logo Refresh', 'brand', 'pos', 'Placeholder', 2],
+  ['Contrast Social Ads', 'digital', 'neg', 'Placeholder', 2],
+  ['Oversized Contrast Mailer', 'print', 'neg', 'Placeholder', 2],
+  ['Contrast Animated Ad', 'digital', 'neg', 'Placeholder', 1, true],
+  ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
 ].map(([title, cat, tone, meta, views, video], i) => ({
   id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
 }));

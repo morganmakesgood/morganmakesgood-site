@@ -11,15 +11,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1216w">
+<script src="js/theme.js?v=1216w"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip To Content</a>
 
 <header class="nav" id="top">
   <a class="logo" href="#top" aria-label="Morgan Olds, back to top">Morgan Olds</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <button class="menu-btn" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span></button>
   <nav id="navlinks" aria-label="Main">
+    <a class="logo nav-home" href="#top">Morgan Olds</a>
     <a href="#services" style="--c: var(--red)">What I Do</a>
     <a href="#work" style="--c: var(--sky)">Selected Work</a>
     <a href="#contact" style="--c: var(--green)" data-todo="Link to /MorganMakesAResume.pdf once it's on your domain">Resume</a>
@@ -27,11 +29,12 @@
 </header>
 
 <main id="main">
+<div class="above">
 
 <!-- HERO -->
 <section class="hero band" aria-labelledby="hero-title">
  <div class="hero-in">
-  <p class="hello script">Hello, I’m Morgan</p>
+  <p class="hello script gold">Hello, I’m Morgan</p>
   <h1 id="hero-title" class="mega" aria-label="I make websites, brands, graphics, digital and print. Good!">
     <span class="line" aria-hidden="true">I make</span>
     <span class="line cycle-wrap" aria-hidden="true"><span class="cycle-box"><span class="cycle" id="cycle">websites</span><span class="good" id="good"></span></span></span>
@@ -39,7 +42,7 @@
   <div class="ff-wrap" aria-roledescription="carousel" aria-label="Fun facts">
   <div class="ff-row">
     <span class="ff-n" id="ffNum" aria-hidden="true">01</span>
-    <div class="ff-body"><p class="tag">Fun fact:</p><p class="ff-text" id="ffText" aria-live="polite"></p></div>
+    <div class="ff-body"><p class="tag">Fun Fact:</p><p class="ff-text" id="ffText" aria-live="polite"></p></div>
   </div>
   <div class="ff-dots" id="ffDots" role="group" aria-label="Choose a fun fact"></div>
   </div>
@@ -55,43 +58,52 @@
 </section>
 
 <!-- INTRO -->
-<section class="intro band" id="about" aria-label="About Morgan">
-  <p class="mission">I’m a designer in relentless pursuit of that unexpected “WOW”. The one that makes the client feel like you read their mind… plus extra pizazz. I strive to make products that feel useful and impactful, balancing the basic principles and the big swings.</p>
-  <div class="special">
-    <h2 class="script special-t">The Morgan Special</h2>
-    <div class="special-cols">
-      <p>For more than a decade, I’ve been making beautiful things from a beautiful place, a horse farm in St Augustine, Florida. So daily touching grass is guaranteed ;)</p>
-      <p>Most recently I’ve been working as a web team lead and senior graphic designer at a fast-paced national advertising firm. While there, I updated processes, and taught new programs.</p>
-      <p>A lifetime of curiosity means I’m excited to learn new things, and to discover new ways that evolving technologies can be used make work even better.</p>
-    </div>
-  </div>
+<section class="intro band ruled" id="about" aria-label="About Morgan">
+  <div class="r-head"><p class="mission">I’m a designer in relentless pursuit of that unexpected <span class="gold">“WOW”</span>. The one that makes the client feel like you read their mind… plus extra pizazz. I strive to make products that feel useful and impactful, balancing the basic principles and the big swings.</p></div>
 </section>
 
 <!-- TRUSTED BY -->
-<section class="trusted band" aria-label="Trusted by clients like">
-  <h2 class="label">Trusted by clients like</h2>
+<section class="trusted band ruled" id="trusted" data-v="c" aria-label="Trusted by clients like">
+ <div class="r-body trusted-in">
+  <h2 class="label">Trusted By Clients Like</h2>
   <div class="marquee" tabindex="0" aria-label="Client list. Hover, focus or tap to pause.">
     <ul class="track" id="clients"></ul>
   </div>
+ </div>
 </section>
 
+<!-- GOLD HOLO FILL (sample) -->
 <!-- WHAT I DO -->
 <section class="services band ruled" id="services" aria-labelledby="svc-title">
-  <div class="svc-head r-head"><h2 id="svc-title" class="label">What I do</h2><span class="count">05 services</span></div>
+  <div class="svc-head r-head"><h2 id="svc-title" class="label">What I Do</h2></div>
   <div class="svc-list r-body" id="svcList"></div>
+</section>
+
+<!-- THE MORGAN SPECIAL -->
+<section class="special band ruled" id="special" data-v="c" aria-labelledby="sp-title">
+  <div class="r-body sp-body">
+    <h2 id="sp-title" class="sp-title"><span>The</span> <span>Morgan</span> <span>Special</span></h2>
+    <ol class="sp-list">
+      <li style="--c: var(--orange)"><span class="sp-n" aria-hidden="true">01</span><p>For more than a decade, I’ve been making beautiful things from a beautiful place, a horse farm in St Augustine, Florida. So daily touching grass is guaranteed ;)</p></li>
+      <li style="--c: var(--green)"><span class="sp-n" aria-hidden="true">02</span><p>Most recently I’ve been working as a web team lead and senior graphic designer at a fast-paced national advertising firm. While there, I updated processes, and taught new programs.</p></li>
+      <li style="--c: var(--sky)"><span class="sp-n" aria-hidden="true">03</span><p>A lifetime of curiosity means I’m excited to learn new things, and to discover new ways that evolving technologies can be used make work even better.</p></li>
+    </ol>
+  </div>
 </section>
 
 <!-- FEATURED WORK -->
 <section class="featured band ruled" id="work" aria-labelledby="feat-title">
-  <div class="r-head"><h2 id="feat-title" class="big"><span class="script small">Selected</span> Good work</h2></div>
+  <div class="r-head feat-head"><h2 id="feat-title" class="feat-h"><span class="hello script gold feat-sel">Selected</span> <span class="mega feat-big"><span class="line">Good</span> <span class="line">Work</span></span></h2></div>
   <div class="feat-grid r-body" id="featGrid"></div>
 </section>
 
 <!-- TESTIMONIALS -->
 <section class="quotes band ruled" aria-labelledby="q-title">
-  <div class="r-head"><h2 id="q-title" class="big">Don’t just take it from me</h2></div>
+  <div class="r-head"><h2 id="q-title" class="big">Don’t Just Take It From Me</h2></div>
   <div class="q-grid r-body" id="qTrack"></div>
 </section>
+
+</div>
 
 <!-- RANGE GALLERY -->
 <section class="gallery band ruled" id="gallery" aria-labelledby="gal-title">
@@ -102,52 +114,54 @@
     <svg class="eyes e1" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
     <svg class="eyes e2" viewBox="0 0 60 24"><ellipse cx="16" cy="12" rx="9" ry="6"/><ellipse cx="44" cy="12" rx="9" ry="6"/></svg>
   </div>
-  <div class="r-head gal-top">
-  <div class="gal-head">
-    <h2 id="gal-title" class="big"><span class="light-t">The range</span><span class="dark-t">The dark side</span></h2>
+  <div class="gal-panel">
+    <div class="gal-id">
+      <h2 id="gal-title" class="gal-title"><span class="light-t">More Good Stuff</span><span class="dark-t">The Dark Side</span></h2>
+      <p class="gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
+    </div>
+    <div class="gal-filter">
+      <div class="dd" id="catDD">
+        <button class="dd-btn" id="catBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="catList"><span class="vh">Filter By Category: </span><span id="catCur"></span></button>
+        <ul class="dd-list" id="catList" role="listbox" aria-label="Filter By Category" tabindex="-1" hidden></ul>
+      </div>
+    </div>
     <label class="switch">
       <input type="checkbox" id="darkToggle">
       <span class="track-s" aria-hidden="true"><span class="knob"></span></span>
-      <span class="switch-l">Show the dark side</span>
+      <span class="switch-l"><span class="light-t">Show The Dark Side</span><span class="dark-t">Back To The Light</span></span>
     </label>
   </div>
-  <p class="sub gal-sub"><span class="light-t">One-off projects across web, branding, print, digital and more. Tap any piece for the full view.</span><span class="dark-t">Political contrast work. Every campaign needs a villain.</span></p>
-  </div>
-  <div class="r-body gal-body">
-  <div class="chips" role="toolbar" aria-label="Filter by category" id="chips"></div>
-  <ul class="grid" id="grid"></ul>
-  <div class="more-wrap"><button class="btn" id="moreBtn">Show more</button></div>
-  </div>
+  <div class="gal-window" id="grid"></div>
 </section>
 
 </main>
 
 <!-- FOOTER + CONTACT -->
 <footer class="foot band" id="contact" aria-labelledby="contact-title">
+  <a class="clubhouse-door" id="clubDoor" href="clubhouse.html" aria-label="Secret clubhouse">
+    <svg viewBox="0 0 40 52" aria-hidden="true"><path d="M4 50 V18 C4 8, 36 8, 36 18 V50 Z"/><circle cx="28" cy="32" r="2.4"/><path d="M14 4 L20 0 L26 4"/></svg>
+  </a>
   <div class="foot-grid">
     <div class="foot-intro">
-      <h2 id="contact-title" class="big">Good work starts here</h2>
-      <p>Tell me about your job or project, I’d love to hear about it. I’ll get back to you shortly and share how I can help.</p>
-      <ul class="foot-links">
-        <li><a href="https://www.linkedin.com/in/morganolds">LinkedIn.com/in/MorganOlds</a></li>
-        <li><a href="#contact" data-todo="Résumé PDF on your domain">MorganMakesAResume.pdf</a></li>
-        <li class="email-row"><span id="email">MorganMakesGood@gmail.com</span> <button class="btn small" id="copyEmail">Copy email</button></li>
-      </ul>
+      <h2 id="contact-title" class="big">Good Work Starts Here</h2>
+      <p class="foot-lede">Tell me about your job or project, I’d love to hear about it. I’ll get back to you shortly and share how I can help.</p>
     </div>
     <form class="contact-form" id="contactForm" novalidate>
-      <label>Give your name<input name="name" autocomplete="name" required></label>
-      <label>And your email<input name="email" type="email" autocomplete="email" required></label>
-      <label>Company name (optional)<input name="company" autocomplete="organization"></label>
-      <label>Leave your message at the blank<textarea name="message" rows="4" required></textarea></label>
-      <button class="btn big-btn" type="submit">Send it</button>
+      <label>Give Your Name<input name="name" autocomplete="name" required></label>
+      <label>And Your Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company Name (Optional)<input name="company" autocomplete="organization"></label>
+      <label>Leave Your Message At The Blank<textarea name="message" rows="3" required></textarea></label>
+      <button class="btn big-btn gold-fill" type="submit">Send It</button>
       <p class="form-msg" id="formMsg" role="status"></p>
     </form>
   </div>
   <div class="foot-base">
-    <p>Made with <svg class="heart" viewBox="0 0 24 22" aria-label="love" role="img"><path d="M12 20 C 2 13, 0 7, 4 3 C 7 0, 11 2, 12 5 C 13 2, 17 0, 20 3 C 24 7, 22 13, 12 20 Z"/></svg> in St Augustine, Florida · © Morgan Olds 2026</p>
-    <button class="clubhouse-door" id="clubDoor" aria-label="Secret clubhouse">
-      <svg viewBox="0 0 40 52" aria-hidden="true"><path d="M4 50 V18 C4 8, 36 8, 36 18 V50 Z"/><circle cx="28" cy="32" r="2.4"/><path d="M14 4 L20 0 L26 4"/></svg>
-    </button>
+    <ul class="foot-links">
+      <li><a href="https://www.linkedin.com/in/morganolds" style="--c: var(--sky)">LinkedIn.com/in/MorganOlds</a></li>
+      <li><a href="#contact" style="--c: var(--green)" data-todo="Résumé PDF on your domain">MorganMakesAResume.pdf</a></li>
+    </ul>
+    <p class="made">Made with <svg class="heart" viewBox="0 0 24 22" aria-label="love" role="img"><path d="M12 20 C 2 13, 0 7, 4 3 C 7 0, 11 2, 12 5 C 13 2, 17 0, 20 3 C 24 7, 22 13, 12 20 Z"/></svg> in St Augustine, Florida<br>© Morgan Olds 2026</p>
+    <div class="foot-links email-row"><a href="mailto:MorganMakesGood@gmail.com" id="email" style="--c: var(--orange)">MorganMakesGood@gmail.com</a> <button class="btn small" id="copyEmail">Copy Email</button></div>
     <p class="disclaimer">Disclaimer: Many of the pieces featured here were created while working at an agency. I have sought to show only pieces that I created solely, or versions that I created solely, or pieces I created which only underwent minor changes in the collaborative environment after I created them. But I would be remiss not to mention other talented designers I worked with there and the possibility that some edits made by them may have made it into some of the graphics shown here. It takes a village!</p>
   </div>
 </footer>
@@ -155,17 +169,13 @@
 <!-- LIGHTBOX -->
 <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
   <div class="lb-inner">
-    <button class="lb-close round" id="lbClose" aria-label="Close">✕</button>
-    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <div class="lb-stage" id="lbStage" tabindex="-1" autofocus></div>
     <div class="lb-pages" id="lbPages"></div>
     <div class="lb-cap">
       <div>
         <h3 id="lbTitle"></h3>
         <p id="lbMeta"></p>
-      </div>
-      <div class="lb-nav">
-        <button class="round" id="lbPrev" aria-label="Previous piece">←</button>
-        <button class="round" id="lbNext" aria-label="Next piece">→</button>
       </div>
     </div>
   </div>
@@ -173,7 +183,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=1216w"></script>
+<script src="js/main.js?v=1216w"></script>
+<script>if (new URLSearchParams(location.search).has('edit')) document.write('<script src="js/edit.js"><\/script>');</script>
 </body>
 </html>
