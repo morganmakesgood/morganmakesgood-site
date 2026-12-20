@@ -204,7 +204,7 @@ const PEGBOARDS = {
       { t: 'polaroid', x: 21.61, y: 38.08, w: 211.68, h: 235.2, r: -3.095, src: TY + 'shirt.webp' },
       { t: 'polaroid', x: 186.99, y: 42.26, w: 211.68, h: 235.19, r: 1.316, src: TY + 'hat.webp' },
       { t: 'marquee', x: 49.85, y: 305.27, w: 335.76, h: 64.6, r: .765, bg: '#FAF7F2', ih: 22,
-        rows: [[TY + 'icons-1.svg', 4960 * 22 / 151, 9], [TY + 'icons-2.svg', 4580 * 22 / 151, 34.3]] }
+        rows: [[TY + 'icons-1.svg', 4960 * 22 / 151, 7], [TY + 'icons-2.svg', 4580 * 22 / 151, 35.6]] }
     ],
     holders: [
       { s: 'tabL', x: 405, y: 265, w: 38, h: 87 }, { s: 'tabL', x: 792, y: 265, w: 37, h: 87, flip: 'x' },

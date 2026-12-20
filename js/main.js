@@ -427,7 +427,13 @@
       if (o.t === 'icons') return `<span class="pg-icons" style="${pos(o)};background:${o.bg}">${o.icons.map(([src, h]) => `<img src="${src}" alt="" style="--ih:${h}" loading="lazy">`).join('')}</span>`;
       if (o.t === 'dropdown') return `<span class="pg-dd" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"><img class="exp" src="${o.open}" alt="" loading="lazy" decoding="async"></span>`;
       if (o.t === 'mailer') return `<span class="pg-mailer" style="${pos(o)};--d:${o.delay || 0}s"><img src="${o.inside}" alt="" loading="lazy" decoding="async"><img class="cover" src="${o.cover}" alt="" loading="lazy" decoding="async"></span>`;
-      if (o.t === 'polaroid') return `<span class="pg-pola" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'polaroid') {
+        // the pin it hangs from (the nearest pin holder), in the photo's own unrotated frame: it swings about that point
+        const top = [o.x + o.w / 2, o.y], d = c => Math.hypot(c[0] - top[0], c[1] - top[1]);
+        const [px, py] = b.holders.filter(h => h.s === 'pin').map(h => [h.x + h.w / 2, h.y + h.h / 2]).reduce((a, c) => d(c) < d(a) ? c : a, top);
+        const t = -(o.r || 0) * Math.PI / 180, dx = px - o.x, dy = py - o.y;
+        return `<span class="pg-pola" style="${pos(o)};--px:${N(dx * Math.cos(t) - dy * Math.sin(t))};--py:${N(dx * Math.sin(t) + dy * Math.cos(t))}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      }
       if (o.t === 'sticker') return `<span class="pg-sticker" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
       if (o.t === 'marquee') return `<span class="pg-marq" style="${pos(o)};background:${o.bg};--ih:${o.ih}">${o.rows.map(([src, w, top], i) =>
         `<span class="row${i % 2 ? ' rev' : ''}" style="--rw:${N(w)};--top:${top};--dur:${N(w / 17)}s"><img src="${src}" alt="" loading="lazy"><img src="${src}" alt="" loading="lazy"></span>`).join('')}</span>`;
@@ -957,6 +963,32 @@
     if (strips.length && !reduced) {
       new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting) || strips.some(h => { const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (seen) wake(); }).observe($('#svcList'));
       addEventListener('scroll', () => { if (seen) wake(); }, { passive: true });
+    }
+  }
+
+  /* POLAROIDS on the pegboards hang from a pin: the same damped spring as the What I Do strips, so they swing a little
+     about the pin while the page scrolls and settle once it stops. Neighbours swing the other way, a little less. */
+  {
+    const polas = $$('.pg-pola'), boards = [...new Set(polas.map(p => p.closest('.peg')))];
+    let ang = 0, vel = 0, lastY = scrollY, lastT = performance.now(), sv = 0, running = false, seen = false, lastScroll = 0;
+    const K = 90, C = 5, GAIN = .0011, MAX = 3;   // spring stiffness, damping, deg per px/s of scroll, cap
+    const set = a => polas.forEach((p, i) => p.style.setProperty('--sw', (a * (i % 2 ? -.8 : 1)).toFixed(3) + 'deg'));
+    const step = now => {
+      const dt = Math.min(.034, (now - lastT) / 1000); lastT = now;
+      const y = scrollY, v = (y - lastY) / Math.max(dt, .001); lastY = y;
+      sv += (v - sv) * Math.min(1, dt * 18);
+      const target = Math.max(-MAX, Math.min(MAX, sv * GAIN));
+      vel += ((target - ang) * K - vel * C) * dt; ang += vel * dt;
+      set(ang);
+      if (now - lastScroll < 300 || Math.abs(ang) > .01 || Math.abs(vel) > .01 || Math.abs(sv) > 1) requestAnimationFrame(step);
+      else { running = false; ang = vel = 0; set(0); }
+    };
+    const wake = () => { if (!running) { running = true; lastT = performance.now(); lastY = scrollY; requestAnimationFrame(step); } };
+    if (polas.length && !reduced) {
+      const vis = new Set();
+      const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); seen = vis.size > 0; });
+      boards.forEach(b => io.observe(b));
+      addEventListener('scroll', () => { lastScroll = performance.now(); if (seen) wake(); }, { passive: true });
     }
   }
 
