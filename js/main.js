@@ -429,6 +429,8 @@
       if (o.t === 'mailer') return `<span class="pg-mailer" style="${pos(o)};--d:${o.delay || 0}s"><img src="${o.inside}" alt="" loading="lazy" decoding="async"><img class="cover" src="${o.cover}" alt="" loading="lazy" decoding="async"></span>`;
       if (o.t === 'polaroid') return `<span class="pg-pola" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
       if (o.t === 'sticker') return `<span class="pg-sticker" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
+      if (o.t === 'marquee') return `<span class="pg-marq" style="${pos(o)};background:${o.bg};--ih:${o.ih}">${o.rows.map(([src, w, top], i) =>
+        `<span class="row${i % 2 ? ' rev' : ''}" style="--rw:${N(w)};--top:${top};--dur:${N(w / 17)}s"><img src="${src}" alt="" loading="lazy"><img src="${src}" alt="" loading="lazy"></span>`).join('')}</span>`;
       if (o.t === 'note') return `<span class="pg-note" style="${pos(o)}">${o.lines.map(esc).join('<br>')}</span>`;
       return `<span class="pg-ad" style="${pos(o)}"><img src="${o.src}" alt="" loading="lazy" decoding="async"></span>`;
     }).join('');

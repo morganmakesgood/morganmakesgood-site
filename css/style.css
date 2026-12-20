@@ -1112,3 +1112,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .peg-board .pg-sticker img { object-fit: contain; }
 .pg-note { z-index: 8; background: #303030; color: #FAF7F2; font: 700 calc(9 * var(--u))/calc(10 * var(--u)) var(--body);
   padding: calc(2.4 * var(--u)) calc(4.4 * var(--u)); white-space: nowrap; }
+/* Titanium Yoga extra: a pinned paper strip with two rows of icons that scroll across it in a loop (each row is one SVG
+   shown twice; the second row runs the other way). They move only while the board is on screen. */
+.pg-marq { z-index: 3; overflow: hidden; box-shadow: 0 calc(2 * var(--u)) calc(4.5 * var(--u)) rgba(0, 0, 0, .2); }
+.pg-marq .row { position: absolute; left: 0; top: calc(var(--top) * var(--u)); height: calc(var(--ih) * var(--u)); width: calc(2 * var(--rw) * var(--u)); display: flex; }
+.peg-board .pg-marq img { width: calc(var(--rw) * var(--u)); height: 100%; flex: none; object-fit: fill; }
+@media (prefers-reduced-motion: no-preference) {
+  .peg .pg-marq .row { animation: pg-marq var(--dur) linear infinite paused; }
+  .peg .pg-marq .row.rev { animation-direction: reverse; }
+  .peg.in .pg-marq .row { animation-play-state: running; }
+}
+@keyframes pg-marq { to { translate: calc(-1 * var(--rw) * var(--u)) 0; } }

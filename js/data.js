@@ -124,7 +124,7 @@ const FEATURED = [
       'Inspired by the founder’s journey to yoga after a devastating accident, I created a logo and branding that utilizes nuts and bolts and bold geometric type for strength, with lighter flowing accent fonts that emulate the beauty and quiet of yoga.',
       'This large website includes more than 12 pages, a huge set of custom branded iconography, and drives users to book a class, or sign up as a new member.'
     ],
-    tags: ['Web Design', 'UX Design', 'Branding'], color: 6 },
+    tags: ['Web Design', 'UX Design', 'Branding'], color: 6, peg: 'titanium' },
   { slug: 'sams-club', title: 'Sam’s Club', logo: null, logoBg: '#52B1E8',
     body: [
       'For this campaign targeting bulk shoppers in the lead up to the holidays, I designed mailers, flights of social and digital ads, and landing pages that drove sign ups for new users.',
@@ -137,7 +137,8 @@ const FEATURED = [
    Items: tab (tablet), phone, mailer (a singlefold: cover stacked on its inside), ad (pinned GIF),
    icons (an ink strip of line icons), strip (a pinned video strip), dropdown (a pinned card that opens on hover),
    polaroid (a photo in a white instant-print frame), sticker (a die-cut image, shadow follows its shape),
-   note (a small ink caption: `lines` of text). Anything else is a flat print (a sheet, card or ad) with a soft shadow.
+   note (a small ink caption: `lines` of text), marquee (a pinned paper strip whose `rows` of icons scroll in a loop:
+   [svg, its width at icon height `ih`, top]; the second row runs the other way). Anything else is a flat print (a sheet, card or ad) with a soft shadow.
    A tab, phone or strip takes `video` (a path without extension: .webm, .mp4 and a .jpg poster) instead of `src`.
    x, y = top-left corner, w, h = size, r = tilt in degrees around that corner.
    Holders are the gold pegboard accessories: tabL (big tablet cradle), tabS (small tablet tab),
@@ -146,6 +147,7 @@ const FEATURED = [
 const SAMS = 'img/work/sams/';
 const GL = 'img/work/greenlight/';
 const GP = 'img/work/gangplank/';
+const TY = 'img/work/titanium/';
 const PEGBOARDS = {
   greenlight: {
     items: [
@@ -191,6 +193,28 @@ const PEGBOARDS = {
     ],
     tags: [['Dark Bg Logo', 228.6, 322.15, 4.08], ['Business Cards', 504.6, 56.9, 2.19], ['Tabletop Special', 746.75, 290.05, 2.19],
       ['Menu', 763.75, 332.05, -.59], ['T-Shirts', 88.7, 554.95, 4.08], ['Sticker', 72.05, 492.9, -5.84], ['Light Bg Logo', 525.75, 592.25, -2.29]]
+  },
+  titanium: {
+    items: [
+      { t: 'tab', x: 413, y: 39, w: 407.55, h: 305.9, src: TY + 'home-large.webp' },
+      { t: 'tab', x: 154, y: 399.08, w: 257.45, h: 192.85, src: TY + 'training-med.webp' },
+      { t: 'tab', x: 441, y: 399.08, w: 257.45, h: 192.85, src: TY + 'studio-med.webp' },
+      { t: 'phone', x: 38.41, y: 391, w: 96.9, h: 208.05, src: TY + 'pricing-small.webp' },
+      { t: 'phone', x: 715.22, y: 391, w: 96.9, h: 208.05, src: TY + 'ashley-small.webp' },
+      { t: 'polaroid', x: 21.61, y: 38.08, w: 211.68, h: 235.2, r: -3.095, src: TY + 'shirt.webp' },
+      { t: 'polaroid', x: 186.99, y: 42.26, w: 211.68, h: 235.19, r: 1.316, src: TY + 'hat.webp' },
+      { t: 'marquee', x: 49.85, y: 305.27, w: 335.76, h: 64.6, r: .765, bg: '#FAF7F2', ih: 22,
+        rows: [[TY + 'icons-1.svg', 4960 * 22 / 151, 9], [TY + 'icons-2.svg', 4580 * 22 / 151, 34.3]] }
+    ],
+    holders: [
+      { s: 'tabL', x: 405, y: 265, w: 38, h: 87 }, { s: 'tabL', x: 792, y: 265, w: 37, h: 87, flip: 'x' },
+      { s: 'tabS', x: 192, y: 578, w: 21, h: 22 }, { s: 'tabS', x: 347, y: 578, w: 21, h: 22 }, { s: 'tabS', x: 272, y: 391, w: 21, h: 22, flip: 'y' },
+      { s: 'tabS', x: 479, y: 578, w: 21, h: 22 }, { s: 'tabS', x: 634, y: 578, w: 21, h: 22 }, { s: 'tabS', x: 559, y: 391, w: 21, h: 22, flip: 'y' },
+      { s: 'phone', x: 33, y: 576, w: 108, h: 26 }, { s: 'phone', x: 710, y: 576, w: 108, h: 26 },
+      { s: 'pin', x: 115.75, y: 25.75, w: 14.5, h: 14.5 }, { s: 'pin', x: 282.75, y: 36.75, w: 14.5, h: 14.5 },
+      { s: 'pin', x: 40.75, y: 338.75, w: 14.5, h: 14.5 }, { s: 'pin', x: 380.75, y: 333.75, w: 14.5, h: 14.5 }
+    ],
+    tags: [['Logo Design', 191.5, 275.28, 1.13], ['Icons', 53.05, 330.14, -3.44], ['12 Page Website', 600.83, 369.63, -.43]]
   },
   sams: {
     items: [
