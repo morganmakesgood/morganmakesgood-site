@@ -316,7 +316,10 @@ const GALLERY = [
     media: { images: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'nv-gov-' + n + '.webp') } },
   { id: 'ms-email', title: 'Email Campaign for Majority Strategies', cat: 'digital', tone: 'pos', meta: 'Email · Agency · Blog Post Promotion',
     views: 1, color: 5, colors: [5, 7], thumb: GW + 'ms-email-thumb.webp', preview: GW + 'ms-email-preview',
-    media: { ar: 600 / 350, email: { header: GW + 'ms-email-head', body: GW + 'ms-email-body.webp' } } }
+    media: { ar: 600 / 350, email: { header: GW + 'ms-email-head', body: GW + 'ms-email-body.webp' } } },
+  { id: 'ms-social', title: 'Social Graphic for Majority Strategies', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agency · Rebrand Announcement',
+    views: 1, video: true, color: 5, colors: [5, 2], thumb: GW + 'ms-social-thumb.webp', preview: GW + 'ms-social-preview',
+    media: { ar: 1080 / 1920, video: GW + 'ms-social' } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
