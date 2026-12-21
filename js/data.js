@@ -3,7 +3,8 @@
    color (0-7, one of the eight palette colors, used later by the Secret Clubhouse),
    views (how many images or pages it opens to in the lightbox), and video:true for motion.
    A real piece also gets: colors (every palette color it shows up under in the fortune teller), thumb (the gallery
-   card image) and media ({ video: path without extension, for .webm + .mp4 + .jpg poster } or { images: [...] }). */
+   card image), preview (a short silent loop that plays on the gallery card, path without extension, .webm + .mp4)
+   and media ({ video: path without extension, for .webm + .mp4 + .jpg poster } or { images: [...] }). */
 
 const PALETTE = [
   { name: 'Red', hex: '#E03B4B' },
@@ -271,7 +272,8 @@ const CATS = [
 const GW = 'img/gallery/';
 const GALLERY = [
   { id: 'ag-advocacy-ad', title: 'Animated Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
-    views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp', media: { video: GW + 'ag-advocacy-ad' } }
+    views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp',
+    preview: GW + 'ag-advocacy-ad-preview', media: { video: GW + 'ag-advocacy-ad' } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],

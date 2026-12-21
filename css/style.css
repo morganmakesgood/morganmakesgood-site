@@ -392,7 +392,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card { width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .card .thumb { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; transition: transform .2s; }
 .card:hover .thumb { transform: translateY(-4px) rotate(-1deg); }
-.card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; }
 .card .play-b { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-size: 13px; }
 .card b { display: block; margin-top: 10px; font-weight: 800; line-height: 1.25; }
 .card span.m { display: block; font-size: 13px; color: var(--soft); }
@@ -682,6 +682,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gal-window .card .thumb { display: block; aspect-ratio: auto; border-radius: 10px; transition: none; }
 .gal-window .card:hover .thumb { transform: none; }
 .gal-window .card .thumb img { display: block; height: auto; }
+.gal-window .card .thumb video { display: block; height: auto; aspect-ratio: var(--ar, 1); pointer-events: none; }
 .gal-window .info { position: absolute; inset: auto 0 0 0; padding: 40px 14px 12px; color: #FAF7F2; text-align: left;
   background: linear-gradient(transparent, rgba(12,12,11,.82)); opacity: 0; translate: 0 8px; transition: opacity .25s, translate .25s; }
 .gal-window .info b { display: block; margin: 0; font-weight: 800; line-height: 1.25; }

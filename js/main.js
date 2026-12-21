@@ -1090,7 +1090,9 @@
   const colCount = () => innerWidth >= 1280 ? 5 : innerWidth >= 960 ? 4 : innerWidth >= 600 ? 3 : 2;
   const card = (g, i, copy) => `
       <button class="card" data-i="${i}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>
-        <span class="thumb"><img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
+        <span class="thumb">${g.preview && !reduced
+          ? `<video class="g-prev" muted loop playsinline preload="none" poster="${g.thumb}" style="--ar:${(g.media && g.media.ar) || 1}" aria-label="${copy ? '' : esc(g.title)}"><source src="${g.preview}.webm" type="video/webm"><source src="${g.preview}.mp4" type="video/mp4"></video>`
+          : `<img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">`}${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
           <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>
       </button>`;
   let lastCols = 0;
@@ -1106,6 +1108,22 @@
     grid.innerHTML = cols.map(c => `<div class="g-col"><div class="g-track">${
       c.map(x => card(x.g, x.i, x.copy)).join('') + c.map(x => card(x.g, x.i, true)).join('')}</div></div>`).join('');
     sizeTracks();
+    watchPreviews();
+  };
+  /* animated pieces play a short silent loop on their card, but only while that card is on screen
+     (the columns drift, so cards come and go); off screen they pause. Reduced motion keeps the still. */
+  let prevObs = null;
+  const inView = new Set();
+  const syncPreviews = () => $$('video.g-prev', grid).forEach(v => {
+    if (gal.classList.contains('on') && inView.has(v)) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  });
+  const watchPreviews = () => {
+    prevObs?.disconnect(); inView.clear();
+    const vids = $$('video.g-prev', grid);
+    if (!vids.length) return;
+    prevObs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); syncPreviews(); },
+      { rootMargin: '150px 0px' });
+    vids.forEach(v => prevObs.observe(v));
   };
   const SPEED = 22;   // px per second
   const sizeTracks = () => $$('.g-track', grid).forEach((t, n) => {
@@ -1116,7 +1134,7 @@
   grid.addEventListener('load', e => { if (e.target.tagName === 'IMG') { clearTimeout(grid._t); grid._t = setTimeout(sizeTracks, 120); } }, true);
   addEventListener('resize', () => { if (colCount() !== lastCols) renderGrid(); else sizeTracks(); });
   // the images are fixed behind the page: only show and animate them while the gallery's window is on screen
-  new IntersectionObserver(es => es.forEach(en => gal.classList.toggle('on', en.isIntersecting))).observe(gal);
+  new IntersectionObserver(es => es.forEach(en => { gal.classList.toggle('on', en.isIntersecting); syncPreviews(); })).observe(gal);
   const renderGal = () => { renderChips(); renderGrid(); };
   grid.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) lbOpen(visible(), +b.dataset.i, true); });
   darkToggle.addEventListener('change', () => {
