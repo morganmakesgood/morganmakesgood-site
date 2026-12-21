@@ -62,12 +62,15 @@
   };
 
   /* the lightbox: the same dialog and styles as the main page, showing one piece */
-  const lb = document.getElementById('lightbox'), stage = document.getElementById('lbStage');
-  let lbReturn = null;
+  const lb = document.getElementById('lightbox'), stage = document.getElementById('lbStage'), pagesEl = document.getElementById('lbPages');
+  let lbReturn = null, cur = null, page = 0;
+  const goView = p => { const n = cur.views || 1; page = (p + n) % n; stage.innerHTML = pieceStage(cur, page); pieceDotsMark(pagesEl, page); };
+  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; goView(b.dataset.step ? page + +b.dataset.step : +b.dataset.p); });
+  lb.addEventListener('keydown', e => { if (cur && (cur.views || 1) > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) goView(page + (e.key === 'ArrowRight' ? 1 : -1)); });
   const openPiece = it => {
-    lbReturn = document.activeElement;
+    lbReturn = document.activeElement; cur = it; page = 0;
     stage.innerHTML = pieceStage(it);
-    document.getElementById('lbPages').innerHTML = '';
+    pagesEl.innerHTML = pieceDots(it);
     document.getElementById('lbTitle').textContent = it.title;
     document.getElementById('lbMeta').textContent = pieceMeta(it);
     if (!lb.open) lb.showModal();

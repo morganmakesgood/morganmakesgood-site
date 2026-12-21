@@ -561,7 +561,7 @@
       return;
     }
     stage.innerHTML = pieceStage(it, lbPage);   // real video or image, or a placeholder (pieces.js)
-    pagesEl.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button data-p="${i}" aria-current="${i === lbPage}" aria-label="View ${i + 1} of ${n}">${i + 1}</button>`).join('') : '';
+    pagesEl.innerHTML = pieceDots(it, lbPage);
     $('#lbTitle').textContent = it.title;
     $('#lbMeta').textContent = pieceMeta(it);
     if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
@@ -588,7 +588,7 @@
   const lbGo = p => {
     const it = lbList[lbIdx];
     if (p === lbPage) return;
-    if (!it.shots) { lbPage = p; lbRender(); return; }
+    if (!it.shots) { lbPage = p; stage.innerHTML = pieceStage(it, p); pieceDotsMark(pagesEl, p); return; }
     $$('.lb-tab', pagesEl).forEach((b, i) => {
       const on = i === p, path = b.querySelector('path');
       b.classList.toggle('active', on); b.setAttribute('aria-current', on);
@@ -605,10 +605,11 @@
   };
   const lbPageStep = d => {
     const n = lbList[lbIdx].shots ? 2 : lbList[lbIdx].views || 1;
-    if (lbPage + d >= 0 && lbPage + d < n) lbGo(lbPage + d);   // stays within this piece
+    if (!lbList[lbIdx].shots) lbGo((lbPage + d + n) % n);    // views wrap round, like the arrows
+    else if (lbPage + d >= 0 && lbPage + d < n) lbGo(lbPage + d);   // stays within this piece
   };
   $('#lbClose').addEventListener('click', () => lb.close());
-  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) lbGo(+b.dataset.p); });
+  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) lbPageStep(+b.dataset.step); else lbGo(+b.dataset.p); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
   lb.addEventListener('close', () => { stage.querySelector('video')?.pause(); if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.({ preventScroll: true }); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbPageStep(1); if (e.key === 'ArrowLeft') lbPageStep(-1); });

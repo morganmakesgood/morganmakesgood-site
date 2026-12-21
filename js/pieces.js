@@ -42,3 +42,17 @@ const pieceMeta = it => {
   const role = it.role ? 'My Role: ' + it.role : '';
   return [cat, it.meta, it.tone === 'neg' ? 'Negative' : '', role].filter(Boolean).join(' · ');
 };
+
+/* a piece with several views: star dots like the fun facts (the showing one turns into a star in the piece's
+   colour), with arrows either side that step through the views and wrap round. Clicks are handled by the page
+   (data-p = go to that view, data-step = one back or forward); pieceDotsMark moves the star without a re-render
+   so it can spin in. */
+const STAR_D = 'M12 0 C 12.8 8, 16 11.2, 24 12 C 16 12.8, 12.8 16, 12 24 C 11.2 16, 8 12.8, 0 12 C 8 11.2, 11.2 8, 12 0 Z';
+const pieceDots = (it, page = 0) => {
+  const n = it.views || 1;
+  if (n < 2) return '';
+  const c = it.color === 7 ? 'var(--yellow)' : PALETTE[it.color].hex;   // black would vanish on the dark lightbox
+  const dots = Array.from({ length: n }, (_, i) => `<button class="lb-dot" data-p="${i}" aria-current="${i === page}" aria-label="View ${i + 1} of ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR_D}"/></svg></button>`).join('');
+  return `<div class="lb-dots" style="--c:${c}"><button class="lb-arrow prev" data-step="-1" aria-label="Previous view"><i></i></button>${dots}<button class="lb-arrow next" data-step="1" aria-label="Next view"><i></i></button></div>`;
+};
+const pieceDotsMark = (el, page) => el.querySelectorAll('.lb-dot').forEach((b, i) => b.setAttribute('aria-current', i === page));

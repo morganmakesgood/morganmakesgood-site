@@ -281,8 +281,9 @@ const GALLERY = [
     views: 2, color: 3, colors: [3, 5], thumb: GW + 'ag-heritage-1-thumb.webp', media: { images: [GW + 'ag-heritage-1.webp', GW + 'ag-heritage-2.webp'] } },
   { id: 'ag-committed-ad', title: 'Farmer Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
     views: 1, color: 3, colors: [3, 5], thumb: GW + 'ag-committed-thumb.webp', media: { images: [GW + 'ag-committed.webp'] } },
-  { id: 'ag-innovation-ad', title: 'Innovation Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
-    views: 1, color: 3, colors: [3, 5], thumb: GW + 'ag-innovation-thumb.webp', media: { images: [GW + 'ag-innovation.webp'] } }
+  { id: 'ag-innovation-ad', title: 'Innovation Social Ad Flight', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
+    views: 3, color: 3, colors: [3, 5], thumb: GW + 'ag-innovation-thumb.webp',
+    media: { images: [GW + 'ag-innovation.webp', GW + 'ag-innovation-2.webp', GW + 'ag-innovation-3.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
