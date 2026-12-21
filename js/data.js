@@ -313,7 +313,10 @@ const GALLERY = [
       videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'ldp-w-' + n) } },
   { id: 'nv-gov-graphics', title: 'Seasonal Graphics for Nevada Governor’s Office', cat: 'digital', tone: 'pos', meta: 'Social Graphics · Political · Gubernatorial',
     views: 8, color: 5, colors: [5, 2], thumb: GW + 'nv-gov-1-thumb.webp',
-    media: { images: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'nv-gov-' + n + '.webp') } }
+    media: { images: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'nv-gov-' + n + '.webp') } },
+  { id: 'ms-email', title: 'Email Campaign for Majority Strategies', cat: 'digital', tone: 'pos', meta: 'Email · Agency · Blog Post Promotion',
+    views: 1, color: 5, colors: [5, 7], thumb: GW + 'ms-email-thumb.webp', preview: GW + 'ms-email-preview',
+    media: { ar: 600 / 350, email: { header: GW + 'ms-email-head', body: GW + 'ms-email-body.webp' } } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],

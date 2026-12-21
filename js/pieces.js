@@ -29,6 +29,11 @@ const pieceStage = (it, page = 0) => {
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
     return `<video class="lb-video" style="--ar:${(m.ars && m.ars[page]) || m.ar || 1}${m.ws ? `;max-width:min(100%,${m.ws[page] * 2}px)` : ''}"${auto} muted loop playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}"><source src="${vid}.webm" type="video/webm"><source src="${vid}.mp4" type="video/mp4"></video>`;
   }
+  // an email: the animated header stacked on the static body, scrolling as one piece at its real width
+  if (m && m.email) {
+    const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
+    return `<div class="lb-scroll lb-email"><video${auto} muted loop playsinline preload="auto" poster="${m.email.header}.jpg" aria-label="${esc(it.title)}, animated header"><source src="${m.email.header}.webm" type="video/webm"><source src="${m.email.header}.mp4" type="video/mp4"></video><img src="${m.email.body}" alt="${esc(it.title)}, email body" decoding="async"></div>`;
+  }
   if (m && m.images) return `<img src="${m.images[page]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
   const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];
