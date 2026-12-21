@@ -330,8 +330,11 @@ const GALLERY = [
     views: 4, video: true, color: 1, colors: [1, 7], thumb: GW + 'mi-carousel-thumb.webp', preview: GW + 'mi-carousel-preview',
     media: { ar: 1, once: true, videos: [1, 2, 3, 4].map(n => GW + 'mi-carousel-' + n) } },   // once: each card plays through and stops, so the cards line up
   { id: 'stma-enrollment', title: 'Catholic School Enrollment', cat: 'digital', tone: 'pos', meta: 'Social Ad · Education · Animation',
-    views: 2, video: true, color: 2, colors: [2, 0], thumb: GW + 'stma-1-thumb.webp',
-    media: { ar: 1200 / 628, images: [GW + 'stma-1.webp', null], videos: [null, GW + 'stma-2'] } }   // view 1 a still, view 2 animated
+    views: 2, color: 2, colors: [2, 0], thumb: GW + 'stma-1-thumb.webp',   // no play badge (Morgan's call)
+    media: { ar: 1200 / 628, images: [GW + 'stma-1.webp', null], videos: [null, GW + 'stma-2'] } },   // view 1 a still, view 2 animated
+  { id: 'veo-scooters', title: 'Scooter Rental Ads', cat: 'digital', tone: 'pos', meta: 'Social Ads · Transportation · Animation',
+    views: 2, video: true, color: 3, colors: [3], thumb: GW + 'veo-1-thumb.webp', preview: GW + 'veo-1-preview',
+    media: { ar: 1200 / 628, videos: [GW + 'veo-1', GW + 'veo-2'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
