@@ -338,7 +338,10 @@ const GALLERY = [
   { id: 'viizr-ads', title: 'Construction Software Rollout', cat: 'digital', tone: 'pos', meta: 'Digital Ads · Software Rollout · Animation',
     views: 6, video: true, color: 5, colors: [5], thumb: GW + 'viizr-1-thumb.webp', preview: GW + 'viizr-1-preview',
     media: { ar: 300 / 600, ars: [300 / 600, 336 / 280, 300 / 600, 336 / 280, 300 / 600, 336 / 280], ws: [300, 336, 300, 336, 300, 336],
-      videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'viizr-' + n) } }   // GH2, GL2, GH1, GL1, GH3, GL3
+      videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'viizr-' + n) } },   // GH2, GL2, GH1, GL1, GH3, GL3
+  { id: 'kemp-cover', title: 'Governor’s Facebook Cover Video', cat: 'digital', tone: 'pos', meta: 'Social Cover · Gubernatorial · Animation',
+    views: 1, video: true, color: 3, colors: [3, 0], thumb: GW + 'kemp-cover-thumb.webp', preview: GW + 'kemp-cover-preview',
+    media: { ar: 554 / 210, ws: [554], video: GW + 'kemp-cover' } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
