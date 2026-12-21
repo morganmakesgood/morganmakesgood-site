@@ -1,7 +1,6 @@
 {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CAT_LABEL = Object.fromEntries(CATS.map(c => [c.id, c.label]));
 
@@ -9,22 +8,6 @@
   const toastEl = $('#toast');
   let toastT;
   const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200); };
-
-  /* Placeholder image: an SVG data URI in the piece's palette color, labelled with what goes there.
-     Swap every ph(...) call for a real <img src> (or <video>) as assets get made. */
-  const DARK_BG = [0, 4, 6, 7];
-  const ph = (w, h, color, title, sub = '') => {
-    const c = PALETTE[color % 8].hex;
-    const ink = DARK_BG.includes(color % 8) ? '#FAF7F2' : '#1C1C1C';
-    const fs = Math.round(Math.min(Math.min(w, h) / 11, (w * .84) / (Math.max(title.length, 8) * .62)));
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${c}"/>` +
-      `<path d="M${w * .08} ${h * .78} C ${w * .3} ${h * .62}, ${w * .45} ${h * .92}, ${w * .65} ${h * .74} S ${w * .88} ${h * .7}, ${w * .93} ${h * .8}" fill="none" stroke="${ink}" stroke-opacity=".35" stroke-width="${fs / 5}" stroke-linecap="round"/>` +
-      `<path d="M${w * .82} ${h * .1} l${fs * .3} ${fs * .9} l${fs * .9} ${fs * .3} l-${fs * .9} ${fs * .3} l-${fs * .3} ${fs * .9} l-${fs * .3} -${fs * .9} l-${fs * .9} -${fs * .3} l${fs * .9} -${fs * .3} z" fill="${ink}" fill-opacity=".3"/>` +
-      `<text x="${w * .08}" y="${h * .2}" font-family="Impact, Anton, sans-serif" font-size="${fs}" fill="${ink}">${esc(title.toUpperCase())}</text>` +
-      `<text x="${w * .08}" y="${h * .2 + fs * .9}" font-family="sans-serif" font-size="${fs * .42}" fill="${ink}" fill-opacity=".8">${esc(sub)}</text>` +
-      `<text x="${w * .08}" y="${h * .93}" font-family="sans-serif" font-weight="700" font-size="${fs * .36}" fill="${ink}" fill-opacity=".7">PLACEHOLDER · ${w} × ${h}</text></svg>`;
-    return 'data:image/svg+xml,' + encodeURIComponent(svg);
-  };
 
   /* NAV */
   const nav = $('.nav'), menuBtn = $('.menu-btn');
@@ -577,13 +560,10 @@
       if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
       return;
     }
-    const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
-    const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];
-    const sub = it.video ? '▶ Video loop goes here (MP4, muted)' : n > 1 ? `View ${lbPage + 1} of ${n}` : 'Full view';
-    stage.innerHTML = `<img src="${ph(w, h, it.color, it.title, sub)}" alt="${esc(it.title)}, ${n > 1 ? 'view ' + (lbPage + 1) : 'full view'} (placeholder)">`;
+    stage.innerHTML = pieceStage(it, lbPage);   // real video or image, or a placeholder (pieces.js)
     pagesEl.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button data-p="${i}" aria-current="${i === lbPage}" aria-label="View ${i + 1} of ${n}">${i + 1}</button>`).join('') : '';
     $('#lbTitle').textContent = it.title;
-    $('#lbMeta').textContent = [CAT_LABEL[it.cat] || '', it.meta, it.tone === 'neg' ? 'Negative' : '', 'My Role: Add Here'].filter(Boolean).join(' · ');
+    $('#lbMeta').textContent = pieceMeta(it);
     if (lbHash && it.id) history.replaceState(null, '', '#' + it.id);
   };
   const lbShotStage = it => {
@@ -630,7 +610,7 @@
   $('#lbClose').addEventListener('click', () => lb.close());
   pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) lbGo(+b.dataset.p); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
-  lb.addEventListener('close', () => { if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.({ preventScroll: true }); });
+  lb.addEventListener('close', () => { stage.querySelector('video')?.pause(); if (lbHash) history.replaceState(null, '', location.pathname + location.search); lbReturn?.focus?.({ preventScroll: true }); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbPageStep(1); if (e.key === 'ArrowLeft') lbPageStep(-1); });
   let sx = null, sy = null;
   stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
@@ -1110,7 +1090,7 @@
   const colCount = () => innerWidth >= 1280 ? 5 : innerWidth >= 960 ? 4 : innerWidth >= 600 ? 3 : 2;
   const card = (g, i, copy) => `
       <button class="card" data-i="${i}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>
-        <span class="thumb"><img src="${ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
+        <span class="thumb"><img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
           <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>
       </button>`;
   let lastCols = 0;

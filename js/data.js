@@ -1,7 +1,9 @@
 /* Site content. Swap placeholder entries for real work as assets are made.
    Every gallery item gets: cat (web | brand | print | digital | other), tone (pos | neg),
    color (0-7, one of the eight palette colors, used later by the Secret Clubhouse),
-   views (how many images or pages it opens to in the lightbox), and video:true for motion. */
+   views (how many images or pages it opens to in the lightbox), and video:true for motion.
+   A real piece also gets: colors (every palette color it shows up under in the fortune teller), thumb (the gallery
+   card image) and media ({ video: path without extension, for .webm + .mp4 + .jpg poster } or { images: [...] }). */
 
 const PALETTE = [
   { name: 'Red', hex: '#E03B4B' },
@@ -265,8 +267,12 @@ const CATS = [
   { id: 'other', label: 'Other' }
 ];
 
-/* 36 gallery pieces. The first 24 mirror the cards on the current site; the rest are placeholders. */
+/* Gallery pieces: the real ones first, then the placeholders (the first 24 of those mirror the cards on the current site). */
+const GW = 'img/gallery/';
 const GALLERY = [
+  { id: 'ag-advocacy-ad', title: 'Animated Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
+    views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp', media: { video: GW + 'ag-advocacy-ad' } }
+].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
@@ -305,4 +311,4 @@ const GALLERY = [
   ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
 ].map(([title, cat, tone, meta, views, video], i) => ({
   id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
-}));
+})));

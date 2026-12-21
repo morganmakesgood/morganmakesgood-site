@@ -447,7 +447,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-close { position: absolute; top: 14px; right: 13px;   /* even space above and to the right of the ✕ */ z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #F3EFE8; font-size: 22px; line-height: 1; opacity: .6; transition: opacity .2s; }
 .lb-close:hover, .lb-close:focus-visible { opacity: 1; }
 .lb-stage { outline: none; display: grid; place-items: center; min-height: 0; touch-action: pan-y; }
-.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* the stage is a size container so a piece fits it whole (a plain max-height: 100% couldn't see its height) */
+.lb-stage { container-type: size; }
+.lb-stage img, .lb-stage .lb-video { max-width: 100%; max-height: 100cqh; object-fit: contain; }
+/* a video: as wide as the stage allows, or as tall (--ar is its width / height) */
+.lb-stage .lb-video { display: block; width: min(100cqw, 100cqh * var(--ar, 1)); height: auto; background: #000; }
 .lb-pages { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .lb-pages button { min-width: 44px; min-height: 36px; border-radius: 999px; border: 1px solid #F3EFE8; background: none; font-weight: 800; font-size: 13px; }
 .lb-pages button[aria-current=true] { background: #F3EFE8; color: #1C1C1C; }

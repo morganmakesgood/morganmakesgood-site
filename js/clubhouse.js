@@ -1,9 +1,9 @@
 /* THE SECRET CLUBHOUSE: paper fortune teller.
    Pick a number n and it opens n times, alternating vertical and horizontal
    with a closed frame between each (3 = vertical, closed, horizontal, closed, vertical).
-   Then pick one of the four colors showing. For now that announces the color and fires
-   a "fortune:pick" event with the palette index; later it opens a random project
-   in that color in the lightbox. */
+   Then pick one of the four colors showing: that announces the color, fires a "fortune:pick"
+   event with the palette index, and opens a random gallery piece in that color in the lightbox
+   (every piece in GALLERY is in the draw, light side and dark side). */
 (() => {
   /* nav: same links as the main page, with the mobile menu and wavy underlines */
   const nav = document.querySelector('.nav'), menuBtn = nav.querySelector('.menu-btn');
@@ -61,11 +61,35 @@
     end.querySelector('.ft-c').focus({ preventScroll: true });
   };
 
+  /* the lightbox: the same dialog and styles as the main page, showing one piece */
+  const lb = document.getElementById('lightbox'), stage = document.getElementById('lbStage');
+  let lbReturn = null;
+  const openPiece = it => {
+    lbReturn = document.activeElement;
+    stage.innerHTML = pieceStage(it);
+    document.getElementById('lbPages').innerHTML = '';
+    document.getElementById('lbTitle').textContent = it.title;
+    document.getElementById('lbMeta').textContent = pieceMeta(it);
+    if (!lb.open) lb.showModal();
+  };
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('close', () => { stage.innerHTML = ''; lbReturn?.focus?.({ preventScroll: true }); });
+
+  let last = null;
   const pickColor = i => {
     const p = PALETTE[i];
+    // a random piece in that color, not the same one twice in a row when there is a choice
+    const pool = GALLERY.filter(g => pieceColors(g).includes(i));
+    const options = pool.length > 1 ? pool.filter(g => g !== last) : pool;
+    const pick = options[Math.floor(Math.random() * options.length)];
     msg.innerHTML = `<span class="sw" style="--sw:${p.hex}"></span>${p.name} it is!`;
-    msg.insertAdjacentHTML('beforeend', '<br><span class="sub" style="font:inherit;font-family:var(--body);font-size:17px">Soon this will open a surprise project in that color.</span>');
-    ft.dispatchEvent(new CustomEvent('fortune:pick', { bubbles: true, detail: { color: i, name: p.name, hex: p.hex } }));
+    ft.dispatchEvent(new CustomEvent('fortune:pick', { bubbles: true, detail: { color: i, name: p.name, hex: p.hex, piece: pick && pick.id } }));
+    if (!pick) return;
+    last = pick;
+    msg.insertAdjacentHTML('beforeend', `<br><span class="sub" style="font:inherit;font-family:var(--body);font-size:17px">Your fortune: ${esc(pick.title)}. <button class="ft-reopen" type="button">See it again</button></span>`);
+    msg.querySelector('.ft-reopen').addEventListener('click', () => openPiece(pick));
+    setTimeout(() => openPiece(pick), reduced ? 0 : 650);
   };
 
   const reset = () => {

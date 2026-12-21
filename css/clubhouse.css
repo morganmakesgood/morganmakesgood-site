@@ -53,3 +53,6 @@
 @media (max-width: 760px) {
   .club-title { font-size: 25vw; width: 100vw; margin-inline: calc(50% - 50vw); }
 }
+
+/* "See it again": reopens the fortune's piece after the lightbox is closed */
+.ft-reopen { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
