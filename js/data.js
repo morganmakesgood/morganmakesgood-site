@@ -344,7 +344,22 @@ const GALLERY = [
     media: { ar: 554 / 210, ws: [554], video: GW + 'kemp-cover' } },
   { id: 'nv-audio', title: 'Governor Interview Clips', cat: 'digital', tone: 'pos', meta: 'Social Ads · Gubernatorial · Animation',
     views: 4, video: true, color: 0, colors: [0, 5], thumb: GW + 'nv-audio-thumb.webp', preview: GW + 'nv-audio-preview',   // the card loops a short silent bit
-    media: { ar: 16 / 9, once: true, sound: true, videos: [1, 2, 3, 4].map(n => GW + 'nv-audio-' + n) } }   // sound: no muted autoplay, press play to hear it
+    media: { ar: 16 / 9, once: true, sound: true, videos: [1, 2, 3, 4].map(n => GW + 'nv-audio-' + n) } },   // sound: no muted autoplay, press play to hear it
+  { id: 'mh-icymi', title: 'Employment Agency Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Blog Post Promotion · Animation',
+    views: 1, video: true, color: 3, colors: [3, 5], thumb: GW + 'mh-icymi-thumb.webp', preview: GW + 'mh-icymi-preview',
+    media: { ar: 16 / 9, once: true, sound: true, video: GW + 'mh-icymi' } },
+  { id: 'ms-gotv', title: 'Get Out The Vote Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Get Out The Vote · Animation',
+    views: 2, video: true, color: 7, colors: [7, 2], thumb: GW + 'ms-gotv-1-thumb.webp', preview: GW + 'ms-gotv-1-preview',
+    media: { ar: 1, ars: [1, 1080 / 1920], videos: [GW + 'ms-gotv-1', GW + 'ms-gotv-2'] } },
+  { id: 'occ-dewine', title: '15 Second Governor Video', cat: 'digital', tone: 'pos', meta: 'Video Ad · Gubernatorial · Animation',
+    views: 1, video: true, color: 5, colors: [5], thumb: GW + 'occ-dewine-thumb.webp', preview: GW + 'occ-dewine-preview',
+    media: { ar: 16 / 9, once: true, sound: true, video: GW + 'occ-dewine' } },
+  { id: 'reynolds-ban', title: 'Stop The Ban Video', cat: 'digital', tone: 'pos', meta: 'Video Ad · Issue Advocacy · Animation',
+    views: 1, video: true, color: 5, colors: [5, 2], thumb: GW + 'reynolds-ban-thumb.webp', preview: GW + 'reynolds-ban-preview',
+    media: { ar: 16 / 9, video: GW + 'reynolds-ban' } },
+  { id: 'timken-steel', title: '15 Second American Steel Video', cat: 'digital', tone: 'pos', meta: 'Video Ad · Manufacturing · Animation',
+    views: 1, video: true, color: 1, colors: [1], thumb: GW + 'timken-steel-thumb.webp', preview: GW + 'timken-steel-preview',   // the card loops the "A Nation Built With Steel" shot
+    media: { ar: 1080 / 608, once: true, sound: true, video: GW + 'timken-steel' } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
