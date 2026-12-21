@@ -18,6 +18,14 @@ const ph = (w, h, color, title, sub = '') => {
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 };
 
+/* move to another view without re-rendering, where the piece can (a carousel slides); false when it can't */
+const pieceStageGo = (stage, it, page) => {
+  const img = it.media && it.media.carousel && stage.querySelector('.lb-car img');
+  if (!img) return false;
+  img.style.setProperty('--p', page);
+  return true;
+};
+
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */
 const pieceColors = g => g.colors || [g.color];
 
@@ -34,6 +42,8 @@ const pieceStage = (it, page = 0) => {
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
     return `<div class="lb-scroll lb-email"><video${auto} muted loop playsinline preload="auto" poster="${m.email.header}.jpg" aria-label="${esc(it.title)}, animated header"><source src="${m.email.header}.webm" type="video/webm"><source src="${m.email.header}.mp4" type="video/mp4"></video><img src="${m.email.body}" alt="${esc(it.title)}, email body" decoding="async"></div>`;
   }
+  // a carousel ad: one wide strip of square cards that slides over one card per view
+  if (m && m.carousel) return `<div class="lb-car" style="--n:${n}"><img src="${m.carousel}" style="--p:${page}" alt="${esc(it.title)}, all ${n} cards" decoding="async"></div>`;
   if (m && m.images) return `<img src="${m.images[page]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
   const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];

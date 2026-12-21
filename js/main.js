@@ -588,7 +588,7 @@
   const lbGo = p => {
     const it = lbList[lbIdx];
     if (p === lbPage) return;
-    if (!it.shots) { lbPage = p; stage.innerHTML = pieceStage(it, p); pieceDotsMark(pagesEl, p); return; }
+    if (!it.shots) { lbPage = p; if (!pieceStageGo(stage, it, p)) stage.innerHTML = pieceStage(it, p); pieceDotsMark(pagesEl, p); return; }
     $$('.lb-tab', pagesEl).forEach((b, i) => {
       const on = i === p, path = b.querySelector('path');
       b.classList.toggle('active', on); b.setAttribute('aria-current', on);
@@ -1091,7 +1091,9 @@
   const colCount = () => innerWidth >= 1280 ? 5 : innerWidth >= 960 ? 4 : innerWidth >= 600 ? 3 : 2;
   const card = (g, i, copy) => `
       <button class="card" data-i="${i}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>
-        <span class="thumb">${g.preview && !reduced
+        <span class="thumb">${g.media && g.media.carousel && !reduced
+          ? `<span class="g-car" style="--n:${g.views}"><img src="${g.strip}" alt="${copy ? '' : esc(g.title)}" loading="lazy"></span>`
+          : g.preview && !reduced
           ? `<video class="g-prev" muted loop playsinline preload="none" poster="${g.thumb}" style="--ar:${(g.media && g.media.ar) || 1}" aria-label="${copy ? '' : esc(g.title)}"><source src="${g.preview}.webm" type="video/webm"><source src="${g.preview}.mp4" type="video/mp4"></video>`
           : `<img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">`}${g.video && !g.preview ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
           <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>

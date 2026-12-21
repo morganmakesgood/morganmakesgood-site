@@ -319,7 +319,10 @@ const GALLERY = [
     media: { ar: 600 / 350, email: { header: GW + 'ms-email-head', body: GW + 'ms-email-body.webp' } } },
   { id: 'ms-social', title: 'Social Graphic for Majority Strategies', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agency · Rebrand Announcement',
     views: 1, video: true, color: 5, colors: [5, 2], thumb: GW + 'ms-social-thumb.webp', preview: GW + 'ms-social-preview',
-    media: { ar: 1080 / 1920, video: GW + 'ms-social' } }
+    media: { ar: 1080 / 1920, video: GW + 'ms-social' } },
+  { id: 'ia-carousel', title: 'Carousel Ad Against Illegal Immigration', cat: 'digital', tone: 'neg', meta: 'Social Ad · Political',
+    views: 4, color: 0, colors: [0, 7], thumb: GW + 'ia-carousel-thumb.webp', strip: GW + 'ia-carousel-strip.webp',
+    media: { carousel: GW + 'ia-carousel.webp' } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],

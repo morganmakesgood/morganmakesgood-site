@@ -489,6 +489,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-page { position: relative; }
 .lb-anim { position: absolute; aspect-ratio: 1; height: auto; display: block; pointer-events: none; }
 .lb-desktop { width: min(100%, 1200px); }
+/* carousel ads: a square window on a strip of --n cards; --p is the card showing */
+.lb-car { width: min(100cqw, 100cqh); aspect-ratio: 1; overflow: hidden; }
+.lb-stage .lb-car img { display: block; width: calc(var(--n) * 100%); max-width: none; max-height: none; height: auto; transform: translateX(calc(var(--p, 0) * -100% / var(--n))); transition: transform .6s cubic-bezier(.6, 0, .3, 1); }
+.g-car { display: block; aspect-ratio: 1; overflow: hidden; }
+.gal-window .card .thumb .g-car img, .card .thumb .g-car img { width: 400%; max-width: none; height: auto; animation: g-car 12s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes g-car { 0%, 20% { transform: translateX(0); } 25%, 45% { transform: translateX(-25%); } 50%, 70% { transform: translateX(-50%); } 75%, 95% { transform: translateX(-75%); } 100% { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .lb-stage .lb-car img { transition: none; } .g-car img { animation: none !important; } }
 .lb-email { width: min(100%, 600px); background: #fff; }
 .lb-email video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 350; }
 .lb-mobile { width: min(100%, 390px); }
