@@ -11,8 +11,8 @@ const PALETTE = [
   { name: 'Orange', hex: '#ED6933' },
   { name: 'Yellow', hex: '#F2C345' },
   { name: 'Green', hex: '#57BE57' },
-  { name: 'Teal', hex: '#306A59' },
-  { name: 'Sky', hex: '#52B1E8' },
+  { name: 'Green', hex: '#306A59' },
+  { name: 'Blue', hex: '#52B1E8' },
   { name: 'Purple', hex: '#904FDC' },
   { name: 'Black or white', hex: '#1C1C1C' }
 ];
@@ -310,7 +310,10 @@ const GALLERY = [
   { id: 'ldp-womens-health', title: 'Organ Donation for Women’s Health Month', cat: 'digital', tone: 'pos', meta: 'Digital Ad Flight · Non-Profit Organization · Animation',
     views: 6, video: true, color: 3, colors: [3, 7], thumb: GW + 'ldp-w-1-thumb.webp', preview: GW + 'ldp-w-1-preview',
     media: { ar: 336 / 280, ars: [336 / 280, 300 / 250, 300 / 600, 160 / 600, 728 / 90, 320 / 50], ws: [336, 300, 300, 160, 728, 320],
-      videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'ldp-w-' + n) } }
+      videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'ldp-w-' + n) } },
+  { id: 'nv-gov-graphics', title: 'Seasonal Graphics for Nevada Governor’s Office', cat: 'digital', tone: 'pos', meta: 'Social Graphics · Political · Gubernatorial',
+    views: 8, color: 5, colors: [5, 2], thumb: GW + 'nv-gov-1-thumb.webp',
+    media: { images: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'nv-gov-' + n + '.webp') } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],

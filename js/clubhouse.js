@@ -83,7 +83,9 @@
   const pickColor = i => {
     const p = PALETTE[i];
     // a random piece in that color, not the same one twice in a row when there is a choice
-    const pool = GALLERY.filter(g => pieceColors(g).includes(i));
+    // the green and teal swatches are both "Green": either one draws from everything tagged green (or teal)
+    const match = i === 3 || i === 4 ? [3, 4] : [i];
+    const pool = GALLERY.filter(g => pieceColors(g).some(c => match.includes(c)));
     const options = pool.length > 1 ? pool.filter(g => g !== last) : pool;
     const pick = options[Math.floor(Math.random() * options.length)];
     msg.innerHTML = `<span class="sw" style="--sw:${p.hex}"></span>${p.name} it is!`;
