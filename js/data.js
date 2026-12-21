@@ -334,7 +334,11 @@ const GALLERY = [
     media: { ar: 1200 / 628, images: [GW + 'stma-1.webp', null], videos: [null, GW + 'stma-2'] } },   // view 1 a still, view 2 animated
   { id: 'veo-scooters', title: 'Scooter Rental Ads', cat: 'digital', tone: 'pos', meta: 'Social Ads · Transportation · Animation',
     views: 2, video: true, color: 3, colors: [3], thumb: GW + 'veo-1-thumb.webp', preview: GW + 'veo-1-preview',
-    media: { ar: 1200 / 628, videos: [GW + 'veo-1', GW + 'veo-2'] } }
+    media: { ar: 1200 / 628, videos: [GW + 'veo-1', GW + 'veo-2'] } },
+  { id: 'viizr-ads', title: 'Construction Software Rollout', cat: 'digital', tone: 'pos', meta: 'Digital Ads · Software Rollout · Animation',
+    views: 6, video: true, color: 5, colors: [5], thumb: GW + 'viizr-1-thumb.webp', preview: GW + 'viizr-1-preview',
+    media: { ar: 300 / 600, ars: [300 / 600, 336 / 280, 300 / 600, 336 / 280, 300 / 600, 336 / 280], ws: [300, 336, 300, 336, 300, 336],
+      videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'viizr-' + n) } }   // GH2, GL2, GH1, GL1, GH3, GL3
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
