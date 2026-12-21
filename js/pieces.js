@@ -27,7 +27,7 @@ const pieceStage = (it, page = 0) => {
   const vid = m && (m.videos ? m.videos[page] : m.video);
   if (vid) {
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
-    return `<video class="lb-video" style="--ar:${m.ar || 1}"${auto} muted loop playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}"><source src="${vid}.webm" type="video/webm"><source src="${vid}.mp4" type="video/mp4"></video>`;
+    return `<video class="lb-video" style="--ar:${(m.ars && m.ars[page]) || m.ar || 1}"${auto} muted loop playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}"><source src="${vid}.webm" type="video/webm"><source src="${vid}.mp4" type="video/mp4"></video>`;
   }
   if (m && m.images) return `<img src="${m.images[page]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);

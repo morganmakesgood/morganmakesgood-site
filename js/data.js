@@ -286,7 +286,13 @@ const GALLERY = [
     media: { images: [GW + 'ag-innovation.webp', GW + 'ag-innovation-2.webp', GW + 'ag-innovation-3.webp'] } },
   { id: 'la-parish-ads', title: 'Animated Parish Ad Flight', cat: 'digital', tone: 'pos', meta: 'Social Ad · Industrial Advocacy · Animation',
     views: 2, video: true, color: 3, colors: [3, 5], thumb: GW + 'la-parish-1-thumb.webp',
-    preview: GW + 'la-parish-1-preview', media: { videos: [GW + 'la-parish-1', GW + 'la-parish-2'] } }
+    preview: GW + 'la-parish-1-preview', media: { videos: [GW + 'la-parish-1', GW + 'la-parish-2'] } },
+  { id: 'in-energy-ads', title: 'Animated Display Ad Set', cat: 'digital', tone: 'pos', meta: 'Digital Ad · Energy Advocacy · Animation',
+    views: 2, video: true, color: 3, colors: [3, 5], thumb: GW + 'in-energy-1-thumb.webp',
+    preview: GW + 'in-energy-1-preview', media: { ar: 336 / 280, ars: [336 / 280, 160 / 600], videos: [GW + 'in-energy-1', GW + 'in-energy-2'] } },
+  { id: 'in-solar-ads', title: 'Energy Social Ad Flight', cat: 'digital', tone: 'pos', meta: 'Digital Ad · Energy Advocacy',
+    views: 3, color: 3, colors: [3, 5], thumb: GW + 'in-solar-1-thumb.webp',
+    media: { images: [GW + 'in-solar-1.webp', GW + 'in-solar-2.webp', GW + 'in-solar-3.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
