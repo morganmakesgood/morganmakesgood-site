@@ -302,7 +302,11 @@ const GALLERY = [
     media: { ar: 320 / 480, ars: [320 / 480, 320 / 480, 300 / 600], ws: [320, 320, 300], videos: [1, 2, 3].map(n => GW + 'kwik-anim-' + n) } },
   { id: 'kwik-social-ads', title: 'Kwik Star Social Ad Flight', cat: 'digital', tone: 'pos', meta: 'Digital Ad Flight · Convenience Store',
     views: 3, color: 0, colors: [0], thumb: GW + 'kwik-social-1-thumb.webp',
-    media: { images: [1, 2, 3].map(n => GW + 'kwik-social-' + n + '.webp') } }
+    media: { images: [1, 2, 3].map(n => GW + 'kwik-social-' + n + '.webp') } },
+  { id: 'ldp-mens-health', title: 'Organ Donation for Men’s Health Month', cat: 'digital', tone: 'pos', meta: 'Digital Ad Flight · Non-Profit Organization · Animation',
+    views: 8, video: true, color: 3, colors: [3, 5], thumb: GW + 'ldp-1-thumb.webp', preview: GW + 'ldp-1-preview',
+    media: { ar: 336 / 280, ars: [336 / 280, 300 / 250, 300 / 600, 160 / 600, 728 / 90, 320 / 50, 1, 1080 / 1920], ws: [336, 300, 300, 160, 728, 320, 1200, 1080],
+      videos: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'ldp-' + n) } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
