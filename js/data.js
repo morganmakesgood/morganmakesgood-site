@@ -328,7 +328,10 @@ const GALLERY = [
     media: { carousel: GW + 'ia-carousel-2.webp' } },
   { id: 'mi-carousel', title: 'Tough-on-Crime Carousel Ad', cat: 'digital', tone: 'neg', meta: 'Social Ad · Political',
     views: 4, video: true, color: 1, colors: [1, 7], thumb: GW + 'mi-carousel-thumb.webp', preview: GW + 'mi-carousel-preview',
-    media: { ar: 1, videos: [1, 2, 3, 4].map(n => GW + 'mi-carousel-' + n) } }
+    media: { ar: 1, once: true, videos: [1, 2, 3, 4].map(n => GW + 'mi-carousel-' + n) } },   // once: each card plays through and stops, so the cards line up
+  { id: 'stma-enrollment', title: 'Catholic School Enrollment', cat: 'digital', tone: 'pos', meta: 'Social Ad · Education · Animation',
+    views: 2, video: true, color: 2, colors: [2, 0], thumb: GW + 'stma-1-thumb.webp',
+    media: { ar: 1200 / 628, images: [GW + 'stma-1.webp', null], videos: [null, GW + 'stma-2'] } }   // view 1 a still, view 2 animated
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
