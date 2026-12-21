@@ -35,9 +35,10 @@ const pieceStage = (it, page = 0) => {
   return `<img src="${ph(w, h, it.color, it.title, sub)}" alt="${esc(it.title)}, ${n > 1 ? 'view ' + (page + 1) : 'full view'} (placeholder)">`;
 };
 
-/* the line under the title: category, tags, the dark side, and Morgan's role (a reminder on placeholders) */
+/* the line under the title: category, tags, the dark side, and Morgan's role. Morgan designs and animates every
+   gallery piece, so the role shows only on a piece that sets one (shared work, say). */
 const pieceMeta = it => {
   const cat = (CATS.find(c => c.id === it.cat) || {}).label;
-  const role = it.role ? 'My Role: ' + it.role : it.media ? '' : 'My Role: Add Here';
+  const role = it.role ? 'My Role: ' + it.role : '';
   return [cat, it.meta, it.tone === 'neg' ? 'Negative' : '', role].filter(Boolean).join(' · ');
 };
