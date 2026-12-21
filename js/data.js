@@ -336,12 +336,15 @@ const GALLERY = [
     views: 2, video: true, color: 3, colors: [3], thumb: GW + 'veo-1-thumb.webp', preview: GW + 'veo-1-preview',
     media: { ar: 1200 / 628, videos: [GW + 'veo-1', GW + 'veo-2'] } },
   { id: 'viizr-ads', title: 'Construction Software Rollout', cat: 'digital', tone: 'pos', meta: 'Digital Ads · Software Rollout · Animation',
-    views: 6, video: true, color: 5, colors: [5], thumb: GW + 'viizr-1-thumb.webp', preview: GW + 'viizr-1-preview',
-    media: { ar: 300 / 600, ars: [300 / 600, 336 / 280, 300 / 600, 336 / 280, 300 / 600, 336 / 280], ws: [300, 336, 300, 336, 300, 336],
+    views: 6, video: true, color: 5, colors: [5], thumb: GW + 'viizr-2-thumb.webp', preview: GW + 'viizr-2-preview',   // the card shows the GL electrician
+    media: { ar: 336 / 280, ars: [300 / 600, 336 / 280, 300 / 600, 336 / 280, 300 / 600, 336 / 280], ws: [300, 336, 300, 336, 300, 336],
       videos: [1, 2, 3, 4, 5, 6].map(n => GW + 'viizr-' + n) } },   // GH2, GL2, GH1, GL1, GH3, GL3
   { id: 'kemp-cover', title: 'Governor’s Facebook Cover Video', cat: 'digital', tone: 'pos', meta: 'Social Cover · Gubernatorial · Animation',
     views: 1, video: true, color: 3, colors: [3, 0], thumb: GW + 'kemp-cover-thumb.webp', preview: GW + 'kemp-cover-preview',
-    media: { ar: 554 / 210, ws: [554], video: GW + 'kemp-cover' } }
+    media: { ar: 554 / 210, ws: [554], video: GW + 'kemp-cover' } },
+  { id: 'nv-audio', title: 'Governor Interview Clips', cat: 'digital', tone: 'pos', meta: 'Social Ads · Gubernatorial · Animation',
+    views: 4, video: true, color: 0, colors: [0, 5], thumb: GW + 'nv-audio-thumb.webp', preview: GW + 'nv-audio-preview',   // the card loops a short silent bit
+    media: { ar: 16 / 9, once: true, sound: true, videos: [1, 2, 3, 4].map(n => GW + 'nv-audio-' + n) } }   // sound: no muted autoplay, press play to hear it
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],

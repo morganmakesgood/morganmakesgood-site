@@ -35,7 +35,7 @@ const pieceStage = (it, page = 0) => {
   const vid = m && (m.videos ? m.videos[page] : m.video);
   if (vid) {
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
-    return `<video class="lb-video" style="--ar:${(m.ars && m.ars[page]) || m.ar || 1}${m.ws ? `;max-width:min(100%,${m.ws[page] * 2}px)` : ''}"${auto} muted${m.once ? '' : ' loop'} playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}"><source src="${vid}.webm" type="video/webm"><source src="${vid}.mp4" type="video/mp4"></video>`;
+    return `<video class="lb-video" style="--ar:${(m.ars && m.ars[page]) || m.ar || 1}${m.ws ? `;max-width:min(100%,${m.ws[page] * 2}px)` : ''}"${m.sound ? '' : auto + ' muted'}${m.once ? '' : ' loop'} playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}"><source src="${vid}.webm" type="video/webm"><source src="${vid}.mp4" type="video/mp4"></video>`;
   }
   // an email: the animated header stacked on the static body, scrolling as one piece at its real width
   if (m && m.email) {
