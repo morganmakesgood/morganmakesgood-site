@@ -296,7 +296,13 @@ const GALLERY = [
   { id: 'md-vote-ads', title: 'Early Vote Display Ad Flight', cat: 'digital', tone: 'pos', meta: 'Digital Ad Flight · Political Campaign · Animation',
     views: 8, video: true, color: 0, colors: [0, 5], thumb: GW + 'md-vote-1-thumb.webp', preview: GW + 'md-vote-1-preview',
     media: { ar: 336 / 280, ars: [336 / 280, 300 / 250, 300 / 600, 160 / 600, 320 / 480, 970 / 250, 728 / 90, 320 / 50], ws: [336, 300, 300, 160, 320, 970, 728, 320],   // native widths: the lightbox shows each at no more than 2x
-      videos: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'md-vote-' + n) } }
+      videos: [1, 2, 3, 4, 5, 6, 7, 8].map(n => GW + 'md-vote-' + n) } },
+  { id: 'kwik-anim-ads', title: 'Kwik Star Animated Ad Flight', cat: 'digital', tone: 'pos', meta: 'Digital Ad Flight · Convenience Store · Animation',
+    views: 3, video: true, color: 0, colors: [0], thumb: GW + 'kwik-anim-1-thumb.webp', preview: GW + 'kwik-anim-1-preview',
+    media: { ar: 320 / 480, ars: [320 / 480, 320 / 480, 300 / 600], ws: [320, 320, 300], videos: [1, 2, 3].map(n => GW + 'kwik-anim-' + n) } },
+  { id: 'kwik-social-ads', title: 'Kwik Star Social Ad Flight', cat: 'digital', tone: 'pos', meta: 'Digital Ad Flight · Convenience Store',
+    views: 3, color: 0, colors: [0], thumb: GW + 'kwik-social-1-thumb.webp',
+    media: { images: [1, 2, 3].map(n => GW + 'kwik-social-' + n + '.webp') } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
