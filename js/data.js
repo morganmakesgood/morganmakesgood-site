@@ -4,7 +4,7 @@
    views (how many images or pages it opens to in the lightbox), and video:true for motion.
    A real piece also gets: colors (every palette color it shows up under in the fortune teller), thumb (the gallery
    card image), preview (a short silent loop that plays on the gallery card, path without extension, .webm + .mp4)
-   and media ({ video: path without extension, for .webm + .mp4 + .jpg poster } or { images: [...] }). */
+   and media ({ video: path without extension, for .webm + .mp4 + .jpg poster }, { videos: [...] } for several, or { images: [...] }). */
 
 const PALETTE = [
   { name: 'Red', hex: '#E03B4B' },
@@ -283,7 +283,10 @@ const GALLERY = [
     views: 1, color: 3, colors: [3, 5], thumb: GW + 'ag-committed-thumb.webp', media: { images: [GW + 'ag-committed.webp'] } },
   { id: 'ag-innovation-ad', title: 'Innovation Social Ad Flight', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
     views: 3, color: 3, colors: [3, 5], thumb: GW + 'ag-innovation-thumb.webp',
-    media: { images: [GW + 'ag-innovation.webp', GW + 'ag-innovation-2.webp', GW + 'ag-innovation-3.webp'] } }
+    media: { images: [GW + 'ag-innovation.webp', GW + 'ag-innovation-2.webp', GW + 'ag-innovation-3.webp'] } },
+  { id: 'la-parish-ads', title: 'Animated Parish Ad Flight', cat: 'digital', tone: 'pos', meta: 'Social Ad · Industrial Advocacy · Animation',
+    views: 2, video: true, color: 3, colors: [3, 5], thumb: GW + 'la-parish-1-thumb.webp',
+    preview: GW + 'la-parish-1-preview', media: { videos: [GW + 'la-parish-1', GW + 'la-parish-2'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
