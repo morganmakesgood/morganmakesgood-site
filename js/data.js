@@ -322,7 +322,10 @@ const GALLERY = [
     media: { ar: 1080 / 1920, video: GW + 'ms-social' } },
   { id: 'ia-carousel', title: 'Carousel Ad Against Illegal Immigration', cat: 'digital', tone: 'neg', meta: 'Social Ad · Political',
     views: 4, color: 0, colors: [0, 7], thumb: GW + 'ia-carousel-thumb.webp', strip: GW + 'ia-carousel-strip.webp',
-    media: { carousel: GW + 'ia-carousel.webp' } }
+    media: { carousel: GW + 'ia-carousel.webp' } },
+  { id: 'ia-carousel-2', title: 'Carousel Ad Against Illegal Immigration', cat: 'digital', tone: 'neg', meta: 'Social Ad · Political',
+    views: 5, color: 3, colors: [3], thumb: GW + 'ia-carousel-2-thumb.webp', strip: GW + 'ia-carousel-2-strip.webp',
+    media: { carousel: GW + 'ia-carousel-2.webp' } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
