@@ -273,7 +273,16 @@ const GW = 'img/gallery/';
 const GALLERY = [
   { id: 'ag-advocacy-ad', title: 'Animated Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
     views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp',
-    preview: GW + 'ag-advocacy-ad-preview', media: { video: GW + 'ag-advocacy-ad' } }
+    preview: GW + 'ag-advocacy-ad-preview', media: { video: GW + 'ag-advocacy-ad' } },
+  { id: 'ag-mission-ad', title: 'Animated Mission Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
+    views: 1, video: true, color: 3, colors: [3, 5], thumb: GW + 'ag-mission-ad-thumb.webp',
+    preview: GW + 'ag-mission-ad-preview', media: { video: GW + 'ag-mission-ad' } },
+  { id: 'ag-heritage-ads', title: 'Heritage Social Ad Flight', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
+    views: 2, color: 3, colors: [3, 5], thumb: GW + 'ag-heritage-1-thumb.webp', media: { images: [GW + 'ag-heritage-1.webp', GW + 'ag-heritage-2.webp'] } },
+  { id: 'ag-committed-ad', title: 'Farmer Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
+    views: 1, color: 3, colors: [3, 5], thumb: GW + 'ag-committed-thumb.webp', media: { images: [GW + 'ag-committed.webp'] } },
+  { id: 'ag-innovation-ad', title: 'Innovation Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Agriculture Advocacy',
+    views: 1, color: 3, colors: [3, 5], thumb: GW + 'ag-innovation-thumb.webp', media: { images: [GW + 'ag-innovation.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
