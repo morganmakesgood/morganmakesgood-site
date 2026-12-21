@@ -1093,7 +1093,7 @@
       <button class="card" data-i="${i}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>
         <span class="thumb">${g.preview && !reduced
           ? `<video class="g-prev" muted loop playsinline preload="none" poster="${g.thumb}" style="--ar:${(g.media && g.media.ar) || 1}" aria-label="${copy ? '' : esc(g.title)}"><source src="${g.preview}.webm" type="video/webm"><source src="${g.preview}.mp4" type="video/mp4"></video>`
-          : `<img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">`}${g.video ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
+          : `<img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">`}${g.video && !g.preview ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
           <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>
       </button>`;
   let lastCols = 0;
