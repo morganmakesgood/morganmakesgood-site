@@ -430,8 +430,8 @@ const GALLERY = [
     views: 13, color: 7, colors: [7, 0], thumb: GW + 'nildeck-thumb.webp',
     media: { images: Array.from({ length: 13 }, (_, i) => GW + 'nildeck-' + (i + 1) + '.webp') } },
   { id: 'cato-booklet', title: 'Proposal Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Campaign Proposal · Digital Booklet',
-    views: 8, color: 5, colors: [5], thumb: GW + 'cato-thumb.webp',   // cover, 2 spreads, the 3 landscape budget pages laid open (costs blurred), page 9, back cover
-    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 8 }, (_, i) => GW + 'cato-' + (i + 1) + '.webp') } }
+    views: 10, color: 5, colors: [5], thumb: GW + 'cato-thumb.webp',   // single pages; costs on the landscape budget pages (6-8) are blurred
+    media: { images: Array.from({ length: 10 }, (_, i) => GW + 'cato-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
