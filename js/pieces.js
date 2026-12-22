@@ -39,6 +39,11 @@ const bookHalves = (it, page) => {
   if (page === last) return { L: whole, R: 'none' };
   return { L: half('L'), R: half('R') };
 };
+// fetch the views around the open one (and each one a turn lands on), so a long booklet never loads all at once
+const bookPreload = (it, page) => {
+  const m = it.media, n = m.images.length; m.loaded = m.loaded || new Set();
+  for (let d = -1; d <= 2; d++) { const k = (page + d + n) % n; if (!m.loaded.has(k)) { m.loaded.add(k); new Image().src = m.images[k]; } }
+};
 const bookPaint = (book, it, page) => {
   const h = bookHalves(it, page);
   book.querySelector('.bk-l').style.background = h.L;
@@ -48,6 +53,7 @@ const bookPaint = (book, it, page) => {
 const bookTurn = (book, it, page) => {
   const from = +book.dataset.p, n = it.media.images.length;
   if (from === page) return true;
+  bookPreload(it, page);
   book.querySelectorAll('.bk-leaf').forEach(l => l.remove());
   book.getAnimations().forEach(a => a.cancel());
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bookPaint(book, it, page); return true; }
@@ -100,9 +106,9 @@ const pieceStage = (it, page = 0) => {
   // a carousel ad: one wide strip of square cards that slides over one card per view
   if (m && m.carousel) return `<div class="lb-car" style="--n:${n}"><img src="${m.carousel}" style="--p:${page}" alt="${esc(it.title)}, all ${n} cards" decoding="async"></div>`;
   if (m && m.book) {
-    if (!m.preloaded) { m.preloaded = true; m.images.forEach(u => { new Image().src = u; }); }
+    bookPreload(it, page);
     const h = bookHalves(it, page);
-    return `<div class="lb-book" data-p="${page}" style="--ar:${m.ar}" role="img" aria-label="${esc(it.title)}, brand guide booklet"><div class="bk-l" style="background:${h.L}"></div><div class="bk-r" style="background:${h.R}"></div></div>`;
+    return `<div class="lb-book" data-p="${page}" style="--ar:${m.ar}" role="img" aria-label="${esc(it.title)}, booklet"><div class="bk-l" style="background:${h.L}"></div><div class="bk-r" style="background:${h.R}"></div></div>`;
   }
   if (m && m.images) return `<img src="${m.images[page]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
