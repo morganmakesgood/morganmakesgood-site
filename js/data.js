@@ -373,7 +373,10 @@ const GALLERY = [
     media: { images: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '.webp') } },
   { id: 'ftucson-brand', title: 'Brand Design for Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
     views: 2, color: 1, colors: [1, 5, 2], thumb: GW + 'ftucson-logo-thumb.webp',   // view 2 is the tote bag mockup
-    media: { images: [GW + 'ftucson-logo.webp', GW + 'ftucson-tote.webp'] } }
+    media: { images: [GW + 'ftucson-logo.webp', GW + 'ftucson-tote.webp'] } },
+  { id: 'fro-brand', title: 'Brand and Web Design for AI Infrastructure', cat: 'brand', tone: 'pos', meta: 'Logo Design · 6 Page Website · Manufacturing',
+    views: 2, color: 6, colors: [6, 5], thumb: GW + 'fro-logo-thumb.webp',
+    media: { images: [GW + 'fro-logo.webp', GW + 'fro-mockup.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
