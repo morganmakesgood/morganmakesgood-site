@@ -416,7 +416,10 @@ const GALLERY = [
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'cstudy-' + (i + 1) + '.webp') } },
   { id: 'pac-deck', title: 'Jewish PAC Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
     views: 7, color: 5, colors: [5, 7], thumb: GW + 'pacdeck-thumb.webp',
-    media: { images: Array.from({ length: 7 }, (_, i) => GW + 'pacdeck-' + (i + 1) + '.webp') } }
+    media: { images: Array.from({ length: 7 }, (_, i) => GW + 'pacdeck-' + (i + 1) + '.webp') } },
+  { id: 'mason-deck', title: 'Governor’s Campaign Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
+    views: 16, color: 5, colors: [5, 2], thumb: GW + 'masondeck-thumb.webp',   // pricing (slide 14) and contact lines (slide 16) are blurred
+    media: { images: Array.from({ length: 16 }, (_, i) => GW + 'masondeck-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
