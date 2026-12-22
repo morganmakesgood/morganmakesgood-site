@@ -22,6 +22,8 @@ const ph = (w, h, color, title, sub = '') => {
 const pieceStageGo = (stage, it, page) => {
   const book = it.media && it.media.book && stage.querySelector('.lb-book');
   if (book) return bookTurn(book, it, page);
+  const fold = it.media && it.media.fold && stage.querySelector('.lb-fold');
+  if (fold) return page < it.media.fold.views && foldGo(fold, page);
   const img = it.media && it.media.carousel && stage.querySelector('.lb-car img');
   if (!img) return false;
   img.style.setProperty('--p', page);
@@ -87,6 +89,62 @@ const bookTurn = (book, it, page) => {
   return true;
 };
 
+/* a folded piece (a three-panel invitation with its folds running across the sheet): the inside spread is three
+   stacked panels. The middle one stays put; the top flap (the cover on its back) and the bottom flap (the inner
+   flap) swing over it on their folds. Views: 0 closed on the cover, 1 cover opened, 2 opened flat, 3 the sheet
+   turned over to show the outside. Any later views are plain images (the fold mockup). */
+const FOLD_STATES = [{ c: 1, a: 1 }, { c: 0, a: 1 }, { c: 0, a: 0 }, { out: 1 }];
+const foldTf = (flap, shut) => flap === 'c' ? (shut ? 'translateZ(2px) rotateX(-180deg)' : 'translateZ(0) rotateX(0deg)')
+                                            : (shut ? 'translateZ(1px) rotateX(180deg)' : 'translateZ(0) rotateX(0deg)');
+const foldPaint = (fold, page) => {
+  const st = FOLD_STATES[page];
+  fold.classList.toggle('is-out', !!st.out);
+  fold.querySelector('.fd-c').style.transform = foldTf('c', !st.out && st.c);
+  fold.querySelector('.fd-a').style.transform = foldTf('a', !st.out && st.a);
+  fold.dataset.p = page;
+};
+const foldGo = (fold, page) => {
+  const from = +fold.dataset.p;
+  if (from === page) return true;
+  fold.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { foldPaint(fold, page); return true; }
+  const a = FOLD_STATES[from], b = FOLD_STATES[page];
+  // turning the sheet over (to or from the outside) tips it away on its long axis and back
+  if (a.out || b.out) {
+    const sheet = fold.querySelector('.fd-sheet');
+    fold.dataset.p = page;
+    sheet.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(90deg)' }], { duration: 260, easing: 'ease-in' }).onfinish = () => {
+      if (+fold.dataset.p !== page) return;
+      foldPaint(fold, page);
+      sheet.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'rotateX(0deg)' }], { duration: 320, easing: 'ease-out' });
+    };
+    return true;
+  }
+  // otherwise each flap that changes swings on its fold; opening goes cover first, closing inner flap first
+  const opening = page > from;
+  let delay = 0;
+  (opening ? ['c', 'a'] : ['a', 'c']).forEach(f => {
+    if (a[f] === b[f]) return;
+    const el = fold.querySelector('.fd-' + f), was = foldTf(f, a[f]), now = foldTf(f, b[f]);
+    el.style.transform = now;
+    el.animate([{ transform: was }, { transform: now }], { duration: 760, delay, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'backwards' });
+    delay += 420;
+  });
+  fold.dataset.p = page;
+  return true;
+};
+const foldStage = (it, page) => {
+  const f = it.media.fold, st = FOLD_STATES[page];
+  // panel heights, top to bottom on the inside (the inner flap is a touch shorter so it tucks in); the outside runs the other way
+  const [h1, h2, h3] = f.panels, H = h1 + h2 + h3, pc = v => (v / H * 100).toFixed(4) + '%';
+  const bg = (u, y0, h) => `background:url(${u}) 0 ${(y0 / (H - h) * 100).toFixed(4)}% / 100% ${(H / h * 100).toFixed(4)}% no-repeat`;
+  return `<div class="lb-fold${st.out ? ' is-out' : ''}" data-p="${page}" style="--ar:${f.ar}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet">` +
+    `<div class="fd-base" style="top:${pc(h1)};height:${pc(h2)};${bg(f.inside, h1, h2)}"></div>` +
+    `<div class="fd-flap fd-a" style="top:${pc(h1 + h2)};height:${pc(h3)};transform:${foldTf('a', !st.out && st.a)}"><div class="fd-face front" style="${bg(f.inside, h1 + h2, h3)}"></div><div class="fd-face rear" style="${bg(f.outside, 0, h3)}"></div></div>` +
+    `<div class="fd-flap fd-c" style="top:0;height:${pc(h1)};transform:${foldTf('c', !st.out && st.c)}"><div class="fd-face front" style="${bg(f.inside, 0, h1)}"></div><div class="fd-face rear" style="${bg(f.outside, h3 + h2, h1)}"></div></div>` +
+    `<div class="fd-out" style="background:url(${f.outside}) 0 0 / 100% 100% no-repeat"></div></div></div>`;
+};
+
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */
 const pieceColors = g => g.colors || [g.color];
 
@@ -110,7 +168,8 @@ const pieceStage = (it, page = 0) => {
     const h = bookHalves(it, page);
     return `<div class="lb-book" data-p="${page}" style="--ar:${m.ar}" role="img" aria-label="${esc(it.title)}, booklet"><div class="bk-l" style="background:${h.L}"></div><div class="bk-r" style="background:${h.R}"></div></div>`;
   }
-  if (m && m.images) return `<img src="${m.images[page]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
+  if (m && m.fold && page < m.fold.views) return foldStage(it, page);
+  if (m && m.images) return `<img src="${m.images[page - (m.fold ? m.fold.views : 0)]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
   const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];
   const sub = it.video ? '▶ Video loop goes here (MP4, muted)' : n > 1 ? `View ${page + 1} of ${n}` : 'Full view';

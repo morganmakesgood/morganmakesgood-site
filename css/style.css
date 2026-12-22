@@ -507,6 +507,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-book .bk-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,0) 40%); opacity: 0; animation: bk-shade .9s ease-in-out forwards; }
 .lb-book .bk-leaf.back .bk-face.front::after, .lb-book .bk-leaf.fwd .bk-face.rear::after { background: linear-gradient(270deg, rgba(0,0,0,.22), rgba(0,0,0,0) 40%); }
 @keyframes bk-shade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+/* folding piece lightbox: three stacked panels, the top and bottom flaps swinging over the middle on their folds */
+.lb-fold { position: relative; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); perspective: 2600px; }
+.lb-fold .fd-sheet { position: absolute; inset: 0; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.lb-fold .fd-base, .lb-fold .fd-flap { position: absolute; left: 0; right: 0; }
+.lb-fold .fd-base { box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.lb-fold .fd-flap { -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.lb-fold .fd-a { transform-origin: 50% 0; }
+.lb-fold .fd-c { transform-origin: 50% 100%; }
+.lb-fold .fd-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: rotateX(0deg); }
+.lb-fold .fd-face.rear { transform: rotateX(180deg); box-shadow: 0 6px 22px rgba(0,0,0,.4); }
+.lb-fold .fd-a .fd-face.front::before, .lb-fold .fd-c .fd-face.front::before { content: ''; position: absolute; left: 0; right: 0; height: 4%; pointer-events: none; }
+.lb-fold .fd-a .fd-face.front::before { top: 0; background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,0)); }
+.lb-fold .fd-c .fd-face.front::before { bottom: 0; background: linear-gradient(0deg, rgba(0,0,0,.22), rgba(0,0,0,0)); }
+.lb-fold .fd-out { position: absolute; inset: 0; display: none; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.lb-fold.is-out .fd-out { display: block; }
+.lb-fold.is-out .fd-base, .lb-fold.is-out .fd-flap { visibility: hidden; }
 .g-cyc { display: grid; aspect-ratio: 1; overflow: hidden; background: #fff; }
 .gal-window .card .thumb .g-cyc img, .card .thumb .g-cyc img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
 .gal-window .card .thumb .g-cyc img.on, .card .thumb .g-cyc img.on { opacity: 1; }

@@ -405,6 +405,10 @@ const GALLERY = [
   { id: 'sandbar-brand', title: 'Logo Design and Branding for Vacation Rental', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
     views: 2, color: 7, colors: [7], thumb: GW + 'sandbar-logo-thumb.webp', cycle: [GW + 'sandbar-logo-thumb.webp', GW + 'sandbar-mockup-thumb.webp'], phase: 0,
     media: { images: [GW + 'sandbar-logo.webp', GW + 'sandbar-mockup.webp'] } },
+  // a three-panel invitation that folds open in the lightbox (closed, cover opened, flat, turned over), then the fold mockup
+  { id: 'caldera-invite', title: 'Caldera Club Invitation', cat: 'print', tone: 'pos', meta: '3 Panel Invitation · Logo Design and Branding',
+    views: 5, color: 1, colors: [1], thumb: GW + 'caldera-thumb.webp',
+    media: { fold: { views: 4, ar: 756 / 1224, panels: [657, 658, 628], inside: GW + 'caldera-inside.webp', outside: GW + 'caldera-outside.webp' }, images: [GW + 'caldera-mockup.webp'] } },
   { id: 'kemp-booklet', title: 'Booklet for Governor’s Inauguration', cat: 'print', tone: 'pos', meta: 'Print Design · Booklet · Gubernatorial',
     views: 15, color: 0, colors: [0, 2], thumb: GW + 'kemp-thumb.webp',   // cover, 13 spreads, back cover, turned like a booklet
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 15 }, (_, i) => GW + 'kemp-' + (i + 1) + '.webp') } },
