@@ -422,7 +422,10 @@ const GALLERY = [
     media: { images: Array.from({ length: 16 }, (_, i) => GW + 'masondeck-' + (i + 1) + '.webp') } },
   { id: 'dsvc-booklet', title: 'Digital Services Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Service Showcase · Rebranding Rollout',
     views: 5, color: 5, colors: [5, 2], thumb: GW + 'dsvc-thumb.webp',   // cover, 3 spreads, back cover
-    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'dsvc-' + (i + 1) + '.webp') } }
+    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'dsvc-' + (i + 1) + '.webp') } },
+  { id: 'beauty-deck', title: 'Beauty Brand Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
+    views: 16, color: 5, colors: [5, 0], thumb: GW + 'beautydeck-thumb.webp',   // card shows slide 2; client sales figures (5) and budgets (12-15) are blurred
+    media: { images: Array.from({ length: 16 }, (_, i) => GW + 'beautydeck-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
