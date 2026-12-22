@@ -366,11 +366,11 @@ const GALLERY = [
     views: 1, video: true, color: 1, colors: [1], thumb: GW + 'timken-steel-thumb.webp', preview: GW + 'timken-steel-preview',   // the card loops the "A Nation Built With Steel" shot
     media: { ar: 1080 / 608, once: true, sound: true, video: GW + 'timken-steel' } },
   { id: 'allpro-brand', title: 'Brand Design for Equipment Rental Company', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · 3 Page Website',
-    views: 1, color: 1, colors: [1, 5], thumb: GW + 'allpro-logo.svg',   // the card shows the vector logo, the lightbox shows the phone + business card mockup
-    media: { images: [GW + 'allpro-mockup.webp'] } },
+    views: 2, color: 1, colors: [1, 5], thumb: GW + 'allpro-logo-thumb.webp', cycle: [GW + 'allpro-logo-thumb.webp', GW + 'allpro-mockup-thumb.webp'], phase: 1,
+    media: { images: [GW + 'allpro-logo.webp', GW + 'allpro-mockup.webp'] } },
   { id: 'sunnyside-brand', title: 'Brand Design for Local Apiary', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
-    views: 1, color: 2, colors: [2, 5], thumb: GW + 'sunnyside-logo-thumb.webp',   // the card shows the logo, the lightbox shows the business card + mug mockup
-    media: { images: [GW + 'sunnyside-mockup.webp'] } },
+    views: 2, color: 2, colors: [2, 5], thumb: GW + 'sunnyside-logo-thumb.webp', cycle: [GW + 'sunnyside-logo-thumb.webp', GW + 'sunnyside-mockup-thumb.webp'], phase: 2,
+    media: { images: [GW + 'sunnyside-logo.webp', GW + 'sunnyside-mockup.webp'] } },
   // three cards of assorted political logos: add the next number to one of the POL_LOGOS groups and drop in pol-logo-N.webp + pol-logo-N-thumb.webp
   ...POL_LOGOS.map(([title, set], k) => ({ id: 'pol-logos' + (k ? '-' + (k + 1) : ''), title, cat: 'brand', tone: 'pos', meta: 'Logo Design · Political',
     views: set.length, color: 0, colors: [0, 5], phase: k, thumb: GW + 'pol-logo-' + set[0] + '-thumb.webp', cycle: set.map(n => GW + 'pol-logo-' + n + '-thumb.webp'),
@@ -379,10 +379,10 @@ const GALLERY = [
     views: 2, color: 1, colors: [1, 5, 2], thumb: GW + 'ftucson-logo-thumb.webp', cycle: [GW + 'ftucson-logo-thumb.webp', GW + 'ftucson-mockup-thumb.webp'], phase: 0,   // view 2 is the tote bag mockup
     media: { images: [GW + 'ftucson-logo.webp', GW + 'ftucson-tote.webp'] } },
   { id: 'fro-brand', title: 'Brand and Web Design for AI Infrastructure', cat: 'brand', tone: 'pos', meta: 'Logo Design · 6 Page Website · Manufacturing',
-    views: 2, color: 6, colors: [6, 5], thumb: GW + 'fro-logo-thumb.webp', cycle: [GW + 'fro-logo-thumb.webp', GW + 'fro-mockup-thumb.webp'], phase: 1,
+    views: 2, color: 6, colors: [6, 5], thumb: GW + 'fro-logo-thumb.webp',
     media: { images: [GW + 'fro-logo.webp', GW + 'fro-mockup.webp'] } },
   { id: 'ra-brand', title: 'Brand Design for Reshoring Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Manufacturing',
-    views: 2, color: 0, colors: [0, 5], thumb: GW + 'ra-logo-thumb.webp', cycle: [GW + 'ra-logo-thumb.webp', GW + 'ra-mockup-thumb.webp'], phase: 2,
+    views: 2, color: 0, colors: [0, 5], thumb: GW + 'ra-logo-thumb.webp', cycle: [GW + 'ra-logo-thumb.webp', GW + 'ra-mockup-thumb.webp'], phase: 1,
     media: { images: [GW + 'ra-logo.webp', GW + 'ra-mockup.webp'] } },
   { id: 'mbc-brand', title: 'Logo Design and Brand Guidelines for NYC Plan', cat: 'brand', tone: 'pos', meta: 'Logo Design · Brand Guide Booklet',
     views: 9, color: 5, colors: [5, 7], thumb: GW + 'mbc-logo-thumb.webp',   // the lightbox reads like the booklet: cover, 7 spreads, back cover
@@ -394,10 +394,10 @@ const GALLERY = [
   { id: 'isbell-poster', title: 'Jason Isbell Music Poster', cat: 'other', tone: 'pos', meta: 'Illustration · Poster Design · AIGA Poster Show',
     views: 1, color: 6, colors: [6, 5], thumb: GW + 'isbell-poster-thumb.webp', media: { images: [GW + 'isbell-poster.webp'] } },
   { id: 'perot-brand', title: 'Rebranding for Science Museum', cat: 'brand', tone: 'pos', meta: 'Design Challenge · Logo Design · Web Design · Collateral Design',
-    views: 2, color: 3, colors: [3, 5], thumb: GW + 'perot-logo-thumb.webp', cycle: [GW + 'perot-logo-thumb.webp', GW + 'perot-mockup-thumb.webp'], phase: 0,
+    views: 2, color: 3, colors: [3, 5], thumb: GW + 'perot-logo-thumb.webp',
     media: { images: [GW + 'perot-logo.webp', GW + 'perot-mockup.webp'] } },
   { id: 'sevenkeys-brand', title: 'Rebranding for Destination Hotel', cat: 'brand', tone: 'pos', meta: 'Design Challenge · Logo Design · Collateral Design',
-    views: 2, color: 3, colors: [3, 2], thumb: GW + 'sevenkeys-logo-thumb.webp', cycle: [GW + 'sevenkeys-logo-thumb.webp', GW + 'sevenkeys-mockup-thumb.webp'], phase: 1,
+    views: 2, color: 3, colors: [3, 2], thumb: GW + 'sevenkeys-logo-thumb.webp',
     media: { images: [GW + 'sevenkeys-logo.webp', GW + 'sevenkeys-mockup.webp'] } },
   { id: 'vc-brand', title: 'Logo Design and Branding for Concierge Service', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
     views: 2, color: 7, colors: [7], thumb: GW + 'vc-logo-thumb.webp', cycle: [GW + 'vc-logo-thumb.webp', GW + 'vc-mockup-thumb.webp'], phase: 2,
