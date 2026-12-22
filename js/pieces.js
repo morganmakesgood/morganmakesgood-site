@@ -165,6 +165,7 @@ const foldStage = (it, page) => {
   const [p1, p2, p3] = f.panels, T = p1 + p2 + p3, pc = v => (v / T * 100).toFixed(4) + '%';
   const place = (at, len) => y ? `left:${pc(at)};width:${pc(len)};top:0;bottom:0` : `top:${pc(at)};height:${pc(len)};left:0;right:0`;
   const bg = (u, at, len) => {
+    at += 3; len -= 6;   // sample a hair inside each panel, so no neighbouring panel or paper edge peeks along a fold
     const pos = (at / (T - len) * 100).toFixed(4) + '%', size = (T / len * 100).toFixed(4) + '%';
     return `background:url(${u}) ${y ? pos + ' 0 / ' + size + ' 100%' : '0 ' + pos + ' / 100% ' + size} no-repeat`;
   };
