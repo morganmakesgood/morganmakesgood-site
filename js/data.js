@@ -394,7 +394,10 @@ const GALLERY = [
     media: { images: [GW + 'perot-logo.webp', GW + 'perot-mockup.webp'] } },
   { id: 'sevenkeys-brand', title: 'Rebranding for Destination Hotel', cat: 'brand', tone: 'pos', meta: 'Design Challenge · Logo Design · Collateral Design',
     views: 2, color: 3, colors: [3, 2], thumb: GW + 'sevenkeys-logo-thumb.webp',
-    media: { images: [GW + 'sevenkeys-logo.webp', GW + 'sevenkeys-mockup.webp'] } }
+    media: { images: [GW + 'sevenkeys-logo.webp', GW + 'sevenkeys-mockup.webp'] } },
+  { id: 'vc-brand', title: 'Logo Design and Branding for Concierge Service', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
+    views: 2, color: 7, colors: [7], thumb: GW + 'vc-logo-thumb.webp',
+    media: { images: [GW + 'vc-logo.webp', GW + 'vc-mockup.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
