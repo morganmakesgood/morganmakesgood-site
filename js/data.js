@@ -413,7 +413,10 @@ const GALLERY = [
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 48 }, (_, i) => GW + 'clist-' + (i + 1) + '.webp') } },
   { id: 'cstudy-booklet', title: 'Case Study Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Case Study',
     views: 5, color: 5, colors: [5, 2], thumb: GW + 'cstudy-thumb.webp',   // cover, 3 spreads, back cover
-    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'cstudy-' + (i + 1) + '.webp') } }
+    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'cstudy-' + (i + 1) + '.webp') } },
+  { id: 'pac-deck', title: 'Jewish PAC Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
+    views: 7, color: 5, colors: [5, 7], thumb: GW + 'pacdeck-thumb.webp',
+    media: { images: Array.from({ length: 7 }, (_, i) => GW + 'pacdeck-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
