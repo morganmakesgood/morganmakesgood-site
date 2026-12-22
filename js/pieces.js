@@ -52,7 +52,10 @@ const bookTurn = (book, it, page) => {
   book.getAnimations().forEach(a => a.cancel());
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bookPaint(book, it, page); return true; }
   // wrapping round between the back cover and the front cover isn't a page turn: the book fades over instead
-  if ((from === n - 1 && page === 0) || (from === 0 && page === n - 1)) {
+  const fwd = page > from;
+  const a = bookHalves(it, from), b = bookHalves(it, page);
+  // (any turn whose leaf would be a blank side, which only happens between the two covers, fades the same way)
+  if ((from === n - 1 && page === 0) || (from === 0 && page === n - 1) || (fwd ? a.R : a.L) === 'none' || (fwd ? b.L : b.R) === 'none') {
     book.dataset.p = page;
     book.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-in' }).onfinish = () => {
       if (+book.dataset.p !== page) return;
@@ -61,8 +64,6 @@ const bookTurn = (book, it, page) => {
     };
     return true;
   }
-  const fwd = page > from;
-  const a = bookHalves(it, from), b = bookHalves(it, page);
   // the pages underneath: the side the leaf lands on keeps the old page until it is covered
   book.querySelector('.bk-l').style.background = fwd ? a.L : b.L;
   book.querySelector('.bk-r').style.background = fwd ? b.R : a.R;
