@@ -388,7 +388,13 @@ const GALLERY = [
   { id: 'zappa-poster', title: 'Frank Zappa Music Poster', cat: 'other', tone: 'pos', meta: 'Illustration · Poster Design · AIGA Poster Show',
     views: 1, color: 3, colors: [3], thumb: GW + 'zappa-poster-thumb.webp', media: { images: [GW + 'zappa-poster.webp'] } },
   { id: 'isbell-poster', title: 'Jason Isbell Music Poster', cat: 'other', tone: 'pos', meta: 'Illustration · Poster Design · AIGA Poster Show',
-    views: 1, color: 6, colors: [6, 5], thumb: GW + 'isbell-poster-thumb.webp', media: { images: [GW + 'isbell-poster.webp'] } }
+    views: 1, color: 6, colors: [6, 5], thumb: GW + 'isbell-poster-thumb.webp', media: { images: [GW + 'isbell-poster.webp'] } },
+  { id: 'perot-brand', title: 'Rebranding for Science Museum', cat: 'brand', tone: 'pos', meta: 'Design Challenge · Logo Design · Web Design · Collateral Design',
+    views: 2, color: 3, colors: [3, 5], thumb: GW + 'perot-logo-thumb.webp',
+    media: { images: [GW + 'perot-logo.webp', GW + 'perot-mockup.webp'] } },
+  { id: 'sevenkeys-brand', title: 'Rebranding for Destination Hotel', cat: 'brand', tone: 'pos', meta: 'Design Challenge · Logo Design · Collateral Design',
+    views: 2, color: 3, colors: [3, 2], thumb: GW + 'sevenkeys-logo-thumb.webp',
+    media: { images: [GW + 'sevenkeys-logo.webp', GW + 'sevenkeys-mockup.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
