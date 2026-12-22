@@ -598,8 +598,8 @@
   };
   // desktop first on wide screens, mobile first on phones
   const lbShotOrder = () => matchMedia('(max-width: 760px)').matches ? ['mobile', 'desktop'] : ['desktop', 'mobile'];
-  const lbOpen = (list, i, hashable = false) => {
-    lbList = list; lbIdx = i; lbPage = 0; lbHash = hashable; lbReturn = document.activeElement;
+  const lbOpen = (list, i, hashable = false, page = 0) => {
+    lbList = list; lbIdx = i; lbPage = page; lbHash = hashable; lbReturn = document.activeElement;
     lbRender();
     if (!lb.open) lb.showModal();
   };
@@ -1147,7 +1147,12 @@
   // the images are fixed behind the page: only show and animate them while the gallery's window is on screen
   new IntersectionObserver(es => es.forEach(en => { gal.classList.toggle('on', en.isIntersecting); syncPreviews(); })).observe(gal);
   const renderGal = () => { renderChips(); renderGrid(); };
-  grid.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) lbOpen(visible(), +b.dataset.i, true); });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.card'); if (!b) return;
+    // a card that cycles through several pieces opens on the one it is showing
+    const cyc = b.querySelector('.g-cyc'), on = cyc ? [...cyc.children].findIndex(im => im.classList.contains('on')) : 0;
+    lbOpen(visible(), +b.dataset.i, true, Math.max(0, on));
+  });
   darkToggle.addEventListener('change', () => {
     st.dark = darkToggle.checked;
     gal.classList.toggle('ds', st.dark);
