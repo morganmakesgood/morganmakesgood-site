@@ -379,7 +379,10 @@ const GALLERY = [
     media: { images: [GW + 'fro-logo.webp', GW + 'fro-mockup.webp'] } },
   { id: 'ra-brand', title: 'Brand Design for Reshoring Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Manufacturing',
     views: 2, color: 0, colors: [0, 5], thumb: GW + 'ra-logo-thumb.webp',
-    media: { images: [GW + 'ra-logo.webp', GW + 'ra-mockup.webp'] } }
+    media: { images: [GW + 'ra-logo.webp', GW + 'ra-mockup.webp'] } },
+  { id: 'mbc-brand', title: 'Logo Design and Brand Guidelines for NYC Plan', cat: 'brand', tone: 'pos', meta: 'Logo Design · Brand Guide Booklet',
+    views: 9, color: 5, colors: [5, 7], thumb: GW + 'mbc-logo-thumb.webp',   // the lightbox reads like the booklet: cover, 7 spreads, back cover
+    media: { images: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => GW + 'mbc-' + n + '.webp') } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
