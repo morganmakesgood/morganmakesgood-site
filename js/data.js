@@ -386,7 +386,9 @@ const GALLERY = [
   { id: 'prine-poster', title: 'John Prine Music Poster', cat: 'other', tone: 'pos', meta: 'Illustration · Poster Design · AIGA Poster Show',
     views: 1, color: 1, colors: [1, 5], thumb: GW + 'prine-poster-thumb.webp', media: { images: [GW + 'prine-poster.webp'] } },
   { id: 'zappa-poster', title: 'Frank Zappa Music Poster', cat: 'other', tone: 'pos', meta: 'Illustration · Poster Design · AIGA Poster Show',
-    views: 1, color: 3, colors: [3], thumb: GW + 'zappa-poster-thumb.webp', media: { images: [GW + 'zappa-poster.webp'] } }
+    views: 1, color: 3, colors: [3], thumb: GW + 'zappa-poster-thumb.webp', media: { images: [GW + 'zappa-poster.webp'] } },
+  { id: 'isbell-poster', title: 'Jason Isbell Music Poster', cat: 'other', tone: 'pos', meta: 'Illustration · Poster Design · AIGA Poster Show',
+    views: 1, color: 6, colors: [6, 5], thumb: GW + 'isbell-poster-thumb.webp', media: { images: [GW + 'isbell-poster.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
