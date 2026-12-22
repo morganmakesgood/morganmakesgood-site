@@ -359,7 +359,10 @@ const GALLERY = [
     media: { ar: 16 / 9, video: GW + 'reynolds-ban' } },
   { id: 'timken-steel', title: '15 Second American Steel Video', cat: 'digital', tone: 'pos', meta: 'Video Ad · Manufacturing · Animation',
     views: 1, video: true, color: 1, colors: [1], thumb: GW + 'timken-steel-thumb.webp', preview: GW + 'timken-steel-preview',   // the card loops the "A Nation Built With Steel" shot
-    media: { ar: 1080 / 608, once: true, sound: true, video: GW + 'timken-steel' } }
+    media: { ar: 1080 / 608, once: true, sound: true, video: GW + 'timken-steel' } },
+  { id: 'allpro-brand', title: 'Brand Design for Equipment Rental Company', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · 3 Page Website',
+    views: 1, color: 1, colors: [1, 5], thumb: GW + 'allpro-logo.svg',   // the card shows the vector logo, the lightbox shows the phone + business card mockup
+    media: { images: [GW + 'allpro-mockup.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
