@@ -425,7 +425,10 @@ const GALLERY = [
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'dsvc-' + (i + 1) + '.webp') } },
   { id: 'beauty-deck', title: 'Beauty Brand Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
     views: 16, color: 5, colors: [5, 0], thumb: GW + 'beautydeck-thumb.webp',   // card shows slide 2; client sales figures (5) and budgets (12-15) are blurred
-    media: { images: Array.from({ length: 16 }, (_, i) => GW + 'beautydeck-' + (i + 1) + '.webp') } }
+    media: { images: Array.from({ length: 16 }, (_, i) => GW + 'beautydeck-' + (i + 1) + '.webp') } },
+  { id: 'nil-deck', title: 'NIL Advocacy Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck · College Sports',
+    views: 13, color: 7, colors: [7, 0], thumb: GW + 'nildeck-thumb.webp',
+    media: { images: Array.from({ length: 13 }, (_, i) => GW + 'nildeck-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
@@ -439,7 +442,6 @@ const GALLERY = [
   ['Music Poster', 'other', 'neg', 'Illustration · 1 Side', 1],
   ['Blog Post Art', 'other', 'pos', 'Illustration · 16:9 · Animation', 1, true],
   ['Presentation Deck', 'other', 'pos', '13 Slides · Sports / NIL Deals', 5],
-  ['Presentation Deck', 'other', 'pos', '15 Slides · Beauty Brand', 5],
   ['5.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
   ['22.5×11 Singlefold Mailer', 'print', 'pos', '2 Sides', 2],
   ['Campaign Website', 'web', 'pos', '10 Pages · Governor’s Race', 3],
