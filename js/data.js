@@ -362,7 +362,10 @@ const GALLERY = [
     media: { ar: 1080 / 608, once: true, sound: true, video: GW + 'timken-steel' } },
   { id: 'allpro-brand', title: 'Brand Design for Equipment Rental Company', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · 3 Page Website',
     views: 1, color: 1, colors: [1, 5], thumb: GW + 'allpro-logo.svg',   // the card shows the vector logo, the lightbox shows the phone + business card mockup
-    media: { images: [GW + 'allpro-mockup.webp'] } }
+    media: { images: [GW + 'allpro-mockup.webp'] } },
+  { id: 'sunnyside-brand', title: 'Brand Design for Local Apiary', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
+    views: 1, color: 2, colors: [2, 5], thumb: GW + 'sunnyside-logo-thumb.webp',   // the card shows the logo, the lightbox shows the business card + mug mockup
+    media: { images: [GW + 'sunnyside-mockup.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
