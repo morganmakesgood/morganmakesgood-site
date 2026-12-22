@@ -372,7 +372,7 @@ const GALLERY = [
     views: POL_LOGOS.length, color: 0, colors: [0, 5], thumb: GW + 'pol-logo-1-thumb.webp', cycle: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '-thumb.webp'),
     media: { images: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '.webp') } },
   { id: 'ftucson-brand', title: 'Brand Design for Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
-    views: 2, color: 1, colors: [1, 5, 2], thumb: GW + 'ftucson-logo-thumb.webp',   // view 2 is a tote bag mockup built for the site
+    views: 2, color: 1, colors: [1, 5, 2], thumb: GW + 'ftucson-logo-thumb.webp',   // view 2 is the tote bag mockup
     media: { images: [GW + 'ftucson-logo.webp', GW + 'ftucson-tote.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
