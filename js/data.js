@@ -404,7 +404,10 @@ const GALLERY = [
     media: { images: [GW + 'vc-logo.webp', GW + 'vc-mockup.webp'] } },
   { id: 'sandbar-brand', title: 'Logo Design and Branding for Vacation Rental', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
     views: 2, color: 7, colors: [7], thumb: GW + 'sandbar-logo-thumb.webp',
-    media: { images: [GW + 'sandbar-logo.webp', GW + 'sandbar-mockup.webp'] } }
+    media: { images: [GW + 'sandbar-logo.webp', GW + 'sandbar-mockup.webp'] } },
+  { id: 'kemp-booklet', title: 'Booklet for Governor’s Inauguration', cat: 'print', tone: 'pos', meta: 'Print Design · Booklet · Gubernatorial',
+    views: 15, color: 0, colors: [0, 2], thumb: GW + 'kemp-thumb.webp',   // cover, 13 spreads, back cover, turned like a booklet
+    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 15 }, (_, i) => GW + 'kemp-' + (i + 1) + '.webp') } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
