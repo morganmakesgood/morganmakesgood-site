@@ -62,7 +62,10 @@ const bookTurn = (book, it, page) => {
   leaf.querySelector('.rear').style.background = fwd ? b.L : b.R;
   book.appendChild(leaf);
   book.dataset.p = page;
-  leaf.addEventListener('animationend', () => { if (+book.dataset.p === page) bookPaint(book, it, page); leaf.remove(); }, { once: true });
+  // the Web Animations API (not a CSS keyframe class) so Safari runs the turn as reliably as Chrome
+  const turn = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${fwd ? -180 : 180}deg)` }],
+    { duration: 900, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'forwards' });
+  turn.onfinish = () => { if (+book.dataset.p === page) bookPaint(book, it, page); leaf.remove(); };
   return true;
 };
 
