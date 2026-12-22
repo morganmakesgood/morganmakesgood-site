@@ -1094,18 +1094,22 @@
         <span class="thumb">${g.media && g.media.carousel && !reduced
           ? `<span class="g-car" style="--n:${g.views}"><img src="${g.strip}" alt="${copy ? '' : esc(g.title)}" loading="lazy"></span>`
           : g.cycle && !reduced
-          ? `<span class="g-cyc">${g.cycle.map((src, k) => `<img src="${src}" alt="${k || copy ? '' : esc(g.title)}" loading="lazy"${k ? '' : ' class="on"'}>`).join('')}</span>`
+          ? `<span class="g-cyc" data-ph="${g.phase || 0}">${g.cycle.map((src, k) => `<img src="${src}" alt="${k || copy ? '' : esc(g.title)}" loading="lazy"${k ? '' : ' class="on"'}>`).join('')}</span>`
           : g.preview && !reduced
           ? `<video class="g-prev" muted loop playsinline preload="none" poster="${g.thumb}" style="--ar:${(g.media && g.media.ar) || 1}" aria-label="${copy ? '' : esc(g.title)}"><source src="${g.preview}.webm" type="video/webm"><source src="${g.preview}.mp4" type="video/mp4"></video>`
           : `<img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">`}${g.video && !g.preview ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}
           <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>
       </button>`;
-  /* Cards with a `cycle` list crossfade through their images, one step every 2.8s */
+  /* Cards with a `cycle` list crossfade through their images, one step every 2.8s.
+     Cards with different phases (0-2) take turns, so neighbours never switch at the same moment. */
+  let cycTick = 0;
   if (!reduced) setInterval(() => {
     if (document.hidden) return;
-    document.querySelectorAll('.g-cyc').forEach(c => { const ims = c.children, k = [...ims].findIndex(im => im.classList.contains('on'));
+    const ph = String(cycTick++ % 3);
+    document.querySelectorAll('.g-cyc').forEach(c => { if ((c.dataset.ph || '0') !== ph) return;
+      const ims = c.children, k = [...ims].findIndex(im => im.classList.contains('on'));
       ims[k].classList.remove('on'); ims[(k + 1) % ims.length].classList.add('on'); });
-  }, 2800);
+  }, 2800 / 3);
   let lastCols = 0;
   const renderGrid = () => {
     const v = visible();
