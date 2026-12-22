@@ -270,6 +270,7 @@ const CATS = [
 
 /* Gallery pieces: the real ones first, then the placeholders (the first 24 of those mirror the cards on the current site). */
 const GW = 'img/gallery/';
+const POL_LOGOS = [1, 2, 3, 4, 5, 6];   // Benson MN, Campesi, Casch OH, Deering IL, Cusack Public Affairs, Duffy WI
 const GALLERY = [
   { id: 'ag-advocacy-ad', title: 'Animated Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
     views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp',
@@ -365,7 +366,11 @@ const GALLERY = [
     media: { images: [GW + 'allpro-mockup.webp'] } },
   { id: 'sunnyside-brand', title: 'Brand Design for Local Apiary', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
     views: 1, color: 2, colors: [2, 5], thumb: GW + 'sunnyside-logo-thumb.webp',   // the card shows the logo, the lightbox shows the business card + mug mockup
-    media: { images: [GW + 'sunnyside-mockup.webp'] } }
+    media: { images: [GW + 'sunnyside-mockup.webp'] } },
+  // more logos can join this card: add the next number to POL_LOGOS and drop in pol-logo-N.webp + pol-logo-N-thumb.webp
+  { id: 'pol-logos', title: 'Assorted Political Logos', cat: 'brand', tone: 'pos', meta: 'Logo Design · Political',
+    views: POL_LOGOS.length, color: 0, colors: [0, 5], thumb: GW + 'pol-logo-1-thumb.webp', cycle: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '-thumb.webp'),
+    media: { images: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '.webp') } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
