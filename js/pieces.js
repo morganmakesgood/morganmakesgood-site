@@ -89,40 +89,59 @@ const bookTurn = (book, it, page) => {
   return true;
 };
 
-/* a folded piece (a three-panel invitation with its folds running across the sheet): the inside spread is three
-   stacked panels. The middle one stays put; the top flap (the cover on its back) and the bottom flap (the inner
-   flap) swing over it on their folds. Views: 0 closed on the cover, 1 cover opened, 2 opened flat, 3 folded back up
-   and turned over to show the back panel. */
+/* a folded piece (a three-panel invitation or mailer): the inside spread is three panels in a row, stacked top to
+   bottom when the folds run across the sheet, side by side when they run down it (axis 'y'). The middle panel stays
+   put; the first flap (the cover on its back) and the last flap (the inner flap) swing over it on their folds. A die
+   cut is just transparency in the page images, so whatever lies beneath shows through. Views: 0 closed on the cover,
+   1 cover opened, 2 opened flat, 3 folded back up and turned over to show the back panel. */
 const FOLD_STATES = [{ c: 1, a: 1 }, { c: 0, a: 1 }, { c: 0, a: 0 }, { c: 1, a: 1, back: 1 }];
 const FOLD_SWING = 760, FOLD_GAP = 420;
-const foldTf = (flap, shut) => flap === 'c' ? (shut ? 'translateZ(2px) rotateX(-180deg)' : 'translateZ(0) rotateX(0deg)')
-                                            : (shut ? 'translateZ(1px) rotateX(180deg)' : 'translateZ(0) rotateX(0deg)');
+const foldTf = (fold, flap, shut) => {
+  const y = fold.dataset.axis === 'y', r = y ? 'rotateY' : 'rotateX';
+  // each flap swings toward the viewer: the cover over from the top (or left), the inner flap from the bottom (or right)
+  const deg = flap === 'c' ? (y ? 180 : -180) : (y ? -180 : 180);
+  return shut ? `translateZ(${flap === 'c' ? 2 : 1}px) ${r}(${deg}deg)` : `translateZ(0) ${r}(0deg)`;
+};
 const foldPaint = (fold, page) => {
   const st = FOLD_STATES[page];
   fold.classList.toggle('is-back', !!st.back);
-  fold.querySelector('.fd-c').style.transform = foldTf('c', st.c);
-  fold.querySelector('.fd-a').style.transform = foldTf('a', st.a);
+  fold.querySelector('.fd-c').style.transform = foldTf(fold, 'c', st.c);
+  fold.querySelector('.fd-a').style.transform = foldTf(fold, 'a', st.a);
+  const bk = fold.querySelector('.fd-back');
+  bk.style.transform = st.back && bk.dataset.rot ? `rotate(${bk.dataset.rot}deg)` : '';
 };
 // swing whichever flaps differ between two states (opening: cover first; closing: inner flap first); returns how long it takes
 const foldSwing = (fold, a, b) => {
   let delay = 0;
   (b.c < a.c || b.a < a.a ? ['c', 'a'] : ['a', 'c']).forEach(f => {
     if (a[f] === b[f]) return;
-    const el = fold.querySelector('.fd-' + f), was = foldTf(f, a[f]), now = foldTf(f, b[f]);
+    const el = fold.querySelector('.fd-' + f), was = foldTf(fold, f, a[f]), now = foldTf(fold, f, b[f]);
     el.style.transform = now;
     el.animate([{ transform: was }, { transform: now }], { duration: FOLD_SWING, delay, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'backwards' });
     delay += FOLD_GAP;
   });
   return delay ? delay - FOLD_GAP + FOLD_SWING : 0;
 };
-// turn the folded piece over on its long axis: tip away, swap sides, tip back
+// turn the folded piece over on the fold axis: tip away, swap sides, tip back (then turn the back panel upright if it reads sideways)
 const foldFlip = (fold, page, then) => {
-  const sheet = fold.querySelector('.fd-sheet');
-  sheet.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(90deg)' }], { duration: 280, easing: 'ease-in' }).onfinish = () => {
+  const sheet = fold.querySelector('.fd-sheet'), r = fold.dataset.axis === 'y' ? 'rotateY' : 'rotateX';
+  const bk = fold.querySelector('.fd-back'), rot = bk.dataset.rot, toBack = !!FOLD_STATES[page].back;
+  const flipOver = () => sheet.animate([{ transform: `${r}(0deg)` }, { transform: `${r}(90deg)` }], { duration: 280, easing: 'ease-in' }).onfinish = () => {
     if (+fold.dataset.p !== page) return;
-    fold.classList.toggle('is-back', !!FOLD_STATES[page].back);
-    sheet.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'rotateX(0deg)' }], { duration: 340, easing: 'ease-out' }).onfinish = () => { if (then && +fold.dataset.p === page) then(); };
+    fold.classList.toggle('is-back', toBack);
+    sheet.animate([{ transform: `${r}(-90deg)` }, { transform: `${r}(0deg)` }], { duration: 340, easing: 'ease-out' }).onfinish = () => {
+      if (+fold.dataset.p !== page) return;
+      if (toBack && rot) {
+        bk.style.transform = `rotate(${rot}deg)`;
+        bk.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${rot}deg)` }], { duration: 520, easing: 'cubic-bezier(.45, .05, .25, 1)' });
+      } else if (then) then();
+    };
   };
+  // leaving the back: turn the panel back to the fold's way first
+  if (!toBack && rot) {
+    bk.style.transform = '';
+    bk.animate([{ transform: `rotate(${rot}deg)` }, { transform: 'rotate(0deg)' }], { duration: 420, easing: 'ease-in-out' }).onfinish = () => { if (+fold.dataset.p === page) flipOver(); };
+  } else flipOver();
 };
 const foldGo = (fold, page) => {
   const from = +fold.dataset.p;
@@ -141,15 +160,20 @@ const foldGo = (fold, page) => {
   return true;
 };
 const foldStage = (it, page) => {
-  const f = it.media.fold, st = FOLD_STATES[page];
-  // panel heights, top to bottom on the inside (the inner flap is a touch shorter so it tucks in); the outside runs the other way
-  const [h1, h2, h3] = f.panels, H = h1 + h2 + h3, pc = v => (v / H * 100).toFixed(4) + '%';
-  const bg = (u, y0, h) => `background:url(${u}) 0 ${(y0 / (H - h) * 100).toFixed(4)}% / 100% ${(H / h * 100).toFixed(4)}% no-repeat`;
-  return `<div class="lb-fold${st.back ? ' is-back' : ''}" data-p="${page}" style="--ar:${f.ar}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet" style="transform-origin:50% ${pc(h1 + h2 / 2)}">` +
-    `<div class="fd-base" style="top:${pc(h1)};height:${pc(h2)};${bg(f.inside, h1, h2)}"></div>` +
-    `<div class="fd-flap fd-a" style="top:${pc(h1 + h2)};height:${pc(h3)};transform:${foldTf('a', st.a)}"><div class="fd-face front" style="${bg(f.inside, h1 + h2, h3)}"></div><div class="fd-face rear" style="${bg(f.outside, 0, h3)}"></div></div>` +
-    `<div class="fd-flap fd-c" style="top:0;height:${pc(h1)};transform:${foldTf('c', st.c)}"><div class="fd-face front" style="${bg(f.inside, 0, h1)}"></div><div class="fd-face rear" style="${bg(f.outside, h3 + h2, h1)}"></div></div>` +
-    `<div class="fd-back" style="top:${pc(h1)};height:${pc(h2)};${bg(f.outside, h3, h2)}"></div></div></div>`;
+  const f = it.media.fold, st = FOLD_STATES[page], y = f.axis === 'y';
+  // panel sizes in the inside's order (the inner flap is a touch smaller so it tucks in); the outside runs the other way
+  const [p1, p2, p3] = f.panels, T = p1 + p2 + p3, pc = v => (v / T * 100).toFixed(4) + '%';
+  const place = (at, len) => y ? `left:${pc(at)};width:${pc(len)};top:0;bottom:0` : `top:${pc(at)};height:${pc(len)};left:0;right:0`;
+  const bg = (u, at, len) => {
+    const pos = (at / (T - len) * 100).toFixed(4) + '%', size = (T / len * 100).toFixed(4) + '%';
+    return `background:url(${u}) ${y ? pos + ' 0 / ' + size + ' 100%' : '0 ' + pos + ' / 100% ' + size} no-repeat`;
+  };
+  const fold = { dataset: { axis: f.axis || 'x' } };
+  return `<div class="lb-fold${y ? ' fd-y' : ''}${st.back ? ' is-back' : ''}" data-p="${page}" data-axis="${f.axis || 'x'}" style="--ar:${f.ar}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet" style="transform-origin:${y ? pc(p1 + p2 / 2) + ' 50%' : '50% ' + pc(p1 + p2 / 2)}">` +
+    `<div class="fd-base" style="${place(p1, p2)};${bg(f.inside, p1, p2)}"></div>` +
+    `<div class="fd-flap fd-a" style="${place(p1 + p2, p3)};transform:${foldTf(fold, 'a', st.a)}"><div class="fd-face front" style="${bg(f.inside, p1 + p2, p3)}"></div><div class="fd-face rear" style="${bg(f.outside, 0, p3)}"></div></div>` +
+    `<div class="fd-flap fd-c" style="${place(0, p1)};transform:${foldTf(fold, 'c', st.c)}"><div class="fd-face front" style="${bg(f.inside, 0, p1)}"></div><div class="fd-face rear" style="${bg(f.outside, p3 + p2, p1)}"></div></div>` +
+    `<div class="fd-back"${f.backRotate ? ` data-rot="${f.backRotate}"` : ''} style="${place(p1, p2)};${bg(f.outside, p3, p2)}${st.back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
 };
 
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */

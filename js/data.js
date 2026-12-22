@@ -405,6 +405,10 @@ const GALLERY = [
   { id: 'sandbar-brand', title: 'Logo Design and Branding for Vacation Rental', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
     views: 2, color: 7, colors: [7], thumb: GW + 'sandbar-logo-thumb.webp', cycle: [GW + 'sandbar-logo-thumb.webp', GW + 'sandbar-mockup-thumb.webp'], phase: 0,
     media: { images: [GW + 'sandbar-logo.webp', GW + 'sandbar-mockup.webp'] } },
+  // a three-panel mailer with folds running down the sheet and a die-cut New Mexico in the cover (the transparent hole in both page images)
+  { id: 'herrell-mailer', title: 'Herrell Intro Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
+    views: 4, color: 2, colors: [2, 5], thumb: GW + 'herrell-thumb.webp',   // the card shows the closed cover, the OPEN sign through the die cut
+    media: { fold: { views: 4, axis: 'y', ar: 1224 / 756, panels: [813, 810, 777], backRotate: 90, inside: GW + 'herrell-inside.webp', outside: GW + 'herrell-outside.webp' } } },
   // a three-panel invitation that folds open in the lightbox (closed, cover opened, flat, folded back up and turned over)
   { id: 'caldera-invite', title: 'Caldera Club Invitation', cat: 'print', tone: 'pos', meta: '3 Panel Invitation · Logo Design and Branding',
     views: 4, color: 1, colors: [1], thumb: GW + 'caldera-thumb.webp',   // the card shows the cover panel
