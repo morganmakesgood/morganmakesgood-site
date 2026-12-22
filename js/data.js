@@ -428,20 +428,20 @@ const GALLERY = [
     media: { images: Array.from({ length: 16 }, (_, i) => GW + 'beautydeck-' + (i + 1) + '.webp') } },
   { id: 'nil-deck', title: 'NIL Advocacy Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck · College Sports',
     views: 13, color: 7, colors: [7, 0], thumb: GW + 'nildeck-thumb.webp',
-    media: { images: Array.from({ length: 13 }, (_, i) => GW + 'nildeck-' + (i + 1) + '.webp') } }
+    media: { images: Array.from({ length: 13 }, (_, i) => GW + 'nildeck-' + (i + 1) + '.webp') } },
+  { id: 'cato-booklet', title: 'Proposal Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Campaign Proposal · Digital Booklet',
+    views: 8, color: 5, colors: [5], thumb: GW + 'cato-thumb.webp',   // cover, 2 spreads, the 3 landscape budget pages laid open (costs blurred), page 9, back cover
+    media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 8 }, (_, i) => GW + 'cato-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
-  ['Music Poster', 'other', 'pos', 'Illustration · 1 Side', 1],
   ['Interactive Game', 'web', 'neg', '3 Pages · Animation', 3, true],
   ['Social Ads', 'digital', 'pos', '1080 Square · 2 Sizes', 2],
   ['Mock Travel Site', 'web', 'neg', '2 Pages · Governor’s Race', 2],
   ['8.5×11 Singlefold Mailer', 'print', 'neg', '2 Panels', 2],
   ['Special Feature', 'web', 'pos', '1 Page · Animation', 1, true],
   ['Social Ad Flight', 'digital', 'pos', '2 Sizes · Majority Strategies', 2],
-  ['Music Poster', 'other', 'neg', 'Illustration · 1 Side', 1],
   ['Blog Post Art', 'other', 'pos', 'Illustration · 16:9 · Animation', 1, true],
-  ['Presentation Deck', 'other', 'pos', '13 Slides · Sports / NIL Deals', 5],
   ['5.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
   ['22.5×11 Singlefold Mailer', 'print', 'pos', '2 Sides', 2],
   ['Campaign Website', 'web', 'pos', '10 Pages · Governor’s Race', 3],
@@ -452,7 +452,6 @@ const GALLERY = [
   ['Résumé Attack Site', 'web', 'neg', '1 Page · State Senate', 1],
   ['Animated Banner Set', 'digital', 'pos', 'Placeholder · 300×250, 728×90', 2, true],
   ['Email Campaign', 'digital', 'pos', 'Placeholder', 2],
-  ['Proposal', 'other', 'pos', 'Placeholder', 4],
   ['Billboard', 'print', 'pos', 'Placeholder', 1],
   ['Die-Cut Invitation', 'print', 'pos', 'Placeholder', 2],
   ['Motion Social Video', 'digital', 'pos', 'Placeholder · 1080×1920', 1, true],
