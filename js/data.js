@@ -270,7 +270,7 @@ const CATS = [
 
 /* Gallery pieces: the real ones first, then the placeholders (the first 24 of those mirror the cards on the current site). */
 const GW = 'img/gallery/';
-const POL_LOGOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];   // Benson MN, Campesi, Casch OH, Deering IL, Cusack Public Affairs, Duffy WI, Hudson's Voice OH, KY Tomorrow, Lowe VA, Moore OH, OSR OR, Protect Affordable Healthcare CT
+const POL_LOGOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];   // Benson MN, Campesi, Casch OH, Deering IL, Cusack Public Affairs, Duffy WI, Hudson's Voice OH, KY Tomorrow, Lowe VA, Moore OH, OSR OR, Protect Affordable Healthcare CT, SAFE, RS Strategies, Truth Corps Talk, TN Opportunity Coalition
 const GALLERY = [
   { id: 'ag-advocacy-ad', title: 'Animated Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
     views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp',
