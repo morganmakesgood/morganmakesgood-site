@@ -370,7 +370,10 @@ const GALLERY = [
   // more logos can join this card: add the next number to POL_LOGOS and drop in pol-logo-N.webp + pol-logo-N-thumb.webp
   { id: 'pol-logos', title: 'Assorted Political Logos', cat: 'brand', tone: 'pos', meta: 'Logo Design · Political',
     views: POL_LOGOS.length, color: 0, colors: [0, 5], thumb: GW + 'pol-logo-1-thumb.webp', cycle: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '-thumb.webp'),
-    media: { images: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '.webp') } }
+    media: { images: POL_LOGOS.map(n => GW + 'pol-logo-' + n + '.webp') } },
+  { id: 'ftucson-brand', title: 'Brand Design for Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
+    views: 2, color: 1, colors: [1, 5, 2], thumb: GW + 'ftucson-logo-thumb.webp',   // view 2 is a tote bag mockup built for the site
+    media: { images: [GW + 'ftucson-logo.webp', GW + 'ftucson-tote.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
