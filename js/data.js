@@ -434,7 +434,10 @@ const GALLERY = [
     media: { images: Array.from({ length: 10 }, (_, i) => GW + 'cato-' + (i + 1) + '.webp') } },
   { id: 'fifth-booklet', title: 'Case Study Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Case Study',
     views: 5, color: 5, colors: [5, 2], thumb: GW + 'fifth-thumb.webp',   // single pages
-    media: { images: Array.from({ length: 5 }, (_, i) => GW + 'fifth-' + (i + 1) + '.webp') } }
+    media: { images: Array.from({ length: 5 }, (_, i) => GW + 'fifth-' + (i + 1) + '.webp') } },
+  { id: 'museum-deck', title: 'Museum Sales Training Deck', cat: 'other', tone: 'pos', meta: 'Agency Internal Deck · Sales Training · Museums',
+    views: 6, color: 5, colors: [5], thumb: GW + 'museumdeck-thumb.webp',   // revenue figures (3) and package prices (6) are blurred
+    media: { images: Array.from({ length: 6 }, (_, i) => GW + 'museumdeck-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
