@@ -376,7 +376,10 @@ const GALLERY = [
     media: { images: [GW + 'ftucson-logo.webp', GW + 'ftucson-tote.webp'] } },
   { id: 'fro-brand', title: 'Brand and Web Design for AI Infrastructure', cat: 'brand', tone: 'pos', meta: 'Logo Design · 6 Page Website · Manufacturing',
     views: 2, color: 6, colors: [6, 5], thumb: GW + 'fro-logo-thumb.webp',
-    media: { images: [GW + 'fro-logo.webp', GW + 'fro-mockup.webp'] } }
+    media: { images: [GW + 'fro-logo.webp', GW + 'fro-mockup.webp'] } },
+  { id: 'ra-brand', title: 'Brand Design for Reshoring Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Manufacturing',
+    views: 2, color: 0, colors: [0, 5], thumb: GW + 'ra-logo-thumb.webp',
+    media: { images: [GW + 'ra-logo.webp', GW + 'ra-mockup.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
