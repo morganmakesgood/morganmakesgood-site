@@ -270,7 +270,11 @@ const CATS = [
 
 /* Gallery pieces: the real ones first, then the placeholders (the first 24 of those mirror the cards on the current site). */
 const GW = 'img/gallery/';
-const POL_LOGOS = [[1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11], [12, 13, 14, 15, 16]];   // Benson MN, Campesi, Casch OH, Deering IL, Cusack Public Affairs, Duffy WI, Hudson's Voice OH, KY Tomorrow, Lowe VA, Moore OH, OSR OR, Protect Affordable Healthcare CT, SAFE, RS Strategies, Truth Corps Talk, TN Opportunity Coalition
+const POL_LOGOS = [
+  ['Assorted Political Candidates', [1, 2, 3, 4, 9, 6, 10]],
+  ['Assorted Political Causes', [7, 8, 16, 12, 11]],
+  ['Assorted Political Companies', [13, 14, 15, 5]]
+];   // Benson MN, Campesi, Casch OH, Deering IL, Cusack Public Affairs, Duffy WI, Hudson's Voice OH, KY Tomorrow, Lowe VA, Moore OH, OSR OR, Protect Affordable Healthcare CT, SAFE, RS Strategies, Truth Corps Talk, TN Opportunity Coalition
 const GALLERY = [
   { id: 'ag-advocacy-ad', title: 'Animated Social Ad', cat: 'digital', tone: 'pos', meta: 'Social Ad · Animation · Agriculture Advocacy',
     views: 1, video: true, color: 0, colors: [0, 5], thumb: GW + 'ag-advocacy-ad-thumb.webp',
@@ -367,8 +371,8 @@ const GALLERY = [
   { id: 'sunnyside-brand', title: 'Brand Design for Local Apiary', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
     views: 1, color: 2, colors: [2, 5], thumb: GW + 'sunnyside-logo-thumb.webp',   // the card shows the logo, the lightbox shows the business card + mug mockup
     media: { images: [GW + 'sunnyside-mockup.webp'] } },
-  // three cards of assorted logos: add the next number to one of the POL_LOGOS groups and drop in pol-logo-N.webp + pol-logo-N-thumb.webp
-  ...POL_LOGOS.map((set, k) => ({ id: 'pol-logos' + (k ? '-' + (k + 1) : ''), title: 'Assorted Political Logos', cat: 'brand', tone: 'pos', meta: 'Logo Design · Political',
+  // three cards of assorted political logos: add the next number to one of the POL_LOGOS groups and drop in pol-logo-N.webp + pol-logo-N-thumb.webp
+  ...POL_LOGOS.map(([title, set], k) => ({ id: 'pol-logos' + (k ? '-' + (k + 1) : ''), title, cat: 'brand', tone: 'pos', meta: 'Logo Design · Political',
     views: set.length, color: 0, colors: [0, 5], phase: k, thumb: GW + 'pol-logo-' + set[0] + '-thumb.webp', cycle: set.map(n => GW + 'pol-logo-' + n + '-thumb.webp'),
     media: { images: set.map(n => GW + 'pol-logo-' + n + '.webp') } })),
   { id: 'ftucson-brand', title: 'Brand Design for Organization', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design',
