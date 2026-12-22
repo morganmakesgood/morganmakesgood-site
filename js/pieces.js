@@ -20,9 +20,49 @@ const ph = (w, h, color, title, sub = '') => {
 
 /* move to another view without re-rendering, where the piece can (a carousel slides); false when it can't */
 const pieceStageGo = (stage, it, page) => {
+  const book = it.media && it.media.book && stage.querySelector('.lb-book');
+  if (book) return bookTurn(book, it, page);
   const img = it.media && it.media.carousel && stage.querySelector('.lb-car img');
   if (!img) return false;
   img.style.setProperty('--p', page);
+  return true;
+};
+
+/* a booklet: the cover sits alone on the right, the back cover alone on the left, and every view between is a
+   two-page spread. Each half of the book is its own layer, so turning a page lifts the right-hand page (or the
+   left, going back) off the spine and lays it over, showing the next spread's page on its back. */
+const bookHalves = (it, page) => {
+  const m = it.media, u = m.images[page], last = m.images.length - 1;
+  const half = side => `url(${u}) ${side === 'L' ? '0' : '100%'} 0 / 200% 100% no-repeat`;
+  const whole = `url(${u}) 0 0 / 100% 100% no-repeat`;
+  if (page === 0) return { L: 'none', R: whole };
+  if (page === last) return { L: whole, R: 'none' };
+  return { L: half('L'), R: half('R') };
+};
+const bookPaint = (book, it, page) => {
+  const h = bookHalves(it, page);
+  book.querySelector('.bk-l').style.background = h.L;
+  book.querySelector('.bk-r').style.background = h.R;
+  book.dataset.p = page;
+};
+const bookTurn = (book, it, page) => {
+  const from = +book.dataset.p, n = it.media.images.length;
+  if (from === page) return true;
+  book.querySelectorAll('.bk-leaf').forEach(l => l.remove());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bookPaint(book, it, page); return true; }
+  const fwd = page === (from + 1) % n || (page > from && !(from === 0 && page === n - 1));
+  const a = bookHalves(it, from), b = bookHalves(it, page);
+  // the pages underneath: the side the leaf lands on keeps the old page until it is covered
+  book.querySelector('.bk-l').style.background = fwd ? a.L : b.L;
+  book.querySelector('.bk-r').style.background = fwd ? b.R : a.R;
+  const leaf = document.createElement('div');
+  leaf.className = 'bk-leaf ' + (fwd ? 'fwd' : 'back');
+  leaf.innerHTML = '<div class="bk-face front"></div><div class="bk-face rear"></div>';
+  leaf.querySelector('.front').style.background = fwd ? a.R : a.L;
+  leaf.querySelector('.rear').style.background = fwd ? b.L : b.R;
+  book.appendChild(leaf);
+  book.dataset.p = page;
+  leaf.addEventListener('animationend', () => { if (+book.dataset.p === page) bookPaint(book, it, page); leaf.remove(); }, { once: true });
   return true;
 };
 
@@ -44,6 +84,11 @@ const pieceStage = (it, page = 0) => {
   }
   // a carousel ad: one wide strip of square cards that slides over one card per view
   if (m && m.carousel) return `<div class="lb-car" style="--n:${n}"><img src="${m.carousel}" style="--p:${page}" alt="${esc(it.title)}, all ${n} cards" decoding="async"></div>`;
+  if (m && m.book) {
+    if (!m.preloaded) { m.preloaded = true; m.images.forEach(u => { new Image().src = u; }); }
+    const h = bookHalves(it, page);
+    return `<div class="lb-book" data-p="${page}" style="--ar:${m.ar}" role="img" aria-label="${esc(it.title)}, brand guide booklet"><div class="bk-l" style="background:${h.L}"></div><div class="bk-r" style="background:${h.R}"></div></div>`;
+  }
   if (m && m.images) return `<img src="${m.images[page]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
   const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];

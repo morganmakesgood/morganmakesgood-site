@@ -493,6 +493,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-car { width: min(100cqw, 100cqh); aspect-ratio: 1; overflow: hidden; }
 .lb-stage .lb-car img { display: block; width: calc(var(--n) * 100%); max-width: none; max-height: none; height: auto; transform: translateX(calc(var(--p, 0) * -100% / var(--n))); transition: transform .6s cubic-bezier(.6, 0, .3, 1); }
 .g-car { display: block; aspect-ratio: 1; overflow: hidden; }
+/* booklet lightbox: two half-page layers and, while turning, a leaf that swings over the spine */
+.lb-book { position: relative; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); perspective: 3200px; }
+.lb-book .bk-l, .lb-book .bk-r { position: absolute; top: 0; bottom: 0; width: 50%; }
+.lb-book .bk-l { left: 0; } .lb-book .bk-r { right: 0; }
+.lb-book .bk-r::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 6%; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(0,0,0,0)); pointer-events: none; }
+.lb-book .bk-l::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 6%; background: linear-gradient(270deg, rgba(0,0,0,.14), rgba(0,0,0,0)); pointer-events: none; }
+.lb-book .bk-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; z-index: 2; animation: .9s cubic-bezier(.45, .05, .25, 1) forwards; }
+.lb-book .bk-leaf.fwd { left: 50%; transform-origin: 0 50%; animation-name: bk-fwd; }
+.lb-book .bk-leaf.back { left: 0; transform-origin: 100% 50%; animation-name: bk-back; }
+.lb-book .bk-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.lb-book .bk-face.rear { transform: rotateY(180deg); }
+.lb-book .bk-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,0) 40%); opacity: 0; animation: bk-shade .9s ease-in-out forwards; }
+.lb-book .bk-leaf.back .bk-face.front::after, .lb-book .bk-leaf.fwd .bk-face.rear::after { background: linear-gradient(270deg, rgba(0,0,0,.22), rgba(0,0,0,0) 40%); }
+@keyframes bk-fwd { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes bk-back { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes bk-shade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 .g-cyc { display: grid; aspect-ratio: 1; overflow: hidden; background: #fff; }
 .gal-window .card .thumb .g-cyc img, .card .thumb .g-cyc img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
 .gal-window .card .thumb .g-cyc img.on, .card .thumb .g-cyc img.on { opacity: 1; }

@@ -382,7 +382,7 @@ const GALLERY = [
     media: { images: [GW + 'ra-logo.webp', GW + 'ra-mockup.webp'] } },
   { id: 'mbc-brand', title: 'Logo Design and Brand Guidelines for NYC Plan', cat: 'brand', tone: 'pos', meta: 'Logo Design · Brand Guide Booklet',
     views: 9, color: 5, colors: [5, 7], thumb: GW + 'mbc-logo-thumb.webp',   // the lightbox reads like the booklet: cover, 7 spreads, back cover
-    media: { images: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => GW + 'mbc-' + n + '.webp') } }
+    media: { book: true, ar: 2400 / 928, images: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => GW + 'mbc-' + n + '.webp') } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
