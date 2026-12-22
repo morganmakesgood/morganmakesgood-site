@@ -431,7 +431,10 @@ const GALLERY = [
     media: { images: Array.from({ length: 13 }, (_, i) => GW + 'nildeck-' + (i + 1) + '.webp') } },
   { id: 'cato-booklet', title: 'Proposal Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Campaign Proposal · Digital Booklet',
     views: 10, color: 5, colors: [5], thumb: GW + 'cato-thumb.webp',   // single pages; costs on the landscape budget pages (6-8) are blurred
-    media: { images: Array.from({ length: 10 }, (_, i) => GW + 'cato-' + (i + 1) + '.webp') } }
+    media: { images: Array.from({ length: 10 }, (_, i) => GW + 'cato-' + (i + 1) + '.webp') } },
+  { id: 'fifth-booklet', title: 'Case Study Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Case Study',
+    views: 5, color: 5, colors: [5, 2], thumb: GW + 'fifth-thumb.webp',   // single pages
+    media: { images: Array.from({ length: 5 }, (_, i) => GW + 'fifth-' + (i + 1) + '.webp') } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
