@@ -265,6 +265,7 @@ const CATS = [
   { id: 'brand', label: 'Branding' },
   { id: 'print', label: 'Print' },
   { id: 'digital', label: 'Digital & Motion' },
+  { id: 'illus', label: 'Illustration' },
   { id: 'other', label: 'Other' }
 ];
 
@@ -382,7 +383,11 @@ const GALLERY = [
     media: { images: [GW + 'ra-logo.webp', GW + 'ra-mockup.webp'] } },
   { id: 'mbc-brand', title: 'Logo Design and Brand Guidelines for NYC Plan', cat: 'brand', tone: 'pos', meta: 'Logo Design · Brand Guide Booklet',
     views: 9, color: 5, colors: [5, 7], thumb: GW + 'mbc-logo-thumb.webp',   // the lightbox reads like the booklet: cover, 7 spreads, back cover
-    media: { book: true, ar: 2400 / 928, images: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => GW + 'mbc-' + n + '.webp') } }
+    media: { book: true, ar: 2400 / 928, images: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => GW + 'mbc-' + n + '.webp') } },
+  { id: 'prine-poster', title: 'John Prine Music Poster', cat: 'illus', tone: 'pos', meta: 'Poster Design · AIGA Poster Show',
+    views: 1, color: 1, colors: [1, 5], thumb: GW + 'prine-poster-thumb.webp', media: { images: [GW + 'prine-poster.webp'] } },
+  { id: 'zappa-poster', title: 'Frank Zappa Music Poster', cat: 'illus', tone: 'pos', meta: 'Poster Design · AIGA Poster Show',
+    views: 1, color: 3, colors: [3], thumb: GW + 'zappa-poster-thumb.webp', media: { images: [GW + 'zappa-poster.webp'] } }
 ].concat([
   ['Booklet, Badges + Coin', 'print', 'pos', 'Collateral · Inauguration', 4],
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
