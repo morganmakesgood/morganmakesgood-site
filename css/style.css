@@ -520,9 +520,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-fold .fd-a .fd-face.front::before, .lb-fold .fd-c .fd-face.front::before { content: ''; position: absolute; left: 0; right: 0; height: 4%; pointer-events: none; }
 .lb-fold .fd-a .fd-face.front::before { top: 0; background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,0)); }
 .lb-fold .fd-c .fd-face.front::before { bottom: 0; background: linear-gradient(0deg, rgba(0,0,0,.22), rgba(0,0,0,0)); }
-.lb-fold .fd-out { position: absolute; inset: 0; display: none; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
-.lb-fold.is-out .fd-out { display: block; }
-.lb-fold.is-out .fd-base, .lb-fold.is-out .fd-flap { visibility: hidden; }
+.lb-fold .fd-back { position: absolute; left: 0; right: 0; display: none; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.lb-fold.is-back .fd-back { display: block; }
+.lb-fold.is-back .fd-base, .lb-fold.is-back .fd-flap { visibility: hidden; }
 .g-cyc { display: grid; aspect-ratio: 1; overflow: hidden; background: #fff; }
 .gal-window .card .thumb .g-cyc img, .card .thumb .g-cyc img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
 .gal-window .card .thumb .g-cyc img.on, .card .thumb .g-cyc img.on { opacity: 1; }
