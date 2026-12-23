@@ -411,6 +411,10 @@ const GALLERY = [
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
+  // a singlefold with a short, die-cut cover: the piggy bank pokes past its edge; zooms to fit
+  { id: 'piggy-mailer', title: 'Empty Piggybank Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Shortfold Mailer · Die Cut · Political Mail',
+    views: 3, color: 5, colors: [5, 3], thumb: GW + 'piggy-thumb.webp',   // the closed short cover over the panel beneath
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 792 / 1224, panels: [612, 612, 0], inside: GW + 'piggy-inside.webp', outside: GW + 'piggy-outside.webp' } } },
   // five panels side by side: the die-cut cover opens, then a double parallel fold opens in two steps, then it turns over to the mail panel
   { id: 'apple-mailer', title: 'Rotten Apple Attack Mailer', cat: 'print', tone: 'neg', meta: '5 Panel Double Parallel Fold Mailer · Die Cut · Political Mail',
     views: 5, color: 7, colors: [7, 3], thumb: GW + 'apple-thumb.webp',   // the card shows the closed cover
