@@ -405,6 +405,9 @@ const GALLERY = [
   { id: 'sandbar-brand', title: 'Logo Design and Branding for Vacation Rental', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
     views: 2, color: 7, colors: [7], thumb: GW + 'sandbar-logo-thumb.webp', cycle: [GW + 'sandbar-logo-thumb.webp', GW + 'sandbar-mockup-thumb.webp'], phase: 0,
     media: { images: [GW + 'sandbar-logo.webp', GW + 'sandbar-mockup.webp'] } },
+  { id: 'teddy-mailer', title: 'Teddy Attack Mailer', cat: 'print', tone: 'neg', meta: '5.5x11 Mailer · Political Mail',
+    views: 2, color: 2, colors: [2, 7], thumb: GW + 'teddy-thumb.webp',   // the card shows the front (page 1 of the file)
+    media: { images: [GW + 'teddy-front.webp', GW + 'teddy-back.webp'] } },
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
