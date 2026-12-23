@@ -89,43 +89,65 @@ const bookTurn = (book, it, page) => {
   return true;
 };
 
-/* a folded piece (a three-panel invitation or mailer): the inside spread is three panels in a row, stacked top to
-   bottom when the folds run across the sheet, side by side when they run down it (axis 'y'). The middle panel stays
-   put; the first flap (the cover on its back) and the last flap (the inner flap) swing over it on their folds. A die
-   cut is just transparency in the page images, so whatever lies beneath shows through. Views: 0 closed on the cover,
-   1 cover opened, 2 opened flat, 3 folded back up and turned over to show the back panel. */
+/* a folded piece (a singlefold or three-panel mailer or invitation): the inside spread is panels in a row, stacked
+   top to bottom when the folds run across the sheet, side by side when they run down it (axis 'y'). The middle panel
+   stays put; the first flap (the cover on its back) and the last flap (the inner flap) swing over it on their folds. A
+   singlefold has no last flap (its size is 0). A die cut is transparency in the page images, so whatever lies beneath
+   shows through. States: 0 closed on the cover, 1 cover opened, 2 opened flat, 3 folded back up and turned over to
+   show the back panel; a piece's views run through all four, or through the ones its `seq` lists. A tall piece can
+   `scroll`: it's sized so the closed panel fills the lightbox, and opened it runs taller than the lightbox and scrolls. */
 const FOLD_STATES = [{ c: 1, a: 1 }, { c: 0, a: 1 }, { c: 0, a: 0 }, { c: 1, a: 1, back: 1 }];
 const FOLD_SWING = 760, FOLD_GAP = 420;
+const foldSeq = fold => fold.dataset.seq ? fold.dataset.seq.split(',').map(Number) : [0, 1, 2, 3];
+const foldState = (fold, page) => FOLD_STATES[foldSeq(fold)[page]];
 const foldTf = (fold, flap, shut) => {
   const y = fold.dataset.axis === 'y', r = y ? 'rotateY' : 'rotateX';
   // each flap swings toward the viewer: the cover over from the top (or left), the inner flap from the bottom (or right)
   const deg = flap === 'c' ? (y ? 180 : -180) : (y ? -180 : 180);
   return shut ? `translateZ(${flap === 'c' ? 2 : 1}px) ${r}(${deg}deg)` : `translateZ(0) ${r}(0deg)`;
 };
+// a scrolling piece: glide its scroller to the top (open) or to the folded panel (closed), and allow scrolling only open
+const foldScroller = fold => fold.parentElement.classList.contains('fd-scroll') ? fold.parentElement : null;
+const foldScrollTo = (fold, open, ms) => {
+  const sc = foldScroller(fold);
+  if (!sc) return 0;
+  const to = open ? 0 : sc.scrollHeight - sc.clientHeight, from = sc.scrollTop;
+  sc.classList.toggle('is-open', open);
+  if (!ms || Math.abs(to - from) < 2) { sc.scrollTop = to; return 0; }
+  const t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const step = now => { const t = Math.min(1, (now - t0) / ms); sc.scrollTop = from + (to - from) * ease(t); if (t < 1) fold._raf = requestAnimationFrame(step); };
+  cancelAnimationFrame(fold._raf); fold._raf = requestAnimationFrame(step);
+  return ms;
+};
 const foldPaint = (fold, page) => {
-  const st = FOLD_STATES[page];
+  const st = foldState(fold, page);
   fold.classList.toggle('is-back', !!st.back);
   fold.querySelector('.fd-c').style.transform = foldTf(fold, 'c', st.c);
   fold.querySelector('.fd-a').style.transform = foldTf(fold, 'a', st.a);
   const bk = fold.querySelector('.fd-back');
   bk.style.transform = st.back && bk.dataset.rot ? `rotate(${bk.dataset.rot}deg)` : '';
+  foldScrollTo(fold, !st.c, 0);
 };
-// swing whichever flaps differ between two states (opening: cover first; closing: inner flap first); returns how long it takes
+// swing whichever flaps differ between two states (opening: cover first; closing: inner flap first); returns how long it takes.
+// A scrolling piece glides along with an opening cover, and glides back to the folded panel before anything closes.
 const foldSwing = (fold, a, b) => {
-  let delay = 0;
-  (b.c < a.c || b.a < a.a ? ['c', 'a'] : ['a', 'c']).forEach(f => {
+  const closing = b.c > a.c || b.a > a.a;
+  let delay = closing ? foldScrollTo(fold, false, 420) : 0;
+  if (!closing && a.c && !b.c) foldScrollTo(fold, true, FOLD_SWING);
+  const start = delay;
+  (closing ? ['a', 'c'] : ['c', 'a']).forEach(f => {
     if (a[f] === b[f]) return;
     const el = fold.querySelector('.fd-' + f), was = foldTf(fold, f, a[f]), now = foldTf(fold, f, b[f]);
     el.style.transform = now;
     el.animate([{ transform: was }, { transform: now }], { duration: FOLD_SWING, delay, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'backwards' });
     delay += FOLD_GAP;
   });
-  return delay ? delay - FOLD_GAP + FOLD_SWING : 0;
+  return delay > start ? delay - FOLD_GAP + FOLD_SWING : start;
 };
 // turn the folded piece over on the fold axis: tip away, swap sides, tip back (then turn the back panel upright if it reads sideways)
 const foldFlip = (fold, page, then) => {
   const sheet = fold.querySelector('.fd-sheet'), r = fold.dataset.axis === 'y' ? 'rotateY' : 'rotateX';
-  const bk = fold.querySelector('.fd-back'), rot = bk.dataset.rot, toBack = !!FOLD_STATES[page].back;
+  const bk = fold.querySelector('.fd-back'), rot = bk.dataset.rot, toBack = !!foldState(fold, page).back;
   const flipOver = () => sheet.animate([{ transform: `${r}(0deg)` }, { transform: `${r}(90deg)` }], { duration: 280, easing: 'ease-in' }).onfinish = () => {
     if (+fold.dataset.p !== page) return;
     fold.classList.toggle('is-back', toBack);
@@ -147,10 +169,10 @@ const foldGo = (fold, page) => {
   const from = +fold.dataset.p;
   if (from === page) return true;
   fold.getAnimations({ subtree: true }).forEach(x => x.cancel());
-  clearTimeout(fold._t);
+  clearTimeout(fold._t); cancelAnimationFrame(fold._raf);
   fold.dataset.p = page;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { foldPaint(fold, page); return true; }
-  const a = FOLD_STATES[from], b = FOLD_STATES[page];
+  const a = foldState(fold, from), b = foldState(fold, page);
   if (b.back && !a.back) {          // fold it back up, then turn it over
     const t = foldSwing(fold, a, FOLD_STATES[0]);
     fold._t = setTimeout(() => { if (+fold.dataset.p === page) foldFlip(fold, page); }, t);
@@ -160,11 +182,12 @@ const foldGo = (fold, page) => {
   return true;
 };
 const foldStage = (it, page) => {
-  const f = it.media.fold, st = FOLD_STATES[page], y = f.axis === 'y';
+  const f = it.media.fold, st = FOLD_STATES[(f.seq || [0, 1, 2, 3])[page]], y = f.axis === 'y';
   // panel sizes in the inside's order (the inner flap is a touch smaller so it tucks in); the outside runs the other way
   const [p1, p2, p3] = f.panels, T = p1 + p2 + p3, pc = v => (v / T * 100).toFixed(4) + '%';
   const place = (at, len) => y ? `left:${pc(at)};width:${pc(len)};top:0;bottom:0` : `top:${pc(at)};height:${pc(len)};left:0;right:0`;
   const bg = (u, at, len) => {
+    if (len <= 0) return 'background:none';
     // the outside's panels are seen one at a time, so each samples a hair inside its edges and no neighbouring panel
     // peeks along a fold; the inside's panels sit side by side when open, so they map exactly and line up across the folds
     if (u === f.outside) { at += 3; len -= 6; }
@@ -172,11 +195,20 @@ const foldStage = (it, page) => {
     return `background:url(${u}) ${y ? pos + ' 0 / ' + size + ' 100%' : '0 ' + pos + ' / 100% ' + size} no-repeat`;
   };
   const fold = { dataset: { axis: f.axis || 'x' } };
-  return `<div class="lb-fold${y ? ' fd-y' : ''}${st.back ? ' is-back' : ''}" data-p="${page}" data-axis="${f.axis || 'x'}" style="--ar:${f.ar}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet" style="transform-origin:${y ? pc(p1 + p2 / 2) + ' 50%' : '50% ' + pc(p1 + p2 / 2)}">` +
+  // a scrolling piece is sized by its middle panel (which the folded piece covers), so closed it fills the lightbox's height
+  const size = f.scroll ? `;--pw:min(100cqw, 100cqh * ${(y ? f.ar : f.ar * T / p2).toFixed(5)})` : '';
+  const html = `<div class="lb-fold${y ? ' fd-y' : ''}${st.back ? ' is-back' : ''}" data-p="${page}" data-axis="${f.axis || 'x'}"${f.seq ? ` data-seq="${f.seq}"` : ''} style="--ar:${f.ar}${size}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet" style="transform-origin:${y ? pc(p1 + p2 / 2) + ' 50%' : '50% ' + pc(p1 + p2 / 2)}">` +
     `<div class="fd-base" style="${place(p1, p2)};${bg(f.inside, p1, p2)}"></div>` +
     `<div class="fd-flap fd-a" style="${place(p1 + p2, p3)};transform:${foldTf(fold, 'a', st.a)}"><div class="fd-face front" style="${bg(f.inside, p1 + p2, p3)}"></div><div class="fd-face rear" style="${bg(f.outside, 0, p3)}"></div></div>` +
     `<div class="fd-flap fd-c" style="${place(0, p1)};transform:${foldTf(fold, 'c', st.c)}"><div class="fd-face front" style="${bg(f.inside, 0, p1)}"></div><div class="fd-face rear" style="${bg(f.outside, p3 + p2, p1)}"></div></div>` +
     `<div class="fd-back"${f.backRotate ? ` data-rot="${f.backRotate}"` : ''} style="${place(p1, p2)};${bg(f.outside, p3, p2)}${st.back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
+  if (!f.scroll) return html;
+  // once it's on the page, start the scroller on the folded panel (or the top, opened)
+  requestAnimationFrame(() => document.querySelectorAll('.fd-scroll:not([data-ready])').forEach(sc => {
+    sc.dataset.ready = 1;
+    const fd = sc.querySelector('.lb-fold'); foldScrollTo(fd, !foldState(fd, +fd.dataset.p).c, 0);
+  }));
+  return `<div class="fd-scroll">${html}</div>`;
 };
 
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */

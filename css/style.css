@@ -522,6 +522,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-fold .fd-c .fd-face.front::before { bottom: 0; background: linear-gradient(0deg, rgba(0,0,0,.22), rgba(0,0,0,0)); }
 .lb-fold .fd-back { position: absolute; display: none; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
 .lb-fold.is-back .fd-back { display: block; }
+/* a tall folding piece: closed, its panel fills the lightbox's height; opened, it runs taller and scrolls */
+.lb-stage:has(.fd-scroll) { place-items: stretch center; }
+.lb-stage .fd-scroll { width: 100cqw; height: 100cqh; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; scrollbar-width: thin; }
+.lb-stage .fd-scroll.is-open { overflow-y: auto; overscroll-behavior: contain; }
+.lb-stage .fd-scroll .lb-fold { flex: none; width: var(--pw); }
 /* folds running down the sheet: the flaps hinge on their side edges and the face shading runs sideways */
 .lb-fold.fd-y .fd-a { transform-origin: 0 50%; }
 .lb-fold.fd-y .fd-c { transform-origin: 100% 50%; }
