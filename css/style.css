@@ -527,6 +527,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-stage .fd-scroll { width: 100cqw; height: 100cqh; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; scrollbar-width: thin; }
 .lb-stage .fd-scroll.is-open { overflow-y: auto; overscroll-behavior: contain; }
 .lb-stage .fd-scroll .lb-fold { flex: none; width: var(--pw); }
+.lb-stage:has(.lb-fold[data-zoom]) { overflow: hidden; }
 /* folds running down the sheet: the flaps hinge on their side edges and the face shading runs sideways */
 .lb-fold.fd-y .fd-a { transform-origin: 0 50%; }
 .lb-fold.fd-y .fd-c { transform-origin: 100% 50%; }

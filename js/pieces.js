@@ -126,6 +126,25 @@ const foldRot = (fold, rot) => {
   const w = bk.offsetWidth, h = bk.offsetHeight, s = Math.min(1, stage.clientWidth / h, stage.clientHeight / w);
   return `rotate(${rot}deg) scale(${s.toFixed(4)})`;
 };
+// a zooming piece (one too long to show well at one size): the view closes in on whatever part of the sheet shows,
+// so the folded piece fills the lightbox and the opened spread shrinks to fit
+const foldCam = (fold, st) => {
+  if (!fold.dataset.zoom) return '';
+  const [p1, p2, p3] = fold.dataset.panels.split(',').map(Number), T = p1 + p2 + p3, y = fold.dataset.axis === 'y';
+  const [a, b] = st.c ? [p1, p1 + p2] : st.a ? [0, p1 + p2] : [0, T];
+  const stage = fold.parentElement, W = fold.offsetWidth, H = fold.offsetHeight;
+  if (!W || !H) return '';
+  const len = (y ? W : H) * (b - a) / T, k = Math.min(stage.clientWidth / (y ? len : W), stage.clientHeight / (y ? H : len));
+  const d = ((y ? W : H) / 2 - (y ? W : H) * (a + b) / 2 / T).toFixed(1);
+  return `scale(${k.toFixed(4)}) ${y ? 'translateX' : 'translateY'}(${d}px)`;
+};
+const foldZoom = (fold, st, ms, delay = 0) => {
+  if (!fold.dataset.zoom) return;
+  const was = getComputedStyle(fold).transform, now = foldCam(fold, st);
+  fold.style.transform = now;
+  if (ms && was && was !== 'none') fold.animate([{ transform: was }, { transform: now }], { duration: ms, delay, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'backwards' });
+};
+addEventListener('resize', () => document.querySelectorAll('.lb-fold[data-zoom]').forEach(f => { f.style.transform = foldCam(f, foldState(f, +f.dataset.p)); }));
 const foldPaint = (fold, page) => {
   const st = foldState(fold, page);
   fold.classList.toggle('is-back', !!st.back);
@@ -134,6 +153,7 @@ const foldPaint = (fold, page) => {
   const bk = fold.querySelector('.fd-back');
   bk.style.transform = st.back && bk.dataset.rot ? foldRot(fold, bk.dataset.rot) : '';
   foldScrollTo(fold, !st.c, 0);
+  foldZoom(fold, st, 0);
 };
 // swing whichever flaps differ between two states (opening: cover first; closing: inner flap first); returns how long it takes.
 // A scrolling piece glides along with an opening cover, and glides back to the folded panel before anything closes.
@@ -149,7 +169,9 @@ const foldSwing = (fold, a, b) => {
     el.animate([{ transform: was }, { transform: now }], { duration: FOLD_SWING, delay, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'backwards' });
     delay += FOLD_GAP;
   });
-  return delay > start ? delay - FOLD_GAP + FOLD_SWING : start;
+  const total = delay > start ? delay - FOLD_GAP + FOLD_SWING : start;
+  if (total > start) foldZoom(fold, b, total - start, start);
+  return total;
 };
 // turn the folded piece over on the fold axis: tip away, swap sides, tip back (then turn the back panel upright if it reads sideways)
 const foldFlip = (fold, page, then) => {
@@ -206,13 +228,14 @@ const foldStage = (it, page) => {
   const fold = { dataset: { axis: f.axis || 'x' } };
   // a scrolling piece is sized by its middle panel (which the folded piece covers), so closed it fills the lightbox's height
   const size = f.scroll ? `;--pw:min(100cqw, 100cqh * ${(y ? f.ar : f.ar * T / p2).toFixed(5)})` : '';
-  const html = `<div class="lb-fold${y ? ' fd-y' : ''}${st.back ? ' is-back' : ''}" data-p="${page}" data-axis="${f.axis || 'x'}"${f.seq ? ` data-seq="${f.seq}"` : ''} style="--ar:${f.ar}${size}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet" style="transform-origin:${y ? pc(p1 + p2 / 2) + ' 50%' : '50% ' + pc(p1 + p2 / 2)}">` +
+  const html = `<div class="lb-fold${y ? ' fd-y' : ''}${st.back ? ' is-back' : ''}" data-p="${page}" data-axis="${f.axis || 'x'}" data-panels="${f.panels}"${f.zoom ? ' data-zoom="1"' : ''}${f.seq ? ` data-seq="${f.seq}"` : ''} style="--ar:${f.ar}${size}" role="img" aria-label="${esc(it.title)}, folding piece"><div class="fd-sheet" style="transform-origin:${y ? pc(p1 + p2 / 2) + ' 50%' : '50% ' + pc(p1 + p2 / 2)}">` +
     `<div class="fd-base" style="${place(p1, p2)};${bg(f.inside, p1, p2)}"></div>` +
     `<div class="fd-flap fd-a" style="${place(p1 + p2, p3)};transform:${foldTf(fold, 'a', st.a)}"><div class="fd-face front" style="${bg(f.inside, p1 + p2, p3)}"></div><div class="fd-face rear" style="${bg(f.outside, 0, p3)}"></div></div>` +
     `<div class="fd-flap fd-c" style="${place(0, p1)};transform:${foldTf(fold, 'c', st.c)}"><div class="fd-face front" style="${bg(f.inside, 0, p1)}"></div><div class="fd-face rear" style="${bg(f.outside, p3 + p2, p1)}"></div></div>` +
     `<div class="fd-back"${f.backRotate ? ` data-rot="${f.backRotate}"` : ''} style="${place(p1, p2)};${bg(f.outside, p3, p2)}${st.back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
   // a back panel shown straight away turned a quarter: size it once it's on the page
   if (st.back && f.backRotate % 180) requestAnimationFrame(() => document.querySelectorAll('.lb-fold.is-back .fd-back[data-rot]').forEach(bk => { bk.style.transform = foldRot(bk.closest('.lb-fold'), bk.dataset.rot); }));
+  if (f.zoom) requestAnimationFrame(() => document.querySelectorAll('.lb-fold[data-zoom]').forEach(fd => { fd.style.transform = foldCam(fd, foldState(fd, +fd.dataset.p)); }));
   if (!f.scroll) return html;
   // once it's on the page, start the scroller on the folded panel (or the top, opened)
   requestAnimationFrame(() => document.querySelectorAll('.fd-scroll:not([data-ready])').forEach(sc => {

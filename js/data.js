@@ -418,6 +418,10 @@ const GALLERY = [
   { id: 'bowling-mailer', title: 'Bowling Attack Mailer', cat: 'print', tone: 'neg', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 6, colors: [6, 5], thumb: GW + 'bowling-thumb.webp',   // the closed cover, the endorsement badge's donkey through the die cut
     media: { fold: { views: 4, axis: 'y', ar: 1224 / 756, panels: [813, 810, 777], inside: GW + 'bowling-inside.webp', outside: GW + 'bowling-outside.webp' } } },
+  // a long three-panel mailer whose cover is die cut to the boot's outline; the view zooms to whatever part of the sheet shows
+  { id: 'boot-mailer', title: 'Boot Die Cut Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
+    views: 4, color: 3, colors: [3, 1], thumb: GW + 'boot-thumb.webp',   // the closed cover, the forest showing past the boot's cut edge
+    media: { fold: { views: 4, axis: 'y', zoom: true, ar: 2367.36 / 612, panels: [1202, 1204, 1194], inside: GW + 'boot-inside.webp', outside: GW + 'boot-outside.webp' } } },
   // a three-panel mailer with folds running down the sheet and a die-cut New Mexico in the cover (the transparent hole in both page images)
   { id: 'herrell-mailer', title: 'Herrell Intro Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 2, colors: [2, 5], thumb: GW + 'herrell-thumb.webp',   // the card shows the closed cover, the OPEN sign through the die cut
