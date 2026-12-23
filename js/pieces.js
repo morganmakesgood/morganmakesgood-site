@@ -123,7 +123,10 @@ const foldScrollTo = (fold, open, ms) => {
 const foldRot = (fold, rot) => {
   if (!(rot % 180)) return `rotate(${rot}deg)`;
   const bk = fold.querySelector('.fd-back'), stage = fold.closest('.lb-stage') || fold.parentElement;
-  const w = bk.offsetWidth, h = bk.offsetHeight, s = Math.min(1, stage.clientWidth / h, stage.clientHeight / w);
+  // on a zooming piece the camera already scales everything up, so fit within the lightbox after its zoom (and let it grow)
+  const cam = /scale\(([\d.]+)\)/.exec(fold.style.transform), kc = cam ? +cam[1] : 1;
+  const w = bk.offsetWidth * kc, h = bk.offsetHeight * kc, fit = Math.min(stage.clientWidth / h, stage.clientHeight / w);
+  const s = fold.dataset.zoom ? fit * .94 : Math.min(1, fit);
   return `rotate(${rot}deg) scale(${s.toFixed(4)})`;
 };
 // a zooming piece (one too long to show well at one size): the view closes in on whatever part of the sheet shows,
