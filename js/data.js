@@ -411,6 +411,10 @@ const GALLERY = [
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
+  // a singlefold whose cover (the suitcase lid) is die cut; it zooms to fit, like the boot mailer
+  { id: 'suitcase-mailer', title: 'Suitcase Die Cut Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
+    views: 3, color: 1, colors: [1, 2], thumb: GW + 'suitcase-thumb.webp',   // the closed lid over the money
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 792 / 1224, panels: [612, 612, 0], inside: GW + 'suitcase-inside.webp', outside: GW + 'suitcase-outside.webp' } } },
   // a singlefold mailer (one fold across the middle): too tall to show open at the lightbox's height, so it scrolls opened
   { id: 'explosive-mailer', title: 'Explosive Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Political Mail',
     views: 3, color: 2, colors: [2, 5], thumb: GW + 'explosive-thumb.webp',   // the card shows the cover
