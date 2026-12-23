@@ -422,6 +422,10 @@ const GALLERY = [
   { id: 'boot-mailer', title: 'Boot Die Cut Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 3, colors: [3, 1], thumb: GW + 'boot-thumb.webp',   // the closed cover, the forest showing past the boot's cut edge
     media: { fold: { views: 4, axis: 'y', zoom: true, ar: 2367.36 / 612, panels: [1202, 1204, 1194], inside: GW + 'boot-inside.webp', outside: GW + 'boot-outside.webp' } } },
+  // same fold as the Herrell mailer, but the die cut (a holster) is in the inner flap, so the gun on the middle panel sits in it
+  { id: 'holster-mailer', title: 'Holster Die Cut Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
+    views: 4, color: 5, colors: [5, 7], thumb: GW + 'holster-thumb.webp',   // the card shows the cover
+    media: { fold: { views: 4, axis: 'y', ar: 1224 / 756, panels: [813, 810, 777], backRotate: 90, inside: GW + 'holster-inside.webp', outside: GW + 'holster-outside.webp' } } },
   // a three-panel mailer with folds running down the sheet and a die-cut New Mexico in the cover (the transparent hole in both page images)
   { id: 'herrell-mailer', title: 'Herrell Intro Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 2, colors: [2, 5], thumb: GW + 'herrell-thumb.webp',   // the card shows the closed cover, the OPEN sign through the die cut
