@@ -445,6 +445,16 @@ const GALLERY = [
   { id: 'balloon-mailer', title: 'Balloon Die Cut Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
     views: 3, color: 2, colors: [2, 5], thumb: GW + 'balloon-thumb.webp',   // the closed cover, the inside showing past the balloon's edge
     media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, axis: 'y', ar: 1224 / 792, panels: [612, 612, 0], inside: GW + 'balloon-inside.webp', outside: GW + 'balloon-outside.webp' } } },
+  // plain singlefolds: the cover opens to the spread, then it turns over to the mail panel
+  { id: 'climber-mailer', title: 'Climber Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold · Political Mail',
+    views: 3, color: 5, colors: [5, 3], thumb: GW + 'climber-thumb.webp',
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 396 / 1512, panels: [756, 756, 0], backRotate: 270, inside: GW + 'climber-inside.webp', outside: GW + 'climber-outside.webp' } } },
+  { id: 'cards-mailer', title: 'Cards Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold · Political Mail',
+    views: 3, color: 5, colors: [5, 0], thumb: GW + 'cards-thumb.webp',
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, axis: 'y', ar: 792 / 756, panels: [396, 396, 0], backRotate: 90, inside: GW + 'cards-inside.webp', outside: GW + 'cards-outside.webp' } } },
+  { id: 'packing-mailer', title: 'Packing Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold · Political Mail',
+    views: 3, color: 2, colors: [2, 7], thumb: GW + 'packing-thumb.webp',
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 792 / 1224, panels: [612, 612, 0], backRotate: 180, inside: GW + 'packing-inside.webp', outside: GW + 'packing-outside.webp' } } },
   // a tall singlefold with a die-cut $ in the cover; zooms to fit, and the mail panel turns upright on the back
   { id: 'taxes-mailer', title: 'More Taxes Die Cut Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
     views: 3, color: 0, colors: [0, 7], thumb: GW + 'taxes-thumb.webp',   // the closed cover, the money showing through the $
@@ -546,4 +556,4 @@ const GALLERY = [
   ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
 ].map(([title, cat, tone, meta, views, video], i) => ({
   id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
-})));
+})).filter(p => p.cat !== 'print'));   // the print category is all real work now
