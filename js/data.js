@@ -405,10 +405,13 @@ const GALLERY = [
   { id: 'sandbar-brand', title: 'Logo Design and Branding for Vacation Rental', cat: 'brand', tone: 'pos', meta: 'Logo Design · Collateral Design · Hospitality',
     views: 2, color: 7, colors: [7], thumb: GW + 'sandbar-logo-thumb.webp', cycle: [GW + 'sandbar-logo-thumb.webp', GW + 'sandbar-mockup-thumb.webp'], phase: 0,
     media: { images: [GW + 'sandbar-logo.webp', GW + 'sandbar-mockup.webp'] } },
+  { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
+    views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
+    media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
   // a singlefold mailer (one fold across the middle): too tall to show open at the lightbox's height, so it scrolls opened
   { id: 'explosive-mailer', title: 'Explosive Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Political Mail',
     views: 3, color: 2, colors: [2, 5], thumb: GW + 'explosive-thumb.webp',   // the card shows the cover
-    media: { fold: { views: 3, seq: [0, 2, 3], scroll: true, ar: 396 / 1512, panels: [756, 756, 0], backRotate: 180, inside: GW + 'explosive-inside.webp', outside: GW + 'explosive-outside.webp' } } },
+    media: { fold: { views: 3, seq: [0, 2, 3], scroll: true, ar: 396 / 1512, panels: [756, 756, 0], backRotate: 270, inside: GW + 'explosive-inside.webp', outside: GW + 'explosive-outside.webp' } } },
   { id: 'bowling-mailer', title: 'Bowling Attack Mailer', cat: 'print', tone: 'neg', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 6, colors: [6, 5], thumb: GW + 'bowling-thumb.webp',   // the closed cover, the endorsement badge's donkey through the die cut
     media: { fold: { views: 4, axis: 'y', ar: 1224 / 756, panels: [813, 810, 777], inside: GW + 'bowling-inside.webp', outside: GW + 'bowling-outside.webp' } } },

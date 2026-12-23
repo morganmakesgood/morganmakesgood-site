@@ -119,13 +119,20 @@ const foldScrollTo = (fold, open, ms) => {
   cancelAnimationFrame(fold._raf); fold._raf = requestAnimationFrame(step);
   return ms;
 };
+// the back panel turned upright; a quarter turn also shrinks it if it would no longer fit the lightbox
+const foldRot = (fold, rot) => {
+  if (!(rot % 180)) return `rotate(${rot}deg)`;
+  const bk = fold.querySelector('.fd-back'), stage = fold.closest('.lb-stage') || fold.parentElement;
+  const w = bk.offsetWidth, h = bk.offsetHeight, s = Math.min(1, stage.clientWidth / h, stage.clientHeight / w);
+  return `rotate(${rot}deg) scale(${s.toFixed(4)})`;
+};
 const foldPaint = (fold, page) => {
   const st = foldState(fold, page);
   fold.classList.toggle('is-back', !!st.back);
   fold.querySelector('.fd-c').style.transform = foldTf(fold, 'c', st.c);
   fold.querySelector('.fd-a').style.transform = foldTf(fold, 'a', st.a);
   const bk = fold.querySelector('.fd-back');
-  bk.style.transform = st.back && bk.dataset.rot ? `rotate(${bk.dataset.rot}deg)` : '';
+  bk.style.transform = st.back && bk.dataset.rot ? foldRot(fold, bk.dataset.rot) : '';
   foldScrollTo(fold, !st.c, 0);
 };
 // swing whichever flaps differ between two states (opening: cover first; closing: inner flap first); returns how long it takes.
@@ -154,15 +161,17 @@ const foldFlip = (fold, page, then) => {
     sheet.animate([{ transform: `${r}(-90deg)` }, { transform: `${r}(0deg)` }], { duration: 340, easing: 'ease-out' }).onfinish = () => {
       if (+fold.dataset.p !== page) return;
       if (toBack && rot) {
-        bk.style.transform = `rotate(${rot}deg)`;
-        bk.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${rot}deg)` }], { duration: 520, easing: 'cubic-bezier(.45, .05, .25, 1)' });
+        const tf = foldRot(fold, rot);
+        bk.style.transform = tf;
+        bk.animate([{ transform: 'rotate(0deg) scale(1)' }, { transform: tf.includes('scale') ? tf : tf + ' scale(1)' }], { duration: 520, easing: 'cubic-bezier(.45, .05, .25, 1)' });
       } else if (then) then();
     };
   };
   // leaving the back: turn the panel back to the fold's way first
   if (!toBack && rot) {
+    const tf = foldRot(fold, rot);
     bk.style.transform = '';
-    bk.animate([{ transform: `rotate(${rot}deg)` }, { transform: 'rotate(0deg)' }], { duration: 420, easing: 'ease-in-out' }).onfinish = () => { if (+fold.dataset.p === page) flipOver(); };
+    bk.animate([{ transform: tf.includes('scale') ? tf : tf + ' scale(1)' }, { transform: 'rotate(0deg) scale(1)' }], { duration: 420, easing: 'ease-in-out' }).onfinish = () => { if (+fold.dataset.p === page) flipOver(); };
   } else flipOver();
 };
 const foldGo = (fold, page) => {
@@ -202,6 +211,8 @@ const foldStage = (it, page) => {
     `<div class="fd-flap fd-a" style="${place(p1 + p2, p3)};transform:${foldTf(fold, 'a', st.a)}"><div class="fd-face front" style="${bg(f.inside, p1 + p2, p3)}"></div><div class="fd-face rear" style="${bg(f.outside, 0, p3)}"></div></div>` +
     `<div class="fd-flap fd-c" style="${place(0, p1)};transform:${foldTf(fold, 'c', st.c)}"><div class="fd-face front" style="${bg(f.inside, 0, p1)}"></div><div class="fd-face rear" style="${bg(f.outside, p3 + p2, p1)}"></div></div>` +
     `<div class="fd-back"${f.backRotate ? ` data-rot="${f.backRotate}"` : ''} style="${place(p1, p2)};${bg(f.outside, p3, p2)}${st.back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
+  // a back panel shown straight away turned a quarter: size it once it's on the page
+  if (st.back && f.backRotate % 180) requestAnimationFrame(() => document.querySelectorAll('.lb-fold.is-back .fd-back[data-rot]').forEach(bk => { bk.style.transform = foldRot(bk.closest('.lb-fold'), bk.dataset.rot); }));
   if (!f.scroll) return html;
   // once it's on the page, start the scroller on the folded panel (or the top, opened)
   requestAnimationFrame(() => document.querySelectorAll('.fd-scroll:not([data-ready])').forEach(sc => {
