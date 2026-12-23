@@ -22,6 +22,8 @@ const ph = (w, h, color, title, sub = '') => {
 const pieceStageGo = (stage, it, page) => {
   const book = it.media && it.media.book && stage.querySelector('.lb-book');
   if (book) return bookTurn(book, it, page);
+  const roll = it.media && it.media.roll && stage.querySelector('.lb-roll');
+  if (roll) return rollGo(roll, page);
   const fold = it.media && it.media.fold && stage.querySelector('.lb-fold');
   if (fold) return page < it.media.fold.views && foldGo(fold, page);
   const img = it.media && it.media.carousel && stage.querySelector('.lb-car img');
@@ -248,6 +250,109 @@ const foldStage = (it, page) => {
   return `<div class="fd-scroll">${html}</div>`;
 };
 
+/* a barrel (roll) fold: the panels run down the sheet; the cover folds down over the second (mail) panel, and the
+   rest roll up under it, each folded onto the one before. Views: closed, then one more panel unrolled per view
+   until it's all open, then turned over to the mail panel. The view zooms to whatever part of the sheet shows. */
+const ROLL_SWING = 760, ROLL_GAP = 520, ROLL_EASE = 'cubic-bezier(.45, .05, .25, 1)';
+const rollPanels = roll => roll.dataset.panels.split(',').map(Number);
+// is panel i open at this view? (the second panel never moves; the last view is the back, all folded)
+const rollOpen = (n, i, page) => page > 0 && page < n && (i === 0 || page >= i);
+const rollTf = (n, i, open) => open ? 'translateZ(0) rotateX(0deg)'
+  : i === 0 ? `translateZ(${n + 1}px) rotateX(-180deg)` : `translateZ(${n - i}px) rotateX(180deg)`;
+// the part of the sheet that shows: [from, to] in the panels' units
+const rollSpan = (roll, page) => {
+  const ps = rollPanels(roll), n = ps.length, at = i => ps.slice(0, i).reduce((a, b) => a + b, 0);
+  if (page === 0 || page >= n) return [at(1), at(2)];
+  return [0, at(Math.max(2, page + 1))];
+};
+const rollCam = (roll, page) => {
+  const ps = rollPanels(roll), T = ps.reduce((a, b) => a + b, 0), stage = roll.parentElement;
+  const W = roll.offsetWidth, H = roll.offsetHeight;
+  if (!W || !H) return 'translate(-50%, -50%)';
+  const [a, b] = rollSpan(roll, page), len = H * (b - a) / T;
+  const k = Math.min(1, stage.clientWidth * .94 / W, stage.clientHeight * .94 / len);
+  return `translate(-50%, -50%) scale(${k.toFixed(4)}) translateY(${(H / 2 - H * (a + b) / 2 / T).toFixed(1)}px)`;
+};
+addEventListener('resize', () => document.querySelectorAll('.lb-roll').forEach(r => { r.style.transform = rollCam(r, +r.dataset.p); }));
+const rollPaint = roll => {
+  const n = rollPanels(roll).length, page = +roll.dataset.p;
+  roll.classList.toggle('is-back', page >= n);
+  roll.querySelectorAll('.rl-flap').forEach(el => { el.style.transform = rollTf(n, +el.dataset.i, rollOpen(n, +el.dataset.i, page)); });
+  roll.style.transform = rollCam(roll, page);
+};
+// swing the panels that differ between two views, one after another (opening outward from the cover, closing inward
+// from the last panel), the camera easing along; returns how long it takes
+const rollSwing = (roll, from, to) => {
+  const n = rollPanels(roll).length, flaps = [...roll.querySelectorAll('.rl-flap')].sort((x, y) => x.dataset.i - y.dataset.i);
+  const moving = flaps.filter(el => rollOpen(n, +el.dataset.i, from) !== rollOpen(n, +el.dataset.i, to));
+  if (rollOpen(n, 0, from) && !rollOpen(n, 0, to)) moving.reverse();
+  else if (!rollOpen(n, 0, from) && rollOpen(n, 0, to)) { /* opening from the cover: already in order */ }
+  else if (to < from) moving.reverse();
+  let delay = 0;
+  moving.forEach(el => {
+    const i = +el.dataset.i, was = rollTf(n, i, rollOpen(n, i, from)), now = rollTf(n, i, rollOpen(n, i, to));
+    el.style.transform = now;
+    el.animate([{ transform: was }, { transform: now }], { duration: ROLL_SWING, delay, easing: ROLL_EASE, fill: 'backwards' });
+    delay += ROLL_GAP;
+  });
+  const total = moving.length ? delay - ROLL_GAP + ROLL_SWING : 0;
+  const was = getComputedStyle(roll).transform, cam = rollCam(roll, to);
+  roll.style.transform = cam;
+  if (total && was && was !== 'none') roll.animate([{ transform: was }, { transform: cam }], { duration: total, easing: ROLL_EASE });
+  return total;
+};
+// turn the folded piece over: tip away, swap sides, tip back
+const rollFlip = (roll, page, then) => {
+  const sheet = roll.querySelector('.rl-sheet'), toBack = page >= rollPanels(roll).length;
+  sheet.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(90deg)' }], { duration: 280, easing: 'ease-in' }).onfinish = () => {
+    if (+roll.dataset.p !== page) return;
+    roll.classList.toggle('is-back', toBack);
+    sheet.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'rotateX(0deg)' }], { duration: 340, easing: 'ease-out' }).onfinish = () => {
+      if (+roll.dataset.p === page && then) then();
+    };
+  };
+};
+const rollGo = (roll, page) => {
+  const from = +roll.dataset.p, n = rollPanels(roll).length;
+  if (from === page) return true;
+  roll.getAnimations({ subtree: true }).forEach(x => x.cancel());
+  clearTimeout(roll._t);
+  roll.dataset.p = page;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { rollPaint(roll); return true; }
+  if (page >= n && from < n) {             // roll it all back up, then turn it over
+    const t = rollSwing(roll, from, 0);
+    roll._t = setTimeout(() => { if (+roll.dataset.p === page) rollFlip(roll, page); }, t);
+  } else if (from >= n && page < n) {      // turn it back to the cover, then unroll it as far as asked
+    rollFlip(roll, page, () => rollSwing(roll, 0, page));
+  } else rollSwing(roll, from, page);
+  return true;
+};
+const rollStage = (it, page) => {
+  const f = it.media.roll, ps = f.panels, n = ps.length, T = ps.reduce((a, b) => a + b, 0);
+  const at = i => ps.slice(0, i).reduce((a, b) => a + b, 0);
+  // a slice of the inside or outside page; the outside runs the other way up and samples a hair inside its edges,
+  // so no neighbouring panel peeks along a fold
+  const bg = (u, from, len) => {
+    if (u === f.outside) { from += 2; len -= 4; }
+    return `background:url(${u}) 0 ${(from / (T - len) * 100).toFixed(4)}% / 100% ${(T / len * 100).toFixed(4)}% no-repeat`;
+  };
+  const faces = i => `<div class="rl-face front" style="${bg(f.inside, at(i), ps[i])}"></div><div class="rl-face rear" style="${bg(f.outside, T - at(i) - ps[i], ps[i])}"></div>`;
+  const pc = v => (v / T * 100).toFixed(4) + '%';
+  // the inner panels nest, each hanging from the bottom of the one before
+  let inner = '';
+  for (let i = n - 1; i >= 2; i--) {
+    const top = i === 2 ? `top:${pc(at(2))};height:${pc(ps[2])}` : `top:100%;height:${(ps[i] / ps[i - 1] * 100).toFixed(4)}%`;
+    inner = `<div class="rl-flap rl-in" data-i="${i}" style="${top};transform:${rollTf(n, i, rollOpen(n, i, page))}">${faces(i)}${inner}</div>`;
+  }
+  const html = `<div class="lb-roll${page >= n ? ' is-back' : ''}" data-p="${page}" data-panels="${ps}" style="--ar:${f.ar};--pa:${(f.ar * T / ps[1]).toFixed(5)}" role="img" aria-label="${esc(it.title)}, folding piece">` +
+    `<div class="rl-sheet" style="transform-origin:50% ${pc(at(1) + ps[1] / 2)}">` +
+    `<div class="rl-base" style="top:${pc(at(1))};height:${pc(ps[1])};${bg(f.inside, at(1), ps[1])}"></div>` + inner +
+    `<div class="rl-flap rl-cover" data-i="0" style="top:0;height:${pc(ps[0])};transform:${rollTf(n, 0, rollOpen(n, 0, page))}">${faces(0)}</div>` +
+    `<div class="rl-back" style="top:${pc(at(1))};height:${pc(ps[1])};${bg(f.outside, T - at(2), ps[1])}"></div></div></div>`;
+  requestAnimationFrame(() => document.querySelectorAll('.lb-roll').forEach(r => { r.style.transform = rollCam(r, +r.dataset.p); }));
+  return html;
+};
+
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */
 const pieceColors = g => g.colors || [g.color];
 
@@ -271,6 +376,7 @@ const pieceStage = (it, page = 0) => {
     const h = bookHalves(it, page);
     return `<div class="lb-book" data-p="${page}" style="--ar:${m.ar}" role="img" aria-label="${esc(it.title)}, booklet"><div class="bk-l" style="background:${h.L}"></div><div class="bk-r" style="background:${h.R}"></div></div>`;
   }
+  if (m && m.roll) return rollStage(it, page);
   if (m && m.fold && page < m.fold.views) return foldStage(it, page);
   if (m && m.images) return `<img src="${m.images[page - (m.fold ? m.fold.views : 0)]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);

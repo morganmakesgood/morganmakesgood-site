@@ -411,6 +411,10 @@ const GALLERY = [
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
+  // a five-panel barrel fold: the cover opens, then the panels inside unroll one at a time, then it turns over to the mail panel
+  { id: 'coins-mailer', title: 'Falling Coins Attack Mailer', cat: 'print', tone: 'neg', meta: '5 Panel Barrelfold Mailer · Political Mail',
+    views: 6, color: 2, colors: [2, 3], thumb: GW + 'coins-thumb.webp',   // the card shows the cover
+    media: { roll: { ar: 504 / 1746, panels: [360.3, 360.1, 351.1, 341.3, 333.2], inside: GW + 'coins-inside.webp', outside: GW + 'coins-outside.webp' } } },
   // a singlefold that opens sideways, its cover die cut round the balloon; zooms to fit
   { id: 'balloon-mailer', title: 'Balloon Die Cut Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
     views: 3, color: 2, colors: [2, 5], thumb: GW + 'balloon-thumb.webp',   // the closed cover, the inside showing past the balloon's edge
