@@ -411,8 +411,12 @@ const GALLERY = [
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
+  // a singlefold that opens sideways, its cover die cut round the balloon; zooms to fit
+  { id: 'balloon-mailer', title: 'Balloon Die Cut Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
+    views: 3, color: 2, colors: [2, 5], thumb: GW + 'balloon-thumb.webp',   // the closed cover, the inside showing past the balloon's edge
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, axis: 'y', ar: 1224 / 792, panels: [612, 612, 0], inside: GW + 'balloon-inside.webp', outside: GW + 'balloon-outside.webp' } } },
   // a tall singlefold with a die-cut $ in the cover; zooms to fit, and the mail panel turns upright on the back
-  { id: 'taxes-mailer', title: 'More Taxes Die Cut Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
+  { id: 'taxes-mailer', title: 'More Taxes Die Cut Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Mailer · Die Cut · Political Mail',
     views: 3, color: 0, colors: [0, 7], thumb: GW + 'taxes-thumb.webp',   // the closed cover, the money showing through the $
     media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 396 / 1512, panels: [756, 756, 0], backRotate: 270, inside: GW + 'taxes-inside.webp', outside: GW + 'taxes-outside.webp' } } },
   // a singlefold whose cover (the suitcase lid) is die cut; it zooms to fit, like the boot mailer
