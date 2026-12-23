@@ -430,6 +430,10 @@ const GALLERY = [
   { id: 'bowling-mailer', title: 'Bowling Attack Mailer', cat: 'print', tone: 'neg', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 6, colors: [6, 5], thumb: GW + 'bowling-thumb.webp',   // the closed cover, the endorsement badge's donkey through the die cut
     media: { fold: { views: 4, axis: 'y', ar: 1224 / 756, panels: [813, 810, 777], inside: GW + 'bowling-inside.webp', outside: GW + 'bowling-outside.webp' } } },
+  // a singlefold whose cover is burnt through to the aces inside; zooms to fit
+  { id: 'aces-mailer', title: "Smokin' Aces Die Cut Mailer", cat: 'print', tone: 'pos', meta: 'Singlefold Mailer · Die Cut · Political Mail',
+    views: 3, color: 7, colors: [7, 1], thumb: GW + 'aces-thumb.webp',   // the closed cover, the aces showing through the burn
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 756 / 792, panels: [396, 396, 0], inside: GW + 'aces-inside.webp', outside: GW + 'aces-outside.webp' } } },
   // a long three-panel mailer whose cover is die cut to the boot's outline; the view zooms to whatever part of the sheet shows
   { id: 'boot-mailer', title: 'Boot Die Cut Mailer', cat: 'print', tone: 'pos', meta: '3 Panel Mailer · Die Cut · Political Mail',
     views: 4, color: 3, colors: [3, 1], thumb: GW + 'boot-thumb.webp',   // the closed cover, the forest showing past the boot's cut edge
