@@ -432,6 +432,9 @@ const GALLERY = [
   { id: 'cstudy-booklet', title: 'Case Study Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Case Study',
     views: 5, color: 5, colors: [5, 2], thumb: GW + 'cstudy-thumb.webp',   // cover, 3 spreads, back cover
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'cstudy-' + (i + 1) + '.webp') } },
+  { id: 'inaugural-set', title: 'Governor’s Inauguration', cat: 'other', tone: 'pos', meta: 'Program · Credentials · Commemorative Coin',
+    views: 1, color: 5, colors: [7, 5], thumb: GW + 'inaugural-mockup-thumb.webp',
+    media: { images: [GW + 'inaugural-mockup.webp'] } },
   { id: 'pac-deck', title: 'Jewish PAC Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
     views: 7, color: 5, colors: [5, 7], thumb: GW + 'pacdeck-thumb.webp',
     media: { images: Array.from({ length: 7 }, (_, i) => GW + 'pacdeck-' + (i + 1) + '.webp') } },
