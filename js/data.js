@@ -414,10 +414,10 @@ const GALLERY = [
   // a six-panel barrel fold: the cover opens, then the four die-cut money sacks unroll one at a time, then it turns over to the mail panel
   { id: 'bags-mailer', title: 'Moneybags Attack Mailer', cat: 'print', tone: 'neg', meta: '6 Panel Barrelfold · Die Cut · Political Mail',
     views: 7, color: 7, colors: [7, 3], thumb: GW + 'bags-thumb.webp',   // the card shows the cover
-    media: { pf: { size: 2070, ar: 2070 / 504, panels: [360.6, 364.4, 345, 345, 338, 317], base: 1, backRotate: 90,
+    media: { pf: { size: 2070, ar: 2070 / 504, panels: [360.6, 364.4, 345, 345, 338, 317], base: 1, backRotate: 90, backInset: 5,
       flaps: [{ id: 'cover', panels: [0], hinge: 'right', z: 7 }, { id: 's3', panels: [2], hinge: 'left', z: 4 }, { id: 's4', panels: [3], hinge: 'left', z: 3, parent: 's3' },
         { id: 's5', panels: [4], hinge: 'left', z: 2, parent: 's4' }, { id: 's6', panels: [5], hinge: 'left', z: 1, parent: 's5' }],
-      views: [{ shut: ['cover', 's3', 's4', 's5', 's6'], span: [360.6, 725] }, { shut: ['s3', 's4', 's5', 's6'], span: [0, 725] }, { shut: ['s4', 's5', 's6'], span: [0, 1070] },
+      views: [{ shut: ['cover', 's3', 's4', 's5', 's6'], span: [360.6, 725], clip: [361.5, 719.5] }, { shut: ['s3', 's4', 's5', 's6'], span: [0, 725] }, { shut: ['s4', 's5', 's6'], span: [0, 1070] },
         { shut: ['s5', 's6'], span: [0, 1415] }, { shut: ['s6'], span: [0, 1753] }, { shut: [], span: [0, 2070] }],
       inside: GW + 'bags-inside.webp', outside: GW + 'bags-outside.webp' } } },
   // a trifold whose two die-cut short folds close like tent flaps over the middle panel; zooms to fit

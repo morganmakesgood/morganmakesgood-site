@@ -374,12 +374,17 @@ const pfCam = (el, page = +el.dataset.p) => {
 };
 addEventListener('resize', () => document.querySelectorAll('.lb-pf').forEach(el => { if (el._pf) el.style.transform = pfCam(el); }));
 const pfShut = (f, page, id) => page >= f.views.length || f.views[page].shut.includes(id);
+// a view can trim the sheet to a stretch of it at rest (the folded piece's edge, where a panel beneath peeks out)
+const pfClip = el => {
+  const f = pfConf(el), v = f.views[+el.dataset.p], c = v && v.clip;
+  el.style.clipPath = c ? `inset(0 ${((f.size - c[1]) / f.size * 100).toFixed(3)}% 0 ${(c[0] / f.size * 100).toFixed(3)}%)` : '';
+};
 const pfPaint = el => {
   const f = pfConf(el), page = +el.dataset.p, back = page >= f.views.length;
   el.classList.toggle('is-back', back);
   f.flaps.forEach(fl => { el.querySelector(`[data-f="${fl.id}"]`).style.transform = pfTf(fl, pfShut(f, page, fl.id)); });
   el.querySelector('.pf-back').style.transform = back && f.backRotate ? `rotate(${f.backRotate}deg)` : '';
-  el.style.transform = pfCam(el);
+  el.style.transform = pfCam(el); pfClip(el);
 };
 const pfSwing = (el, from, to) => {
   const f = pfConf(el);
@@ -428,7 +433,9 @@ const pfGo = (el, page) => {
   const f = pfConf(el), from = +el.dataset.p, n = f.views.length;
   if (from === page) return true;
   el.getAnimations({ subtree: true }).forEach(x => x.cancel());
-  clearTimeout(el._t);
+  clearTimeout(el._t); clearTimeout(el._ct); el.style.clipPath = '';
+  // trim again once it has settled (if the view asks)
+  if (page < n && f.views[page].clip) { const wait = () => { el._ct = setTimeout(() => { if (+el.dataset.p !== page) return; if (el.getAnimations({ subtree: true }).some(a => a.playState === 'running')) wait(); else pfClip(el); }, 200); }; wait(); }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.dataset.p = page; pfPaint(el); return true; }
   if (page >= n && from < n) {            // fold it all back up, then turn it over
     const t = pfSwing(el, from, 0);
@@ -461,8 +468,8 @@ const pfStage = (it, page) => {
     `<div class="pf-sheet" style="transform-origin:${pc((b0 + b1) / 2)} 50%">` +
     `<div class="pf-base" style="left:${pc(b0)};width:${pc(b1 - b0)};${bg(f.inside, b0, b1 - b0)}"></div>` +
     f.flaps.filter(fl => !fl.parent).map(flap).join('') +
-    `<div class="pf-back" style="left:${pc(b0)};width:${pc(b1 - b0)};${bg(f.outside, T - b1, b1 - b0)}${back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
-  requestAnimationFrame(() => document.querySelectorAll('.lb-pf').forEach(el => { if (!el._pf) el._pf = f; el.style.transform = pfCam(el); }));
+    `<div class="pf-back" style="left:${pc(b0)};width:${pc(b1 - b0)};${bg(f.outside, T - b1 + (f.backInset || 0), b1 - b0 - 2 * (f.backInset || 0))}${back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
+  requestAnimationFrame(() => document.querySelectorAll('.lb-pf').forEach(el => { if (!el._pf) el._pf = f; el.style.transform = pfCam(el); pfClip(el); }));
   return html;
 };
 
