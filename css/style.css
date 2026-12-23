@@ -516,7 +516,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-fold .fd-a { transform-origin: 50% 0; }
 .lb-fold .fd-c { transform-origin: 50% 100%; }
 .lb-fold .fd-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: rotateX(0deg); }
-.lb-fold .fd-face.rear { transform: rotateX(180deg); box-shadow: 0 6px 22px rgba(0,0,0,.4); }
+.lb-fold .fd-face.rear { transform: rotateX(180deg); filter: drop-shadow(0 6px 14px rgba(0,0,0,.4));   /* follows a die cut, where a box shadow would draw a straight edge across the hole */ }
 .lb-fold .fd-a .fd-face.front::before, .lb-fold .fd-c .fd-face.front::before { content: ''; position: absolute; left: 0; right: 0; height: 4%; pointer-events: none; }
 .lb-fold .fd-a .fd-face.front::before { top: 0; background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,0)); }
 .lb-fold .fd-c .fd-face.front::before { bottom: 0; background: linear-gradient(0deg, rgba(0,0,0,.22), rgba(0,0,0,0)); }
