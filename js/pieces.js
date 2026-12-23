@@ -22,6 +22,8 @@ const ph = (w, h, color, title, sub = '') => {
 const pieceStageGo = (stage, it, page) => {
   const book = it.media && it.media.book && stage.querySelector('.lb-book');
   if (book) return bookTurn(book, it, page);
+  const pf = it.media && it.media.pf && stage.querySelector('.lb-pf');
+  if (pf) { pf._pf = pf._pf || it.media.pf; return pfGo(pf, page); }
   const roll = it.media && it.media.roll && stage.querySelector('.lb-roll');
   if (roll) return rollGo(roll, page);
   const fold = it.media && it.media.fold && stage.querySelector('.lb-fold');
@@ -353,6 +355,116 @@ const rollStage = (it, page) => {
   return html;
 };
 
+/* a piece of panels side by side (folds running down the sheet) that folds up in steps: each flap is a run of panels
+   hinged on one edge to the panel or flap beside it, and may carry flaps of its own (a double parallel fold folds
+   panels onto panels). `flaps` are listed in the order they open; each view lists which are shut and the stretch
+   of the sheet that shows, which the camera zooms to. The last view turns it over to the mail panel. */
+const PF_SWING = 760, PF_GAP = 520, PF_EASE = 'cubic-bezier(.45, .05, .25, 1)';
+const pfConf = el => el._pf;
+const pfTf = (fl, shut) => shut ? `translateZ(${fl.z}px) rotateY(${fl.deg || (fl.hinge === 'right' ? 180 : -180)}deg)` : 'translateZ(0) rotateY(0deg)';
+const pfCam = (el, page = +el.dataset.p) => {
+  const f = pfConf(el), T = f.size, stage = el.parentElement, W = el.offsetWidth, H = el.offsetHeight;
+  if (!W || !H) return 'translate(-50%, -50%)';
+  const back = page >= f.views.length, [a, b] = back ? f.views[0].span : f.views[page].span;
+  const len = W * (b - a) / T;
+  // the back panel turns a quarter, so it fits the lightbox on its side
+  const k = back && f.backRotate % 180 ? Math.min(stage.clientWidth * .9 / H, stage.clientHeight * .9 / len)
+    : Math.min(1, stage.clientWidth * .94 / len, stage.clientHeight * .94 / H);
+  return `translate(-50%, -50%) scale(${k.toFixed(4)}) translateX(${(W / 2 - W * (a + b) / 2 / T).toFixed(1)}px)`;
+};
+addEventListener('resize', () => document.querySelectorAll('.lb-pf').forEach(el => { if (el._pf) el.style.transform = pfCam(el); }));
+const pfShut = (f, page, id) => page >= f.views.length || f.views[page].shut.includes(id);
+const pfPaint = el => {
+  const f = pfConf(el), page = +el.dataset.p, back = page >= f.views.length;
+  el.classList.toggle('is-back', back);
+  f.flaps.forEach(fl => { el.querySelector(`[data-f="${fl.id}"]`).style.transform = pfTf(fl, pfShut(f, page, fl.id)); });
+  el.querySelector('.pf-back').style.transform = back && f.backRotate ? `rotate(${f.backRotate}deg)` : '';
+  el.style.transform = pfCam(el);
+};
+const pfSwing = (el, from, to) => {
+  const f = pfConf(el);
+  let moving = f.flaps.filter(fl => pfShut(f, from, fl.id) !== pfShut(f, to, fl.id));
+  if (moving.length && !pfShut(f, from, moving[0].id)) moving = moving.reverse();   // closing: last opened folds first
+  // a flap that moves `with` another (a panel that has to stay put while the one it hangs from swings) shares its timing
+  let delay = 0; const at = {};
+  moving.forEach(fl => {
+    const node = el.querySelector(`[data-f="${fl.id}"]`), was = pfTf(fl, pfShut(f, from, fl.id)), now = pfTf(fl, pfShut(f, to, fl.id));
+    const d = fl.with && fl.with in at ? at[fl.with] : (at[fl.id] = delay, delay += PF_GAP, delay - PF_GAP);
+    node.style.transform = now;
+    node.animate([{ transform: was }, { transform: now }], { duration: PF_SWING, delay: d, easing: PF_EASE, fill: 'backwards' });
+  });
+  const total = moving.length ? delay - PF_GAP + PF_SWING : 0;
+  const was = getComputedStyle(el).transform; el.dataset.p = to;
+  const cam = pfCam(el); el.style.transform = cam;
+  if (total && was && was !== 'none') el.animate([{ transform: was }, { transform: cam }], { duration: total, easing: PF_EASE });
+  return total;
+};
+// turn the folded piece over on the fold axis, then turn the mail panel upright (and back, coming the other way)
+const pfFlip = (el, page, then) => {
+  const f = pfConf(el), sheet = el.querySelector('.pf-sheet'), bk = el.querySelector('.pf-back'), toBack = page >= f.views.length;
+  const rot = f.backRotate ? `rotate(${f.backRotate}deg)` : '';
+  const over = () => sheet.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], { duration: 280, easing: 'ease-in' }).onfinish = () => {
+    if (+el.dataset.p !== page) return;
+    el.classList.toggle('is-back', toBack);
+    sheet.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 340, easing: 'ease-out' }).onfinish = () => {
+      if (+el.dataset.p !== page) return;
+      if (toBack && rot) {
+        const was = getComputedStyle(el).transform, cam = pfCam(el);
+        bk.style.transform = rot; el.style.transform = cam;
+        bk.animate([{ transform: 'rotate(0deg)' }, { transform: rot }], { duration: 520, easing: PF_EASE });
+        el.animate([{ transform: was }, { transform: cam }], { duration: 520, easing: PF_EASE });
+      } else if (then) then();
+    };
+  };
+  if (!toBack && rot) {
+    bk.style.transform = '';
+    const was = getComputedStyle(el).transform, cam = pfCam(el, 0); el.style.transform = cam;
+    el.animate([{ transform: was }, { transform: cam }], { duration: 420, easing: 'ease-in-out' });
+    bk.animate([{ transform: rot }, { transform: 'rotate(0deg)' }], { duration: 420, easing: 'ease-in-out' }).onfinish = () => { if (+el.dataset.p === page) over(); };
+  } else over();
+};
+const pfGo = (el, page) => {
+  const f = pfConf(el), from = +el.dataset.p, n = f.views.length;
+  if (from === page) return true;
+  el.getAnimations({ subtree: true }).forEach(x => x.cancel());
+  clearTimeout(el._t);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.dataset.p = page; pfPaint(el); return true; }
+  if (page >= n && from < n) {            // fold it all back up, then turn it over
+    const t = pfSwing(el, from, 0);
+    el.dataset.p = page;
+    el._t = setTimeout(() => { if (+el.dataset.p === page) pfFlip(el, page); }, t);
+  } else if (from >= n && page < n) {     // turn it back to the cover, then open it as far as asked
+    el.dataset.p = page;
+    pfFlip(el, page, () => pfSwing(el, 0, page));
+  } else pfSwing(el, from, page);
+  return true;
+};
+const pfStage = (it, page) => {
+  const f = it.media.pf, T = f.size, ps = f.panels, at = i => ps.slice(0, i).reduce((a, b) => a + b, 0);
+  const pc = v => (v / T * 100).toFixed(4) + '%';
+  // a slice of the inside or outside (which runs the other way); the outside samples a hair inside its edges
+  const bg = (u, from, len) => {
+    if (u === f.outside) { from += 2; len -= 4; }
+    return `background:url(${u}) ${(from / (T - len) * 100).toFixed(4)}% 0 / ${(T / len * 100).toFixed(4)}% 100% no-repeat`;
+  };
+  const span = fl => [at(Math.min(...fl.panels)), at(Math.max(...fl.panels) + 1)];
+  const flap = fl => {
+    const [a, b] = span(fl), par = fl.parent && f.flaps.find(x => x.id === fl.parent), [pa, pb] = par ? span(par) : [0, T];
+    const kids = f.flaps.filter(x => x.parent === fl.id).map(flap).join('');
+    const shade = fl.hinge === 'right' ? 'pf-r' : 'pf-l';
+    return `<div class="pf-flap ${shade}" data-f="${fl.id}" style="left:${((a - pa) / (pb - pa) * 100).toFixed(4)}%;width:${((b - a) / (pb - pa) * 100).toFixed(4)}%;transform:${pfTf(fl, pfShut(f, page, fl.id))}">` +
+      `<div class="pf-face front" style="${bg(f.inside, a, b - a)}"></div><div class="pf-face rear" style="${bg(f.outside, T - b, b - a)}"></div>${kids}</div>`;
+  };
+  const b0 = at(f.base), b1 = at(f.base + 1), back = page >= f.views.length;
+  const html = `<div class="lb-pf${back ? ' is-back' : ''}" data-p="${page}" data-id="${it.id}" style="--ar:${f.ar};--tk:${(T / (b1 - b0)).toFixed(5)};--bar:${((b1 - b0) / T * f.ar).toFixed(5)}" role="img" aria-label="${esc(it.title)}, folding piece">` +
+    `<div class="pf-sheet" style="transform-origin:${pc((b0 + b1) / 2)} 50%">` +
+    `<div class="pf-base" style="left:${pc(b0)};width:${pc(b1 - b0)};${bg(f.inside, b0, b1 - b0)}"></div>` +
+    f.flaps.filter(fl => !fl.parent).map(flap).join('') +
+    `<div class="pf-back" style="left:${pc(b0)};width:${pc(b1 - b0)};${bg(f.outside, T - b1, b1 - b0)}${back && f.backRotate ? `;transform:rotate(${f.backRotate}deg)` : ''}"></div></div></div>`;
+  requestAnimationFrame(() => document.querySelectorAll('.lb-pf').forEach(el => { if (!el._pf) el._pf = f; el.style.transform = pfCam(el); }));
+  return html;
+};
+
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */
 const pieceColors = g => g.colors || [g.color];
 
@@ -377,6 +489,7 @@ const pieceStage = (it, page = 0) => {
     return `<div class="lb-book" data-p="${page}" style="--ar:${m.ar}" role="img" aria-label="${esc(it.title)}, booklet"><div class="bk-l" style="background:${h.L}"></div><div class="bk-r" style="background:${h.R}"></div></div>`;
   }
   if (m && m.roll) return rollStage(it, page);
+  if (m && m.pf) return pfStage(it, page);
   if (m && m.fold && page < m.fold.views) return foldStage(it, page);
   if (m && m.images) return `<img src="${m.images[page - (m.fold ? m.fold.views : 0)]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);

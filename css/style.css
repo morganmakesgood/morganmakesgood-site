@@ -551,6 +551,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-roll .rl-back { display: none; }
 .lb-roll.is-back .rl-back { display: block; }
 .lb-roll.is-back .rl-base, .lb-roll.is-back .rl-flap { visibility: hidden; }
+/* panels side by side that fold up in steps (a double parallel fold): sized so the folded piece fills the lightbox */
+.lb-stage:has(.lb-pf) { overflow: hidden; position: relative; }
+.lb-pf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(min(94cqw, 94cqh * var(--bar)) * var(--tk)); aspect-ratio: var(--ar); perspective: 3200px; }
+.lb-pf .pf-sheet { position: absolute; inset: 0; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.lb-pf .pf-base, .lb-pf .pf-flap, .lb-pf .pf-back { position: absolute; top: 0; bottom: 0; }
+.lb-pf .pf-base, .lb-pf .pf-back { box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.lb-pf .pf-flap { -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.lb-pf .pf-r { transform-origin: 100% 50%; }
+.lb-pf .pf-l { transform-origin: 0 50%; }
+.lb-pf .pf-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: rotateY(0deg); }
+.lb-pf .pf-face.rear { transform: rotateY(180deg); filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+.lb-pf .pf-face.front::before { content: ''; position: absolute; top: 0; bottom: 0; width: 3%; pointer-events: none; }
+.lb-pf .pf-r > .pf-face.front::before { right: 0; background: linear-gradient(270deg, rgba(0,0,0,.2), rgba(0,0,0,0)); }
+.lb-pf .pf-l > .pf-face.front::before { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.2), rgba(0,0,0,0)); }
+.lb-pf .pf-back { display: none; }
+.lb-pf.is-back .pf-back { display: block; }
+.lb-pf.is-back .pf-base, .lb-pf.is-back .pf-flap { visibility: hidden; }
 .g-cyc { display: grid; aspect-ratio: 1; overflow: hidden; background: #fff; }
 .gal-window .card .thumb .g-cyc img, .card .thumb .g-cyc img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
 .gal-window .card .thumb .g-cyc img.on, .card .thumb .g-cyc img.on { opacity: 1; }

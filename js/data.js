@@ -411,6 +411,15 @@ const GALLERY = [
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
+  // five panels side by side: the die-cut cover opens, then a double parallel fold opens in two steps, then it turns over to the mail panel
+  { id: 'apple-mailer', title: 'Rotten Apple Attack Mailer', cat: 'print', tone: 'neg', meta: '5 Panel Double Parallel Fold Mailer · Die Cut · Political Mail',
+    views: 5, color: 7, colors: [7, 3], thumb: GW + 'apple-thumb.webp',   // the card shows the closed cover
+    media: { pf: { size: 1998, ar: 1998 / 612, panels: [396.1, 396.1, 396.3, 404.9, 404.6], base: 3, backRotate: 270,
+      // the third panel folds over the mail panel carrying the second (folded onto it); the first stays flat on the mail panel
+      flaps: [{ id: 'cover', panels: [4], hinge: 'left', z: 4 }, { id: 'third', panels: [2], hinge: 'right', z: 3 },
+        { id: 'first', panels: [0], hinge: 'right', z: -1, deg: -180, parent: 'second', with: 'third' }, { id: 'second', panels: [1], hinge: 'right', z: 1, parent: 'third' }],
+      views: [{ shut: ['cover', 'third', 'second', 'first'], span: [1188.5, 1593.4] }, { shut: ['third', 'second', 'first'], span: [1188.5, 1998] }, { shut: ['second'], span: [792.2, 1998] }, { shut: [], span: [0, 1998] }],
+      inside: GW + 'apple-inside.webp', outside: GW + 'apple-outside.webp' } } },
   // a five-panel barrel fold: the cover opens, then the panels inside unroll one at a time, then it turns over to the mail panel
   { id: 'coins-mailer', title: 'Falling Coins Attack Mailer', cat: 'print', tone: 'neg', meta: '5 Panel Barrelfold Mailer · Political Mail',
     views: 6, color: 2, colors: [2, 3], thumb: GW + 'coins-thumb.webp',   // the card shows the cover
