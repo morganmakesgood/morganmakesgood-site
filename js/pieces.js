@@ -386,10 +386,11 @@ const pfSwing = (el, from, to) => {
   let moving = f.flaps.filter(fl => pfShut(f, from, fl.id) !== pfShut(f, to, fl.id));
   if (moving.length && !pfShut(f, from, moving[0].id)) moving = moving.reverse();   // closing: last opened folds first
   // a flap that moves `with` another (a panel that has to stay put while the one it hangs from swings) shares its timing
-  let delay = 0; const at = {};
+  let delay = 0; const at = {}, ids = moving.map(fl => fl.id);
+  moving.forEach(fl => { if (!(fl.with && ids.includes(fl.with))) { at[fl.id] = delay; delay += PF_GAP; } });
   moving.forEach(fl => {
     const node = el.querySelector(`[data-f="${fl.id}"]`), was = pfTf(fl, pfShut(f, from, fl.id)), now = pfTf(fl, pfShut(f, to, fl.id));
-    const d = fl.with && fl.with in at ? at[fl.with] : (at[fl.id] = delay, delay += PF_GAP, delay - PF_GAP);
+    const d = at[fl.with && ids.includes(fl.with) ? fl.with : fl.id];
     node.style.transform = now;
     node.animate([{ transform: was }, { transform: now }], { duration: PF_SWING, delay: d, easing: PF_EASE, fill: 'backwards' });
   });
