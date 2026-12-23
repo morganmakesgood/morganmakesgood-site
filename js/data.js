@@ -411,6 +411,10 @@ const GALLERY = [
   { id: 'clown-mailer', title: 'Clown Attack Mailer', cat: 'print', tone: 'neg', meta: '8.5x11 Mailer · Political Mail',
     views: 2, color: 6, colors: [6, 3], thumb: GW + 'clown-thumb.webp',   // the card shows the front (page 2 of the file)
     media: { images: [GW + 'clown-front.webp', GW + 'clown-back.webp'] } },
+  // a trifold whose two die-cut short folds close like tent flaps over the middle panel; zooms to fit
+  { id: 'tent-mailer', title: 'Circus Tent Attack Mailer', cat: 'print', tone: 'neg', meta: 'Trifold Shortfold Mailer · Die Cut · Political Mail',
+    views: 4, color: 7, colors: [7, 3], thumb: GW + 'tent-thumb.webp',   // the closed tent flaps
+    media: { fold: { views: 4, axis: 'y', zoom: true, ar: 1224 / 756, panels: [414.3, 414, 395.7], backRotate: 90, inside: GW + 'tent-inside.webp', outside: GW + 'tent-outside.webp' } } },
   // a singlefold with a short, die-cut cover: the piggy bank pokes past its edge; zooms to fit
   { id: 'piggy-mailer', title: 'Empty Piggybank Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold Shortfold Mailer · Die Cut · Political Mail',
     views: 3, color: 5, colors: [5, 3], thumb: GW + 'piggy-thumb.webp',   // the closed short cover over the panel beneath
