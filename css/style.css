@@ -756,7 +756,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .band.gallery.ruled, .band.gallery.ruled.ds { position: relative; z-index: 1; height: 100vh; height: 100svh; margin-top: 0; padding: 0; overflow: clip; background: transparent; }
 .band.gallery.ruled::after { display: none; }
 .gallery > * { max-width: none; }
-.gallery .gal-window { position: fixed; inset: 0; z-index: 0; margin: 0; background: var(--paper); transition: background .6s; display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: 0; overflow: clip; }
+.gallery .gal-window { position: fixed; inset: 0; z-index: 0; margin: 0; background: var(--paper); transition: background .6s; display: flex; gap: clamp(5px, .6vw, 9px); padding-inline: 0; overflow: clip; }
 .gallery .spooky { z-index: 1; }
 @media (max-width: 760px) { .gallery .sp-web { z-index: 3; } }   /* the filter panel covers the corner on phones, so the web drapes over it */
 /* The Range bar: a slim strip near the top of the gallery, as wide as the other containers */
@@ -797,9 +797,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .g-col { flex: 1 1 0; min-width: 0; }
 .gallery:not(.on) .gal-window { visibility: hidden; }
 .gallery:not(.on) .g-track { animation-play-state: paused; }
-.g-track { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 18px); animation: g-drift 60s linear infinite; will-change: transform; }
-.g-track > .card:last-child { margin-bottom: clamp(10px, 1.2vw, 18px); }
-@keyframes g-drift { to { transform: translateY(calc(-50% - clamp(5px, .6vw, 9px))); } }
+.g-track { display: flex; flex-direction: column; gap: clamp(5px, .6vw, 9px); animation: g-drift 60s linear infinite; will-change: transform; }
+.g-track > .card:last-child { margin-bottom: clamp(5px, .6vw, 9px); }
+@keyframes g-drift { to { transform: translateY(calc(-50% - clamp(2.5px, .3vw, 4.5px))); } }
 .gal-window .card { display: block; cursor: zoom-in; }
 .gal-window .card .thumb { display: block; aspect-ratio: auto; border-radius: 0; transition: none; }
 .gal-window .card:hover .thumb { transform: none; }
