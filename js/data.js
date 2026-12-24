@@ -499,7 +499,7 @@ const GALLERY = [
   { id: 'cstudy-booklet', title: 'Case Study Digital Booklet', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Case Study',
     views: 5, color: 5, colors: [5, 2], thumb: GW + 'cstudy-thumb.webp',   // cover, 3 spreads, back cover
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 5 }, (_, i) => GW + 'cstudy-' + (i + 1) + '.webp') } },
-  { id: 'inaugural-set', title: 'Governor’s Inauguration', cat: 'other', tone: 'pos', meta: 'Program · Credentials · Commemorative Coin',
+  { id: 'inaugural-set', title: 'Governor’s Inauguration', cat: 'print', tone: 'pos', meta: 'Program · Credentials · Commemorative Coin',
     views: 1, color: 5, colors: [7, 5], thumb: GW + 'inaugural-mockup-thumb.webp',
     media: { images: [GW + 'inaugural-mockup.webp'] } },
   { id: 'pac-deck', title: 'Jewish PAC Proposal Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Proposal · Presentation Deck',
@@ -556,4 +556,4 @@ const GALLERY = [
   ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
 ].map(([title, cat, tone, meta, views, video], i) => ({
   id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
-})).filter(p => p.cat !== 'print'));   // the print category is all real work now
+})).filter(p => p.cat !== 'print' && p.cat !== 'digital'));   // print and digital are all real work now

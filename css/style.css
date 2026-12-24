@@ -408,6 +408,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bat.b1 { top: 14%; animation: bat 14s linear infinite; }
 .bat.b2 { top: 46%; width: 38px; animation: bat 19s linear 4s infinite reverse; }
 @keyframes bat { 0% { left: -10%; transform: translateY(0) scaleY(1); } 25% { transform: translateY(-30px) scaleY(.6); } 50% { transform: translateY(10px) scaleY(1); } 75% { transform: translateY(-20px) scaleY(.6); } 100% { left: 110%; transform: translateY(0) scaleY(1); } }
+/* a cobweb in the top-left corner, with a spider that lets itself down on a thread and climbs back up */
+.cobweb, .spider { --web: clamp(150px, 16vw, 250px); }
+.cobweb { position: absolute; left: 0; top: 0; width: var(--web); height: auto; fill: none; stroke: rgba(233,228,218,.42); stroke-width: 1.1; stroke-linecap: round; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+.spider { position: absolute; left: calc(var(--web) * .428); top: calc(var(--web) * .508); }
+.sp-thread { position: relative; width: 1px; height: 18px; margin-left: -.5px; background: rgba(233,228,218,.55); animation: sp-drop 11s ease-in-out infinite; }
+.sp-bug { position: absolute; left: 50%; top: 100%; width: 42px; margin: -7px 0 0 -21px; overflow: visible; animation: sp-sway 11s ease-in-out infinite; transform-origin: 50% 0; }
+.sp-legs path { fill: none; stroke: #1a1a19; stroke-width: 1.8; stroke-linecap: round; }
+.sp-body { fill: #141413; stroke: #4a4844; stroke-width: .8; }
+.sp-eye { fill: var(--red); }
+.sp-legs { animation: sp-wiggle .5s ease-in-out infinite alternate; transform-origin: 0 0; }
+.sp-legs.r { animation-delay: -.25s; }
+@keyframes sp-drop { 0%, 12% { height: 18px; } 40%, 62% { height: clamp(90px, 14vw, 190px); } 92%, 100% { height: 18px; } }
+@keyframes sp-sway { 0%, 40% { rotate: 0deg; } 46% { rotate: 7deg; } 52% { rotate: -5deg; } 58% { rotate: 3deg; } 62%, 100% { rotate: 0deg; } }
+@keyframes sp-wiggle { from { rotate: -5deg; } to { rotate: 5deg; } }
+@media (prefers-reduced-motion: reduce) { .sp-thread, .sp-bug, .sp-legs { animation: none; } .sp-thread { height: 60px; } }
 .eyes { position: absolute; width: 48px; fill: #C8F56E; animation: eyes 5s steps(1) infinite; }
 .eyes.e1 { right: 6%; top: 8%; }
 .eyes.e2 { left: 3%; bottom: 12%; width: 36px; fill: var(--red); animation-delay: 2.3s; }
@@ -743,6 +758,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gallery > * { max-width: none; }
 .gallery .gal-window { position: fixed; inset: 0; z-index: 0; margin: 0; background: var(--paper); transition: background .6s; display: flex; gap: clamp(10px, 1.2vw, 18px); padding-inline: 0; overflow: clip; }
 .gallery .spooky { z-index: 1; }
+@media (max-width: 760px) { .gallery .sp-web { z-index: 3; } }   /* the filter panel covers the corner on phones, so the web drapes over it */
 /* The Range bar: a slim strip near the top of the gallery, as wide as the other containers */
 .gal-panel { position: absolute; z-index: 2; left: 50%; top: clamp(18px, 3vw, 40px); translate: -50% 0; width: min(var(--max), calc(100% - 2 * max(5vw, 18px)));
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(16px, 2vw, 28px); padding: 10px 12px 10px clamp(18px, 2vw, 28px);
@@ -785,7 +801,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .g-track > .card:last-child { margin-bottom: clamp(10px, 1.2vw, 18px); }
 @keyframes g-drift { to { transform: translateY(calc(-50% - clamp(5px, .6vw, 9px))); } }
 .gal-window .card { display: block; cursor: zoom-in; }
-.gal-window .card .thumb { display: block; aspect-ratio: auto; border-radius: 10px; transition: none; }
+.gal-window .card .thumb { display: block; aspect-ratio: auto; border-radius: 0; transition: none; }
 .gal-window .card:hover .thumb { transform: none; }
 .gal-window .card .thumb img { display: block; height: auto; }
 .gal-window .card .thumb video { display: block; height: auto; aspect-ratio: var(--ar, 1); pointer-events: none; }
