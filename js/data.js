@@ -530,12 +530,12 @@ const GALLERY = [
     views: 16, color: 5, colors: [5, 2], thumb: GW + 'retaildeck-thumb.webp',
     media: { images: Array.from({ length: 16 }, (_, i) => GW + 'retaildeck-' + (i + 1) + '.webp') } },
   // a mock travel agency attack site: full home pages from the live site, with the hero slider looping on top of each
-  // (all 11 slides; the mobile hero and Planned By headings are set smaller than the live site's)
+  // (all 11 slides; on mobile the hero is restyled to Morgan's plan so Aaron Ford shows above the fold, and the big headings are set smaller)
   { id: 'ford-travel', title: 'Mock Travel Attack Landing Page', cat: 'web', tone: 'neg', meta: 'Landing Page · Political Attack',
     color: 6, colors: [6, 2], thumb: GW + 'ford-thumb.webp', preview: GW + 'ford-preview', media: { ar: 800 / 666 },
     shots: { desktop: 'img/sites/ford-desktop.webp', mobile: 'img/sites/ford-mobile.webp' },
     anim: { desktop: { src: 'img/sites/ford-hero-desktop', x: 0, y: 0, w: 1, ar: 1440 / 862 },
-      mobile: { src: 'img/sites/ford-hero-mobile', x: 0, y: 0, w: 1, ar: 584 / 2276 } } }
+      mobile: { src: 'img/sites/ford-hero-mobile', x: 0, y: 0, w: 1, ar: 584 / 1070 } } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
