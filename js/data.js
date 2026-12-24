@@ -448,7 +448,7 @@ const GALLERY = [
   // plain singlefolds: the cover opens to the spread, then it turns over to the mail panel
   { id: 'climber-mailer', title: 'Climber Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold · Political Mail',
     views: 3, color: 5, colors: [5, 3], thumb: GW + 'climber-thumb.webp',
-    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 396 / 1512, panels: [756, 756, 0], backRotate: 270, inside: GW + 'climber-inside.webp', outside: GW + 'climber-outside.webp' } } },
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 396 / 1512, panels: [756, 756, 0], backRotate: 180, inside: GW + 'climber-inside.webp', outside: GW + 'climber-outside.webp' } } },
   { id: 'cards-mailer', title: 'Cards Attack Mailer', cat: 'print', tone: 'neg', meta: 'Singlefold · Political Mail',
     views: 3, color: 5, colors: [5, 0], thumb: GW + 'cards-thumb.webp',
     media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, axis: 'y', ar: 792 / 756, panels: [396, 396, 0], backRotate: 90, inside: GW + 'cards-inside.webp', outside: GW + 'cards-outside.webp' } } },
