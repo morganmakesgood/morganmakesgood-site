@@ -571,7 +571,7 @@
     const src = it.shots[v] || ph(v === 'mobile' ? 780 : 1440, v === 'mobile' ? 1690 : 900, it.color, it.title, v === 'mobile' ? 'Mobile view coming soon' : 'Desktop view');
     const a = it.shots[v] && it.anim && it.anim[v];
     const anim = a && !reduced
-      ? `<video class="lb-anim" muted loop playsinline preload="none" aria-hidden="true" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%"><source src="${it.anim.src}.webm" type="video/webm"><source src="${it.anim.src}.mp4" type="video/mp4"></video>`
+      ? `<video class="lb-anim" muted loop playsinline preload="none" aria-hidden="true" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%${a.ar ? `;aspect-ratio:${a.ar}` : ''}"><source src="${a.src || it.anim.src}.webm" type="video/webm"><source src="${a.src || it.anim.src}.mp4" type="video/mp4"></video>`
       : '';
     stage.innerHTML = `<div class="lb-scroll lb-${v}"><div class="lb-page"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}</div></div>`;
     // the animation only downloads and plays once it scrolls near the view

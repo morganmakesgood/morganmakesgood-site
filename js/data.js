@@ -528,7 +528,14 @@ const GALLERY = [
     media: { images: Array.from({ length: 6 }, (_, i) => GW + 'museumdeck-' + (i + 1) + '.webp') } },
   { id: 'retail-deck', title: 'Case Study Deck', cat: 'other', tone: 'pos', meta: 'Agency Marketing · Case Study · Retail',
     views: 16, color: 5, colors: [5, 2], thumb: GW + 'retaildeck-thumb.webp',
-    media: { images: Array.from({ length: 16 }, (_, i) => GW + 'retaildeck-' + (i + 1) + '.webp') } }
+    media: { images: Array.from({ length: 16 }, (_, i) => GW + 'retaildeck-' + (i + 1) + '.webp') } },
+  // a mock travel agency attack site: full home pages from the live site, with the hero slider looping on top of each
+  // (all 11 slides; the mobile hero and Planned By headings are set smaller than the live site's)
+  { id: 'ford-travel', title: 'Mock Travel Attack Landing Page', cat: 'web', tone: 'neg', meta: 'Landing Page · Political Attack',
+    color: 6, colors: [6, 2], thumb: GW + 'ford-thumb.webp', preview: GW + 'ford-preview', media: { ar: 800 / 666 },
+    shots: { desktop: 'img/sites/ford-desktop.webp', mobile: 'img/sites/ford-mobile.webp' },
+    anim: { desktop: { src: 'img/sites/ford-hero-desktop', x: 0, y: 0, w: 1, ar: 1440 / 862 },
+      mobile: { src: 'img/sites/ford-hero-mobile', x: 0, y: 0, w: 1, ar: 584 / 2276 } } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
@@ -556,4 +563,4 @@ const GALLERY = [
   ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
 ].map(([title, cat, tone, meta, views, video], i) => ({
   id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
-})).filter(p => p.cat !== 'print' && p.cat !== 'digital'));   // print and digital are all real work now
+})).filter(p => p.cat !== 'print' && p.cat !== 'digital' && p.title !== 'Mock Travel Site'));   // print and digital are all real work now
