@@ -535,7 +535,11 @@ const GALLERY = [
     color: 6, colors: [6, 2], thumb: GW + 'ford-thumb.webp', preview: GW + 'ford-preview', media: { ar: 800 / 666 },
     shots: { desktop: 'img/sites/ford-desktop.webp', mobile: 'img/sites/ford-mobile.webp' },
     anim: { desktop: { src: 'img/sites/ford-hero-desktop', x: 0, y: 0, w: 1, ar: 1440 / 862 },
-      mobile: { src: 'img/sites/ford-hero-mobile', x: 0, y: 0, w: 1, ar: 584 / 1070 } } }
+      mobile: { src: 'img/sites/ford-hero-mobile', x: 0, y: 0, w: 1, ar: 584 / 1070 } } },
+  // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
+  { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
+    color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
+    shots: { desktop: 'img/sites/alfonso-desktop.webp', mobile: 'img/sites/alfonso-mobile.webp' } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
@@ -563,4 +567,4 @@ const GALLERY = [
   ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
 ].map(([title, cat, tone, meta, views, video], i) => ({
   id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
-})).filter(p => p.cat !== 'print' && p.cat !== 'digital' && p.title !== 'Mock Travel Site'));   // print and digital are all real work now
+})).filter(p => p.cat !== 'print' && p.cat !== 'digital' && p.title !== 'Mock Travel Site' && p.meta !== '6 Pages · Congressional'));   // print and digital are all real work now
