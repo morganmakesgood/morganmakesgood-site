@@ -539,7 +539,11 @@ const GALLERY = [
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
-    shots: { desktop: 'img/sites/alfonso-desktop.webp', mobile: 'img/sites/alfonso-mobile.webp' } }
+    shots: { desktop: 'img/sites/alfonso-desktop.webp', mobile: 'img/sites/alfonso-mobile.webp' } },
+  // a state senate campaign site: captured from the live site, with the hero type and sign-up form put back to Morgan's design
+  { id: 'arroyo-site', title: 'State Senate Website', cat: 'web', tone: 'pos', meta: 'Website · State Senate',
+    color: 5, colors: [5, 0], thumb: GW + 'arroyo-thumb.webp',
+    shots: { desktop: 'img/sites/arroyo-desktop.webp', mobile: 'img/sites/arroyo-mobile.webp' } }
 ].concat([
   ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
   ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
