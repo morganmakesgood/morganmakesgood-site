@@ -1,0 +1,58 @@
+/* THE SECRET CLUBHOUSE: paper fortune teller */
+.club-main { display: grid; gap: clamp(8px, 2vw, 24px); justify-items: center; text-align: center; padding-top: clamp(32px, 5vw, 72px); }
+.club-head { max-width: 760px; }
+.club-hello { font-size: clamp(26px, 3vw, 36px); line-height: 1; margin: 0 0 .2em; color: var(--red); }
+.club-head .big { margin-bottom: .25em; }
+.club-step { margin-inline: auto; min-height: 1.6em; }
+
+/* the three drawings sit in the same spot; only one shows at a time */
+.ft { position: relative; width: min(100%, 720px); display: grid; }
+.ft-frame { grid-area: 1 / 1; width: 100%; height: auto; overflow: visible; }
+.ft-frame[hidden] { display: none; }
+/* every frame change gets a small squeeze, like fingers working the paper */
+.ft.flip .ft-frame:not([hidden]) { animation: ft-pinch .2s ease-out; }
+@keyframes ft-pinch { 0% { transform: scale(.94) rotate(-1.5deg); } 100% { transform: none; } }
+
+/* numbers: tap targets on the closed fortune teller */
+.ft-hit { fill: transparent; }
+.ft-n { cursor: pointer; outline: none; }
+.ft-n text { transition: fill .15s; }
+.ft-n:hover text, .ft-n:focus-visible text { fill: var(--red); }
+.ft-n:focus-visible .ft-hit { fill: none; stroke: var(--sky); stroke-width: 3; }
+.ft.busy .ft-n { pointer-events: none; }
+
+/* colors: tap targets on the open fortune teller */
+.ft-c { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center; transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
+.ft-c .ft-hit { transform-box: fill-box; }
+.ft-c:hover, .ft-c:focus-visible { transform: scale(1.35); }
+.ft-c:focus-visible .ft-hit { fill: none; stroke: var(--sky); stroke-width: 3; }
+.ft.busy .ft-c { pointer-events: none; }
+/* when the opening finishes, the dots wiggle once to say "pick me" */
+.ft.ready .ft-c { animation: ft-hey .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ft.ready .ft-c:nth-of-type(2n) { animation-delay: .08s; }
+@keyframes ft-hey { 0% { transform: scale(.6); } 60% { transform: scale(1.3); } 100% { transform: none; } }
+
+.club-foot { display: grid; gap: 14px; justify-items: center; min-height: 112px; }
+.club-msg { margin: 0; font: 400 clamp(26px, 3vw, 36px)/1.1 var(--script); }
+.club-msg .sw { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--sw); vertical-align: -.05em; margin-right: .25em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ft.flip .ft-frame:not([hidden]), .ft.ready .ft-c { animation: none; }
+  .ft-c { transition: none; }
+}
+
+.club-foot [hidden] { display: none; }
+
+/* everything stacked and centered: hello, the big title, the fortune teller, then the step text and messages */
+.club-head { max-width: none; width: 100%; }
+.club-title { font: 400 clamp(76px, 13.4vw, 193px)/.9 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.club-hello { margin-bottom: 0; }
+.ft { width: min(100%, 640px); justify-self: center; }
+.club-foot .club-step { margin: 0; }
+/* phones: hero size (98px at 390 wide), and the title box spans the full screen width */
+@media (max-width: 760px) {
+  .club-title { font-size: 25vw; width: 100vw; margin-inline: calc(50% - 50vw); }
+}
+
+/* "See it again": reopens the fortune's piece after the lightbox is closed */
+.ft-reopen { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
