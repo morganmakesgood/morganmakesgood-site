@@ -590,6 +590,13 @@ const GALLERY = [
       { src: 'img/sites/losing-zero-m-row2.webp', x: 55.208, y: 38.742, w: 42.3, fx: 'fade', seq: 6 },
       { src: 'img/sites/losing-zero-m-line2.webp', x: 63.898, y: 38.832, w: 25.431, fx: 'wipe', seq: 7 },
       { src: 'img/sites/losing-hand-m-big.webp', x: 13.962, y: 36.696, w: 32.875, fx: 'drop', seq: 8 }] } },
+  // a PAC landing page: the pump-jack video loops behind the hero headline. Morgan only had the desktop design,
+  // so the phone view is built from it (type cut word by word from the PDF so it can re-wrap)
+  { id: 'liquid-gold', title: 'Liquid Gold Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Bitcoin · Tech/Finance Regulation',
+    color: 1, colors: [1, 5], thumb: GW + 'liquid-thumb.webp', preview: GW + 'liquid-preview', media: { ar: 800 / 666 },
+    shots: { desktop: 'img/sites/liquid-desktop.webp', mobile: 'img/sites/liquid-mobile.webp' },
+    anim: { desktop: { src: 'img/sites/liquid-hero-desktop', x: 0, y: 0, w: 1, ar: 1440 / 848 },
+      mobile: { src: 'img/sites/liquid-hero-mobile', x: 0, y: 0, w: 1, ar: 390 / 510 } } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
