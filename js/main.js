@@ -582,17 +582,21 @@
     // animated layers over the page (cut-out pieces in % of the page): 'pump' loops, 'still' just sits on top,
     // and the 'seq' ones (fade / wipe / drop) play in order once their section scrolls into view
     const lays = it.shots[v] && it.layers && it.layers[v] || [];
-    const layEl = lays.map(l => `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${l.x}%;top:${l.y}%;width:${l.w}%${l.seq != null ? `;--d:${Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : ''}"${l.seq != null ? ' data-seq' : ''} decoding="async">`).join('');
+    const layEl = lays.map(l => `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${l.x}%;top:${l.y}%;width:${l.w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`).join('');
     stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page${lays.length ? ' lb-layered' : ''}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}${layEl}</div></div>`;
-    const seq = stage.querySelector('.lb-layer[data-seq]');
-    if (seq) {
-      const pg = stage.querySelector('.lb-page');
-      if (reduced) pg.classList.add('seq-go');
+    // each group of 'seq' layers (data-seq names the group) plays once its first layer scrolls into view
+    const seqs = [...stage.querySelectorAll('.lb-layer[data-seq]')];
+    if (seqs.length) {
+      const groups = {};
+      seqs.forEach(el => (groups[el.dataset.seq] = groups[el.dataset.seq] || []).push(el));
+      const go = g => groups[g].forEach(el => el.classList.add('go'));
+      if (reduced) Object.keys(groups).forEach(go);
       else {
-        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pg.classList.add('seq-go'); io.disconnect(); } },
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target.dataset.seq); io.unobserve(e.target); } }),
           { root: stage.querySelector('.lb-scroll'), threshold: .6 });
-        const pimg = stage.querySelector('.lb-page > img');   // wait for the page so the section sits at its real spot
-        if (pimg.complete) io.observe(seq); else pimg.addEventListener('load', () => io.observe(seq), { once: true });
+        const watch = () => Object.values(groups).forEach(g => io.observe(g[0]));
+        const pimg = stage.querySelector('.lb-page > img');   // wait for the page so each section sits at its real spot
+        if (pimg.complete) watch(); else pimg.addEventListener('load', watch, { once: true });
       }
     }
     // the animation only downloads and plays once it scrolls near the view

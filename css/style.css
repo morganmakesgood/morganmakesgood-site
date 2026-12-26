@@ -508,13 +508,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-layer.fx-pump { transform-origin: 6% 42%; animation: lb-pump 1.1s ease-in-out infinite; }
 @keyframes lb-pump { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg) translateY(2%); } }
 .lb-layer[data-seq] { opacity: 0; }
-.seq-go .lb-layer.fx-fade { animation: lb-lfade .5s ease var(--d) both; }
-.seq-go .lb-layer.fx-wipe { animation: lb-lwipe .35s ease-out var(--d) both; }
-.seq-go .lb-layer.fx-drop { animation: lb-ldrop .45s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
+.lb-layer.go.fx-fade { animation: lb-lfade .5s ease var(--d) both; }
+.lb-layer.go.fx-wipe { animation: lb-lwipe .35s ease-out var(--d) both; }
+.lb-layer.go.fx-drop { animation: lb-ldrop .45s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
+.lb-layer.go.fx-rise { animation: lb-lrise .7s cubic-bezier(.2, .7, .3, 1) var(--d) both; }
+@keyframes lb-lrise { from { opacity: 0; transform: translateY(35%); } to { opacity: 1; transform: none; } }
 @keyframes lb-lfade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lb-lwipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
 @keyframes lb-ldrop { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lb-layer { animation: none !important; } .seq-go .lb-layer[data-seq] { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lb-layer { animation: none !important; } .lb-layer.go[data-seq] { opacity: 1; } }
 /* fixed background video behind a scrolling page */
 .lb-scroll.lb-fixbg { height: 100%; container-type: size; background: #000; }
 .lb-stage .lb-fixbg .lb-bgvid { position: sticky; top: 0; display: block; width: 100%; height: 100cqh; max-height: none; margin-bottom: -100cqh; object-fit: cover; pointer-events: none; }
