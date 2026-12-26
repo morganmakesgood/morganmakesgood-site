@@ -540,7 +540,7 @@ const GALLERY = [
   { id: 'stormy-lp', title: 'Stormy Attack Landing Page', cat: 'web', tone: 'neg', meta: 'Landing Page · Attack',
     color: 7, colors: [7, 5], thumb: GW + 'storm-thumb.webp', preview: GW + 'storm-preview', media: { ar: 800 / 667 },
     shots: { desktop: 'img/sites/storm-desktop.webp', mobile: 'img/sites/storm-mobile.webp' },
-    bgvid: { src: 'img/sites/storm-bg', pos: { desktop: '50% 50%', mobile: '30% 50%' } } },
+    bgvid: { desktop: 'img/sites/storm-bg-desktop', mobile: 'img/sites/storm-bg-mobile' } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
