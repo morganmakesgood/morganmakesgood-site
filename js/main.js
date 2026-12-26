@@ -573,19 +573,13 @@
     const anim = a && !reduced
       ? `<video class="lb-anim" muted loop playsinline preload="none" aria-hidden="true" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%${a.ar ? `;aspect-ratio:${a.ar}` : ''}"><source src="${a.src || it.anim.src}.webm" type="video/webm"><source src="${a.src || it.anim.src}.mp4" type="video/mp4"></video>`
       : '';
-    const page = `<div class="lb-scroll lb-${v}"><div class="lb-page"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}</div></div>`;
-    // a background video fixed behind the page (as on the live site): it fills the frame and stays put while the page scrolls over it
+    // a background video fixed behind the page (as on the live site): it sits sticky inside the scroller, so it fills the frame,
+    // stays put while the page scrolls over it, and stops where the page stops (never under the scrollbar)
     const bg = it.bgvid && it.shots[v] && it.bgvid[v];
-    stage.innerHTML = bg
-      ? `<div class="lb-fixbg lb-${v}">${reduced
-        ? `<img class="lb-bgvid" src="${bg}.jpg" alt="">`
-        : `<video class="lb-bgvid" muted loop playsinline autoplay preload="auto" poster="${bg}.jpg" aria-hidden="true"><source src="${bg}.webm" type="video/webm"><source src="${bg}.mp4" type="video/mp4"></video>`}${page}</div>`
-      : page;
-    if (bg) {   // keep the video out from under a scrollbar that takes up room, so it ends where the page ends
-      const sc = stage.querySelector('.lb-scroll'), bv = stage.querySelector('.lb-bgvid');
-      const fit = () => { bv.style.right = (sc.offsetWidth - sc.clientWidth) + 'px'; };
-      fit(); requestAnimationFrame(fit);
-    }
+    const bgEl = !bg ? '' : reduced
+      ? `<img class="lb-bgvid" src="${bg}.jpg" alt="">`
+      : `<video class="lb-bgvid" muted loop playsinline autoplay preload="auto" poster="${bg}.jpg" aria-hidden="true"><source src="${bg}.webm" type="video/webm"><source src="${bg}.mp4" type="video/mp4"></video>`;
+    stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}</div></div>`;
     // the animation only downloads and plays once it scrolls near the view
     const vid = stage.querySelector('.lb-anim');
     if (vid) {

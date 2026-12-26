@@ -541,6 +541,18 @@ const GALLERY = [
     color: 7, colors: [7, 5], thumb: GW + 'storm-thumb.webp', preview: GW + 'storm-preview', media: { ar: 800 / 667 },
     shots: { desktop: 'img/sites/storm-desktop.webp', mobile: 'img/sites/storm-mobile.webp' },
     bgvid: { desktop: 'img/sites/storm-bg-desktop', mobile: 'img/sites/storm-bg-mobile' } },
+  // a PAC landing page: the hero's Great Lakes map loops (Morgan's GIF, rendered under the hero type and logo cards)
+  { id: 'building-michigan', title: 'Building Michigan Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Political Action Committee',
+    color: 5, colors: [7, 5], thumb: GW + 'bmp-posd-thumb.webp', preview: GW + 'bmp-posd-preview', media: { ar: 800 / 666 },
+    shots: { desktop: 'img/sites/bmp-posd.webp', mobile: 'img/sites/bmp-posm.webp' },
+    anim: { desktop: { src: 'img/sites/bmp-posd-hero', x: 0, y: 0, w: 1, ar: 1440 / 690 },
+      mobile: { src: 'img/sites/bmp-posm-hero', x: 0, y: 0, w: 1, ar: 402 / 690 } } },
+  // its attack twin: the hero video loops behind the headline
+  { id: 'abdul-lp', title: 'Extreme Abdul Landing Page', cat: 'web', tone: 'neg', meta: 'Landing Page · Attack',
+    color: 7, colors: [7, 5], thumb: GW + 'bmp-negd-thumb.webp', preview: GW + 'bmp-negd-preview', media: { ar: 800 / 666 },
+    shots: { desktop: 'img/sites/bmp-negd.webp', mobile: 'img/sites/bmp-negm.webp' },
+    anim: { desktop: { src: 'img/sites/bmp-negd-hero', x: 0, y: 0, w: 1, ar: 1440 / 690 },
+      mobile: { src: 'img/sites/bmp-negm-hero', x: 0, y: 0, w: 1, ar: 402 / 584 } } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
