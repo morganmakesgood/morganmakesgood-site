@@ -579,7 +579,22 @@
     const bgEl = !bg ? '' : reduced
       ? `<img class="lb-bgvid" src="${bg}.jpg" alt="">`
       : `<video class="lb-bgvid" muted loop playsinline autoplay preload="auto" poster="${bg}.jpg" aria-hidden="true"><source src="${bg}.webm" type="video/webm"><source src="${bg}.mp4" type="video/mp4"></video>`;
-    stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}</div></div>`;
+    // animated layers over the page (cut-out pieces in % of the page): 'pump' loops, 'still' just sits on top,
+    // and the 'seq' ones (fade / wipe / drop) play in order once their section scrolls into view
+    const lays = it.shots[v] && it.layers && it.layers[v] || [];
+    const layEl = lays.map(l => `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${l.x}%;top:${l.y}%;width:${l.w}%${l.seq != null ? `;--d:${Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : ''}"${l.seq != null ? ' data-seq' : ''} decoding="async">`).join('');
+    stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page${lays.length ? ' lb-layered' : ''}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}${layEl}</div></div>`;
+    const seq = stage.querySelector('.lb-layer[data-seq]');
+    if (seq) {
+      const pg = stage.querySelector('.lb-page');
+      if (reduced) pg.classList.add('seq-go');
+      else {
+        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pg.classList.add('seq-go'); io.disconnect(); } },
+          { root: stage.querySelector('.lb-scroll'), threshold: .6 });
+        const pimg = stage.querySelector('.lb-page > img');   // wait for the page so the section sits at its real spot
+        if (pimg.complete) io.observe(seq); else pimg.addEventListener('load', () => io.observe(seq), { once: true });
+      }
+    }
     // the animation only downloads and plays once it scrolls near the view
     const vid = stage.querySelector('.lb-anim');
     if (vid) {
