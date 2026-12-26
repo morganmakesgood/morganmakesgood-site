@@ -502,6 +502,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; max-height: 100%; scrollbar-width: thin; scrollbar-color: #5a5753 transparent; }
 .lb-scroll img { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; }
 .lb-page { position: relative; }
+/* fixed background video behind a scrolling page */
+.lb-fixbg { position: relative; display: grid; min-height: 0; background: #000; overflow: hidden; }
+.lb-fixbg .lb-scroll { position: relative; width: 100%; max-height: 100%; }
+.lb-stage .lb-fixbg .lb-bgvid { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; pointer-events: none; }
 .lb-anim { position: absolute; aspect-ratio: 1; height: auto; display: block; pointer-events: none; }
 .lb-desktop { width: min(100%, 1200px); }
 /* carousel ads: a square window on a strip of --n cards; --p is the card showing */
