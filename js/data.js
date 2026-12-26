@@ -553,6 +553,10 @@ const GALLERY = [
     shots: { desktop: 'img/sites/bmp-negd.webp', mobile: 'img/sites/bmp-negm.webp' },
     anim: { desktop: { src: 'img/sites/bmp-negd-hero', x: 0, y: 0, w: 1, ar: 1440 / 690 },
       mobile: { src: 'img/sites/bmp-negm-hero', x: 0, y: 0, w: 1, ar: 402 / 584 } } },
+  // a sheriff's re-election site: home page from Morgan's PDF, the card shows the top 1200px like the other sites
+  { id: 'sheriff-site', title: 'Sheriff Website', cat: 'web', tone: 'pos', meta: '3 Page Website · Law Enforcement',
+    color: 2, colors: [2, 5], thumb: GW + 'sheriff-thumb.webp',
+    shots: { desktop: 'img/sites/sheriff-desktop.webp', mobile: 'img/sites/sheriff-mobile.webp' } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
