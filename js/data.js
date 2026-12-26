@@ -541,7 +541,7 @@ const GALLERY = [
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
     shots: { desktop: 'img/sites/alfonso-desktop.webp', mobile: 'img/sites/alfonso-mobile.webp' } },
   // a state senate campaign site: captured from the live site, with the hero type and sign-up form put back to Morgan's design
-  { id: 'arroyo-site', title: 'State Senate Website', cat: 'web', tone: 'pos', meta: 'Website · State Senate',
+  { id: 'arroyo-site', title: 'State Senate Website', cat: 'web', tone: 'pos', meta: '5 Page Website · State Senate',
     color: 5, colors: [5, 0], thumb: GW + 'arroyo-thumb.webp',
     shots: { desktop: 'img/sites/arroyo-desktop.webp', mobile: 'img/sites/arroyo-mobile.webp' } }
 ].concat([
