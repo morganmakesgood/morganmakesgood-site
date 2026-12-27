@@ -272,7 +272,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* SERVICES */
 .svc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.svc-head .label { margin: 0; }
+.svc-head .big { margin: 0; }
 .svc-list { display: grid; }
 .svc { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); border-bottom: var(--hairline); }
 .svc:last-child { border-bottom: 0; }
