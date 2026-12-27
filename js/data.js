@@ -616,6 +616,12 @@ const GALLERY = [
       { src: 'img/sites/ct-m-cta1.webp', x: 7.46, y: 80.69, w: 49.792, fx: 'rise', seq: 4, g: 'cta', d: 0 },
       { src: 'img/sites/ct-m-cta2.webp', x: 57.2, y: 80.69, w: 31.282, fx: 'rise', seq: 5, g: 'cta', d: 0.8 },
       { src: 'img/sites/ct-m-cta3.webp', x: 7.46, y: 82.062, w: 72.921, fx: 'rise', seq: 6, g: 'cta', d: 0.8 }] } },
+  { id: 'criss-lp', title: 'Delegate Campaign Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Political Candidate',
+    color: 0, colors: [0, 5], thumb: GW + 'criss-thumb.webp',
+    shots: { desktop: 'img/sites/criss-desktop.webp', mobile: 'img/sites/criss-mobile.webp' } },
+  { id: 'csc-lp', title: 'Public Safety Organization Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Statewide Organization · Public Safety',
+    color: 1, colors: [1, 5], thumb: GW + 'csc-thumb.webp',
+    shots: { desktop: 'img/sites/csc-desktop.webp', mobile: 'img/sites/csc-mobile.webp' } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
