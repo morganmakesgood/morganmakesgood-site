@@ -582,7 +582,15 @@
     // animated layers over the page (cut-out pieces in % of the page): 'pump' loops, 'still' just sits on top,
     // and the 'seq' ones (fade / wipe / drop) play in order once their section scrolls into view
     const lays = it.shots[v] && it.layers && it.layers[v] || [];
-    const layEl = lays.map(l => `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${l.x}%;top:${l.y}%;width:${l.w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : l.d != null ? `;--d:${l.d}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`).join('');
+    // a 'tile' layer is a seamless pattern (tw x th, in % of the page) that drifts down one tile per dur seconds;
+    // a 'clip' box [x, y, w, h] keeps a layer inside it while it moves (it masks like the original's overflow:hidden)
+    const pc = v => +v.toFixed(4);
+    const layEl = lays.map(l => {
+      if (l.tile) return `<div class="lb-tile" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%"><i style="background-image:url(${l.tile});background-size:${pc(l.tw / l.w * 100)}% ${pc(l.th / (l.h + l.th) * 100)}%;top:-${pc(l.th / l.h * 100)}%;height:${pc((1 + l.th / l.h) * 100)}%;--ty:${pc(l.th / (l.h + l.th) * 100)}%;animation-duration:${l.dur}s"></i></div>`;
+      const [x, y, w] = l.clip ? [(l.x - l.clip[0]) / l.clip[2] * 100, (l.y - l.clip[1]) / l.clip[3] * 100, l.w / l.clip[2] * 100].map(pc) : [l.x, l.y, l.w];
+      const img = `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${x}%;top:${y}%;width:${w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : l.d != null ? `;--d:${l.d}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`;
+      return l.clip ? `<div class="lb-clip" style="left:${l.clip[0]}%;top:${l.clip[1]}%;width:${l.clip[2]}%;height:${l.clip[3]}%">${img}</div>` : img;
+    }).join('');
     stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page${lays.length ? ' lb-layered' : ''}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}${layEl}</div></div>`;
     // each group of 'seq' layers (data-seq names the group) plays once its first layer scrolls into view
     const seqs = [...stage.querySelectorAll('.lb-layer[data-seq]')];

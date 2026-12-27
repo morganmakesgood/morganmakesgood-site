@@ -508,6 +508,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-layer.fx-pump { transform-origin: 6% 42%; animation: lb-pump 1.1s ease-in-out infinite; }
 @keyframes lb-pump { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg) translateY(2%); } }
 .lb-layer[data-seq] { opacity: 0; }
+/* a box that masks the layer inside it (fixed, while the layer moves) */
+.lb-clip { position: absolute; overflow: hidden; pointer-events: none; }
+/* a seamless pattern drifting down one tile per loop */
+.lb-tile { position: absolute; overflow: hidden; pointer-events: none; }
+.lb-tile > i { position: absolute; left: 0; width: 100%; background-repeat: repeat; background-position: 0 0; animation: lb-tile linear infinite; will-change: transform; }
+@keyframes lb-tile { to { transform: translateY(var(--ty)); } }
 .lb-layer.go.fx-fade { animation: lb-lfade .5s ease var(--d) both; }
 .lb-layer.go.fx-wipe { animation: lb-lwipe .35s ease-out var(--d) both; }
 .lb-layer.go.fx-drop { animation: lb-ldrop .45s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
@@ -518,9 +524,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-layer.go.fx-p-mid-r { animation-name: lb-rise-mid, lb-tilt-r-mid; }
 .lb-layer.go.fx-p-late-l { animation-name: lb-rise-late, lb-tilt-l-late; }
 .lb-layer.go.fx-p-late-r { animation-name: lb-rise-late, lb-tilt-r-late; }
-@keyframes lb-rise-early { 0% { translate: -4px 101.8%; clip-path: inset(0 0 101.8% 0); } 43.002% { animation-timing-function: ease-out; translate: -4px 101.8%; clip-path: inset(0 0 101.8% 0); } 77.602%, 100% { translate: 0 0; clip-path: inset(0 0 0 0); } }
-@keyframes lb-rise-mid { 0% { translate: -4px 101.8%; clip-path: inset(0 0 101.8% 0); } 51.648% { animation-timing-function: ease-out; translate: -4px 101.8%; clip-path: inset(0 0 101.8% 0); } 86.248%, 100% { translate: 0 0; clip-path: inset(0 0 0 0); } }
-@keyframes lb-rise-late { 0% { translate: -4px 101.8%; clip-path: inset(0 0 101.8% 0); } 60.748% { animation-timing-function: ease-out; translate: -4px 101.8%; clip-path: inset(0 0 101.8% 0); } 95.347%, 100% { translate: 0 0; clip-path: inset(0 0 0 0); } }
+@keyframes lb-rise-early { 0% { translate: -4px 101.8%; } 43.002% { animation-timing-function: ease-out; translate: -4px 101.8%; } 77.602%, 100% { translate: 0 0; } }
+@keyframes lb-rise-mid { 0% { translate: -4px 101.8%; } 51.648% { animation-timing-function: ease-out; translate: -4px 101.8%; } 86.248%, 100% { translate: 0 0; } }
+@keyframes lb-rise-late { 0% { translate: -4px 101.8%; } 60.748% { animation-timing-function: ease-out; translate: -4px 101.8%; } 95.347%, 100% { translate: 0 0; } }
 @keyframes lb-tilt-l-mid { 0% { rotate: -4deg; } 51.648% { animation-timing-function: cubic-bezier(.45, 1.45, .8, 1); rotate: -4deg; } 86.248%, 100% { rotate: 0deg; } }
 @keyframes lb-tilt-r-mid { 0% { rotate: 4deg; } 51.648% { animation-timing-function: cubic-bezier(.45, 1.45, .8, 1); rotate: 4deg; } 86.248%, 100% { rotate: 0deg; } }
 @keyframes lb-tilt-l-late { 0% { rotate: -10deg; } 60.748% { animation-timing-function: cubic-bezier(.45, 1.45, .8, 1); rotate: -10deg; } 95.347%, 100% { rotate: 0deg; } }
@@ -541,7 +547,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes lb-lfade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lb-lwipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
 @keyframes lb-ldrop { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lb-layer { animation: none !important; } .lb-layer.go[data-seq] { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lb-layer, .lb-tile > i { animation: none !important; } .lb-layer.go[data-seq] { opacity: 1; } }
 /* fixed background video behind a scrolling page */
 .lb-scroll.lb-fixbg { height: 100%; container-type: size; background: #000; }
 .lb-stage .lb-fixbg .lb-bgvid { position: sticky; top: 0; display: block; width: 100%; height: 100cqh; max-height: none; margin-bottom: -100cqh; object-fit: cover; pointer-events: none; }
