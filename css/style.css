@@ -508,8 +508,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-layer.fx-pump { transform-origin: 6% 42%; animation: lb-pump 1.1s ease-in-out infinite; }
 @keyframes lb-pump { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg) translateY(2%); } }
 .lb-layer[data-seq] { opacity: 0; }
+/* a firework: scales up from small as it fades in (--t sets how long) */
+.lb-layer.go.fx-pop { animation: lb-pop var(--t, .6s) cubic-bezier(.2, .7, .3, 1) var(--d) both; }
+@keyframes lb-pop { from { opacity: 0; scale: .2; } 45% { opacity: 1; } to { opacity: 1; scale: 1; } }
 /* three states on a loop: each fades in on top, holds, then drops one level so the next can fade in over it */
-.lb-layered { isolation: isolate; }
+.lb-layered { isolation: isolate; overflow: hidden; }
 .lb-layer.fx-cycle3 { animation: lb-cycle3 15s linear var(--d) infinite; }
 @keyframes lb-cycle3 { 0% { opacity: 0; z-index: 3; } 6.667% { opacity: 1; z-index: 3; } 33.333% { opacity: 1; z-index: 3; } 33.334% { z-index: 2; } 66.666% { z-index: 2; } 66.667% { z-index: 1; } 100% { opacity: 1; z-index: 1; } }
 /* a box that masks the layer inside it (fixed, while the layer moves) */

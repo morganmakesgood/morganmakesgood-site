@@ -743,6 +743,20 @@ const GALLERY = [
       { src: 'img/sites/sen-m-faith.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -6 },
       { src: 'img/sites/sen-m-family.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -1 },
       { src: 'img/sites/sen-m-freedom.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -11 }] } },
+  { id: 'ag-site', title: 'Attorney General Website', cat: 'web', tone: 'pos', meta: '4 Page Website · Political Candidate · State Attorney General',
+    color: 0, colors: [0, 5], thumb: GW + 'ag-thumb.webp',
+    shots: { desktop: 'img/sites/ag-desktop.webp', mobile: 'img/sites/ag-mobile.webp' },
+    // when the Nevada photo scrolls into view, three fireworks pop one at a time: the stars and the spangle behind the photo, the red lines over it
+    layers: { desktop: [
+      { src: 'img/sites/ag-fw-stars.webp', x: 1.667, y: 43.456, w: 30.0, fx: 'pop', seq: 0, g: 'fw', d: 0, t: 1.0 },
+      { src: 'img/sites/ag-fw-spangle.webp', x: 26.528, y: 48.211, w: 25.451, fx: 'pop', seq: 1, g: 'fw', d: 0.25, t: 0.4 },
+      { src: 'img/sites/ag-photo.webp', x: 12.913, y: 45.474, w: 28.403, fx: 'still' },
+      { src: 'img/sites/ag-fw-lines.webp', x: 9.097, y: 58.555, w: 24.444, fx: 'pop', seq: 2, g: 'fw', d: 0.5, t: 0.6 }],
+      mobile: [
+      { src: 'img/sites/ag-fw-stars.webp', x: -6.378, y: 35.345, w: 66.462, fx: 'pop', seq: 0, g: 'fw', d: 0, t: 1.0 },
+      { src: 'img/sites/ag-fw-spangle.webp', x: 48.699, y: 38.008, w: 56.385, fx: 'pop', seq: 1, g: 'fw', d: 0.25, t: 0.4 },
+      { src: 'img/sites/ag-photo.webp', x: 18.538, y: 36.475, w: 62.923, fx: 'still' },
+      { src: 'img/sites/ag-fw-lines.webp', x: 10.084, y: 43.8, w: 54.154, fx: 'pop', seq: 2, g: 'fw', d: 0.5, t: 0.6 }] } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',

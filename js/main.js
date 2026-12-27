@@ -588,7 +588,7 @@
     const layEl = lays.map(l => {
       if (l.tile) return `<div class="lb-tile" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%"><i style="background-image:url(${l.tile});background-size:${pc(l.tw / l.w * 100)}% ${pc(l.th / (l.h + l.th) * 100)}%;top:-${pc(l.th / l.h * 100)}%;height:${pc((1 + l.th / l.h) * 100)}%;--ty:${pc(l.th / (l.h + l.th) * 100)}%;animation-duration:${l.dur}s"></i></div>`;
       const [x, y, w] = l.clip ? [(l.x - l.clip[0]) / l.clip[2] * 100, (l.y - l.clip[1]) / l.clip[3] * 100, l.w / l.clip[2] * 100].map(pc) : [l.x, l.y, l.w];
-      const img = `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${x}%;top:${y}%;width:${w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : l.d != null ? `;--d:${l.d}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`;
+      const img = `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${x}%;top:${y}%;width:${w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : l.d != null ? `;--d:${l.d}s` : ''}${l.t != null ? `;--t:${l.t}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`;
       return l.clip ? `<div class="lb-clip" style="left:${l.clip[0]}%;top:${l.clip[1]}%;width:${l.clip[2]}%;height:${l.clip[3]}%">${img}</div>` : img;
     }).join('');
     stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page${lays.length ? ' lb-layered' : ''}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}${layEl}</div></div>`;
