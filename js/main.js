@@ -1108,7 +1108,7 @@
     const cs = availCats();
     const cur = cs.find(c => c.id === st.cat) || cs[0];
     ddCur.innerHTML = `${CAT_ICONS[cur.id] ? catIcon(cur.id, 'cat-b dd-ic') : ''}${esc(cur.label)}<small>${cur.n}</small>`;
-    ddList.innerHTML = cs.map(c => `<li role="option" id="opt-${c.id}" data-cat="${c.id}" aria-selected="${c.id === cur.id}">${esc(c.label)}<small>${c.n}</small></li>`).join('');
+    ddList.innerHTML = cs.map(c => `<li role="option" id="opt-${c.id}" data-cat="${c.id}" aria-selected="${c.id === cur.id}"${CAT_COLOR[c.id] ? ` style="--hc:${CAT_COLOR[c.id]}"` : ''}>${esc(c.label)}<small>${c.n}</small></li>`).join('');
   };
   let ddActive = 0;
   const ddOpts = () => $$('[role=option]', ddList);

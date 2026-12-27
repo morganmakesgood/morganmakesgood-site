@@ -842,7 +842,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dd-list:focus { outline: none; }
 .dd-list li { display: flex; align-items: center; gap: 6px; padding: 10px 16px; font: 800 15px/1.2 var(--body); cursor: pointer; }
 .dd-list li.act { background: var(--ink); color: var(--paper); }
-.dd-list li[aria-selected=true]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 4px; }
+.dd-list li[aria-selected=true]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hc, var(--red)); margin-right: 4px; }
 @media (max-width: 760px) {
   .gal-panel { border-radius: 0; padding: 12px 14px; }
   .gal-panel .gal-id { flex: 1 1 auto; }
@@ -874,8 +874,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat-b path { fill: var(--hc); transition: fill .2s; }
 .gal-window .card:hover .cat-b, .gal-window .card:focus-visible .cat-b { background: var(--hc); }
 .gal-window .card:hover .cat-b path, .gal-window .card:focus-visible .cat-b path { fill: var(--paper); }
-.dd-btn .dd-ic { position: static; flex: none; width: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--paper); display: grid; place-items: center; margin: -4px 4px -4px -6px; }
+.dd-btn .dd-ic { position: static; flex: none; width: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); display: grid; place-items: center; margin: -4px 4px -4px -6px; }
 .dd-btn .dd-ic svg { width: 21px; height: 21px; }
+.dd-btn .dd-ic path { fill: var(--paper); }
 #catCur { display: flex; align-items: center; }
 .gal-window .card:has(.cat-b) .info { padding-right: 46px; }
 @media (max-width: 599px) { .card .cat-b { width: 23px; right: 7px; bottom: 7px; } .card .cat-b svg { width: 17px; height: 17px; } .gal-window .card:has(.cat-b) .info { padding-right: 36px; } }
