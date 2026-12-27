@@ -459,7 +459,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cd-rays { position: absolute; inset: 0; }
 /* closed: little gold sparkles twinkle around the door's top and free edge (never the hinge side) */
 .cd-glow { position: absolute; inset: -16px -16px -10px; pointer-events: none; animation: cd-glow 7s infinite; }
-.cd-glow i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #F2C345; scale: 0;
+.cd-glow i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: light-dark(#ED6933, #F2C345);   /* orange on light for contrast, gold on dark */ scale: 0;
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: cd-twinkle 2.1s ease-in-out infinite; }
 .cd-glow i:nth-child(1) { left: 53px; top: 22px; }
 .cd-glow i:nth-child(2) { left: 59px; top: 46px; animation-delay: .7s; width: 6px; height: 6px; }
