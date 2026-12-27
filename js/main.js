@@ -582,7 +582,7 @@
     // animated layers over the page (cut-out pieces in % of the page): 'pump' loops, 'still' just sits on top,
     // and the 'seq' ones (fade / wipe / drop) play in order once their section scrolls into view
     const lays = it.shots[v] && it.layers && it.layers[v] || [];
-    const layEl = lays.map(l => `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${l.x}%;top:${l.y}%;width:${l.w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`).join('');
+    const layEl = lays.map(l => `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${l.x}%;top:${l.y}%;width:${l.w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : l.d != null ? `;--d:${l.d}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`).join('');
     stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page${lays.length ? ' lb-layered' : ''}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}${layEl}</div></div>`;
     // each group of 'seq' layers (data-seq names the group) plays once its first layer scrolls into view
     const seqs = [...stage.querySelectorAll('.lb-layer[data-seq]')];

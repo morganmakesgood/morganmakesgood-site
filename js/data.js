@@ -622,6 +622,24 @@ const GALLERY = [
   { id: 'csc-lp', title: 'Public Safety Organization Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Statewide Organization · Public Safety',
     color: 1, colors: [1, 5], thumb: GW + 'csc-thumb.webp',
     shots: { desktop: 'img/sites/csc-desktop.webp', mobile: 'img/sites/csc-mobile.webp' } },
+  { id: 'dah-lp', title: 'Homeland Security Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Political Candidate · Secretary of Homeland Security',
+    color: 0, colors: [0, 5], thumb: GW + 'dah-thumb.webp', preview: GW + 'dah-preview', media: { ar: 800 / 666 },
+    shots: { desktop: 'img/sites/dah-desktop.webp', mobile: 'img/sites/dah-mobile.webp' },
+    // on open each colour column fades to its photo as its row of the headline fills in; the phone icon on the button jiggles and rings
+    layers: { desktop: [
+      { src: 'img/sites/dah-d-stage1.webp', x: 0.0, y: 0.0, w: 57.986, fx: 'xfade', seq: 0, g: 'hero', d: 1.0 },
+      { src: 'img/sites/dah-d-stage2.webp', x: 33.333, y: 0.0, w: 33.333, fx: 'xfade', seq: 1, g: 'hero', d: 2.6 },
+      { src: 'img/sites/dah-d-stage3.webp', x: 48.611, y: 0.0, w: 51.389, fx: 'xfade', seq: 2, g: 'hero', d: 4.2 },
+      { src: 'img/sites/dah-icon-handset.webp', x: 40.781, y: 85.746, w: 2.413, fx: 'jiggle', d: 0 },
+      { src: 'img/sites/dah-icon-outer.webp', x: 42.031, y: 85.712, w: 1.215, fx: 'ring', d: 0.12 },
+      { src: 'img/sites/dah-icon-inner.webp', x: 41.979, y: 86.15, w: 0.816, fx: 'ring', d: 0 }],
+      mobile: [
+      { src: 'img/sites/dah-m-stage1.webp', x: 0.0, y: 0.0, w: 93.846, fx: 'xfade', seq: 0, g: 'hero', d: 1.0 },
+      { src: 'img/sites/dah-m-stage2.webp', x: 33.333, y: 0.0, w: 54.872, fx: 'xfade', seq: 1, g: 'hero', d: 2.6 },
+      { src: 'img/sites/dah-m-stage3.webp', x: 17.692, y: 0.0, w: 82.308, fx: 'xfade', seq: 2, g: 'hero', d: 4.2 },
+      { src: 'img/sites/dah-icon-handset.webp', x: 19.364, y: 83.644, w: 8.019, fx: 'jiggle', d: 0 },
+      { src: 'img/sites/dah-icon-outer.webp', x: 23.518, y: 83.603, w: 4.038, fx: 'ring', d: 0.12 },
+      { src: 'img/sites/dah-icon-inner.webp', x: 23.345, y: 84.13, w: 2.712, fx: 'ring', d: 0 }] } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
