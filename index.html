@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1222d">
-<script src="js/theme.js?v=1222d"></script>
+<link rel="stylesheet" href="css/style.css?v=1222e">
+<script src="js/theme.js?v=1222e"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip To Content</a>
@@ -25,7 +25,7 @@
     <a href="#services" style="--c: var(--red)">What I Do</a>
     <a href="#work" style="--c: var(--sky)">Selected Work</a>
     <a href="#gallery" style="--c: var(--orange)">Gallery</a>
-    <a href="#contact" style="--c: var(--green)" data-todo="Link to /MorganMakesAResume.pdf once it's on your domain">Resume</a>
+    <a href="MorganMakesAResume.pdf" target="_blank" rel="noopener" style="--c: var(--green)">Resume</a>
   </nav>
 </header>
 
@@ -151,7 +151,9 @@
       <h2 id="contact-title" class="big">Good Work Starts Here</h2>
       <p class="foot-lede">Tell me about your job or project, I’d love to hear about it. I’ll get back to you shortly and share how I can help.</p>
     </div>
-    <form class="contact-form" id="contactForm" novalidate>
+    <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p class="vh" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label>Give Your Name<input name="name" autocomplete="name" required></label>
       <label>And Your Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Company Name (Optional)<input name="company" autocomplete="organization"></label>
@@ -162,8 +164,8 @@
   </div>
   <div class="foot-base">
     <ul class="foot-links">
-      <li><a href="https://www.linkedin.com/in/morganolds" style="--c: var(--sky)">LinkedIn.com/in/MorganOlds</a></li>
-      <li><a href="#contact" style="--c: var(--green)" data-todo="Résumé PDF on your domain">MorganMakesAResume.pdf</a></li>
+      <li><a href="https://www.linkedin.com/in/morganolds" target="_blank" rel="noopener" style="--c: var(--sky)">LinkedIn.com/in/MorganOlds</a></li>
+      <li><a href="MorganMakesAResume.pdf" target="_blank" rel="noopener" style="--c: var(--green)">MorganMakesAResume.pdf</a></li>
     </ul>
     <p class="made">Made with <svg class="heart" viewBox="0 0 24 22" aria-label="love" role="img"><path d="M12 20 C 2 13, 0 7, 4 3 C 7 0, 11 2, 12 5 C 13 2, 17 0, 20 3 C 24 7, 22 13, 12 20 Z"/></svg> in St Augustine, Florida<br>© Morgan Olds 2026</p>
     <div class="foot-links email-row"><a href="mailto:MorganMakesGood@gmail.com" id="email" style="--c: var(--orange)">MorganMakesGood@gmail.com</a> <button class="btn small" id="copyEmail">Copy Email</button></div>
@@ -188,9 +190,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1222d"></script>
-<script src="js/pieces.js?v=1222d"></script>
-<script src="js/main.js?v=1222d"></script>
+<script src="js/data.js?v=1222e"></script>
+<script src="js/pieces.js?v=1222e"></script>
+<script src="js/main.js?v=1222e"></script>
 <script>if (new URLSearchParams(location.search).has('edit')) document.write('<script src="js/edit.js"><\/script>');</script>
 </body>
 </html>
