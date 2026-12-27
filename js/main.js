@@ -3,12 +3,16 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* MORGAN SPECIAL: the title and each card get .in as they scroll into view: the cards slide in, the highlighter swipes across MORGAN */
+  /* MORGAN SPECIAL: the title and each card get .in as they scroll into view (the cards tilt in, the highlighter swipes across MORGAN),
+     and lose it once fully out of view, so it all plays again every time the section comes back */
   {
     const cards = document.querySelectorAll('#special .sp-title, #special .sp-list li');
     if (reduced) cards.forEach(el => el.classList.add('in'));
     else {
-      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .45 });
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (en.intersectionRatio >= .45) en.target.classList.add('in');
+        else if (!en.isIntersecting) en.target.classList.remove('in');
+      }), { threshold: [0, .45] });
       cards.forEach(el => io.observe(el));
     }
   }

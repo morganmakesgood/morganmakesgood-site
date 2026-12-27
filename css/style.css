@@ -1057,10 +1057,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* MORGAN SPECIAL motion: the cards slide in from the right one by one as they scroll into view (main.js adds .in),
    and a gold holo highlighter swipes across MORGAN in the title. (Was: MORGAN in gold holo text, and highlighter
    swipes on the key phrases marked .sp-hl in the cards; those marks are left in place, unstyled.) */
-.special .sp-list li { opacity: 0; --tilt: 4deg; --dy: -14px; }
+.special .sp-list li { opacity: 0; --tilt: 4deg; --dy: -14px; transform-origin: 0% 50%; }   /* each card swings from its own pivot */
 /* the cards come in askew (rotated, a little off line), then straighten up once they've landed */
-.special .sp-list li:nth-child(2) { --tilt: -3.5deg; --dy: 18px; }
-.special .sp-list li:nth-child(3) { --tilt: 2.5deg; --dy: -8px; }
+.special .sp-list li:nth-child(2) { --tilt: -3.5deg; --dy: 18px; transform-origin: 100% 100%; }
+.special .sp-list li:nth-child(3) { --tilt: -4deg; --dy: -8px; transform-origin: 50% 0%; }
 .special .sp-list li.in { animation: sp-akimbo 1.25s cubic-bezier(.2,.8,.2,1) both; }
 .special .sp-list li:nth-child(2).in { animation-delay: .12s; } .special .sp-list li:nth-child(3).in { animation-delay: .24s; }
 @keyframes sp-akimbo {
