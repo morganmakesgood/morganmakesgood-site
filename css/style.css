@@ -1057,9 +1057,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* MORGAN SPECIAL motion: the cards slide in from the right one by one as they scroll into view (main.js adds .in),
    and a gold holo highlighter swipes across MORGAN in the title. (Was: MORGAN in gold holo text, and highlighter
    swipes on the key phrases marked .sp-hl in the cards; those marks are left in place, unstyled.) */
-.special .sp-list li { opacity: 0; translate: 60px 0; transition: opacity .6s ease, translate .7s cubic-bezier(.2,.8,.2,1); }
-.special .sp-list li.in { opacity: 1; translate: 0 0; }
-.special .sp-list li:nth-child(2) { transition-delay: .12s; } .special .sp-list li:nth-child(3) { transition-delay: .24s; }
+.special .sp-list li { opacity: 0; --tilt: 4deg; --dy: -14px; }
+/* the cards come in askew (rotated, a little off line), then straighten up once they've landed */
+.special .sp-list li:nth-child(2) { --tilt: -3.5deg; --dy: 18px; }
+.special .sp-list li:nth-child(3) { --tilt: 2.5deg; --dy: -8px; }
+.special .sp-list li.in { animation: sp-akimbo 1.25s cubic-bezier(.2,.8,.2,1) both; }
+.special .sp-list li:nth-child(2).in { animation-delay: .12s; } .special .sp-list li:nth-child(3).in { animation-delay: .24s; }
+@keyframes sp-akimbo {
+  0%   { opacity: 0; translate: 70px var(--dy); rotate: var(--tilt); }
+  45%  { opacity: 1; translate: 0 var(--dy); rotate: var(--tilt); }
+  75%  { translate: 0 calc(var(--dy) * -.12); rotate: calc(var(--tilt) * -.18); }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
 .sp-hl { background: none; color: inherit; }
 .special .sp-title { isolation: isolate; }   /* the stroke sits behind all three words */
 .special .sp-title span:nth-child(2) { justify-self: start; width: fit-content; position: relative; color: var(--paper); }   /* MORGAN is in the page bg color: it only shows once the gold is behind it */
@@ -1069,7 +1078,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transform-origin: left center; transform: rotate(-2.5deg) scaleX(0); transition: transform 1.1s cubic-bezier(.6,0,.3,1) .3s; }
 .special .sp-title.in span:nth-child(2)::before { transform: rotate(-2.5deg) scaleX(1); }
 @media (max-width: 760px) { .special .sp-title span:nth-child(2)::before { inset: .08em -.12em -.02em; } }   /* inline on phones: the box runs taller than the caps */
-@media (prefers-reduced-motion: reduce) { .special .sp-list li, .special .sp-title span, .special .sp-title span::before { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .special .sp-list li, .special .sp-title span, .special .sp-title span::before { transition: none !important; animation: none !important; } .special .sp-list li { opacity: 1; } }
 
 /* Footer rule and Copy Email in the tan field color */
 .foot .foot-base { border-top: 2px solid var(--field); }
