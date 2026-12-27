@@ -868,6 +868,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gal-window .card:hover .info, .gal-window .card:focus-visible .info { opacity: 1; translate: 0 0; }
 .gal-window .card:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
 .gal-window .play-b { top: 8px; bottom: auto; }
+/* category badge, lower right of each card while "All" is picked (same two tones as the testimonial icons) */
+.card .cat-b { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 34px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.card .cat-b svg { width: 62%; height: 62%; }
+.card .cat-b .a { fill: #1C1C1C; } .card .cat-b .b { fill: #FAF7F2; }
+.gal-window .card:has(.cat-b) .info { padding-right: 54px; }
+@media (max-width: 599px) { .card .cat-b { width: 28px; right: 7px; bottom: 7px; } .gal-window .card:has(.cat-b) .info { padding-right: 42px; } }
 .gal-window .empty { margin: auto; }
 @media (max-width: 600px) {
   .gal-window .info { padding: 24px 10px 8px; } .gal-window .info b { font-size: 14px; } .gal-window .info .m { font-size: 12px; }

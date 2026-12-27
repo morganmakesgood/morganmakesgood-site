@@ -1,4 +1,4 @@
-/* Site content. Swap placeholder entries for real work as assets are made.
+/* Site content.
    Every gallery item gets: cat (web | brand | print | digital | other), tone (pos | neg),
    color (0-7, one of the eight palette colors, used later by the Secret Clubhouse),
    views (how many images or pages it opens to in the lightbox), and video:true for motion.
@@ -259,16 +259,17 @@ const TESTIMONIALS = [
   }
 ];
 
+/* color: the palette color of the category's badge (shown on every gallery card while "All" is picked); icon: see CAT_ICONS in main.js */
 const CATS = [
   { id: 'all', label: 'All' },
-  { id: 'web', label: 'Web' },
-  { id: 'brand', label: 'Branding' },
-  { id: 'print', label: 'Print' },
-  { id: 'digital', label: 'Digital & Motion' },
-  { id: 'other', label: 'Other' }
+  { id: 'web', label: 'Web', color: 3 },
+  { id: 'brand', label: 'Branding', color: 6 },
+  { id: 'print', label: 'Print', color: 0 },
+  { id: 'digital', label: 'Digital & Motion', color: 1 },
+  { id: 'other', label: 'Other', color: 5 }
 ];
 
-/* Gallery pieces: the real ones first, then the placeholders (the first 24 of those mirror the cards on the current site). */
+/* Gallery pieces. */
 const GW = 'img/gallery/';
 const POL_LOGOS = [
   ['Assorted Political Candidates', [1, 2, 3, 4, 9, 6, 10]],
@@ -765,31 +766,4 @@ const GALLERY = [
   { id: 'arroyo-site', title: 'State Senate Website', cat: 'web', tone: 'pos', meta: '5 Page Website · State Senate',
     color: 5, colors: [5, 0], thumb: GW + 'arroyo-thumb.webp',
     shots: { desktop: 'img/sites/arroyo-desktop.webp', mobile: 'img/sites/arroyo-mobile.webp' } }
-].concat([
-  ['Campaign Website', 'web', 'pos', '6 Pages · Congressional', 3],
-  ['8.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
-  ['Interactive Game', 'web', 'neg', '3 Pages · Animation', 3, true],
-  ['Social Ads', 'digital', 'pos', '1080 Square · 2 Sizes', 2],
-  ['Mock Travel Site', 'web', 'neg', '2 Pages · Governor’s Race', 2],
-  ['8.5×11 Singlefold Mailer', 'print', 'neg', '2 Panels', 2],
-  ['Special Feature', 'web', 'pos', '1 Page · Animation', 1, true],
-  ['Social Ad Flight', 'digital', 'pos', '2 Sizes · Majority Strategies', 2],
-  ['5.5×11 Flat Mailer', 'print', 'neg', '2 Sides', 2],
-  ['22.5×11 Singlefold Mailer', 'print', 'pos', '2 Sides', 2],
-  ['Campaign Website', 'web', 'pos', '10 Pages · Governor’s Race', 3],
-  ['Die-Cut Singlefold Mailer', 'print', 'pos', '8.5×11 · Die Cut', 3],
-  ['Google Ad Flight', 'digital', 'pos', '320×480 · KwikTrip', 3, true],
-  ['Social Ads', 'digital', 'pos', '1080 Square · 2 Sizes', 2],
-  ['Résumé Attack Site', 'web', 'neg', '1 Page · State Senate', 1],
-  ['Animated Banner Set', 'digital', 'pos', 'Placeholder · 300×250, 728×90', 2, true],
-  ['Email Campaign', 'digital', 'pos', 'Placeholder', 2],
-  ['Billboard', 'print', 'pos', 'Placeholder', 1],
-  ['Die-Cut Invitation', 'print', 'pos', 'Placeholder', 2],
-  ['Motion Social Video', 'digital', 'pos', 'Placeholder · 1080×1920', 1, true],
-  ['Contrast Social Ads', 'digital', 'neg', 'Placeholder', 2],
-  ['Oversized Contrast Mailer', 'print', 'neg', 'Placeholder', 2],
-  ['Contrast Animated Ad', 'digital', 'neg', 'Placeholder', 1, true],
-  ['Contrast Landing Page', 'web', 'neg', 'Placeholder', 1]
-].map(([title, cat, tone, meta, views, video], i) => ({
-  id: 'piece-' + (i + 1), title, cat, tone, meta, views, video: !!video, color: i % 8
-})).filter(p => p.cat !== 'print' && p.cat !== 'digital' && p.title !== 'Mock Travel Site' && p.meta !== '6 Pages · Congressional'));   // print and digital are all real work now
+];
