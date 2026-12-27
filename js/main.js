@@ -3,20 +3,16 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* MORGAN SPECIAL style options, for trying on the preview: add ?special=a, ?special=b or ?special=c to the address.
-     Each card (and the title) gets .in as it scrolls into view, which starts that option's animation. */
+  /* MORGAN SPECIAL: each card gets .in as it scrolls into view, which slides it in and swipes its highlighter */
   {
-    const sp = document.getElementById('special'), fx = new URLSearchParams(location.search).get('special');
-    if (sp && /^[abc]$/.test(fx || '')) {
-      sp.dataset.fx = fx;
-      const els = [sp.querySelector('.sp-title'), ...sp.querySelectorAll('.sp-list li')];
-      if (reduced) els.forEach(el => el.classList.add('in'));
-      else {
-        const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .45 });
-        els.forEach(el => io.observe(el));
-      }
+    const cards = document.querySelectorAll('#special .sp-list li');
+    if (reduced) cards.forEach(el => el.classList.add('in'));
+    else {
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .45 });
+      cards.forEach(el => io.observe(el));
     }
   }
+
   const CAT_LABEL = Object.fromEntries(CATS.map(c => [c.id, c.label]));
 
   /* Toast */
