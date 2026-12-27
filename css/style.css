@@ -869,9 +869,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gal-window .card:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
 .gal-window .play-b { top: 8px; bottom: auto; }
 /* category badge, lower right of each card while "All" is picked (icon in the category color on the page color) */
-.card .cat-b { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--paper); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.card .cat-b { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--paper); display: grid; place-items: center; transition: background .2s; }
 .card .cat-b svg { width: 21px; height: 21px; }
-.card .cat-b path { fill: var(--hc); }
+.cat-b path { fill: var(--hc); transition: fill .2s; }
+.gal-window .card:hover .cat-b, .gal-window .card:focus-visible .cat-b { background: var(--hc); }
+.gal-window .card:hover .cat-b path, .gal-window .card:focus-visible .cat-b path { fill: var(--paper); }
+.dd-btn .dd-ic { position: static; flex: none; width: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--paper); display: grid; place-items: center; margin: -4px 4px -4px -6px; }
+.dd-btn .dd-ic svg { width: 21px; height: 21px; }
+#catCur { display: flex; align-items: center; }
 .gal-window .card:has(.cat-b) .info { padding-right: 46px; }
 @media (max-width: 599px) { .card .cat-b { width: 23px; right: 7px; bottom: 7px; } .card .cat-b svg { width: 17px; height: 17px; } .gal-window .card:has(.cat-b) .info { padding-right: 36px; } }
 .gal-window .empty { margin: auto; }
