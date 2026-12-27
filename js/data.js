@@ -731,6 +731,18 @@ const GALLERY = [
       { src: 'img/sites/fso-m-card11-a.webp', x: 3.077, y: 58.631, w: 44.872, fx: 'flipin', seq: 39, g: 'cards1', d: 0.42 },
       { src: 'img/sites/fso-m-card12-q.webp', x: 52.051, y: 58.631, w: 44.872, fx: 'flipout', seq: 40, g: 'cards1', d: 0.49 },
       { src: 'img/sites/fso-m-card12-a.webp', x: 52.051, y: 58.631, w: 44.872, fx: 'flipin', seq: 41, g: 'cards1', d: 0.49 }] } },
+  { id: 'sen-lp', title: 'US Senate Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Political Candidate · US Senate',
+    color: 1, colors: [1, 5], thumb: GW + 'sen-thumb.webp', preview: GW + 'sen-preview', media: { ar: 800 / 666 },
+    shots: { desktop: 'img/sites/sen-desktop.webp', mobile: 'img/sites/sen-mobile.webp' },
+    // the hero loops through its three states (Faith, Family, Freedom): the photo and the script word swap, each fading in over the last
+    layers: { desktop: [
+      { src: 'img/sites/sen-d-faith.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -6 },
+      { src: 'img/sites/sen-d-family.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -1 },
+      { src: 'img/sites/sen-d-freedom.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -11 }],
+      mobile: [
+      { src: 'img/sites/sen-m-faith.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -6 },
+      { src: 'img/sites/sen-m-family.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -1 },
+      { src: 'img/sites/sen-m-freedom.webp', x: 0, y: 0, w: 100, fx: 'cycle3', d: -11 }] } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',
