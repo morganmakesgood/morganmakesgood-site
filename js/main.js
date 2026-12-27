@@ -1089,7 +1089,7 @@
      little about the pin while the page scrolls, and they settle back to a slightly crooked rest angle (--rest in CSS). */
   {
     const cards = $$('#qTrack .q');
-    const F = [1, -.75, .9];   // each card swings its own way and amount
+    const F = [1, .8, -.9];   // each card swings its own way and amount (the first two together, so they never meet at the bottom)
     let ang = 0, vel = 0, lastY = scrollY, lastT = performance.now(), sv = 0, running = false, seen = false, lastScroll = 0;
     const K = 70, C = 4.2, GAIN = .0009, MAX = 2.2;   // spring stiffness, damping, deg per px/s of scroll, cap
     const set = a => cards.forEach((c, i) => c.style.setProperty('--sw', (a * F[i % F.length]).toFixed(3) + 'deg'));
