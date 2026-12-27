@@ -1062,14 +1062,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .special .sp-list li:nth-child(2) { transition-delay: .12s; } .special .sp-list li:nth-child(3) { transition-delay: .24s; }
 .sp-hl { background: none; color: inherit; }
 .special .sp-title { isolation: isolate; }   /* the stroke sits behind all three words */
-.special .sp-title span:nth-child(2) { justify-self: start; width: fit-content; position: relative; color: var(--ink); transition: color .35s .55s; }
+.special .sp-title span:nth-child(2) { justify-self: start; width: fit-content; position: relative; color: var(--paper); }   /* MORGAN is in the page bg color: it only shows once the gold is behind it */
 /* the stroke: taller than the letters, tilted slightly upward, swiping in from the left */
-.special .sp-title span:nth-child(2)::before { content: ""; position: absolute; z-index: -1; inset: -.1em -.14em -.08em; border-radius: .06em;
+.special .sp-title span:nth-child(2)::before { content: ""; position: absolute; z-index: -1; inset: -.05em -.14em -.13em;
   background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
   transform-origin: left center; transform: rotate(-2.5deg) scaleX(0); transition: transform 1.1s cubic-bezier(.6,0,.3,1) .3s; }
-.special .sp-title.in span:nth-child(2) { color: #1C1C1C; }
 .special .sp-title.in span:nth-child(2)::before { transform: rotate(-2.5deg) scaleX(1); }
-@media (max-width: 760px) { .special .sp-title span:nth-child(2)::before { inset: .04em -.12em .02em; } }   /* inline on phones: the box runs taller than the caps */
+@media (max-width: 760px) { .special .sp-title span:nth-child(2)::before { inset: .08em -.12em -.02em; } }   /* inline on phones: the box runs taller than the caps */
 @media (prefers-reduced-motion: reduce) { .special .sp-list li, .special .sp-title span, .special .sp-title span::before { transition: none !important; } }
 
 /* Footer rule and Copy Email in the tan field color */
