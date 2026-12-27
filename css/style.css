@@ -172,7 +172,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 760px) {
   [data-v=c] .sp-body { grid-template-columns: minmax(0, 1fr); }
   [data-v=c] .sp-list { border-left: 0; }
-  [data-v=c] .sp-title { position: static; border-bottom: var(--hairline); font-size: clamp(44px, 13.5vw, 96px); }
+  [data-v=c] .sp-title { position: static; border-bottom: var(--hairline); font-size: clamp(52px, 16.4vw, 96px); }
   [data-v=c] .sp-title span { display: inline; }
 }
 
@@ -1295,7 +1295,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* "Good Work Starts Here" uses the Morgan Special title size */
 .foot-intro #contact-title { font-size: clamp(64px, 10vw, 150px); line-height: .86; }
-@media (max-width: 760px) { .foot-intro #contact-title { font-size: clamp(44px, 13.5vw, 96px); } }
+@media (max-width: 760px) { .foot-intro #contact-title { font-size: clamp(52px, 16.4vw, 96px); } }
 @media (min-width: 901px) {
   .foot .foot-grid { align-items: center; }
   .foot-intro #contact-title { margin-bottom: 24px; }
