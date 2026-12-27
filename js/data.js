@@ -600,22 +600,22 @@ const GALLERY = [
   { id: 'ct-healthcare', title: 'Connecticut Healthcare Reform Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Logo Design · Healthcare Policy',
     color: 3, colors: [3, 5], thumb: GW + 'ct-thumb.webp', preview: GW + 'ct-preview', media: { ar: 800 / 666 },
     shots: { desktop: 'img/sites/ct-desktop.webp', mobile: 'img/sites/ct-mobile.webp' },
-    // headlines rise in line by line: the hero as the page opens, the call to action (solid lines, then gradient) on scroll
+    // headlines rise in line by line: the hero as the page opens, the call to action on scroll (solid lines together, then the gradient lines)
     layers: { desktop: [
       { src: 'img/sites/ct-d-hero0.webp', x: 18.611, y: 18.67, w: 62.731, fx: 'rise', seq: 0, g: 'hero', d: 0.2 },
       { src: 'img/sites/ct-d-hero1.webp', x: 12.037, y: 20.754, w: 76.019, fx: 'rise', seq: 1, g: 'hero', d: 0.75 },
       { src: 'img/sites/ct-d-cta0.webp', x: 20.486, y: 73.784, w: 44.167, fx: 'rise', seq: 2, g: 'cta', d: 0 },
-      { src: 'img/sites/ct-d-cta1.webp', x: 20.44, y: 75.179, w: 26.991, fx: 'rise', seq: 3, g: 'cta', d: 0.4 },
-      { src: 'img/sites/ct-d-cta2.webp', x: 47.374, y: 75.179, w: 16.898, fx: 'rise', seq: 4, g: 'cta', d: 1.0 },
-      { src: 'img/sites/ct-d-cta3.webp', x: 20.44, y: 77.153, w: 39.537, fx: 'rise', seq: 5, g: 'cta', d: 1.3 }],
+      { src: 'img/sites/ct-d-cta1.webp', x: 20.44, y: 75.179, w: 26.991, fx: 'rise', seq: 3, g: 'cta', d: 0 },
+      { src: 'img/sites/ct-d-cta2.webp', x: 47.374, y: 75.179, w: 16.898, fx: 'rise', seq: 4, g: 'cta', d: 0.8 },
+      { src: 'img/sites/ct-d-cta3.webp', x: 20.44, y: 77.153, w: 39.537, fx: 'rise', seq: 5, g: 'cta', d: 0.8 }],
       mobile: [
       { src: 'img/sites/ct-m-hero0.webp', x: 7.155, y: 16.299, w: 85.685, fx: 'rise', seq: 0, g: 'hero', d: 0.2 },
       { src: 'img/sites/ct-m-hero1a.webp', x: 27.356, y: 17.712, w: 45.28, fx: 'rise', seq: 1, g: 'hero', d: 0.75 },
       { src: 'img/sites/ct-m-hero1b.webp', x: 5.974, y: 19.775, w: 88.049, fx: 'rise', seq: 2, g: 'hero', d: 0.95 },
       { src: 'img/sites/ct-m-cta0.webp', x: 7.564, y: 79.717, w: 81.486, fx: 'rise', seq: 3, g: 'cta', d: 0 },
-      { src: 'img/sites/ct-m-cta1.webp', x: 7.46, y: 80.69, w: 49.792, fx: 'rise', seq: 4, g: 'cta', d: 0.4 },
-      { src: 'img/sites/ct-m-cta2.webp', x: 57.2, y: 80.69, w: 31.282, fx: 'rise', seq: 5, g: 'cta', d: 1.0 },
-      { src: 'img/sites/ct-m-cta3.webp', x: 7.46, y: 82.062, w: 72.921, fx: 'rise', seq: 6, g: 'cta', d: 1.3 }] } },
+      { src: 'img/sites/ct-m-cta1.webp', x: 7.46, y: 80.69, w: 49.792, fx: 'rise', seq: 4, g: 'cta', d: 0 },
+      { src: 'img/sites/ct-m-cta2.webp', x: 57.2, y: 80.69, w: 31.282, fx: 'rise', seq: 5, g: 'cta', d: 0.8 },
+      { src: 'img/sites/ct-m-cta3.webp', x: 7.46, y: 82.062, w: 72.921, fx: 'rise', seq: 6, g: 'cta', d: 0.8 }] } },
   // a congressional campaign site: full home pages from Morgan's PDFs; the card shows the top 1200px of the desktop page, like the travel site
   { id: 'alfonso-site', title: 'Congressional Website', cat: 'web', tone: 'pos', meta: 'Website · 5 Pages · Congressional',
     color: 0, colors: [0, 5], thumb: GW + 'alfonso-thumb.webp',

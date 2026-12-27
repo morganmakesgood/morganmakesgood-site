@@ -512,7 +512,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-layer.go.fx-wipe { animation: lb-lwipe .35s ease-out var(--d) both; }
 .lb-layer.go.fx-drop { animation: lb-ldrop .45s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
 .lb-layer.go.fx-rise { animation: lb-lrise .7s cubic-bezier(.2, .7, .3, 1) var(--d) both; }
-@keyframes lb-lrise { from { opacity: 0; transform: translateY(35%); } to { opacity: 1; transform: none; } }
+@keyframes lb-lrise { from { opacity: 0; transform: translateY(35%); clip-path: inset(0 0 35% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
 @keyframes lb-lfade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lb-lwipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
 @keyframes lb-ldrop { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
