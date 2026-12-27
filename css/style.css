@@ -465,6 +465,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cd-glow i:nth-child(2) { left: 59px; top: 46px; animation-delay: .7s; width: 6px; height: 6px; }
 .cd-glow i:nth-child(3) { left: 55px; top: 80px; animation-delay: 1.3s; }
 .cd-glow i:nth-child(4) { left: 37px; top: 13px; animation-delay: 1.75s; width: 5px; height: 5px; }
+.cd-glow i:nth-child(5) { left: 47px; top: 12px; animation-delay: .35s; width: 6px; height: 6px; }
+.cd-glow i:nth-child(6) { left: 61px; top: 63px; animation-delay: 1s; width: 5px; height: 5px; }
+.cd-glow i:nth-child(7) { left: 28px; top: 14px; animation-delay: 1.5s; width: 5px; height: 5px; }
+.cd-glow i:nth-child(8) { left: 61px; top: 33px; animation-delay: .2s; width: 6px; height: 6px; }
 @keyframes cd-glow { 0%, 43% { opacity: 1; } 46%, 93% { opacity: 0; } 97%, 100% { opacity: 1; } }
 @keyframes cd-twinkle { 0%, 55%, 100% { scale: 0; rotate: 0deg; } 72% { scale: 1; rotate: 45deg; } 88% { scale: .2; rotate: 90deg; } }
 .cd-ray { position: absolute; left: 0; top: 0; width: 60px; height: 56px; scale: 0; animation: cd-ray 7s infinite;
@@ -477,7 +481,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cd-door svg { display: block; width: 100%; height: 100%; }
 .cd-win { fill: var(--ink); }
 .cd-bars { fill: none; stroke: var(--paper); stroke-width: 2; }
-.cd-knob { fill: #B4914D; }
+.cd-knob { position: absolute; left: 32px; top: 35.2px; width: 4.25px; height: 4.25px; border-radius: 50%; background: #C99A3A;
+  background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; }
 @media (max-width: 600px) { .foot a.clubhouse-door { right: 34px; } }   /* room for the gold streaks */
 @keyframes cd-door {
   0%, 44% { transform: rotateY(0); box-shadow: 0 0 0 rgba(0,0,0,0); animation-timing-function: cubic-bezier(.3,1.5,.6,1); }
