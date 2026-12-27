@@ -469,7 +469,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cd-glow i:nth-child(6) { left: 61px; top: 63px; animation-delay: 1s; width: 5px; height: 5px; }
 .cd-glow i:nth-child(7) { left: 28px; top: 14px; animation-delay: 1.5s; width: 5px; height: 5px; }
 .cd-glow i:nth-child(8) { left: 61px; top: 33px; animation-delay: .2s; width: 6px; height: 6px; }
+/* and a few slip out from under the door, drifting down as they twinkle */
+.cd-glow i:nth-child(n+9) { animation-name: cd-twinkle-b; animation-duration: 2.3s; }
+.cd-glow i:nth-child(9) { left: 26px; top: 81px; width: 5px; height: 5px; animation-delay: .4s; }
+.cd-glow i:nth-child(10) { left: 34px; top: 82px; width: 6px; height: 6px; animation-delay: 1.15s; }
+.cd-glow i:nth-child(11) { left: 43px; top: 81px; width: 5px; height: 5px; animation-delay: 1.8s; }
+.cd-glow i:nth-child(12) { left: 50px; top: 82px; width: 4px; height: 4px; animation-delay: .8s; }
 @keyframes cd-glow { 0%, 43% { opacity: 1; } 46%, 93% { opacity: 0; } 97%, 100% { opacity: 1; } }
+@keyframes cd-twinkle-b { 0%, 50%, 100% { scale: 0; rotate: 0deg; translate: 0 0; } 70% { scale: 1; rotate: 45deg; translate: 0 3px; } 90% { scale: .2; rotate: 90deg; translate: 0 6px; } }
 @keyframes cd-twinkle { 0%, 55%, 100% { scale: 0; rotate: 0deg; } 72% { scale: 1; rotate: 45deg; } 88% { scale: .2; rotate: 90deg; } }
 .cd-ray { position: absolute; left: 0; top: 0; width: 60px; height: 56px; scale: 0; animation: cd-ray 7s infinite;
   background: #C99A3A; background-image: linear-gradient(90deg, rgba(110,63,24,.65), rgba(110,63,24,0) 70%), var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
