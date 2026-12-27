@@ -457,11 +457,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cd { position: relative; display: block; width: 40px; height: 64px; perspective: 130px; perspective-origin: 0 45%; }
 .cd-frame { position: absolute; inset: .5px; border-radius: 20px 20px 0 0; background: var(--ink); opacity: 0; animation: cd-frame 7s infinite; }
 .cd-rays { position: absolute; inset: 0; }
-/* closed: a twinkling gold glow leaks out around the door's top and free edge (never the hinge side) */
-.cd-glow { position: absolute; inset: -16px -16px -10px; animation: cd-glow 7s infinite;
-  -webkit-mask-image: linear-gradient(90deg, transparent 20px, #000 40px); mask-image: linear-gradient(90deg, transparent 20px, #000 40px); }
-.cd-glow::before { content: ""; position: absolute; inset: 16px 16px 10px; border-radius: 20px 20px 0 0;
-  box-shadow: 0 0 4px 1px rgba(242,195,69,.95), 0 0 12px 3px rgba(201,154,58,.5); animation: cd-flicker 1.7s ease-in-out infinite alternate; }
+/* closed: little gold sparkles twinkle around the door's top and free edge (never the hinge side) */
+.cd-glow { position: absolute; inset: -16px -16px -10px; pointer-events: none; animation: cd-glow 7s infinite; }
 .cd-glow i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #F2C345; scale: 0;
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: cd-twinkle 2.1s ease-in-out infinite; }
 .cd-glow i:nth-child(1) { left: 53px; top: 22px; }
@@ -469,7 +466,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cd-glow i:nth-child(3) { left: 55px; top: 80px; animation-delay: 1.3s; }
 .cd-glow i:nth-child(4) { left: 37px; top: 13px; animation-delay: 1.75s; width: 5px; height: 5px; }
 @keyframes cd-glow { 0%, 43% { opacity: 1; } 46%, 93% { opacity: 0; } 97%, 100% { opacity: 1; } }
-@keyframes cd-flicker { 0% { opacity: .5; } 30% { opacity: .9; } 55% { opacity: .62; } 80% { opacity: 1; } 100% { opacity: .7; } }
 @keyframes cd-twinkle { 0%, 55%, 100% { scale: 0; rotate: 0deg; } 72% { scale: 1; rotate: 45deg; } 88% { scale: .2; rotate: 90deg; } }
 .cd-ray { position: absolute; left: 0; top: 0; width: 60px; height: 56px; scale: 0; animation: cd-ray 7s infinite;
   background: #C99A3A; background-image: linear-gradient(90deg, rgba(110,63,24,.65), rgba(110,63,24,0) 70%), var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
@@ -502,7 +498,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   89%, 100% { scale: 0; rotate: -8deg; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cd-frame, .cd-ray, .cd-door, .cd-glow, .cd-glow::before { animation: none; }
+  .cd-frame, .cd-ray, .cd-door, .cd-glow { animation: none; }
   .cd-glow i { display: none; }
   .clubhouse-door:hover .cd-glow, .clubhouse-door:focus-visible .cd-glow { opacity: 0; }
   .clubhouse-door:hover .cd-frame, .clubhouse-door:focus-visible .cd-frame { opacity: 1; }
