@@ -450,10 +450,49 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot-base p { margin: 0; font-size: 14px; color: var(--soft); }
 .heart { width: 16px; height: 15px; fill: var(--red); vertical-align: -2px; }
 .disclaimer { grid-column: 1 / -1; font-size: 12px !important; max-width: 90ch; }
-.clubhouse-door { display: inline-block; width: 48px; height: 56px; border: 0; background: none; padding: 4px; opacity: .55; transition: opacity .2s, transform .2s; }
-.clubhouse-door:hover { opacity: 1; transform: rotate(-6deg); }
-.clubhouse-door svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.clubhouse-door circle { fill: var(--yellow); stroke: none; }
+/* SECRET CLUBHOUSE DOOR (Morgan's door.pdf): a page-colored door, so closed it is only the little window and the knob.
+   On a loop it cracks open on its hinge (left edge), showing the dark doorway behind it, and gold holo streaks pop out
+   of the gap, jitter with excitement, then tuck back in as it closes. Light and dark swap with --ink / --paper. */
+.clubhouse-door { display: inline-block; width: 40px; height: 64px; border: 0; background: none; padding: 0; }
+.cd { position: relative; display: block; width: 40px; height: 64px; perspective: 130px; perspective-origin: 0 45%; }
+.cd-frame { position: absolute; inset: .5px; border-radius: 20px 20px 0 0; background: var(--ink); opacity: 0; animation: cd-frame 7s infinite; }
+.cd-rays { position: absolute; inset: 0; }
+.cd-ray { position: absolute; left: 0; top: 0; width: 60px; height: 56px; scale: 0; animation: cd-ray 7s infinite;
+  background: #C99A3A; background-image: linear-gradient(90deg, rgba(110,63,24,.65), rgba(110,63,24,0) 70%), var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
+  background-size: 100% 100%, 160px 160px, 100% 100%; background-blend-mode: normal, overlay, normal; }
+.cd-ray:nth-child(1) { clip-path: polygon(28.5px 19.6px, 53.5px 9.2px, 53.4px 16.9px, 30.4px 23.0px); transform-origin: 28.5px 17.2px; animation-delay: .06s; }
+.cd-ray:nth-child(2) { clip-path: polygon(35.0px 34.4px, 36.1px 30.7px, 59.3px 28.5px, 58.5px 38.3px); transform-origin: 35.0px 33.0px; }
+.cd-ray:nth-child(3) { clip-path: polygon(34.0px 47.8px, 33.3px 44.1px, 53.7px 49.3px, 49.1px 54.7px); transform-origin: 33.3px 49.0px; animation-delay: .12s; }
+.cd-door { position: absolute; inset: 0; border-radius: 20px 20px 0 0; background: var(--paper); transform-origin: 0 50%; animation: cd-door 7s infinite; }
+.cd-door svg { display: block; width: 100%; height: 100%; }
+.cd-win { fill: var(--ink); }
+.cd-bars { fill: none; stroke: var(--paper); stroke-width: 2; }
+.cd-knob { fill: #B4914D; }
+@media (max-width: 600px) { .foot a.clubhouse-door { right: 34px; } }   /* room for the gold streaks */
+@keyframes cd-door {
+  0%, 44% { transform: rotateY(0); box-shadow: 0 0 0 rgba(0,0,0,0); animation-timing-function: cubic-bezier(.3,1.5,.6,1); }
+  53%, 86% { transform: rotateY(-52deg); box-shadow: -2px 3px 4px rgba(0,0,0,.2); animation-timing-function: cubic-bezier(.5,0,.7,1); }
+  95%, 100% { transform: rotateY(0); box-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+@keyframes cd-frame { 0%, 44% { opacity: 0; } 45%, 94% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes cd-ray {
+  0%, 51% { scale: 0; rotate: -8deg; }
+  56% { scale: 1.15; rotate: 4deg; }
+  59% { scale: .92; rotate: -2deg; }
+  63% { scale: 1.05; rotate: 2deg; }
+  67% { scale: .95; rotate: -1deg; }
+  71% { scale: 1.04; rotate: 1.5deg; }
+  75% { scale: .96; rotate: -1deg; }
+  79% { scale: 1.03; rotate: 1deg; }
+  83% { scale: 1; rotate: 0deg; }
+  89%, 100% { scale: 0; rotate: -8deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-frame, .cd-ray, .cd-door { animation: none; }
+  .clubhouse-door:hover .cd-frame, .clubhouse-door:focus-visible .cd-frame { opacity: 1; }
+  .clubhouse-door:hover .cd-door, .clubhouse-door:focus-visible .cd-door { transform: rotateY(-52deg); }
+  .clubhouse-door:hover .cd-ray, .clubhouse-door:focus-visible .cd-ray { scale: 1; }
+}
 
 /* LIGHTBOX */
 .lightbox { inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0;   /* fills the window but stops at a classic scrollbar (100vw ran under it) */ padding: 0; border: 0; background: rgba(12,12,11,.985); color: #F3EFE8; }
