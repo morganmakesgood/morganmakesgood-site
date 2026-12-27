@@ -261,7 +261,7 @@ const TESTIMONIALS = [
 
 /* color: the palette color of the category's badge (shown on every gallery card while "All" is picked); icon: see CAT_ICONS in main.js */
 const CATS = [
-  { id: 'all', label: 'All' },
+  { id: 'all', label: 'All', color: 2 },   // only the picker's selected dot uses this one
   { id: 'web', label: 'Web', color: 3 },
   { id: 'brand', label: 'Branding', color: 6 },
   { id: 'print', label: 'Print', color: 0 },

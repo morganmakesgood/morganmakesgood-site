@@ -1061,6 +1061,7 @@
   };
   $('#qTrack').innerHTML = TESTIMONIALS.map(t => `
     <figure class="q">
+      <span class="q-pin" aria-hidden="true"></span>
       <img class="q-photo" src="${t.photo || ph(680, 750, t.color, t.name, 'Headshot · 680 × 750')}" alt="Headshot of ${esc(t.name)}" width="800" height="882" loading="lazy">
       <div class="q-top">
         <span class="q-icon" style="--hc:${PALETTE[t.color].hex}" aria-hidden="true"><svg viewBox="0 0 24 24">${Q_ICONS[t.icon]}</svg></span>
@@ -1083,6 +1084,31 @@
   fitQuotes();
   if (document.fonts) document.fonts.ready.then(fitQuotes);
   addEventListener('resize', fitQuotes);
+
+  /* TESTIMONIAL cards hang from a gold pin at the top: the same damped spring as the What I Do strips swings them a
+     little about the pin while the page scrolls, and they settle back to a slightly crooked rest angle (--rest in CSS). */
+  {
+    const cards = $$('#qTrack .q');
+    const F = [1, -.75, .9];   // each card swings its own way and amount
+    let ang = 0, vel = 0, lastY = scrollY, lastT = performance.now(), sv = 0, running = false, seen = false, lastScroll = 0;
+    const K = 70, C = 4.2, GAIN = .0009, MAX = 2.2;   // spring stiffness, damping, deg per px/s of scroll, cap
+    const set = a => cards.forEach((c, i) => c.style.setProperty('--sw', (a * F[i % F.length]).toFixed(3) + 'deg'));
+    const step = now => {
+      const dt = Math.min(.034, (now - lastT) / 1000); lastT = now;
+      const y = scrollY, v = (y - lastY) / Math.max(dt, .001); lastY = y;
+      sv += (v - sv) * Math.min(1, dt * 18);
+      const target = Math.max(-MAX, Math.min(MAX, sv * GAIN));
+      vel += ((target - ang) * K - vel * C) * dt; ang += vel * dt;
+      set(ang);
+      if (now - lastScroll < 300 || Math.abs(ang) > .005 || Math.abs(vel) > .005 || Math.abs(sv) > 1) requestAnimationFrame(step);
+      else { running = false; ang = vel = 0; set(0); }
+    };
+    const wake = () => { if (!running) { running = true; lastT = performance.now(); lastY = scrollY; requestAnimationFrame(step); } };
+    if (cards.length && !reduced) {
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe($('#qTrack'));
+      addEventListener('scroll', () => { lastScroll = performance.now(); if (seen) wake(); }, { passive: true });
+    }
+  }
 
   /* RANGE GALLERY + DARK SIDE */
   const gal = $('#gallery'), grid = $('#grid'), darkToggle = $('#darkToggle');

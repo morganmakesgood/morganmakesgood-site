@@ -788,6 +788,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .quotes .r-head { text-align: center; }
 }
 
+/* testimonial cards hang from a gold holo pin near the top centre: they swing about it while the page scrolls
+   (--sw, set by main.js) and rest a little crooked (--rest) */
+.quotes .q { position: relative; transform-origin: 50% 25px; transform: rotate(calc(var(--rest, 0deg) + var(--sw, 0deg))); }
+.quotes .q:nth-child(3n+1) { --rest: -1.1deg; }
+.quotes .q:nth-child(3n+2) { --rest: .7deg; }
+.quotes .q:nth-child(3n) { --rest: -.5deg; }
+.q-pin { position: absolute; z-index: 2; left: 50%; top: 12px; width: 26px; aspect-ratio: 1; margin-left: -13px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.3);
+  background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; }
+
 /* What I do numbers: same 56px circle as the Good Work logomarks */
 .svc-top { display: flex; align-items: center; gap: 16px; }
 .svc .n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: 0; color: #1C1C1C;
