@@ -18,7 +18,7 @@ const CASES = (() => {
   const GL = 'img/work/greenlight/', GP = 'img/work/gangplank/', TY = 'img/work/titanium/', SC = 'img/work/sams/';
   return {
     greenlight: {
-      title: 'Greenlight Analytics', color: 0, logo: 'img/logos/greenlight.svg', logoBg: '#132638', logoNudge: -4,
+      title: 'Greenlight Analytics', color: 0, logo: 'img/logos/greenlight.svg', logoBg: '#132638', logoSize: 54, logoNudge: -4,
       tags: ['Web Design', 'UI Design', 'Motion'],
       lede: 'A cinematic website for a data analytics firm that works in the movies, built from one line of their brand guide.',
       problem: [
