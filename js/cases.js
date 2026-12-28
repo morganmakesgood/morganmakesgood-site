@@ -180,7 +180,7 @@ const LIVE_PAGES = {
   'ty-ashley-d': {"w":1440,"h":4877,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-ashley-m': {"w":390,"h":5625,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-studio-d': {"w":1440,"h":5683,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
-  'ty-studio-m': {"w":390,"h":8683,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-studio-m': {"w":390,"h":8694,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-schedule-d': {"w":1440,"h":6196,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-schedule-m': {"w":390,"h":6276,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-retreats-d': {"w":1440,"h":6761,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
