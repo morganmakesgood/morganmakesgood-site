@@ -45,15 +45,18 @@
 /* CALLOUT: a big sticker like the home page's "GOOD!" ones: the shape (set by case.js) filled with the gold holo and grain,
    the words in ink, tilted a little, popping on as it scrolls into view. Sizes are in cqw (hundredths of the sticker's width)
    so the words always fit inside the shape. A stat sits on the oval starburst, a quote on the wavy oval. */
-/* it tucks up under the bottom of the story cards, which sit on top of it */
-.cs-call { position: relative; z-index: 1; container-type: inline-size; width: min(760px, 100%); margin: calc(-1 * clamp(28px, 4vw, 56px)) auto 0;
+/* it overlaps the bottom of the story cards, stuck on top of them */
+.cs-call { position: relative; z-index: 3; container-type: inline-size; width: min(760px, 100%); margin: calc(-1 * clamp(28px, 4vw, 56px)) auto 0;
   display: grid; place-items: center; color: #1C1C1C; rotate: -3deg;
   filter: drop-shadow(0 6px 10px light-dark(rgba(0, 0, 0, .12), rgba(0, 0, 0, .35))); }
 .call-holo { position: absolute; inset: 0; background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
   background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .call-in { position: relative; display: grid; justify-items: center; gap: 2.2cqw; text-align: center; padding: 10cqw 15cqw 11cqw; }   /* cqw: share of the sticker's width */
-.cs-call.stat .call-in { padding: 13cqw 19cqw 14cqw; }   /* the starburst's points need a little more room */
+.cs-call.stat .call-in { padding: 13cqw 19cqw 14cqw; }
+/* the stat sticker leans the other way and sits off to the right on wider screens, so placement feels less set (centered on phones) */
+.cs-call.stat { rotate: 3deg; }
+@media (min-width: 761px) { .cs-call.stat { margin-right: 4%; } }   /* the starburst's points need a little more room */
 .cs-call .big-n { font: 400 19cqw/.85 var(--display); }
 .cs-call blockquote { margin: 0; font: 400 7cqw/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
 .cs-call .call-t { font-size: clamp(14px, 2.5cqw, 19px); font-weight: 800; line-height: 1.3; text-wrap: balance; }
