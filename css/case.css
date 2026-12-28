@@ -219,3 +219,49 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
   .browser .dots { gap: 4px; padding: 3px 7px; }
   .browser .dots i { width: 6px; height: 6px; }
 }
+
+/* STORY looks (?story=a|b|c). The gold holo here is the static radial gold (main.js, which paints the live holo, isn't on this page). */
+.cs-page { --gold-solid: #C99A3A; }
+.st-n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #1C1C1C;
+  background: var(--gold-fill); font: 400 24px/1 var(--display); letter-spacing: .02em; padding-top: .06em; box-shadow: 0 .12em .3em rgba(0, 0, 0, .28); }
+@media (max-width: 760px) { .st-n { width: 48px; font-size: 21px; } }
+
+/* a: the title on an ink strip, pinned at its left end by the gold number; it hangs at a small angle and swings with the scroll */
+.st-a .st-top { display: flex; align-items: center; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.st-a .st-n { position: relative; z-index: 2; }
+.st-strip { position: relative; z-index: 1; margin: 0 0 0 -22px; padding: .135em .45em .105em calc(22px + .4em);
+  font: 400 clamp(32px, 3.2vw, 48px)/.95 var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper);
+  transform-origin: 0 50%; transform: rotate(calc(var(--tilt, -2deg) + var(--swing, 0deg))); box-shadow: 0 .03em .07em rgba(0, 0, 0, .09); will-change: transform; }
+@media (max-width: 760px) { .st-strip { margin-left: -18px; padding-left: calc(18px + .35em); } }
+
+/* b and c sit on the page color, so the cards stand out */
+.story-b, .story-c { background: transparent; }
+.story-b .cs-call, .story-c .cs-call { background: var(--card); }
+
+/* b: Morgan Special cards. A number above a 2px page-colored divider, then the text; they come in askew and straighten up */
+.st-b { background: var(--card); padding: 0 0 clamp(20px, 2.4vw, 32px); opacity: 0; --tilt: 4deg; --dy: -14px; transform-origin: 0% 50%; }
+.st-b:nth-child(2) { --tilt: -3.5deg; --dy: 18px; transform-origin: 100% 100%; }
+.st-b:nth-child(3) { --tilt: 3.5deg; --dy: 12px; transform-origin: 50% 0%; }
+.st-b.in { animation: st-akimbo 1.25s cubic-bezier(.2, .8, .2, 1) both; }
+.st-b:nth-child(2).in { animation-delay: .12s; } .st-b:nth-child(3).in { animation-delay: .24s; }
+@keyframes st-akimbo {
+  0%   { opacity: 0; translate: 70px var(--dy); rotate: var(--tilt); }
+  45%  { opacity: 1; translate: 0 var(--dy); rotate: var(--tilt); }
+  75%  { translate: 0 calc(var(--dy) * -.12); rotate: calc(var(--tilt) * -.18); }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+.st-b .st-head { display: flex; align-items: center; gap: 16px; padding: clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 32px); border-bottom: 2px solid var(--paper); margin-bottom: clamp(16px, 2vw, 24px); }
+.st-b .st-head .st-n { background: none; box-shadow: none; width: auto; aspect-ratio: auto; color: var(--cc); font-size: clamp(32px, 3vw, 44px); padding: 0; }
+.st-b .cs-ch-h { margin: 0; }
+.st-b .st-body { padding: 0 clamp(20px, 2.4vw, 32px); }
+
+/* c: testimonial cards hung from a gold pin on the top edge, resting a little crooked and swinging with the scroll */
+.story-c .cs-cols { row-gap: clamp(48px, 6vw, 72px); padding-top: 28px; }
+.st-c { position: relative; background: var(--card); padding: clamp(40px, 4vw, 52px) clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px);
+  transform-origin: 50% 0; transform: rotate(calc(var(--rest, 0deg) + var(--sw, 0deg))); }
+.st-c:nth-child(1) { --rest: -.6deg; } .st-c:nth-child(2) { --rest: .9deg; } .st-c:nth-child(3) { --rest: -.7deg; }
+.st-pin { position: absolute; z-index: 2; left: 50%; top: 0; width: 56px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: var(--gold-fill); box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
+@media (max-width: 760px) { .st-pin { width: 48px; } }
+.st-c.reveal { translate: 0 28px; } .st-c.reveal.in { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .st-b { opacity: 1; animation: none !important; } .st-strip { will-change: auto; } }

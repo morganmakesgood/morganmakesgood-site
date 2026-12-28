@@ -16,7 +16,7 @@
   const q = new URLSearchParams(location.search);
   const slug = CASES[q.get('p')] ? q.get('p') : CASE_ORDER[0];
   const c = CASES[slug], hex = PALETTE[c.color].hex;
-  const url = p => `case.html?p=${p}`;
+  const url = p => `case.html?p=${p}${q.get('story') ? '&story=' + q.get('story') : ''}`;   // keeps the story look being compared
   document.title = `${c.title} Case Study — Morgan Makes Good`;
   document.body.style.setProperty('--cc', hex);
 
@@ -97,13 +97,32 @@
       ${KIND[s.kind](s, si)}
     </section>`);
 
-  /* STORY */
+  /* STORY: three looks to compare, picked with ?story=a|b|c (a is the default).
+     a: each title on an ink strip pinned up by a gold holo number, like What I Do.
+     b: cards that come in askew and straighten up, like The Morgan Special.
+     c: cards hung from a gold holo pin, like the testimonials. */
   const CH = [['problem', 'The Problem', 0], ['solution', 'The Solution', 3], ['results', 'The Results', 5]];
-  const chapter = ([k, h, col], extra = '') => `
-    <section class="cs-ch reveal" aria-labelledby="ch-${k}">
-      <h2 id="ch-${k}" class="cs-ch-h"><span class="dot" style="--d:${PALETTE[col].hex}"></span>${h}</h2>
-      ${c[k].map(p => `<p>${md(p)}</p>`).join('')}${extra}
+  const STORY = ['a', 'b', 'c'].includes(q.get('story')) ? q.get('story') : 'a';
+  const TILT = [-2, 1.6, -1.2];
+  const chapter = ([k, h, col], i) => {
+    const n = String(i + 1).padStart(2, '0'), body = c[k].map(p => `<p>${md(p)}</p>`).join('');
+    if (STORY === 'a') return `
+    <section class="cs-ch st-a reveal" aria-labelledby="ch-${k}">
+      <div class="st-top"><span class="st-n" aria-hidden="true">${n}</span><h2 id="ch-${k}" class="st-strip" style="--tilt:${TILT[i]}deg">${h}</h2></div>
+      <div class="st-body">${body}</div>
     </section>`;
+    if (STORY === 'b') return `
+    <section class="cs-ch st-b" aria-labelledby="ch-${k}">
+      <div class="st-head"><span class="st-n" aria-hidden="true">${n}</span><h2 id="ch-${k}" class="cs-ch-h">${h}</h2></div>
+      <div class="st-body">${body}</div>
+    </section>`;
+    return `
+    <section class="cs-ch st-c reveal" aria-labelledby="ch-${k}">
+      <span class="st-pin" aria-hidden="true"></span>
+      <h2 id="ch-${k}" class="cs-ch-h"><span class="dot" style="--d:${PALETTE[col].hex}"></span>${h}</h2>
+      ${body}
+    </section>`;
+  };
   const callout = () => !c.callout ? '' : c.callout.kind === 'stat'
     ? `<aside class="cs-call stat reveal"><span class="big-n">${esc(c.callout.big)}</span><span class="call-t">${esc(c.callout.text)}</span></aside>`
     : `<aside class="cs-call quote reveal"><blockquote>“${esc(c.callout.text)}”</blockquote><span class="call-t">${esc(c.callout.by)}</span></aside>`;
@@ -130,7 +149,7 @@
     </section>`;
 
   const body = `<div class="cs-show band">${c.sets.map(setHTML).join('')}</div>
-    <div class="cs-story band"><div class="cs-cols">${CH.map(ch => chapter(ch)).join('')}</div>${callout()}</div>`;
+    <div class="cs-story band story-${STORY}"><div class="cs-cols">${CH.map(chapter).join('')}</div>${callout()}</div>`;
   $('#main').innerHTML = hero + body + next;
 
   /* footer reveal, as on home: pin the page's bottom edge to the bottom of the screen so the footer slides up over it */
@@ -154,6 +173,42 @@
       if (d) show(+d.dataset.pg); else if (st) show(at + +st.dataset.step);
     });
   });
+
+  /* STORY motion */
+  if (STORY === 'b') {
+    const cards = $$('.st-b');
+    if (reduced) cards.forEach(el => el.classList.add('in'));
+    else {
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (en.intersectionRatio >= .3) en.target.classList.add('in');
+        else if (!en.isIntersecting) en.target.classList.remove('in');
+      }), { threshold: [0, .3] });
+      cards.forEach(el => io.observe(el));
+    }
+  }
+  if ((STORY === 'a' || STORY === 'c') && !reduced) {
+    /* the damped spring from the home page: things lag behind the scroll, swing past level when it stops, and settle */
+    const els = STORY === 'a' ? $$('.st-strip') : $$('.st-c'), prop = STORY === 'a' ? '--swing' : '--sw';
+    const F = STORY === 'a' ? [1, 1, 1] : [1, .8, -.9];
+    const [K, C, GAIN, MAX] = STORY === 'a' ? [140, 7.5, .0016, 4.5] : [70, 4.2, .0009, 2.2];
+    let ang = 0, vel = 0, lastY = scrollY, lastT = 0, sv = 0, running = false, seen = false, lastScroll = 0;
+    const set = a => els.forEach((e, i) => e.style.setProperty(prop, (a * F[i % 3]).toFixed(3) + 'deg'));
+    const step = now => {
+      const dt = Math.min(.034, (now - lastT) / 1000); lastT = now;
+      const y = scrollY, v = (y - lastY) / Math.max(dt, .001); lastY = y;
+      sv += (v - sv) * Math.min(1, dt * 18);
+      const target = Math.max(-MAX, Math.min(MAX, sv * GAIN));
+      vel += ((target - ang) * K - vel * C) * dt; ang += vel * dt;
+      set(ang);
+      if (now - lastScroll < 300 || Math.abs(ang) > .005 || Math.abs(vel) > .005 || Math.abs(sv) > 1) requestAnimationFrame(step);
+      else { running = false; ang = vel = 0; set(0); }
+    };
+    const wake = () => { if (!running) { running = true; lastT = performance.now(); lastY = scrollY; requestAnimationFrame(step); } };
+    if (els.length) {
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe($('.cs-story'));
+      addEventListener('scroll', () => { lastScroll = performance.now(); if (seen) wake(); }, { passive: true });
+    }
+  }
 
   /* videos play only while on screen */
   const vio = new IntersectionObserver(es => es.forEach(en => {
