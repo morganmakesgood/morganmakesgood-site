@@ -445,7 +445,7 @@
     return `<div class="peg" style="--pc:${color}" aria-hidden="true"><div class="peg-board">${items}${holders}${tags}</div></div>`;
   };
   $('#featGrid').innerHTML = FEATURED.map(f => `
-    <a class="feat" href="#work" data-todo="the ${esc(f.title)} case study page">
+    <a class="feat" href="case.html?p=${f.slug}">
       <div class="pic${f.peg ? ' has-peg' : ''}">${f.peg && PEGBOARDS[f.peg] ? pegboard(PEGBOARDS[f.peg], PALETTE[f.color].hex) : `<img src="${ph(1600, 1200, f.color, f.title, 'Case study teaser image')}" alt="${esc(f.title)} (placeholder)" loading="lazy">`}</div>
       <div class="feat-text">
         <div class="feat-top"><h3>${esc(f.title)}</h3></div>

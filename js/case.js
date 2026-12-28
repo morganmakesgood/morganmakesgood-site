@@ -1,0 +1,170 @@
+/* CASE STUDY PAGE: builds case.html?p=<slug>&v=<a|b|c> from CASES (js/cases.js).
+   Three layout options share the same building blocks (hero, story chapters, design sets, callout, next link):
+     a  Chapters        — story and designs alternate down the page: Problem, then designs, Solution, designs, Results.
+     b  Showcase First  — the designs come first, the story follows in three columns.
+     c  Split Scroll    — each chapter's text sticks on the left while its designs scroll by on the right.
+   Every design opens bigger in the zoom viewer, with arrows to step through the whole page. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');   // **bold** in the copy
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nav menu (same as the main page)
+  const nav = $('.nav'), menuBtn = $('.menu-btn');
+  menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+
+  const q = new URLSearchParams(location.search);
+  const slug = CASES[q.get('p')] ? q.get('p') : CASE_ORDER[0];
+  const V = ['a', 'b', 'c'].includes(q.get('v')) ? q.get('v') : 'a';
+  const c = CASES[slug], hex = PALETTE[c.color].hex;
+  const url = (p, v = V) => `case.html?p=${p}${v !== 'a' ? '&v=' + v : ''}`;
+  document.title = `${c.title} Case Study — Morgan Makes Good`;
+  document.body.style.setProperty('--cc', hex);
+  document.body.dataset.v = V;
+
+  /* MEDIA: a path with no extension is a video (.webm/.mp4 + .jpg poster), anything else an image */
+  const isVid = p => !/\.[a-z0-9]+$/i.test(p);
+  const media = (p, alt) => isVid(p)
+    ? `<video muted loop playsinline preload="none" poster="${p}.jpg" aria-label="${esc(alt)}"><source src="${p}.webm" type="video/webm"><source src="${p}.mp4" type="video/mp4"></video>`
+    : `<img src="${p}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+
+  /* ZOOM: every [data-z] opens in the viewer; Z holds what each one shows */
+  const Z = [];
+  const zoomable = (inner, p, cap, cls = '') => {
+    Z.push({ p, cap });
+    return `<button type="button" class="z ${cls}" data-z="${Z.length - 1}" aria-label="See ${esc(cap)} bigger">${inner}</button>`;
+  };
+
+  /* DESIGN SETS */
+  const tag = (t, r = 0) => `<span class="cs-tag" style="--r:${r}deg">${esc(t)}</span>`;
+  const web = (s, si) => {
+    const tabs = s.pages.map((pg, i) => `<button type="button" role="tab" aria-selected="${!i}" data-pg="${i}">${esc(pg.name)}</button>`).join('');
+    const panes = s.pages.map((pg, i) => `
+      <div class="web-pane${pg.desk && pg.mob ? ' both' : ''}" role="tabpanel" data-pane="${i}"${i ? ' hidden' : ''}>
+        ${pg.desk ? zoomable(`<span class="browser"><span class="dots"><i></i><i></i><i></i></span>${media(pg.desk, pg.name + ', desktop')}</span>`, pg.deskHi || pg.desk, `${pg.name} Page, Desktop`, 'desk') : ''}
+        ${pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : ''}
+      </div>`).join('');
+    return `<div class="web" data-web="${si}"><div class="web-tabs" role="tablist" aria-label="${esc(s.label)} pages">${tabs}</div>${panes}</div>`;
+  };
+  const ads = s => s.flights.map(f => `
+    <div class="flight"><h4>${esc(f.name)}</h4><div class="flight-row">${f.ads.map(a => {
+      const [w, h] = a.size.split('x').map(Number);
+      return `<figure style="--w:${w};--h:${h}">${zoomable(media(a.src, `${f.name}, ${a.size}`), a.hi || a.src, `${f.name}, ${a.size}`)}<figcaption>${a.size}</figcaption></figure>`;
+    }).join('')}</div></div>`).join('');
+  const print = s => `<div class="prints">${s.items.map(it => `<figure class="${it.wide ? 'wide' : ''}">${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}<figcaption>${esc(it.cap)}</figcaption></figure>`).join('')}</div>`;
+  const mailer = s => s.items.map(it => `
+    <div class="mailer"><h4>${esc(it.cap)}</h4><div class="mailer-row">
+      <figure>${zoomable(media(it.cover, it.cap + ', outside'), it.cover, it.cap + ', Outside')}<figcaption>Outside</figcaption></figure>
+      <figure>${zoomable(media(it.inside, it.cap + ', inside'), it.inside, it.cap + ', Inside')}<figcaption>Inside</figcaption></figure>
+    </div></div>`).join('');
+  const icons = s => `<div class="icons${s.items.length > 2 ? ' grid' : ' strips'}" style="--ib:${s.bg}">${s.items.map(it =>
+    zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, s.items.length > 2 ? `Icon: ${it.cap}` : it.cap)).join('')}</div>`;
+  const KIND = { web, ads, print, mailer, icons };
+  const setHTML = (s, si) => `
+    <section class="cs-set reveal" aria-label="${esc(s.label)}">
+      <header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>
+      ${KIND[s.kind](s, si)}
+    </section>`;
+
+  /* STORY */
+  const CH = [['problem', 'The Problem', 0], ['solution', 'The Solution', 3], ['results', 'The Results', 5]];
+  const chapter = ([k, h, col], extra = '') => `
+    <section class="cs-ch reveal" aria-labelledby="ch-${k}">
+      <h2 id="ch-${k}" class="cs-ch-h"><span class="dot" style="--d:${PALETTE[col].hex}"></span>${h}</h2>
+      ${c[k].map(p => `<p>${md(p)}</p>`).join('')}${extra}
+    </section>`;
+  const callout = () => !c.callout ? '' : c.callout.kind === 'stat'
+    ? `<aside class="cs-call stat reveal"><span class="big-n">${esc(c.callout.big)}</span><span class="call-t">${esc(c.callout.text)}</span></aside>`
+    : `<aside class="cs-call quote reveal"><blockquote>“${esc(c.callout.text)}”</blockquote><span class="call-t">${esc(c.callout.by)}</span></aside>`;
+
+  const hero = `
+    <section class="cs-hero band">
+      <div class="cs-hero-in">
+        <a class="cs-back" href="index.html#work">← All Selected Work</a>
+        <p class="script cs-eyebrow">A Case Study</p>
+        <h1 class="cs-title">${esc(c.title)}</h1>
+        <p class="cs-lede">${esc(c.lede)}</p>
+        <ul class="cs-tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      </div>
+      <div class="cs-badge" style="--lb:${c.logoBg}">${c.logo ? `<img src="${c.logo}" alt="${esc(c.title)} logo"${c.logoFull ? ' class="full"' : ''}>` : `<span>${esc(c.title)}</span>`}</div>
+    </section>`;
+
+  const i = CASE_ORDER.indexOf(slug), nx = CASE_ORDER[(i + 1) % CASE_ORDER.length];
+  const next = `
+    <section class="cs-next band">
+      <a href="${url(nx)}" style="--nc:${PALETTE[CASES[nx].color].hex}">
+        <span class="script">Next Case Study</span>
+        <span class="cs-next-t">${esc(CASES[nx].title)} <span class="arr">→</span></span>
+      </a>
+    </section>`;
+
+  const S = c.sets.map(setHTML);
+  let body;
+  if (V === 'a') {
+    // story and designs alternate; any sets left over follow the results
+    body = `<div class="cs-flow band">
+      ${chapter(CH[0])}${S[0] || ''}
+      ${chapter(CH[1])}${S[1] || ''}
+      ${chapter(CH[2], callout())}${S.slice(2).join('')}
+    </div>`;
+  } else if (V === 'b') {
+    body = `<div class="cs-show band">${S.join('')}</div>
+      <div class="cs-story band"><div class="cs-cols">${CH.map(ch => chapter(ch)).join('')}</div>${callout()}</div>`;
+  } else {
+    // each chapter's text sticks beside its designs; the results get the callout and any leftover sets
+    const pair = (ch, sets, extra = '') => `<div class="cs-split"><div class="cs-split-t">${chapter(ch, extra)}</div><div class="cs-split-d">${sets.join('')}</div></div>`;
+    body = `<div class="band cs-splits">${pair(CH[0], S.slice(0, 1))}${pair(CH[1], S.slice(1, 2))}${pair(CH[2], S.slice(2), callout())}</div>`;
+  }
+  $('#main').innerHTML = hero + body + next;
+
+  /* layout switcher (for picking an option) */
+  const NAMES = { a: 'Chapters', b: 'Showcase First', c: 'Split Scroll' };
+  $('#csSwitch').innerHTML = `<span>Layout</span>${Object.entries(NAMES).map(([k, n]) =>
+    `<a href="${url(slug, k)}"${k === V ? ' aria-current="page"' : ''} title="${n}">${k.toUpperCase()}<em>${n}</em></a>`).join('')}`;
+
+  /* website tabs */
+  $$('.web').forEach(w => w.addEventListener('click', e => {
+    const b = e.target.closest('[data-pg]'); if (!b) return;
+    $$('[data-pg]', w).forEach(t => t.setAttribute('aria-selected', t === b));
+    $$('[data-pane]', w).forEach(p => { p.hidden = p.dataset.pane !== b.dataset.pg; });
+    playVisible();
+  }));
+
+  /* videos play only while on screen */
+  const vio = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !reduced && !en.target.closest('[hidden]')) en.target.play().catch(() => {}); else en.target.pause();
+  }), { threshold: .2 });
+  $$('#main video').forEach(v => vio.observe(v));
+  const playVisible = () => $$('#main video').forEach(v => { vio.unobserve(v); vio.observe(v); });
+
+  /* sections rise in as they scroll into view */
+  if (reduced) $$('.reveal').forEach(el => el.classList.add('in'));
+  else {
+    const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }), { threshold: .12 });
+    $$('.reveal').forEach(el => rio.observe(el));
+  }
+
+  /* ZOOM VIEWER */
+  const dlg = $('#zoom'), stage = $('#zoomStage'), cap = $('#zoomCap');
+  let at = 0;
+  const show = n => {
+    at = (n + Z.length) % Z.length;
+    const z = Z[at];
+    stage.innerHTML = isVid(z.p)
+      ? `<video autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
+      : `<img src="${z.p}" alt="${esc(z.cap)}">`;
+    cap.textContent = `${z.cap}  ·  ${at + 1} of ${Z.length}`;
+  };
+  $('#main').addEventListener('click', e => {
+    const b = e.target.closest('[data-z]'); if (!b) return;
+    show(+b.dataset.z); dlg.showModal();
+  });
+  $('#zoomX').addEventListener('click', () => dlg.close());
+  $('#zoomPrev').addEventListener('click', () => show(at - 1));
+  $('#zoomNext').addEventListener('click', () => show(at + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  dlg.addEventListener('close', () => { stage.innerHTML = ''; });
+})();
