@@ -41,13 +41,13 @@
     const img = big
       ? `<img src="${f}.webp" alt="" decoding="async">`
       : `<img src="${f}-sm.webp" srcset="${f}-sm.webp ${m === 'd' ? 1000 : 400}w, ${f}.webp ${m === 'd' ? 2160 : 780}w" sizes="${m === 'd' ? '(min-width: 1100px) 980px, 90vw' : '240px'}" alt="" loading="lazy" decoding="async">`;
-    const loops = L.loops.map(([x, y, w, h, v]) =>
-      `<video class="pg-loop" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" muted loop playsinline preload="none" aria-hidden="true"><source src="${LIVE_DIR + v}.mp4" type="video/mp4"></video>`).join('');
+    const lines = L.layers.map(([k, x, y, w, h, ex, ey, ew, eh, mk]) =>
+      `<span class="pg-ln" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;-webkit-mask-image:url('${LIVE_DIR + mk}');mask-image:url('${LIVE_DIR + mk}')" aria-hidden="true"><i class="ln-${k}" style="left:${ex}%;top:${ey}%;width:${ew}%;height:${eh}%"></i></span>`).join('');
     const reveals = L.reveals.map(({ s: [x, y, w, h], c }) => {
       const hole = c ? `;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${c[0]}% ${c[1]}%,${c[0]}% ${c[3]}%,${c[2]}% ${c[3]}%,${c[2]}% ${c[1]}%,${c[0]}% ${c[1]}%)` : '';
       return `<span class="pg-reveal" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%${hole}" aria-hidden="true"></span>`;
     }).join('');
-    return `<span class="pg" style="--W:${L.w};aspect-ratio:${L.w}/${L.h}">${img}${loops}${reveals}</span>`;
+    return `<span class="pg" style="--W:${L.w};aspect-ratio:${L.w}/${L.h}">${img}${lines}${reveals}</span>`;
   };
   const web = (s, si) => {
     const tabs = s.pages.map((pg, i) => `<button type="button" role="tab" aria-selected="${!i}" data-pg="${i}">${esc(pg.name)}</button>`).join('');
@@ -143,7 +143,6 @@
   const rvio = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('inview', en.isIntersecting)), { threshold: .25 });
   const watchLive = el => {
     $$('.pg-reveal', el).forEach(r => reduced ? r.classList.add('inview') : rvio.observe(r));
-    $$('.pg-loop', el).forEach(v => vio.observe(v));
   };
   $$('#main .pg-reveal').forEach(r => reduced ? r.classList.add('inview') : rvio.observe(r));
 
@@ -178,7 +177,7 @@
   $('#zoomNext').addEventListener('click', () => show(at + 1));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
-  dlg.addEventListener('close', () => { $$('.pg-loop', stage).forEach(v => vio.unobserve(v)); $$('.pg-reveal', stage).forEach(r => rvio.unobserve(r)); stage.innerHTML = ''; });
+  dlg.addEventListener('close', () => { $$('.pg-reveal', stage).forEach(r => rvio.unobserve(r)); stage.innerHTML = ''; });
 
   /* FOOTER: copy email, contact form (same as the home page) */
   const toastEl = $('#toast'); let toastT;
