@@ -105,9 +105,26 @@
       <h2 id="ch-${k}" class="cs-ch-h"><span class="dot" style="--d:${PALETTE[col].hex}"></span>${h}</h2>
       ${c[k].map(p => `<p>${md(p)}</p>`).join('')}
     </section>`;
-  const callout = () => !c.callout ? '' : c.callout.kind === 'stat'
-    ? `<aside class="cs-call stat reveal"><span class="big-n gold">${esc(c.callout.big)}</span><span class="call-t">${esc(c.callout.text)}</span></aside>`
-    : `<aside class="cs-call quote reveal"><blockquote>“${esc(c.callout.text)}”</blockquote><span class="call-t">${esc(c.callout.by)}</span></aside>`;
+  /* CALLOUT: a big "GOOD!" style sticker in the gold holo, with the words in ink on it. The shapes are the home page's:
+     a stat gets the oval starburst, a quote the wavy oval. The shape stretches to the sticker's box. */
+  const ring = (cx, cy, rx, ry, n, wob, spikes) => {
+    const pts = [], N = spikes ? n * 2 : 160;
+    for (let i = 0; i < N; i++) {
+      const t = i / N * Math.PI * 2, k = spikes ? (i % 2 ? wob : 1) : 1 + wob * Math.sin(n * t);
+      pts.push(`${(cx + Math.cos(t) * rx * k).toFixed(1)},${(cy + Math.sin(t) * ry * k).toFixed(1)}`);
+    }
+    return `<polygon points="${pts.join(' ')}"/>`;
+  };
+  const stickerMask = shape => `url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 124' preserveAspectRatio='none'>${shape}</svg>`)}&quot;)`;
+  const callout = () => {
+    if (!c.callout) return '';
+    const stat = c.callout.kind === 'stat';
+    const mask = stickerMask(stat ? ring(100, 62, 98, 60, 26, .84, true) : ring(100, 62, 92, 56, 14, .06));
+    const inner = stat
+      ? `<span class="big-n">${esc(c.callout.big)}</span><span class="call-t">${esc(c.callout.text)}</span>`
+      : `<blockquote>“${esc(c.callout.text)}”</blockquote><span class="call-t">${esc(c.callout.by)}</span>`;
+    return `<aside class="cs-call ${stat ? 'stat' : 'quote'} reveal"><span class="call-holo" style="-webkit-mask-image:${mask};mask-image:${mask}" aria-hidden="true"></span><div class="call-in">${inner}</div></aside>`;
+  };
 
   const hero = `
     <section class="cs-hero band">
