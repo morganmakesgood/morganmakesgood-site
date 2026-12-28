@@ -122,7 +122,7 @@ const CASES = (() => {
       ]
     },
     'sams-club': {
-      title: 'Sam’s Club', color: 5, logo: null, logoBg: '#52B1E8',
+      title: 'Sam’s Club', color: 5, logo: 'img/logos/sams-club.svg', logoBg: '#0067A0',
       tags: ['Web Design', 'Digital Ads', 'Mail Design'],
       lede: 'A holiday membership campaign across mail, social, digital and landing pages, tuned to three kinds of shopper.',
       problem: [
