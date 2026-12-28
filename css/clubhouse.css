@@ -45,7 +45,7 @@
 
 /* everything stacked and centered: hello, the big title, the fortune teller, then the step text and messages */
 .club-head { max-width: none; width: 100%; }
-.club-title { font: 400 clamp(76px, 13.4vw, 193px)/.9 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.club-title { font: 400 clamp(76px, 13.4vw, 193px)/.8 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
 .club-hello { margin-bottom: 0; }
 .ft { width: min(100%, 640px); justify-self: center; }
 .club-foot .club-step { margin: 0; }

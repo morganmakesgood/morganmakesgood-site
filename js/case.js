@@ -50,24 +50,33 @@
     }).join('');
     return `<span class="pg" style="--W:${L.w};aspect-ratio:${L.w}/${L.h}">${img}${lines}${reveals}</span>`;
   };
+  const STAR = 'M12 0 C 12.8 8, 16 11.2, 24 12 C 16 12.8, 12.8 16, 12 24 C 11.2 16, 8 12.8, 0 12 C 8 11.2, 11.2 8, 12 0 Z';
   const web = (s, si) => {
-    const tabs = s.pages.map((pg, i) => `<button type="button" role="tab" aria-selected="${!i}" data-pg="${i}">${esc(pg.name)}</button>`).join('');
     const panes = s.pages.map((pg, i) => {
       let desk = '', mob = '';
       if (pg.live) {
         Z.push({ live: pg.live, cap: pg.name, g: curSet });   // one entry per page; the frames pick Desktop or Mobile
-        desk = `<div class="z desk pz" data-z="${Z.length - 1}" data-v="d"><span class="browser"><span class="dots"><i></i><i></i><i></i></span><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, desktop. Scrolls.">${livePage(pg.live, 'd')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
-        mob = `<div class="z mob pz" data-z="${Z.length - 1}" data-v="m"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
+        desk = `<div class="z desk pz" data-z="${Z.length - 1}" data-v="d"><span class="browser"><span class="dots"><i></i><i></i><i></i></span><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, desktop. Scrolls.">${livePage(pg.live, 'd')}</span></span></div>`;
+        mob = `<div class="z mob pz" data-z="${Z.length - 1}" data-v="m"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span></div>`;
       } else {
         desk = pg.desk ? zoomable(`<span class="browser"><span class="dots"><i></i><i></i><i></i></span>${media(pg.desk, pg.name + ', desktop')}</span>`, pg.deskHi || pg.desk, `${pg.name} Page, Desktop`, 'desk') : '';
         mob = pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
       }
       return `
-      <div class="web-pane${(pg.live || pg.desk && pg.mob) ? ' both' : ''}${pg.live ? ' live' : ''}" role="tabpanel" data-pane="${i}"${i ? ' hidden' : ''}>${desk}${mob}</div>`;
+      <div class="web-pane${(pg.live || pg.desk && pg.mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${mob}</div>`;
     }).join('');
-    const hint = s.pages.some(p => p.live) ? `<p class="web-hint">Scroll inside each page, or open it full size.</p>` : '';
-    return `<div class="web" data-web="${si}"><div class="web-tabs" role="tablist" aria-label="${esc(s.label)} pages">${tabs}</div>${panes}${hint}</div>`;
+    /* page indicator below the views: arrows either side of fun-fact style dots, with the page name under them */
+    const dots = s.pages.map((pg, i) => `<button type="button" data-pg="${i}" aria-label="${esc(pg.name)}, page ${i + 1} of ${s.pages.length}" aria-current="${!i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR}"/></svg></button>`).join('');
+    const nav = s.pages.length < 2 ? '' : `
+      <div class="web-nav" role="group" aria-label="${esc(s.label)} pages">
+        <button type="button" class="web-step prev" data-step="-1" aria-label="Previous page"><span class="go-arr" aria-hidden="true">←</span></button>
+        <div class="web-ind"><div class="ff-dots web-dots">${dots}</div><p class="web-name" aria-live="polite">${esc(s.pages[0].name)}</p></div>
+        <button type="button" class="web-step next" data-step="1" aria-label="Next page"><span class="go-arr" aria-hidden="true">→</span></button>
+      </div>`;
+    return `<div class="web" data-web="${si}">${panes}${nav}</div>`;
   };
+  /* the line under a website set's label */
+  const webHint = s => s.kind === 'web' ? `<p class="web-hint">${s.pages.some(p => p.live) ? 'Scroll inside each page, or click to open it full size.' : 'Click a page to open it full size.'}</p>` : '';
   const ads = s => s.flights.map(f => `
     <div class="flight"><h4>${esc(f.name)}</h4><div class="flight-row">${f.ads.map(a => {
       const [w, h] = a.size.split('x').map(Number);
@@ -84,7 +93,7 @@
   const KIND = { web, ads, print, mailer, icons };
   const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
-      <header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>
+      <header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>${webHint(s)}
       ${KIND[s.kind](s, si)}
     </section>`);
 
@@ -129,13 +138,22 @@
   const pin = () => mainEl.style.setProperty('--stick', Math.min(0, innerHeight - mainEl.offsetHeight) + 'px');
   new ResizeObserver(pin).observe(mainEl); addEventListener('resize', pin); pin();
 
-  /* website tabs */
-  $$('.web').forEach(w => w.addEventListener('click', e => {
-    const b = e.target.closest('[data-pg]'); if (!b) return;
-    $$('[data-pg]', w).forEach(t => t.setAttribute('aria-selected', t === b));
-    $$('[data-pane]', w).forEach(p => { p.hidden = p.dataset.pane !== b.dataset.pg; });
-    playVisible();
-  }));
+  /* website pages: the dots jump to a page, the arrows step (and wrap) */
+  $$('.web').forEach(w => {
+    const panes = $$('[data-pane]', w), dots = $$('[data-pg]', w), name = $('.web-name', w);
+    let at = 0;
+    const show = i => {
+      at = (i + panes.length) % panes.length;
+      panes.forEach((p, k) => { p.hidden = k !== at; });
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === at));
+      if (name) name.textContent = panes[at].getAttribute('aria-label');
+      playVisible();
+    };
+    w.addEventListener('click', e => {
+      const d = e.target.closest('[data-pg]'), st = e.target.closest('[data-step]');
+      if (d) show(+d.dataset.pg); else if (st) show(at + +st.dataset.step);
+    });
+  });
 
   /* videos play only while on screen */
   const vio = new IntersectionObserver(es => es.forEach(en => {

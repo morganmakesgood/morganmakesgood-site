@@ -96,7 +96,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .feat-sel, .feat-big { display: block; }
 @media (min-width: 700px) { .feat-h { display: table; margin-inline: auto; } }
 .hero-in { position: relative; }
-.mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.9 var(--display); text-transform: uppercase; margin: 0; }
+.mega { position: relative; z-index: 2; font: 400 clamp(76px, 17vw, 230px)/.8 var(--display); text-transform: uppercase; margin: 0; }
 .mega .line { display: block; }
 .cycle-wrap { white-space: nowrap; }
 @media (min-width: 700px) {
