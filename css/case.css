@@ -32,7 +32,9 @@
 @media (min-width: 700px) { .cs-title { font-size: clamp(60px, 11vw, 190px); } }
 @media (max-width: 760px) {
   .cs-hero { grid-template-columns: 1fr; }
-  .cs-badge { order: -1; width: 120px; }
+  /* phones: the sticker sits up in the top-right corner, beside the back link, overlapping the eyebrow row */
+  .cs-hero { position: relative; }
+  .cs-badge { position: absolute; z-index: 1; top: 24px; right: 24px; width: clamp(88px, 26vw, 104px); padding: 0; }
 }
 
 /* STORY CHAPTERS */
