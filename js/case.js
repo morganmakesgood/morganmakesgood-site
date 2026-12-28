@@ -103,15 +103,29 @@
       <header class="cs-set-head t-int">${tag(i.label, -1.8)}</header>
       <div class="t-dd">${z}</div>
       <header class="cs-set-head t-ic">${tag(ic.label, 1.6)}</header>
-      <div class="icons row t-icons" style="--ib:${ic.bg}">${ic.items.map(it => zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, `Icon: ${it.cap}`)).join('')}</div>
-      <figure class="t-anim">${zoomable(media(an.src, an.cap), an.src, an.cap)}</figure>
+      <div class="icons row t-icons" style="--ib:${ic.bg}">${ic.items.map(it => `<span class="ic"><img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy"></span>`).join('')}</div>
+      <figure class="t-anim"><span class="z-no">${media(an.src, an.cap)}</span></figure>
       <div class="t-an">${tag(an.label, -1.4)}</div>
     </div>`;
   };
-  const KIND = { web, ads, print, mailer, icons, trio };
+  /* LOGO + ICONS (Titanium): the logo on its brand blue at left; the icon sets drifting by in two rows at right, no scroll bar */
+  const logoIcons = s => {
+    const L = s.logo, I = s.icons;
+    const row = (r, i) => `<div class="mq-row${i % 2 ? ' rev' : ''}" style="--w:${r.w};--dur:${Math.round(r.w / 60)}s"><div class="mq-track"><img src="${r.src}" alt="" loading="lazy"><img src="${r.src}" alt="" loading="lazy"></div></div>`;
+    return `<div class="trio li">
+      <header class="cs-set-head t-int">${tag(L.label, -1.8)}</header>
+      <div class="t-dd li-logo" style="--lb:${L.bg}"><img src="${L.src}" alt="${esc(L.cap)}"></div>
+      <header class="cs-set-head t-ic">${tag(I.label, 1.6)}</header>
+      <div class="li-icons" style="--ib:${I.bg}" role="img" aria-label="Titanium Yoga's custom icon set">${I.rows.map(row).join('')}</div>
+    </div>`;
+  };
+  /* STRIP: pieces side by side at one shared height, each as wide as its shape needs; the set's tag tucked under the last one */
+  const strip = s => `<div class="strip" style="grid-template-columns:${s.items.map(it => `${it.a}fr`).join(' ')}">${s.items.map(it =>
+    `<figure>${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}</figure>`).join('')}</div><div class="t-an">${tag(s.label, -1.4)}</div>`;
+  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip };
   const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
-      ${s.kind === 'trio' ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
+      ${['trio', 'logoIcons', 'strip'].includes(s.kind) ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
       ${KIND[s.kind](s, si)}
     </section>`);
 

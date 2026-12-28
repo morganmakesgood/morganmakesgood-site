@@ -111,10 +111,13 @@ const CASES = (() => {
           { name: 'New Member Special', live: 'ty-special' },
           { name: 'Contact', live: 'ty-contact' }
         ] },
-        { kind: 'icons', label: 'Icons', bg: '#FAF7F2', items: [{ src: TY + 'icons-1.svg', cap: 'Icon Set, Part 1' }, { src: TY + 'icons-2.svg', cap: 'Icon Set, Part 2' }] },
-        { kind: 'print', label: 'Brand In Action', items: [
-          { src: TY + 'shirt.webp', cap: 'Shirt' },
-          { src: TY + 'hat.webp', cap: 'Hat' }
+        { kind: 'logoIcons', label: 'Logo Design & Icons',
+          logo: { label: 'Logo Design', src: TY + 'logo-full-white.svg', bg: '#005677', cap: 'Titanium Yoga logo' },
+          icons: { label: 'Icons', bg: '#E4E6E6', rows: [{ src: TY + 'icons-1.svg', w: 4960 }, { src: TY + 'icons-2.svg', w: 4580 }] } },
+        { kind: 'strip', label: 'Brand In Action', items: [
+          { src: TY + 'studio-wall.webp', cap: 'The Studio Wall', a: 1264 / 704 },
+          { src: TY + 'shirt.webp', cap: 'Shirt', a: 1 },
+          { src: TY + 'hat.webp', cap: 'Hat', a: 1 }
         ] }
       ]
     },

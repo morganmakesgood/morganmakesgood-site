@@ -144,11 +144,34 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .t-dd .z { position: absolute; inset: 0; }   /* as tall as the Icons + Animations stack beside it; the dropdown stays centered */
 .t-dd .dd-swap { height: 100%; }
 .icons.row { display: flex; justify-content: space-around; align-items: center; box-sizing: border-box; aspect-ratio: 716 / 126; padding: 0 clamp(10px, 2vw, 28px); border-radius: 0; }   /* same height as the animation under it */
-.icons.row .z { display: grid; place-items: center; }
+.icons.row .ic { display: grid; place-items: center; }
 .icons.row img { height: clamp(26px, 3vw, 40px); width: auto; }
-.t-anim .z { width: 100%; }
-.t-anim .z img, .t-anim .z video { display: block; width: 100%; height: auto; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); background: #fff; }
+.t-anim .z-no { display: block; width: 100%; }
+.t-anim .z-no img, .t-anim .z-no video { display: block; width: 100%; height: auto; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); background: #fff; }
 .t-an { display: flex; justify-content: flex-end; margin: -14px -10px 0 0; position: relative; z-index: 2; pointer-events: none; }
+/* Titanium: logo + drifting icon rows, then a strip of brand pieces */
+.trio.li { grid-template-areas: "hi hc" "dd ic"; grid-template-rows: auto auto; }
+.li-logo { background: var(--lb); display: grid; place-items: center; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
+.li-logo img { width: 72%; height: auto; }
+.li-icons { grid-area: ic; background: var(--ib); display: grid; gap: clamp(14px, 2vw, 26px); padding: clamp(18px, 2.6vw, 34px) 0; overflow: hidden; }
+.mq-row { --h: clamp(40px, 4.6vw, 64px); height: var(--h); overflow: hidden; }
+.mq-track { display: flex; width: max-content; height: 100%; animation: mq var(--dur) linear infinite; }
+.mq-row.rev .mq-track { animation-direction: reverse; }
+.mq-track img { height: 100%; width: calc(var(--h) * var(--w) / 151); max-width: none; padding-right: calc(var(--h) * 30 / 151); box-sizing: content-box; }
+.li-icons:hover .mq-track { animation-play-state: paused; }
+@keyframes mq { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .mq-track { animation-duration: calc(var(--dur) * 4); } }
+.strip { display: grid; gap: clamp(14px, 2vw, 28px); align-items: start; }
+.strip figure { margin: 0; }
+.strip .z { width: 100%; }
+.strip .z img { display: block; width: 100%; height: auto; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
+.strip + .t-an { margin-top: -14px; }
+@media (max-width: 760px) {
+  .trio.li { grid-template-areas: "hi" "dd" "hc" "ic"; grid-template-rows: auto; }
+  .li-logo { aspect-ratio: 16 / 7; }
+  .strip { grid-template-columns: 1fr 1fr !important; }
+  .strip figure:first-child { grid-column: 1 / -1; }
+}
 /* the dropdown: closed, then the header turns red and the panel drops open, holds, folds back up. Gray fills any extra height. */
 .dd-swap { display: block; position: relative; overflow: hidden; background: #CCCCCA; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
 .dd-in { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: block; aspect-ratio: 4 / 3; width: 100%; }   /* the open dropdown sits dead center; the closed one lines up with its top */
