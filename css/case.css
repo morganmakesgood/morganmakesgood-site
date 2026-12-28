@@ -234,9 +234,9 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
   transform-origin: 0 50%; transform: rotate(calc(var(--tilt, -2deg) + var(--swing, 0deg))); box-shadow: 0 .03em .07em rgba(0, 0, 0, .09); will-change: transform; }
 @media (max-width: 760px) { .st-strip { margin-left: -18px; padding-left: calc(18px + .35em); } }
 
-/* b and c sit on the page color, so the cards stand out */
-.story-b, .story-c { background: transparent; }
-.story-b .cs-call, .story-c .cs-call { background: var(--card); }
+/* all three looks sit on the page color (the callout gets the card fill) */
+.story-a, .story-b, .story-c { background: transparent; }
+.story-a .cs-call, .story-b .cs-call, .story-c .cs-call { background: var(--card); }
 
 /* b: Morgan Special cards. A number above a 2px page-colored divider, then the text; they come in askew and straighten up */
 .st-b { background: var(--card); padding: 0 0 clamp(20px, 2.4vw, 32px); opacity: 0; --tilt: 4deg; --dy: -14px; transform-origin: 0% 50%; }
