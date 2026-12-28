@@ -133,18 +133,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 @media (max-width: 900px) { .cs-cols { grid-template-columns: 1fr; } }
 
 /* ZOOM VIEWER */
-.zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(20, 20, 19, .94); color: #FAF7F2; }
-.zoom[open] { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; }
-.zoom::backdrop { background: transparent; }
-.zoom-fig { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 56px 0 24px; height: 100dvh; grid-template-rows: minmax(0, 1fr) auto; }
 /* the piece fills the viewer (scaled up if needed); a larger `hi` file sharpens it */
-.zoom-stage { min-height: 0; width: 100%; height: 100%; }
-.zoom-stage img, .zoom-stage video { width: 100%; height: 100%; object-fit: contain; }
-.zoom figcaption { color: #CFC9BF; font-size: 15px; white-space: pre; }
-.zoom-x, .zoom-nav { border: 0; background: #FAF7F2; color: #1C1C1C; width: 46px; height: 46px; border-radius: 50%; font: 800 20px/1 var(--body); display: grid; place-items: center; justify-self: center; }
-.zoom-x { position: absolute; top: 14px; right: 14px; }
-.zoom-nav:hover, .zoom-x:hover { background: var(--yellow); }
-@media (max-width: 599px) { .zoom[open] { grid-template-columns: 0 1fr 0; } .zoom-fig { grid-column: 2; } .zoom-nav { position: absolute; bottom: 14px; } .zoom-nav.prev { left: 14px; } .zoom-nav.next { right: 14px; } }
 
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; transition: none; } }
 .cs-call blockquote { font-size: clamp(28px, 2.8vw, 42px); }
@@ -152,7 +141,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
   .web-pane.both { grid-template-columns: 1fr; }
   .web-pane.both .mob { width: 46%; }
 }
-body:has(.zoom[open]) .theme-toggle { display: none; }
+body:has(.lightbox[open]) .theme-toggle { display: none; }
 
 /* LIVE PAGES: full-length page images that scroll inside the frames, with their animations laid on top */
 .pg { display: block; position: relative; width: 100%; container-type: inline-size; overflow: hidden; }
@@ -195,9 +184,20 @@ body:has(.zoom[open]) .theme-toggle { display: none; }
 .pz-open { all: unset; cursor: pointer; font: 800 14px/1 var(--body); padding: 8px 14px; border-radius: 999px; border: var(--hairline); }
 .pz-open:hover, .pz-open:focus-visible { background: var(--cc); border-color: var(--cc); color: #1C1C1C; }
 .web-hint { margin: 14px 0 0; font-size: 15px; opacity: .75; text-align: center; }
-.zoom-stage.scroll { overflow-y: auto; overscroll-behavior: contain; display: block; }
-.zpage { margin: 0 auto; }
-.zpage.d { width: min(1200px, 100%); }
-.zpage.m { width: min(430px, 100%); }
-.zoom-stage .zpage img { width: 100%; height: 100%; object-fit: initial; }
 @media (prefers-reduced-motion: reduce) { .pg-reveal::after { transition: none; } .pg-ln i { animation: none; } }
+
+/* LIGHTBOX ARROWS: a solid glyph like "See The Case Study", that slides and turns gold holo on hover */
+.lb-pages:has(.lb-step) { align-items: center; }
+.lb-pages .lb-step { min-width: 44px; min-height: 44px; border: 0; border-radius: 0; background: none; padding: 0 6px; display: grid; place-items: center; color: #F3EFE8; }
+.lb-pages .lb-step.prev { margin-right: clamp(4px, 3vw, 28px); } .lb-pages .lb-step.next { margin-left: clamp(4px, 3vw, 28px); }
+/* pieces fill the stage (small files and svgs scale up), keeping their shape */
+.cs-page .lb-stage > img, .cs-page .lb-stage > .lb-video { width: 100cqw; height: 100cqh; max-width: 100%; object-fit: contain; }
+.lb-step .go-arr { display: inline-block; font: 900 30px/1 var(--body); padding: 4px 2px;
+  -webkit-text-fill-color: #F3EFE8; background: var(--gold); -webkit-background-clip: text; background-clip: text;
+  transition: translate .25s cubic-bezier(.6, 0, .3, 1); }
+.lb-step:hover .go-arr, .lb-step:focus-visible .go-arr { -webkit-text-fill-color: transparent; }
+.lb-step.next:hover .go-arr, .lb-step.next:focus-visible .go-arr { translate: .3em 0; }
+.lb-step.prev:hover .go-arr, .lb-step.prev:focus-visible .go-arr { translate: -.3em 0; }
+.lb-pages .lb-step:focus-visible { outline: 2px solid #F3EFE8; outline-offset: 2px; }
+.lb-page .pg > img { height: auto; }
+@media (prefers-reduced-motion: reduce) { .lb-step .go-arr { transition: none; } }

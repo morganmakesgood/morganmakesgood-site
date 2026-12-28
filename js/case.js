@@ -28,8 +28,9 @@
 
   /* ZOOM: every [data-z] opens in the viewer; Z holds what each one shows */
   const Z = [];
+  let curSet = 0;   // the set being built, so the lightbox arrows step through that set's pieces
   const zoomable = (inner, p, cap, cls = '') => {
-    Z.push({ p, cap });
+    Z.push({ p, cap, g: curSet });
     return `<button type="button" class="z ${cls}" data-z="${Z.length - 1}" aria-label="See ${esc(cap)} bigger">${inner}</button>`;
   };
 
@@ -54,10 +55,9 @@
     const panes = s.pages.map((pg, i) => {
       let desk = '', mob = '';
       if (pg.live) {
-        Z.push({ live: pg.live, m: 'd', cap: `${pg.name} Page, Desktop` });
-        desk = `<div class="z desk pz" data-z="${Z.length - 1}"><span class="browser"><span class="dots"><i></i><i></i><i></i></span><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, desktop. Scrolls.">${livePage(pg.live, 'd')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
-        Z.push({ live: pg.live, m: 'm', cap: `${pg.name} Page, Phone` });
-        mob = `<div class="z mob pz" data-z="${Z.length - 1}"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
+        Z.push({ live: pg.live, cap: pg.name, g: curSet });   // one entry per page; the frames pick Desktop or Mobile
+        desk = `<div class="z desk pz" data-z="${Z.length - 1}" data-v="d"><span class="browser"><span class="dots"><i></i><i></i><i></i></span><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, desktop. Scrolls.">${livePage(pg.live, 'd')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
+        mob = `<div class="z mob pz" data-z="${Z.length - 1}" data-v="m"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
       } else {
         desk = pg.desk ? zoomable(`<span class="browser"><span class="dots"><i></i><i></i><i></i></span>${media(pg.desk, pg.name + ', desktop')}</span>`, pg.deskHi || pg.desk, `${pg.name} Page, Desktop`, 'desk') : '';
         mob = pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
@@ -82,11 +82,11 @@
   const icons = s => `<div class="icons${s.items.length > 2 ? ' grid' : ' strips'}" style="--ib:${s.bg}">${s.items.map(it =>
     zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, s.items.length > 2 ? `Icon: ${it.cap}` : it.cap)).join('')}</div>`;
   const KIND = { web, ads, print, mailer, icons };
-  const setHTML = (s, si) => `
+  const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
       <header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>
       ${KIND[s.kind](s, si)}
-    </section>`;
+    </section>`);
 
   /* STORY */
   const CH = [['problem', 'The Problem', 0], ['solution', 'The Solution', 3], ['results', 'The Results', 5]];
@@ -153,31 +153,73 @@
     $$('.reveal').forEach(el => rio.observe(el));
   }
 
-  /* ZOOM VIEWER */
-  const dlg = $('#zoom'), stage = $('#zoomStage'), cap = $('#zoomCap');
-  let at = 0;
-  const show = n => {
-    at = (n + Z.length) % Z.length;
-    const z = Z[at];
-    stage.classList.toggle('scroll', !!z.live);
-    if (z.live) {
-      stage.innerHTML = `<div class="zpage ${z.m}">${livePage(z.live, z.m, true)}</div>`;
-      stage.scrollTop = 0; watchLive(stage);
-    } else stage.innerHTML = isVid(z.p)
-      ? `<video autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
+  /* LIGHTBOX: the same look and layout as the gallery's on the home page. Web pages get Desktop / Mobile tabs;
+     the arrows (styled like "See The Case Study") step to the next page or piece in the same set. */
+  const lb = $('#lightbox'), stage = $('#lbStage'), pagesEl = $('#lbPages');
+  const waveD = amp => {
+    const u = y => (6 + y * amp).toFixed(2), dn = u(6), up = u(-6);
+    return `M2 6 C 10 ${up}, 18 ${dn}, 26 6 S 42 ${up}, 50 6 S 66 ${dn}, 74 6 S 90 ${up}, 98 6`;
+  };
+  const straighten = path => {   // the wavy underline settles straight with a bounce, as in the gallery
+    if (reduced) { path.setAttribute('d', waveD(0)); return; }
+    const t0 = performance.now();
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / 650), amp = Math.exp(-5 * t) * Math.cos(t * Math.PI * 2.5);
+      path.setAttribute('d', waveD(t < 1 ? amp : 0));
+      if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+  const tabC = c.color === 7 ? 'var(--yellow)' : hex;   // black would vanish on the dark lightbox
+  let at = 0, view = 'd', lbReturn = null;
+  const group = () => Z.map((z, i) => i).filter(i => Z[i].g === Z[at].g);
+  const liveStage = z => {
+    stage.innerHTML = `<div class="lb-scroll lb-${view === 'd' ? 'desktop' : 'mobile'}"><div class="lb-page">${livePage(z.live, view, true)}</div></div>`;
+    watchLive(stage);
+  };
+  const render = () => {
+    const z = Z[at], g = group(), k = g.indexOf(at), set = c.sets[z.g];
+    if (z.live) liveStage(z);
+    else stage.innerHTML = isVid(z.p)
+      ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
       : `<img src="${z.p}" alt="${esc(z.cap)}">`;
-    cap.textContent = `${z.cap}  ·  ${at + 1} of ${Z.length}`;
+    const arrow = (d, label) => g.length < 2 ? '' :
+      `<button type="button" class="lb-step ${d < 0 ? 'prev' : 'next'}" data-step="${d}" aria-label="${label}: ${esc(Z[g[(k + d + g.length) % g.length]].cap)}"><span class="go-arr" aria-hidden="true">${d < 0 ? '←' : '→'}</span></button>`;
+    const tabs = !z.live ? '' : ['d', 'm'].map(v => `<button type="button" class="lb-tab${v === view ? ' active' : ''}" data-v="${v}" aria-current="${v === view}" style="--c: ${tabC}">${v === 'd' ? 'Desktop' : 'Mobile'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(v === view ? 0 : 1)}"/></svg></button>`).join('');
+    pagesEl.innerHTML = arrow(-1, z.live ? 'Previous page' : 'Previous') + tabs + arrow(1, z.live ? 'Next page' : 'Next');
+    $('#lbTitle').textContent = z.cap;
+    $('#lbMeta').textContent = [c.title, set.label, g.length > 1 ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · ');
+  };
+  const step = d => { const g = group(); if (g.length < 2) return; at = g[(g.indexOf(at) + d + g.length) % g.length]; render(); };
+  const setView = v => {
+    if (v === view || !Z[at].live) return;
+    view = v;
+    $$('.lb-tab', pagesEl).forEach(b => {
+      const on = b.dataset.v === v, path = b.querySelector('path');
+      b.classList.toggle('active', on); b.setAttribute('aria-current', on);
+      if (on) straighten(path); else path.setAttribute('d', waveD(1));
+    });
+    liveStage(Z[at]);
   };
   $('#main').addEventListener('click', e => {
     const b = e.target.closest('[data-z]'); if (!b) return;
-    show(+b.dataset.z); dlg.showModal();
+    at = +b.dataset.z;
+    view = b.dataset.v || (matchMedia('(max-width: 760px)').matches ? 'm' : 'd');
+    lbReturn = document.activeElement;
+    render(); lb.showModal();
   });
-  $('#zoomX').addEventListener('click', () => dlg.close());
-  $('#zoomPrev').addEventListener('click', () => show(at - 1));
-  $('#zoomNext').addEventListener('click', () => show(at + 1));
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
-  dlg.addEventListener('close', () => { $$('.pg-reveal', stage).forEach(r => rvio.unobserve(r)); stage.innerHTML = ''; });
+  $('#lbClose').addEventListener('click', () => lb.close());
+  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) step(+b.dataset.step); else setView(b.dataset.v); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  let sx = null, sy = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  });
+  lb.addEventListener('close', () => { $$('.pg-reveal', stage).forEach(r => rvio.unobserve(r)); stage.innerHTML = ''; lbReturn?.focus?.({ preventScroll: true }); });
 
   /* FOOTER: copy email, contact form (same as the home page) */
   const toastEl = $('#toast'); let toastT;
