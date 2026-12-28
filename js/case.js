@@ -167,7 +167,7 @@
         <p class="cs-lede">${esc(c.lede)}</p>
         <ul class="cs-tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
-      <div class="cs-badge" style="--lb:${c.logoBg}">${c.logo ? `<img src="${c.logo}" alt="${esc(c.title)} logo"${c.logoFull ? ' class="full"' : ''}${c.logoSize ? ` style="inset:${(100 - c.logoSize) / 2}%;width:${c.logoSize}%;height:${c.logoSize}%;translate:${c.logoNudge || 0}% 0"` : c.logoNudge ? ` style="translate:${c.logoNudge}% 0"` : ''}>` : `<span>${esc(c.title)}</span>`}</div>
+      <div class="cs-badge${/^#f{3}(f{3})?$/i.test(c.logoBg) ? ' light' : ''}" style="--lb:${c.logoBg}">${c.logo ? `<img src="${c.logo}" alt="${esc(c.title)} logo"${c.logoFull ? ' class="full"' : ''}${c.logoSize ? ` style="inset:${(100 - c.logoSize) / 2}%;width:${c.logoSize}%;height:${c.logoSize}%;translate:${c.logoNudge || 0}% 0"` : c.logoNudge ? ` style="translate:${c.logoNudge}% 0"` : ''}>` : `<span>${esc(c.title)}</span>`}</div>
     </section>`;
 
   const i = CASE_ORDER.indexOf(slug), nx = CASE_ORDER[(i + 1) % CASE_ORDER.length];
