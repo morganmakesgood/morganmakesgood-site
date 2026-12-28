@@ -166,6 +166,7 @@
     const show = i => {
       at = (i + panes.length) % panes.length;
       panes.forEach((p, k) => { p.hidden = k !== at; });
+      $$('.scr', panes[at]).forEach(sc => { sc.scrollTop = 0; });   // each page opens at its top, not where the last one was left
       dots.forEach((d, k) => d.setAttribute('aria-current', k === at));
       if (name) name.textContent = panes[at].getAttribute('aria-label');
       playVisible();
@@ -268,6 +269,7 @@
   let at = 0, view = 'd', lbReturn = null;
   const group = () => Z.map((z, i) => i).filter(i => Z[i].g === Z[at].g);
   const liveStage = z => {
+    stage.scrollTop = 0;
     stage.innerHTML = `<div class="lb-scroll lb-${view === 'd' ? 'desktop' : 'mobile'}"><div class="lb-page">${livePage(z.live, view, true)}</div></div>`;
     watchLive(stage);
   };
