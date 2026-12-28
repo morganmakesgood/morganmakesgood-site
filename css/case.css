@@ -52,11 +52,18 @@
 .call-holo { position: absolute; inset: 0; background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
   background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.call-in { position: relative; display: grid; justify-items: center; gap: 2.2cqw; text-align: center; padding: 10cqw 15cqw 11cqw; }   /* cqw: share of the sticker's width */
+.call-in { position: relative; display: grid; justify-items: center; gap: 1.1cqw; text-align: center; padding: 10cqw 15cqw 11cqw; }   /* cqw: share of the sticker's width */
 .cs-call.stat .call-in { padding: 13cqw 19cqw 14cqw; }
 /* the stat sticker leans the other way and sits off to the right on wider screens, so placement feels less set (centered on phones) */
 .cs-call.stat { rotate: 3deg; }
 @media (min-width: 761px) { .cs-call.stat { margin-right: 4%; } }   /* the starburst's points need a little more room */
+/* desktop: the stat sticker is narrower so its line sits on three balanced lines; type stays the same size as the quote sticker (7cqw of 760px) */
+@media (min-width: 761px) {
+  .cs-call.stat { width: min(560px, 100%); }
+  .cs-call.stat .call-in { gap: 1.5cqw; }
+  .cs-call.stat .big-n { font-size: 9.5cqw; }
+  .cs-call.stat .call-t { font-size: clamp(14px, 3.4cqw, 19px); }
+}
 .cs-call .big-n, .cs-call blockquote { margin: 0; font: 400 7cqw/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
 .cs-call .call-t { font-size: clamp(14px, 2.5cqw, 19px); font-weight: 800; line-height: 1.3; text-wrap: balance; }
 @media (max-width: 600px) {
