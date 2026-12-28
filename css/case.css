@@ -211,6 +211,13 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .web-ind { display: grid; justify-items: center; }
 .web-nav .web-dots { margin-top: 0; justify-content: center; }
 .web-dots button { --c: var(--cc); cursor: pointer; }
+/* a long page list (Titanium has 12) wraps to rows of up to six dots on phones instead of running off the screen */
+@media (max-width: 600px) {
+  .web-ind { min-width: 0; }
+  .web-nav .web-dots { flex-wrap: wrap; max-width: calc(6 * 34px + 5 * 2px); }
+  .web-dots button { width: 34px; height: 36px; }
+}
+@media (max-width: 360px) { .web-nav .web-dots { max-width: calc(6 * 30px + 5 * 2px); } .web-dots button { width: 30px; } }
 .web-name { margin: 2px 0 0; font-weight: 900; font-size: 16px; }
 .web-step { min-width: 44px; height: 40px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink); }
 .web-step .go-arr { display: inline-block; font: 900 16px/1 var(--body); padding: 4px 2px;

@@ -99,12 +99,19 @@ const CASES = (() => {
         'The new website gives the studio a home that can grow with them, and it keeps visitors moving toward the two things that matter most: getting on the mat and joining the community.'
       ],
       sets: [
-        { kind: 'web', label: 'The Website', note: '12+ Pages', pages: [
-          { name: 'Home', desk: TY + 'home-large.webp' },
-          { name: 'Training', desk: TY + 'training-med.webp' },
-          { name: 'Studio', desk: TY + 'studio-med.webp' },
-          { name: 'New To Yoga', mob: TY + 'pricing-small.webp' },
-          { name: 'Founder’s Story', mob: TY + 'ashley-small.webp' }
+        { kind: 'web', label: 'The Website', note: '12 Full Pages', pages: [
+          { name: 'Home', live: 'ty-home' },
+          { name: 'Founder’s Story', live: 'ty-ashley', mob: TY + 'ashley-small.webp' },
+          { name: 'The Studio', live: 'ty-studio' },
+          { name: 'Schedule', live: 'ty-schedule' },
+          { name: 'Luxury Retreats', live: 'ty-retreats' },
+          { name: 'Retreat: Highlands, NC', live: 'ty-highlands' },
+          { name: 'Teacher Training', live: 'ty-training' },
+          { name: 'Virtual Classes', live: 'ty-virtual' },
+          { name: 'Blog Post', live: 'ty-blog' },
+          { name: 'Pricing & FAQs', live: 'ty-pricing', mob: TY + 'pricing-small.webp' },
+          { name: 'New Member Special', live: 'ty-special' },
+          { name: 'Contact', live: 'ty-contact' }
         ] },
         { kind: 'icons', label: 'Icons', bg: '#FAF7F2', items: [{ src: TY + 'icons-1.svg', cap: 'Icon Set, Part 1' }, { src: TY + 'icons-2.svg', cap: 'Icon Set, Part 2' }] },
         { kind: 'print', label: 'Brand In Action', items: [
@@ -153,6 +160,7 @@ const CASES = (() => {
    layers:  [kind, left, top, width, height (in % of the page), then the line element's own box in % of that area, mask].
             kind is one of the site's four line styles (see .ln-* in css/case.css); the mask is a PNG of exactly
             where that layer shows, with anything that sits on top of it (text, cards, buttons) cut out.
+   dir:     a folder other than LIVE_DIR (Titanium Yoga's desktop pages, which have no moving parts and no phone version).
    reveals: the Dashboard's movie stills: s = the section in % of the page, c = the card above the lines
             [left, top, right, bottom] in % of the section. */
 const LIVE_DIR = 'img/work/greenlight/pages/';
@@ -166,6 +174,18 @@ const LIVE_PAGES = {
   'dash-d': {"w":1440,"h":4269,"layers":[["vmask",0.0,4.2633,45.2778,6.0436,-45.3988,0.0,145.3988,100.0,"dash-d-mask0.png"]],"reveals":[{"s":[0.0,32.2704,100.0,18.974],"c":[9.306,37.654,38.194,94.074]},{"s":[0.0,51.2444,100.0,18.974],"c":[61.806,37.654,90.694,94.074]},{"s":[0.0,70.2184,100.0,18.974],"c":[9.306,37.654,38.194,94.074]}]},
   'dash-m': {"w":390,"h":4689,"layers":[["vmask",0.0,4.308,100.0,5.5022,-91.2821,0.0,243.0769,100.0,"dash-m-mask0.png"]],"reveals":[{"s":[0.0,35.4497,100.0,17.2745],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,52.7241,100.0,17.2745],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,69.9986,100.0,17.2745],"c":[5.128,35.679,94.872,94.074]}]},
   'contact-d': {"w":1440,"h":1350,"layers":[["hlines",15.2778,4.1481,69.4444,34.5185,0.05,-5.794,99.9,105.5794,"contact-d-mask0.png"],["tlines",8.75,42.5185,44.3056,6.3704,0.1567,0.0,99.6865,100.0,"contact-d-mask1.png"]],"reveals":[]},
+  'ty-home-d': {"w":1440,"h":4729,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-ashley-d': {"w":1440,"h":4861,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-studio-d': {"w":1440,"h":5667,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-schedule-d': {"w":1440,"h":5258,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-retreats-d': {"w":1440,"h":6745,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-highlands-d': {"w":1440,"h":10311,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-training-d': {"w":1440,"h":4975,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-virtual-d': {"w":1440,"h":2694,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-blog-d': {"w":1440,"h":4627,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-pricing-d': {"w":1440,"h":6400,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-contact-d': {"w":1440,"h":2216,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-special-d': {"w":1440,"h":2879,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'contact-m': {"w":390,"h":1853,"layers":[["hlines",0.0,4.1015,100.0,25.1484,-78.0769,-5.794,256.1538,105.5794,"contact-m-mask0.png"],["tlines",3.0769,31.0847,93.8462,7.5553,0.0,1.1384,100.0,98.2812,"contact-m-mask1.png"]],"reveals":[]},
 };
 

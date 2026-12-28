@@ -38,7 +38,7 @@
   const tag = (t, r = 0) => `<span class="cs-tag" style="--r:${r}deg">${esc(t)}</span>`;
   /* LIVE PAGE: a full-length page image, its looping animations on top, and the Dashboard's line reveals */
   const livePage = (key, m, big) => {
-    const L = LIVE_PAGES[`${key}-${m}`], f = LIVE_DIR + `${key}-${m}`;
+    const L = LIVE_PAGES[`${key}-${m}`], f = (L.dir || LIVE_DIR) + `${key}-${m}`;
     const img = big
       ? `<img src="${f}.webp" alt="" decoding="async">`
       : `<img src="${f}-sm.webp" srcset="${f}-sm.webp ${m === 'd' ? 1000 : 400}w, ${f}.webp ${m === 'd' ? 2160 : 780}w" sizes="${m === 'd' ? '(min-width: 1100px) 980px, 90vw' : '240px'}" alt="" loading="lazy" decoding="async">`;
@@ -55,15 +55,17 @@
     const panes = s.pages.map((pg, i) => {
       let desk = '', mob = '';
       if (pg.live) {
-        Z.push({ live: pg.live, cap: pg.name, g: curSet });   // one entry per page; the frames pick Desktop or Mobile
+        const hasM = !!LIVE_PAGES[`${pg.live}-m`];
+        Z.push({ live: pg.live, hasM, cap: hasM ? pg.name : `${pg.name} Page, Desktop`, g: curSet });   // one entry per page; the frames pick Desktop or Mobile
         desk = `<div class="z desk pz" data-z="${Z.length - 1}" data-v="d"><span class="browser"><span class="dots"><i></i><i></i><i></i></span><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, desktop. Scrolls.">${livePage(pg.live, 'd')}</span></span></div>`;
-        mob = `<div class="z mob pz" data-z="${Z.length - 1}" data-v="m"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span></div>`;
+        mob = hasM ? `<div class="z mob pz" data-z="${Z.length - 1}" data-v="m"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span></div>`
+          : pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
       } else {
         desk = pg.desk ? zoomable(`<span class="browser"><span class="dots"><i></i><i></i><i></i></span>${media(pg.desk, pg.name + ', desktop')}</span>`, pg.deskHi || pg.desk, `${pg.name} Page, Desktop`, 'desk') : '';
         mob = pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
       }
       return `
-      <div class="web-pane${(pg.live || pg.desk && pg.mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${mob}</div>`;
+      <div class="web-pane${(desk && mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${mob}</div>`;
     }).join('');
     /* page indicator below the views: arrows either side of fun-fact style dots, with the page name under them */
     const dots = s.pages.map((pg, i) => `<button type="button" data-pg="${i}" aria-label="${esc(pg.name)}, page ${i + 1} of ${s.pages.length}" aria-current="${!i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR}"/></svg></button>`).join('');
@@ -270,20 +272,21 @@
   };
   const render = () => {
     const z = Z[at], g = group(), k = g.indexOf(at), set = c.sets[z.g];
+    if (z.live && !z.hasM) view = 'd';
     if (z.live) liveStage(z);
     else stage.innerHTML = isVid(z.p)
       ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
       : `<img src="${z.p}" alt="${esc(z.cap)}">`;
     const arrow = (d, label) => g.length < 2 ? '' :
       `<button type="button" class="lb-step ${d < 0 ? 'prev' : 'next'}" data-step="${d}" aria-label="${label}: ${esc(Z[g[(k + d + g.length) % g.length]].cap)}"><span class="go-arr" aria-hidden="true">${d < 0 ? '←' : '→'}</span></button>`;
-    const tabs = !z.live ? '' : ['d', 'm'].map(v => `<button type="button" class="lb-tab${v === view ? ' active' : ''}" data-v="${v}" aria-current="${v === view}" style="--c: ${tabC}">${v === 'd' ? 'Desktop' : 'Mobile'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(v === view ? 0 : 1)}"/></svg></button>`).join('');
+    const tabs = !z.hasM ? '' : ['d', 'm'].map(v => `<button type="button" class="lb-tab${v === view ? ' active' : ''}" data-v="${v}" aria-current="${v === view}" style="--c: ${tabC}">${v === 'd' ? 'Desktop' : 'Mobile'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(v === view ? 0 : 1)}"/></svg></button>`).join('');
     pagesEl.innerHTML = arrow(-1, z.live ? 'Previous page' : 'Previous') + tabs + arrow(1, z.live ? 'Next page' : 'Next');
     $('#lbTitle').textContent = z.cap;
     $('#lbMeta').textContent = [c.title, set.label, g.length > 1 ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · ');
   };
   const step = d => { const g = group(); if (g.length < 2) return; at = g[(g.indexOf(at) + d + g.length) % g.length]; render(); };
   const setView = v => {
-    if (v === view || !Z[at].live) return;
+    if (v === view || !Z[at].hasM) return;
     view = v;
     $$('.lb-tab', pagesEl).forEach(b => {
       const on = b.dataset.v === v, path = b.querySelector('path');
