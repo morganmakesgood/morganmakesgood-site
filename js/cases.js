@@ -43,12 +43,10 @@ const CASES = (() => {
           { name: 'Dashboard', live: 'dash' },
           { name: 'Contact', live: 'contact' }
         ] },
-        { kind: 'icons', label: 'Icons', bg: '#112230', items: ['map', 'brain', 'glass', 'genres', 'target', 'star'].map(n => ({ src: GL + 'icon-' + n + '.svg', cap: n })) },
-        { kind: 'print', label: 'Animations & UI', items: [
-          { src: GL + 'lines', cap: 'The Line Animation', wide: true },
-          { src: GL + 'dropdown-default.webp', cap: 'Dropdown, Closed' },
-          { src: GL + 'dropdown-expanded.webp', cap: 'Dropdown, Open' }
-        ] }
+        { kind: 'trio', label: 'Interactions, Icons & Animations',
+          interaction: { label: 'Interactions', closed: GL + 'dd-closed.webp', open: GL + 'dd-open.webp', cap: 'Dropdown, Closed & Open' },
+          icons: { label: 'Icons', bg: '#112230', items: ['map', 'brain', 'glass', 'genres', 'target', 'star'].map(n => ({ src: GL + 'icon-' + n + '.svg', cap: n })) },
+          anim: { label: 'Animations', src: GL + 'lines', cap: 'The Line Animation' } }
       ]
     },
     gangplank: {

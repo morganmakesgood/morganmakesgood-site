@@ -135,6 +135,38 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .icons.strips { display: grid; gap: 14px; overflow-x: auto; }
 .icons.strips img { height: clamp(34px, 4vw, 52px); width: auto; max-width: none; }
 .icons .z::after { display: none; }
+/* TRIO: Interactions on the left; Icons and Animations stacked on the right, the Animations tag tucked under its corner */
+.trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.76fr); column-gap: clamp(28px, 5.6vw, 80px);
+  grid-template-areas: "hi hc" "dd ic" "dd gap" "dd an" ". tag"; grid-template-rows: auto auto clamp(20px, 3vw, 42px) auto auto; }
+.trio .cs-set-head { margin-bottom: 16px; }
+.t-int { grid-area: hi; } .t-ic { grid-area: hc; } .t-dd { grid-area: dd; } .t-icons { grid-area: ic; } .t-anim { grid-area: an; margin: 0; } .t-an { grid-area: tag; }
+.t-dd { position: relative; min-height: 0; }
+.t-dd .z { position: absolute; inset: 0; }   /* as tall as the Icons + Animations stack beside it; the dropdown stays centered */
+.t-dd .dd-swap { height: 100%; }
+.icons.row { display: flex; justify-content: space-around; align-items: center; padding: clamp(14px, 1.8vw, 24px) clamp(10px, 2vw, 28px); }
+.icons.row .z { display: grid; place-items: center; }
+.icons.row img { height: clamp(28px, 3vw, 40px); width: auto; }
+.t-anim .z img, .t-anim .z video { display: block; width: 100%; height: auto; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); background: #fff; }
+.t-an { display: flex; justify-content: flex-end; margin: -14px -10px 0 0; position: relative; z-index: 2; pointer-events: none; }
+/* the dropdown: closed, then the header turns red and the panel drops open, holds, folds back up. Gray fills any extra height. */
+.dd-swap { display: grid; align-items: center; overflow: hidden; background: #CCCCCA; border-radius: var(--r); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
+.dd-in { position: relative; display: block; aspect-ratio: 4 / 3; width: 100%; }
+.dd-in img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dd-open { animation: dd-swap 6s ease-in-out infinite; }
+@keyframes dd-swap {
+  0%, 30% { opacity: 0; clip-path: inset(0 0 54.2% 0); }
+  34% { opacity: 1; clip-path: inset(0 0 54.2% 0); }
+  44%, 80% { opacity: 1; clip-path: inset(0 0 0 0); }
+  90% { opacity: 1; clip-path: inset(0 0 54.2% 0); }
+  94%, 100% { opacity: 0; clip-path: inset(0 0 54.2% 0); }
+}
+@media (prefers-reduced-motion: reduce) { .dd-open { animation-duration: 12s; } }
+.lb-dd { width: min(900px, 92vw); }
+@media (max-width: 760px) {
+  .trio { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hi" "dd" "hc" "ic" "gap" "an" "tag"; grid-template-rows: auto auto auto auto 18px auto auto; }
+  .t-ic { margin-top: 36px; }
+  .t-dd .z { position: relative; width: 100%; }
+}
 
 /* NEXT CASE STUDY */
 .cs-next { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(168px, 24vw, 360px); }   /* 3x the usual band space before the footer slides up */

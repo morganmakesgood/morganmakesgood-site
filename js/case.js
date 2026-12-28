@@ -93,10 +93,25 @@
     </div></div>`).join('');
   const icons = s => `<div class="icons${s.items.length > 2 ? ' grid' : ' strips'}" style="--ib:${s.bg}">${s.items.map(it =>
     zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, s.items.length > 2 ? `Icon: ${it.cap}` : it.cap)).join('')}</div>`;
-  const KIND = { web, ads, print, mailer, icons };
+  /* TRIO (Greenlight): the dropdown interaction on the left, the icon row and the line animation stacked on the right */
+  const ddSwap = it => `<span class="dd-swap"><span class="dd-in"><img src="${it.closed}" alt="${esc(it.cap)}" loading="lazy" decoding="async"><img class="dd-open" src="${it.open}" alt="" loading="lazy" decoding="async"></span></span>`;
+  const trio = s => {
+    const i = s.interaction, ic = s.icons, an = s.anim;
+    const z = zoomable(ddSwap(i), '', i.cap, 'trio-dd');
+    Z[Z.length - 1].html = `<div class="lb-dd">${ddSwap(i)}</div>`;
+    return `<div class="trio">
+      <header class="cs-set-head t-int">${tag(i.label, -1.8)}</header>
+      <div class="t-dd">${z}</div>
+      <header class="cs-set-head t-ic">${tag(ic.label, 1.6)}</header>
+      <div class="icons row t-icons" style="--ib:${ic.bg}">${ic.items.map(it => zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, `Icon: ${it.cap}`)).join('')}</div>
+      <figure class="t-anim">${zoomable(media(an.src, an.cap), an.src, an.cap)}</figure>
+      <div class="t-an">${tag(an.label, -1.4)}</div>
+    </div>`;
+  };
+  const KIND = { web, ads, print, mailer, icons, trio };
   const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
-      <header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>${webHint(s)}
+      ${s.kind === 'trio' ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
       ${KIND[s.kind](s, si)}
     </section>`);
 
@@ -277,6 +292,7 @@
     const z = Z[at], g = group(), k = g.indexOf(at), set = c.sets[z.g];
     if (z.live && !z.hasM) view = 'd';
     if (z.live) liveStage(z);
+    else if (z.html) stage.innerHTML = z.html;
     else stage.innerHTML = isVid(z.p)
       ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
       : `<img src="${z.p}" alt="${esc(z.cap)}">`;
