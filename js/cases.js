@@ -99,7 +99,7 @@ const CASES = (() => {
         'The new website gives the studio a home that can grow with them, and it keeps visitors moving toward the two things that matter most: getting on the mat and joining the community.'
       ],
       sets: [
-        { kind: 'web', label: 'The Website', note: '12 Full Pages', pages: [
+        { kind: 'web', label: 'The Website', note: '12 Full Pages, Tons of Icons', pages: [
           { name: 'Home', live: 'ty-home' },
           { name: 'Founder’s Story', live: 'ty-ashley' },
           { name: 'The Studio', live: 'ty-studio' },
@@ -176,11 +176,11 @@ const LIVE_PAGES = {
   'dash-m': {"w":390,"h":4689,"layers":[["vmask",0.0,4.308,100.0,5.5022,-91.2821,0.0,243.0769,100.0,"dash-m-mask0.png"]],"reveals":[{"s":[0.0,35.4497,100.0,17.2745],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,52.7241,100.0,17.2745],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,69.9986,100.0,17.2745],"c":[5.128,35.679,94.872,94.074]}]},
   'contact-d': {"w":1440,"h":1350,"layers":[["hlines",15.2778,4.1481,69.4444,34.5185,0.05,-5.794,99.9,105.5794,"contact-d-mask0.png"],["tlines",8.75,42.5185,44.3056,6.3704,0.1567,0.0,99.6865,100.0,"contact-d-mask1.png"]],"reveals":[]},
   'ty-home-d': {"w":1440,"h":4729,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
-  'ty-home-m': {"w":390,"h":7199,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-home-m': {"w":390,"h":7202,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-ashley-d': {"w":1440,"h":4877,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-ashley-m': {"w":390,"h":5625,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-studio-d': {"w":1440,"h":5683,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
-  'ty-studio-m': {"w":390,"h":8694,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-studio-m': {"w":390,"h":8708,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-schedule-d': {"w":1440,"h":6196,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-schedule-m': {"w":390,"h":6276,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-retreats-d': {"w":1440,"h":6761,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
@@ -192,7 +192,7 @@ const LIVE_PAGES = {
   'ty-virtual-d': {"w":1440,"h":2695,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-virtual-m': {"w":390,"h":5021,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-blog-d': {"w":1440,"h":4643,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
-  'ty-blog-m': {"w":390,"h":5921,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
+  'ty-blog-m': {"w":390,"h":5916,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-pricing-d': {"w":1440,"h":6416,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-pricing-m': {"w":390,"h":8749,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-contact-d': {"w":1440,"h":2232,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
