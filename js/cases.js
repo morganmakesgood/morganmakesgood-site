@@ -113,7 +113,7 @@ const CASES = (() => {
         ] },
         { kind: 'logoIcons', label: 'Logo Design & Icons',
           logo: { label: 'Logo Design', src: TY + 'logo-full-white.svg', bg: '#005677', cap: 'Titanium Yoga logo' },
-          icons: { label: 'Icons', bg: '#E4E6E6', rows: [{ src: TY + 'icons-1.svg', w: 4960 }, { src: TY + 'icons-2.svg', w: 4580 }] } },
+          icons: { label: 'Icons', bg: '#66A8C3', rows: [{ src: TY + 'icons-1.svg', w: 4960 }, { src: TY + 'icons-2.svg', w: 4580 }] } },
         { kind: 'strip', label: 'Brand In Action', items: [
           { src: TY + 'studio-wall.webp', cap: 'The Studio Wall', a: 1264 / 704 },
           { src: TY + 'shirt.webp', cap: 'Shirt', a: 1 },
