@@ -72,8 +72,8 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .web-pane.both .mob { flex-basis: clamp(130px, 18%, 220px); }
 /* the light browser window sits inside a thin black monitor edge (7px, the same as the phone) */
 .browser { display: block; border: 7px solid #1C1C1C; border-radius: 18px; overflow: hidden; background: #DCD7CE; box-shadow: 0 18px 44px -18px rgba(0, 0, 0, .45); }
-.browser .dots { display: flex; gap: 6px; padding: 9px 12px; }
-.browser .dots i { width: 9px; height: 9px; border-radius: 50%; background: #B8B1A6; }
+.browser .dots { display: flex; gap: 5px; padding: 5px 10px; }   /* 18px tall, about two thirds of the old bar */
+.browser .dots i { width: 8px; height: 8px; border-radius: 50%; background: #B8B1A6; }
 .phone { display: block; border: 7px solid #1C1C1C; border-radius: 26px; overflow: hidden; background: #1C1C1C; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45); }
 .phone img, .phone video { border-radius: 18px; }
 
