@@ -78,7 +78,7 @@
   const hero = `
     <section class="cs-hero band">
       <div class="cs-hero-in">
-        <a class="cs-back" href="index.html#work">← All Selected Work</a>
+        <a class="cs-back" href="index.html#work"><span class="go-arr gold" aria-hidden="true">←</span>All Selected Work<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6"/></svg></a>
         <p class="script cs-eyebrow">A Case Study</p>
         <h1 class="cs-title">${esc(c.title)}</h1>
         <p class="cs-lede">${esc(c.lede)}</p>

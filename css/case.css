@@ -5,22 +5,37 @@
 /* HERO */
 .cs-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; max-width: calc(var(--max) + 10vw); margin-inline: auto; padding-bottom: clamp(32px, 5vw, 64px); }
 .cs-hero > * { margin: 0; max-width: none; }
-.cs-back { display: inline-block; font-weight: 800; font-size: 15px; text-decoration: none; margin-bottom: 18px; }
-.cs-back:hover { color: var(--cc); }
+/* back link: behaves like "See The Case Study" on the home page (wave underline draws in, the arrow slides out and turns gold) */
+.cs-back { position: relative; display: inline-block; font-weight: 900; font-size: 16px; text-decoration: none; padding: 6px 0 11px; margin-bottom: 7px; }
+.cs-back .ul { position: absolute; left: -2px; bottom: 0; width: calc(100% + 4px); height: 12px; overflow: visible; pointer-events: none; clip-path: inset(-6px calc(100% + 6px) -6px -6px); transition: clip-path .35s cubic-bezier(.6, 0, .3, 1); }
+.cs-back .ul path { fill: none; stroke: var(--cc); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.cs-back:hover .ul, .cs-back:focus-visible .ul { clip-path: inset(-6px -6px -6px -6px); }
+.cs-back .go-arr { display: inline-block; margin-right: .45em; transition: margin .25s cubic-bezier(.6, 0, .3, 1); }
+.cs-back .go-arr.gold { color: var(--ink); -webkit-text-fill-color: var(--ink); padding-block: 0; margin-block-start: 0; }
+.cs-back:hover .go-arr, .cs-back:focus-visible .go-arr { margin-left: -.45em; margin-right: .9em; }
+.cs-back:hover .go-arr.gold, .cs-back:focus-visible .go-arr.gold { -webkit-text-fill-color: transparent; }
 .cs-eyebrow { font: 400 clamp(26px, 3vw, 40px)/1 var(--script); margin: 0 0 6px; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cs-title { font: 400 clamp(56px, 9vw, 150px)/.86 var(--display); text-transform: uppercase; margin: 0 0 .18em; text-wrap: balance; }
 .cs-lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 36em; margin: 0 0 18px; }
 .cs-tags { list-style: none; display: flex; flex-wrap: wrap; padding: 0; margin: 0; color: var(--soft); font-size: 15px; }
 .cs-tags li + li::before { content: "\2022"; margin: 0 .7em; color: var(--cc); font-size: 1.4em; line-height: 0; vertical-align: -.12em; }
 .cs-badge { width: clamp(150px, 20vw, 260px); aspect-ratio: 1; border-radius: 50%; background: var(--lb); display: grid; place-items: center; padding: 18%;
-  box-shadow: 0 0 0 10px var(--cc), 0 18px 40px -16px rgba(0, 0, 0, .45); rotate: -4deg; }
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35); rotate: -4deg; animation: cs-stick .9s cubic-bezier(.3, .7, .3, 1) .25s both; }
+/* slapped on like a sticker: it drops in big and lifted, presses flat with a little squish, then settles */
+@keyframes cs-stick {
+  0%   { opacity: 0; scale: 1.5; rotate: -22deg; translate: 18px -30px; box-shadow: 0 40px 50px -14px rgba(0, 0, 0, .3); }
+  45%  { opacity: 1; scale: .94; rotate: -2deg; translate: 0 0; box-shadow: 0 2px 4px -2px rgba(0, 0, 0, .4); }
+  65%  { scale: 1.03; rotate: -5deg; }
+  100% { scale: 1; rotate: -4deg; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35); }
+}
+@media (prefers-reduced-motion: reduce) { .cs-badge { animation: none; } }
 .cs-badge { position: relative; }
 .cs-badge img { position: absolute; inset: 18%; width: 64%; height: 64%; object-fit: contain; }
 .cs-badge img.full { inset: 8%; width: 84%; height: 84%; }
 .cs-badge span { font: 400 clamp(26px, 3vw, 40px)/.95 var(--display); text-transform: uppercase; color: #fff; text-align: center; }
 @media (max-width: 760px) {
   .cs-hero { grid-template-columns: 1fr; }
-  .cs-badge { order: -1; width: 120px; box-shadow: 0 0 0 7px var(--cc), 0 12px 28px -12px rgba(0, 0, 0, .45); }
+  .cs-badge { order: -1; width: 120px; }
 }
 
 /* STORY CHAPTERS */
