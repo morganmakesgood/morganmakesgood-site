@@ -114,7 +114,7 @@
     const row = (r, i) => `<div class="mq-row${i % 2 ? ' rev' : ''}" style="--w:${r.w};--dur:${Math.round(r.w / 60)}s"><div class="mq-track"><img src="${r.src}" alt="" loading="lazy"><img src="${r.src}" alt="" loading="lazy"></div></div>`;
     return `<div class="trio li">
       <header class="cs-set-head t-int">${tag(L.label, -1.8)}</header>
-      <div class="t-dd li-logo" style="--lb:${L.bg}"><img src="${L.src}" alt="${esc(L.cap)}"></div>
+      <div class="t-dd li-logo" style="--lb:${L.bg}">${zoomable(`<img src="${L.src}" alt="${esc(L.cap)}">`, '', 'Logo Design', 'li-z')}</div>${(Z[Z.length - 1].html = `<div class="lb-logo" style="--lb:${L.bg}"><img src="${L.src}" alt="${esc(L.cap)}"></div>`, '')}
       <header class="cs-set-head t-ic">${tag(I.label, 1.6)}</header>
       <div class="li-icons" style="--ib:${I.bg}" role="img" aria-label="Titanium Yoga's custom icon set">${I.rows.map(row).join('')}</div>
     </div>`;

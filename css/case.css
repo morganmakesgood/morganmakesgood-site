@@ -152,7 +152,11 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 /* Titanium: logo + drifting icon rows, then a strip of brand pieces */
 .trio.li { grid-template-areas: "hi hc" "dd ic"; grid-template-rows: auto auto; }
 .li-logo { background: var(--lb); display: grid; place-items: center; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
+.t-dd.li-logo .z { position: absolute; inset: 0; display: grid; place-items: center; }
 .li-logo img { width: 72%; height: auto; }
+.li-icons { box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
+.lb-logo { width: min(1000px, 92vw); aspect-ratio: 16 / 9; background: var(--lb); display: grid; place-items: center; }
+.lb-logo img { width: 70%; height: auto; }
 .li-icons { grid-area: ic; background: var(--ib); display: grid; gap: clamp(14px, 2vw, 26px); padding: clamp(18px, 2.6vw, 34px) 0; overflow: hidden; }
 .mq-row { --h: clamp(40px, 4.6vw, 64px); height: var(--h); overflow: hidden; }
 .mq-track { display: flex; width: max-content; height: 100%; animation: mq var(--dur) linear infinite; }
