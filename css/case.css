@@ -144,7 +144,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .zoom-x, .zoom-nav { border: 0; background: #FAF7F2; color: #1C1C1C; width: 46px; height: 46px; border-radius: 50%; font: 800 20px/1 var(--body); display: grid; place-items: center; justify-self: center; }
 .zoom-x { position: absolute; top: 14px; right: 14px; }
 .zoom-nav:hover, .zoom-x:hover { background: var(--yellow); }
-@media (max-width: 599px) { .zoom[open] { grid-template-columns: 0 1fr 0; } .zoom-nav { position: absolute; bottom: 14px; } .zoom-nav.prev { left: 14px; } .zoom-nav.next { right: 14px; } }
+@media (max-width: 599px) { .zoom[open] { grid-template-columns: 0 1fr 0; } .zoom-fig { grid-column: 2; } .zoom-nav { position: absolute; bottom: 14px; } .zoom-nav.prev { left: 14px; } .zoom-nav.next { right: 14px; } }
 
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; transition: none; } }
 .cs-call blockquote { font-size: clamp(28px, 2.8vw, 42px); }
@@ -153,3 +153,36 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
   .web-pane.both .mob { width: 46%; }
 }
 body:has(.zoom[open]) .theme-toggle { display: none; }
+
+/* LIVE PAGES: full-length page images that scroll inside the frames, with their animations laid on top */
+.pg { display: block; position: relative; width: 100%; container-type: inline-size; overflow: hidden; }
+.pg > img { display: block; width: 100%; height: 100%; }
+.pg-loop { position: absolute; display: block; object-fit: fill; pointer-events: none; }
+.pg-reveal { position: absolute; pointer-events: none; }
+.pg-reveal::after {   /* same as the real site: 1.5px navy lines with no gap, opening up to reveal the still */
+  content: ""; position: absolute; inset: 0;
+  --line: calc(100cqw / var(--W) * 1.5);
+  background-image: linear-gradient(to left, rgba(16, 39, 57, .9) var(--line), transparent 0);
+  background-repeat: repeat-x; background-position: center top;
+  background-size: var(--line) 100%;
+  transition: background-size 5s ease, opacity 1s ease;
+}
+.pg-reveal.inview::after { background-size: calc(var(--line) + 100cqw) 100%; opacity: 0; transition: background-size 15s ease, opacity 5s ease; }
+.web-pane.live { align-items: start; }
+.pz { cursor: zoom-in; display: grid; justify-items: center; gap: 10px; }
+.pz > span { width: 100%; }
+.scr { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9C968C transparent; }
+.browser .scr { aspect-ratio: 16 / 10; background: #fff; }
+.phone .scr { aspect-ratio: 9 / 19; border-radius: 18px; background: #fff; scrollbar-width: none; }
+.phone .scr::-webkit-scrollbar { display: none; }
+.scr:focus-visible { outline: 3px solid var(--cc); outline-offset: -3px; }
+.pz-open { all: unset; cursor: pointer; font: 800 14px/1 var(--body); padding: 8px 14px; border-radius: 999px; border: var(--hairline); }
+.pz-open:hover, .pz-open:focus-visible { background: var(--cc); border-color: var(--cc); color: #1C1C1C; }
+.web-hint { margin: 14px 0 0; font-size: 15px; opacity: .75; text-align: center; }
+.zoom-stage.scroll { overflow-y: auto; overscroll-behavior: contain; display: block; }
+.zpage { margin: 0 auto; }
+.zpage.d { width: min(1200px, 100%); }
+.zpage.m { width: min(430px, 100%); }
+.zoom-stage .zpage img { width: 100%; height: 100%; object-fit: initial; }
+@media (prefers-reduced-motion: reduce) { .pg-reveal::after { transition: none; } }
+.zoom-stage .pg-loop { object-fit: fill; }

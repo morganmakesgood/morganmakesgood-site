@@ -10,6 +10,8 @@
      print  — flat pieces (logos, cards, menus, photos): items [{ src, cap, wide? }].
      mailer — folded mailers: items [{ cap, cover, inside }], shown side by side as outside + inside.
      icons  — icon sets: items [{ src, cap }] (svg strips) on a band of `bg`.
+     A web page can instead be { name, live: 'key' }: a full-length page image with its animations laid back on top,
+              from LIVE_PAGES below (desktop + phone). It scrolls inside the frames and opens full size in the viewer.
    Every piece opens bigger in the zoom viewer. An optional larger file for the viewer: `hi` on a print or ad item, `deskHi` / `mobHi` on a web page
    (for a full-length page screenshot, so the viewer shows the whole page, not just the top). */
 const CASES = (() => {
@@ -34,12 +36,12 @@ const CASES = (() => {
       ],
       callout: { kind: 'quote', text: 'A masterclass of audience acquisition and analytics.', by: 'A Top 5 streaming executive, on the pitch that followed' },
       sets: [
-        { kind: 'web', label: 'The Website', note: '6 Pages', pages: [
-          { name: 'Home', desk: GL + 'home-large', mob: GL + 'home-small' },
-          { name: 'Capabilities', desk: GL + 'capabilities-med', mob: GL + 'capabilities-small' },
-          { name: 'Tracking', desk: GL + 'tracking-med', mob: GL + 'tracking-small' },
-          { name: 'Pulse', mob: GL + 'pulse-small' },
-          { name: 'Contact', mob: GL + 'contact-small' }
+        { kind: 'web', label: 'The Website', note: 'Full Pages, Animations Included', pages: [
+          { name: 'Home', live: 'home' },
+          { name: 'What We Offer', live: 'offer' },
+          { name: 'Data Pulse', live: 'pulse' },
+          { name: 'Dashboard', live: 'dash' },
+          { name: 'Contact', live: 'contact' }
         ] },
         { kind: 'icons', label: 'Icons', bg: '#112230', items: ['map', 'brain', 'glass', 'genres', 'target', 'star'].map(n => ({ src: GL + 'icon-' + n + '.svg', cap: n })) },
         { kind: 'print', label: 'Animations & UI', items: [
@@ -146,4 +148,23 @@ const CASES = (() => {
     }
   };
 })();
+/* LIVE PAGES: full-length page images rendered from the saved site, plus where each animation sits on them.
+   Sizes are the page's width and height in CSS pixels as it was rendered (1440 desktop, 390 phone).
+   loops:   [left, top, width, height] in % of the page, then the name of a seamless 2-second .mp4 of that spot.
+   reveals: the Dashboard's movie stills: s = the section in % of the page, c = the card above the lines
+            [left, top, right, bottom] in % of the section. The lines are drawn in CSS, as on the real site. */
+const LIVE_DIR = 'img/work/greenlight/pages/';
+const LIVE_PAGES = {
+  'home-d': {"w":1440,"h":2698,"loops":[[15.2778,17.0497,69.4444,18.384,"home-d-0"],[12.5,12.7502,75.0,3.2617,"home-d-1"],[58.3333,37.2128,41.6667,9.6368,"home-d-2"],[31.6667,75.315,10.5556,4.1512,"home-d-3"],[57.7778,75.315,10.5556,4.1512,"home-d-4"]],"reveals":[]},
+  'home-m': {"w":390,"h":4993,"loops":[[0.0,13.7793,100.0,9.9339,"home-m-0"],[3.0769,7.2101,94.359,2.8039,"home-m-1"],[0.0,31.4841,100.0,5.0471,"home-m-2"],[30.7692,77.3883,38.9744,3.2045,"home-m-3"],[30.7692,82.9161,38.9744,3.2846,"home-m-4"]],"reveals":[]},
+  'offer-d': {"w":1440,"h":2100,"loops":[[34.4444,2.6667,59.7222,19.8095,"offer-d-0"],[8.6111,68.5714,44.4444,4.1905,"offer-d-1"]],"reveals":[]},
+  'offer-m': {"w":390,"h":3249,"loops":[[12.3077,3.3241,87.6923,13.4195,"offer-m-0"],[3.0769,61.4343,94.359,4.4321,"offer-m-1"]],"reveals":[]},
+  'pulse-d': {"w":1440,"h":5842,"loops":[[0.0,1.8487,100.0,3.492,"pulse-d-0"]],"reveals":[]},
+  'pulse-m': {"w":390,"h":11053,"loops":[[0.0,1.1219,100.0,1.8818,"pulse-m-0"]],"reveals":[]},
+  'dash-d': {"w":1440,"h":4269,"loops":[[0.0,4.2164,45.2778,6.0904,"dash-d-0"]],"reveals":[{"s":[0.0,32.2704,100.0,18.974],"c":[9.306,37.654,38.194,94.074]},{"s":[0.0,51.2444,100.0,18.974],"c":[61.806,37.654,90.694,94.074]},{"s":[0.0,70.2184,100.0,18.974],"c":[9.306,37.654,38.194,94.074]}]},
+  'dash-m': {"w":390,"h":4891,"loops":[[0.0,4.0891,100.0,5.3159,"dash-m-0"]],"reveals":[{"s":[0.0,38.1182,100.0,16.561],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,54.6792,100.0,16.561],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,71.2402,100.0,16.561],"c":[5.128,35.679,94.872,94.074]}]},
+  'contact-d': {"w":1440,"h":1342,"loops":[[15.2778,4.1729,69.4444,34.8733,"contact-d-0"],[8.6111,42.3249,44.4444,6.8554,"contact-d-1"]],"reveals":[]},
+  'contact-m': {"w":390,"h":1839,"loops":[[0.0,4.1327,100.0,25.4486,"contact-m-0"],[3.0769,31.3214,94.359,7.6128,"contact-m-1"]],"reveals":[]},
+};
+
 const CASE_ORDER = ['greenlight', 'gangplank', 'titanium-yoga', 'sams-club'];

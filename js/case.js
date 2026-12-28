@@ -35,14 +35,38 @@
 
   /* DESIGN SETS */
   const tag = (t, r = 0) => `<span class="cs-tag" style="--r:${r}deg">${esc(t)}</span>`;
+  /* LIVE PAGE: a full-length page image, its looping animations on top, and the Dashboard's line reveals */
+  const livePage = (key, m, big) => {
+    const L = LIVE_PAGES[`${key}-${m}`], f = LIVE_DIR + `${key}-${m}`;
+    const img = big
+      ? `<img src="${f}.webp" alt="" decoding="async">`
+      : `<img src="${f}-sm.webp" srcset="${f}-sm.webp ${m === 'd' ? 1000 : 400}w, ${f}.webp ${m === 'd' ? 2160 : 780}w" sizes="${m === 'd' ? '(min-width: 1100px) 980px, 90vw' : '240px'}" alt="" loading="lazy" decoding="async">`;
+    const loops = L.loops.map(([x, y, w, h, v]) =>
+      `<video class="pg-loop" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" muted loop playsinline preload="none" aria-hidden="true"><source src="${LIVE_DIR + v}.mp4" type="video/mp4"></video>`).join('');
+    const reveals = L.reveals.map(({ s: [x, y, w, h], c }) => {
+      const hole = c ? `;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${c[0]}% ${c[1]}%,${c[0]}% ${c[3]}%,${c[2]}% ${c[3]}%,${c[2]}% ${c[1]}%,${c[0]}% ${c[1]}%)` : '';
+      return `<span class="pg-reveal" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%${hole}" aria-hidden="true"></span>`;
+    }).join('');
+    return `<span class="pg" style="--W:${L.w};aspect-ratio:${L.w}/${L.h}">${img}${loops}${reveals}</span>`;
+  };
   const web = (s, si) => {
     const tabs = s.pages.map((pg, i) => `<button type="button" role="tab" aria-selected="${!i}" data-pg="${i}">${esc(pg.name)}</button>`).join('');
-    const panes = s.pages.map((pg, i) => `
-      <div class="web-pane${pg.desk && pg.mob ? ' both' : ''}" role="tabpanel" data-pane="${i}"${i ? ' hidden' : ''}>
-        ${pg.desk ? zoomable(`<span class="browser"><span class="dots"><i></i><i></i><i></i></span>${media(pg.desk, pg.name + ', desktop')}</span>`, pg.deskHi || pg.desk, `${pg.name} Page, Desktop`, 'desk') : ''}
-        ${pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : ''}
-      </div>`).join('');
-    return `<div class="web" data-web="${si}"><div class="web-tabs" role="tablist" aria-label="${esc(s.label)} pages">${tabs}</div>${panes}</div>`;
+    const panes = s.pages.map((pg, i) => {
+      let desk = '', mob = '';
+      if (pg.live) {
+        Z.push({ live: pg.live, m: 'd', cap: `${pg.name} Page, Desktop` });
+        desk = `<div class="z desk pz" data-z="${Z.length - 1}"><span class="browser"><span class="dots"><i></i><i></i><i></i></span><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, desktop. Scrolls.">${livePage(pg.live, 'd')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
+        Z.push({ live: pg.live, m: 'm', cap: `${pg.name} Page, Phone` });
+        mob = `<div class="z mob pz" data-z="${Z.length - 1}"><span class="phone"><span class="scr" tabindex="0" aria-label="${esc(pg.name)} page, phone. Scrolls.">${livePage(pg.live, 'm')}</span></span><button type="button" class="pz-open">Open Full Page</button></div>`;
+      } else {
+        desk = pg.desk ? zoomable(`<span class="browser"><span class="dots"><i></i><i></i><i></i></span>${media(pg.desk, pg.name + ', desktop')}</span>`, pg.deskHi || pg.desk, `${pg.name} Page, Desktop`, 'desk') : '';
+        mob = pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
+      }
+      return `
+      <div class="web-pane${(pg.live || pg.desk && pg.mob) ? ' both' : ''}${pg.live ? ' live' : ''}" role="tabpanel" data-pane="${i}"${i ? ' hidden' : ''}>${desk}${mob}</div>`;
+    }).join('');
+    const hint = s.pages.some(p => p.live) ? `<p class="web-hint">Scroll inside each page, or open it full size.</p>` : '';
+    return `<div class="web" data-web="${si}"><div class="web-tabs" role="tablist" aria-label="${esc(s.label)} pages">${tabs}</div>${panes}${hint}</div>`;
   };
   const ads = s => s.flights.map(f => `
     <div class="flight"><h4>${esc(f.name)}</h4><div class="flight-row">${f.ads.map(a => {
@@ -115,6 +139,14 @@
   $$('#main video').forEach(v => vio.observe(v));
   const playVisible = () => $$('#main video').forEach(v => { vio.unobserve(v); vio.observe(v); });
 
+  /* Dashboard line reveal: like the real site, the lines open up when a still scrolls into view and close again when it leaves */
+  const rvio = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('inview', en.isIntersecting)), { threshold: .25 });
+  const watchLive = el => {
+    $$('.pg-reveal', el).forEach(r => reduced ? r.classList.add('inview') : rvio.observe(r));
+    $$('.pg-loop', el).forEach(v => vio.observe(v));
+  };
+  $$('#main .pg-reveal').forEach(r => reduced ? r.classList.add('inview') : rvio.observe(r));
+
   /* sections rise in as they scroll into view */
   if (reduced) $$('.reveal').forEach(el => el.classList.add('in'));
   else {
@@ -128,7 +160,11 @@
   const show = n => {
     at = (n + Z.length) % Z.length;
     const z = Z[at];
-    stage.innerHTML = isVid(z.p)
+    stage.classList.toggle('scroll', !!z.live);
+    if (z.live) {
+      stage.innerHTML = `<div class="zpage ${z.m}">${livePage(z.live, z.m, true)}</div>`;
+      stage.scrollTop = 0; watchLive(stage);
+    } else stage.innerHTML = isVid(z.p)
       ? `<video autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
       : `<img src="${z.p}" alt="${esc(z.cap)}">`;
     cap.textContent = `${z.cap}  ·  ${at + 1} of ${Z.length}`;
@@ -142,7 +178,7 @@
   $('#zoomNext').addEventListener('click', () => show(at + 1));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
-  dlg.addEventListener('close', () => { stage.innerHTML = ''; });
+  dlg.addEventListener('close', () => { $$('.pg-loop', stage).forEach(v => vio.unobserve(v)); $$('.pg-reveal', stage).forEach(r => rvio.unobserve(r)); stage.innerHTML = ''; });
 
   /* FOOTER: copy email, contact form (same as the home page) */
   const toastEl = $('#toast'); let toastT;
