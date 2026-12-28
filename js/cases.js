@@ -140,9 +140,9 @@ const CASES = (() => {
       callout: { kind: 'stat', big: '2.25x', text: 'Higher join rate than the control group, with no increase in the cost per new member' },
       sets: [
         { kind: 'web', label: 'Landing Pages', pages: [
-          { name: 'All The Savings', desk: SC + 'lp-bulk.webp' },
-          { name: 'Hosting Season', desk: SC + 'lp-hh.webp' },
-          { name: 'Naughty Or Nice', mob: SC + 'lp-costco-m.webp' }
+          { name: 'All The Savings', live: 'sc-bulk' },
+          { name: 'Hosting Season', live: 'sc-hh' },
+          { name: 'Naughty Or Nice', live: 'sc-costco' }
         ] },
         { kind: 'mailer', label: 'Mailers', items: [
           { cap: 'Host A Party Mailer', cover: SC + 'mailer-hh-cover.webp', inside: SC + 'mailer-hh-inside.webp' },
@@ -176,6 +176,12 @@ const LIVE_PAGES = {
   'dash-d': {"w":1440,"h":4269,"layers":[["vmask",0.0,4.2633,45.2778,6.0436,-45.3988,0.0,145.3988,100.0,"dash-d-mask0.png"]],"reveals":[{"s":[0.0,32.2704,100.0,18.974],"c":[9.306,37.654,38.194,94.074]},{"s":[0.0,51.2444,100.0,18.974],"c":[61.806,37.654,90.694,94.074]},{"s":[0.0,70.2184,100.0,18.974],"c":[9.306,37.654,38.194,94.074]}]},
   'dash-m': {"w":390,"h":4689,"layers":[["vmask",0.0,4.308,100.0,5.5022,-91.2821,0.0,243.0769,100.0,"dash-m-mask0.png"]],"reveals":[{"s":[0.0,35.4497,100.0,17.2745],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,52.7241,100.0,17.2745],"c":[5.128,31.481,94.872,94.074]},{"s":[0.0,69.9986,100.0,17.2745],"c":[5.128,35.679,94.872,94.074]}]},
   'contact-d': {"w":1440,"h":1350,"layers":[["hlines",15.2778,4.1481,69.4444,34.5185,0.05,-5.794,99.9,105.5794,"contact-d-mask0.png"],["tlines",8.75,42.5185,44.3056,6.3704,0.1567,0.0,99.6865,100.0,"contact-d-mask1.png"]],"reveals":[]},
+  'sc-bulk-d': {"w":1440,"h":3980,"layers":[],"reveals":[],"dir":"img/work/sams/pages/"},
+  'sc-bulk-m': {"w":390,"h":3596,"layers":[],"reveals":[],"dir":"img/work/sams/pages/"},
+  'sc-hh-d': {"w":1440,"h":3977,"layers":[],"reveals":[],"dir":"img/work/sams/pages/"},
+  'sc-hh-m': {"w":390,"h":3495,"layers":[],"reveals":[],"dir":"img/work/sams/pages/"},
+  'sc-costco-d': {"w":1440,"h":4316,"layers":[],"reveals":[],"dir":"img/work/sams/pages/"},
+  'sc-costco-m': {"w":390,"h":3545,"layers":[],"reveals":[],"dir":"img/work/sams/pages/"},
   'ty-home-d': {"w":1440,"h":4729,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
   'ty-home-m': {"w":390,"h":7202,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/"},
   'ty-ashley-d': {"w":1440,"h":4877,"layers":[],"reveals":[],"dir":"img/work/titanium/pages/","fix":true},
