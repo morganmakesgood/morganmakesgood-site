@@ -106,7 +106,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .icons .z::after { display: none; }
 
 /* NEXT CASE STUDY */
-.cs-next { padding-top: clamp(24px, 4vw, 48px); }
+.cs-next { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(168px, 24vw, 360px); }   /* 3x the usual band space before the footer slides up */
 .cs-next a { display: grid; justify-items: start; gap: 4px; text-decoration: none; border-top: var(--hairline); padding-top: clamp(24px, 4vw, 48px); }
 .cs-next .script { font: 400 clamp(24px, 2.4vw, 32px)/1 var(--script); color: var(--soft); }
 .cs-next-t { font: 400 clamp(48px, 8vw, 120px)/.9 var(--display); text-transform: uppercase; }
