@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1222v">
-<link rel="stylesheet" href="css/case.css?v=1222v">
-<script src="js/theme.js?v=1222v"></script>
+<link rel="stylesheet" href="css/style.css?v=1222w">
+<link rel="stylesheet" href="css/case.css?v=1222w">
+<script src="js/theme.js?v=1222w"></script>
 </head>
 <body class="cs-page">
 <a class="skip" href="#main">Skip To Content</a>
@@ -31,8 +31,45 @@
 
 <main id="main"></main>
 
-<!-- layout switcher for reviewing the options (remove once one is picked) -->
-<nav class="cs-switch" id="csSwitch" aria-label="Layout options"></nav>
+<!-- FOOTER: the same as the home page -->
+<footer class="foot band" id="contact" aria-labelledby="contact-title">
+  <a class="clubhouse-door" id="clubDoor" href="clubhouse.html" aria-label="Secret clubhouse">
+    <span class="cd" aria-hidden="true">
+      <span class="cd-glow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="cd-frame"></span>
+      <span class="cd-rays"><i class="cd-ray"></i><i class="cd-ray"></i><i class="cd-ray"></i></span>
+      <span class="cd-door"><svg viewBox="0 0 33.12 53.25"><path class="cd-win" d="M16.56 6.7C10.32 6.7 5.26 11.76 5.26 18v1.21h22.6V18c0-6.24-5.06-11.3-11.3-11.3z"/><path class="cd-bars" d="M9.14 3.48 12.34 25.42M16.56 3.36V25.53M23.99 3.48 20.78 25.42"/></svg><i class="cd-knob"></i></span>
+    </span>
+  </a>
+  <div class="foot-grid">
+    <div class="foot-intro">
+      <h2 id="contact-title" class="big">Good Work Starts Here</h2>
+      <p class="foot-lede">Tell me about your job or project, I’d love to hear about it. I’ll get back to you shortly and share how I can help.</p>
+    </div>
+    <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="subject" data-remove-prefix value="New message from MorganMakesGood.com">
+      <p class="vh" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Give Your Name<input name="name" autocomplete="name" required></label>
+      <label>And Your Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company Name (Optional)<input name="company" autocomplete="organization"></label>
+      <label>Leave Your Message At The Blank<textarea name="message" rows="3" required></textarea></label>
+      <button class="btn big-btn gold-fill" type="submit">Send It</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+  <div class="foot-base">
+    <ul class="foot-links">
+      <li><a href="https://www.linkedin.com/in/morganolds" target="_blank" rel="noopener" style="--c: var(--sky)">LinkedIn.com/in/MorganOlds</a></li>
+      <li><a href="MorganMakesAResume.pdf" target="_blank" rel="noopener" style="--c: var(--green)">MorganMakesAResume.pdf</a></li>
+    </ul>
+    <p class="made">Made with <svg class="heart" viewBox="0 0 24 22" aria-label="love" role="img"><path d="M12 20 C 2 13, 0 7, 4 3 C 7 0, 11 2, 12 5 C 13 2, 17 0, 20 3 C 24 7, 22 13, 12 20 Z"/></svg> in St Augustine, Florida<br>© Morgan Olds 2026</p>
+    <div class="foot-links email-row"><a href="mailto:MorganMakesGood@gmail.com" id="email" style="--c: var(--orange)">MorganMakesGood@gmail.com</a> <button class="btn small" id="copyEmail">Copy Email</button></div>
+    <p class="disclaimer">Disclaimer: Many of the pieces featured here were created while working at an agency. I have sought to show only pieces that I created solely, or versions that I created solely, or pieces I created which only underwent minor changes in the collaborative environment after I created them. But I would be remiss not to mention other talented designers I worked with there and the possibility that some edits made by them may have made it into some of the graphics shown here. It takes a village!</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="zoom" id="zoom" aria-label="Design detail">
   <button class="zoom-x" id="zoomX" aria-label="Close">✕</button>
@@ -41,8 +78,8 @@
   <button class="zoom-nav next" id="zoomNext" aria-label="Next">→</button>
 </dialog>
 
-<script src="js/data.js?v=1222v"></script>
-<script src="js/cases.js?v=1222v"></script>
-<script src="js/case.js?v=1222v"></script>
+<script src="js/data.js?v=1222w"></script>
+<script src="js/cases.js?v=1222w"></script>
+<script src="js/case.js?v=1222w"></script>
 </body>
 </html>

@@ -1,9 +1,7 @@
-/* CASE STUDY PAGE: builds case.html?p=<slug>&v=<a|b|c> from CASES (js/cases.js).
-   Three layout options share the same building blocks (hero, story chapters, design sets, callout, next link):
-     a  Chapters        — story and designs alternate down the page: Problem, then designs, Solution, designs, Results.
-     b  Showcase First  — the designs come first, the story follows in three columns.
-     c  Split Scroll    — each chapter's text sticks on the left while its designs scroll by on the right.
-   Every design opens bigger in the zoom viewer, with arrows to step through the whole page. */
+/* CASE STUDY PAGE: builds case.html?p=<slug> from CASES (js/cases.js).
+   Showcase First layout: hero, then the design sets, then the story (Problem, Solution, Results) in three columns,
+   the callout, and a link to the next case study. Every design opens bigger in the zoom viewer,
+   with arrows to step through the whole page. The footer is the same as the home page's. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -17,12 +15,10 @@
 
   const q = new URLSearchParams(location.search);
   const slug = CASES[q.get('p')] ? q.get('p') : CASE_ORDER[0];
-  const V = ['a', 'b', 'c'].includes(q.get('v')) ? q.get('v') : 'a';
   const c = CASES[slug], hex = PALETTE[c.color].hex;
-  const url = (p, v = V) => `case.html?p=${p}${v !== 'a' ? '&v=' + v : ''}`;
+  const url = p => `case.html?p=${p}`;
   document.title = `${c.title} Case Study — Morgan Makes Good`;
   document.body.style.setProperty('--cc', hex);
-  document.body.dataset.v = V;
 
   /* MEDIA: a path with no extension is a video (.webm/.mp4 + .jpg poster), anything else an image */
   const isVid = p => !/\.[a-z0-9]+$/i.test(p);
@@ -100,29 +96,9 @@
       </a>
     </section>`;
 
-  const S = c.sets.map(setHTML);
-  let body;
-  if (V === 'a') {
-    // story and designs alternate; any sets left over follow the results
-    body = `<div class="cs-flow band">
-      ${chapter(CH[0])}${S[0] || ''}
-      ${chapter(CH[1])}${S[1] || ''}
-      ${chapter(CH[2], callout())}${S.slice(2).join('')}
-    </div>`;
-  } else if (V === 'b') {
-    body = `<div class="cs-show band">${S.join('')}</div>
-      <div class="cs-story band"><div class="cs-cols">${CH.map(ch => chapter(ch)).join('')}</div>${callout()}</div>`;
-  } else {
-    // each chapter's text sticks beside its designs; the results get the callout and any leftover sets
-    const pair = (ch, sets, extra = '') => `<div class="cs-split"><div class="cs-split-t">${chapter(ch, extra)}</div><div class="cs-split-d">${sets.join('')}</div></div>`;
-    body = `<div class="band cs-splits">${pair(CH[0], S.slice(0, 1))}${pair(CH[1], S.slice(1, 2))}${pair(CH[2], S.slice(2), callout())}</div>`;
-  }
+  const body = `<div class="cs-show band">${c.sets.map(setHTML).join('')}</div>
+    <div class="cs-story band"><div class="cs-cols">${CH.map(ch => chapter(ch)).join('')}</div>${callout()}</div>`;
   $('#main').innerHTML = hero + body + next;
-
-  /* layout switcher (for picking an option) */
-  const NAMES = { a: 'Chapters', b: 'Showcase First', c: 'Split Scroll' };
-  $('#csSwitch').innerHTML = `<span>Layout</span>${Object.entries(NAMES).map(([k, n]) =>
-    `<a href="${url(slug, k)}"${k === V ? ' aria-current="page"' : ''} title="${n}">${k.toUpperCase()}<em>${n}</em></a>`).join('')}`;
 
   /* website tabs */
   $$('.web').forEach(w => w.addEventListener('click', e => {
@@ -167,4 +143,25 @@
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
   dlg.addEventListener('close', () => { stage.innerHTML = ''; });
+
+  /* FOOTER: copy email, contact form (same as the home page) */
+  const toastEl = $('#toast'); let toastT;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200); };
+  $('#copyEmail').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#email').textContent.trim()); toast('Email copied!'); }
+    catch { toast('Couldn’t copy. The address is right there to select.'); }
+  });
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, msg = $('#formMsg');
+    const bad = [...f.elements].find(el => el.required && !el.value.trim() || el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value));
+    if (bad) { msg.textContent = 'Fill in your name, a real email and a message, please!'; bad.focus(); return; }
+    // Netlify Forms: the same "contact" form as the home page, posted to the site root
+    const btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Sending...';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      .then(r => { if (!r.ok) throw new Error(r.status); f.reset(); msg.textContent = 'Sent! Thanks for reaching out, I’ll get back to you shortly.'; })
+      .catch(() => { msg.textContent = 'Hmm, that didn’t go through. Try again, or email me at MorganMakesGood@gmail.com.'; })
+      .finally(() => { btn.disabled = false; });
+  });
 })();
