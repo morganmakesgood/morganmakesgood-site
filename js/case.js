@@ -48,7 +48,8 @@
       const hole = c ? `;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${c[0]}% ${c[1]}%,${c[0]}% ${c[3]}%,${c[2]}% ${c[3]}%,${c[2]}% ${c[1]}%,${c[0]}% ${c[1]}%)` : '';
       return `<span class="pg-reveal" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%${hole}" aria-hidden="true"></span>`;
     }).join('');
-    return `<span class="pg" style="--W:${L.w};aspect-ratio:${L.w}/${L.h}">${img}${lines}${reveals}</span>`;
+    const fix = L.fix ? `<span class="pg-fix" aria-hidden="true"><img class="fx-book" src="${L.dir}ty-fix-book.webp" alt=""><img class="fx-chat" src="${L.dir}ty-fix-chat.webp" alt=""></span>` : '';
+    return `<span class="pg" style="--W:${L.w};aspect-ratio:${L.w}/${L.h}">${img}${lines}${reveals}</span>${fix}`;
   };
   const STAR = 'M12 0 C 12.8 8, 16 11.2, 24 12 C 16 12.8, 12.8 16, 12 24 C 11.2 16, 8 12.8, 0 12 C 8 11.2, 11.2 8, 12 0 Z';
   const web = (s, si) => {

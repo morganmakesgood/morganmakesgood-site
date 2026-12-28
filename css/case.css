@@ -244,6 +244,12 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .lb-step.prev:hover .go-arr, .lb-step.prev:focus-visible .go-arr { translate: -.45em 0; }
 .lb-pages .lb-step:focus-visible { outline: 2px solid #F3EFE8; outline-offset: 2px; }
 .lb-page .pg > img { height: auto; }
+/* a page's fixed buttons (Titanium's Book Your Visit tab and chat bubble): stuck to the bottom of the scrolling view,
+   sized and inset as on the 1440px page (32px from the corners) */
+.pg-fix { position: sticky; bottom: 0; display: block; height: 0; container-type: inline-size; pointer-events: none; z-index: 1; }
+.pg-fix img { position: absolute; bottom: calc(32 * 100cqw / 1440); height: auto; }
+.pg-fix .fx-book { left: calc(32 * 100cqw / 1440); width: calc(166 * 100cqw / 1440); border-radius: calc(4 * 100cqw / 1440); }
+.pg-fix .fx-chat { right: calc(32 * 100cqw / 1440); width: calc(31 * 100cqw / 1440); border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .lb-step .go-arr { transition: none; } }
 
 /* FOOTER: as on the home page, the page stops at its bottom edge and the footer slides up over it.
