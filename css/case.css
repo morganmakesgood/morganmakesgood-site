@@ -1,6 +1,6 @@
 /* CASE STUDY PAGES (case.html + js/case.js). Uses the main stylesheet's colors, type and nav.
    --cc is the case study's palette color. */
-.cs-page { --gold-fill: radial-gradient(120% 140% at 30% 35%, #D9B34A 0%, #A9802A 45%, #6E3F18 100%); --gold: radial-gradient(120% 140% at 30% 35%, #D9B34A 0%, #A9802A 45%, #6E3F18 100%); }
+/* Gold: everything gold uses the one gold holo fill from holo.js (the same as the home page): .gold text, or --holo-fill */
 
 /* HERO */
 .cs-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; max-width: calc(var(--max) + 10vw); margin-inline: auto; padding-bottom: clamp(32px, 5vw, 64px); }
@@ -14,7 +14,7 @@
 .cs-back .go-arr.gold { color: var(--ink); -webkit-text-fill-color: var(--ink); padding-block: 0; margin-block-start: 0; }
 .cs-back:hover .go-arr, .cs-back:focus-visible .go-arr { margin-left: -.45em; margin-right: .9em; }
 .cs-back:hover .go-arr.gold, .cs-back:focus-visible .go-arr.gold { -webkit-text-fill-color: transparent; }
-.cs-eyebrow { font: 400 clamp(26px, 3vw, 40px)/1 var(--script); margin: 0 0 6px; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cs-eyebrow { font: 400 clamp(26px, 3vw, 40px)/1 var(--script); margin: 0 0 6px; }   /* gold holo text (.gold) */
 /* client name: the Hero Headline style (same sizes as the home page headline) */
 .cs-title { font: 400 clamp(76px, 17vw, 230px)/.8 var(--display); text-transform: uppercase; margin: 0 0 .18em; text-wrap: balance; }
 .cs-lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 36em; margin: 0 0 18px; }
@@ -44,7 +44,7 @@
 
 /* CALLOUT: a big gold stat, or a pull quote */
 .cs-call { margin: clamp(24px, 4vw, 48px) 0 0; padding: clamp(22px, 3vw, 36px); border-radius: var(--r); background: var(--card); display: grid; gap: 8px; max-width: 760px; }
-.cs-call .big-n { font: 400 clamp(84px, 13vw, 180px)/.85 var(--display); background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cs-call .big-n { font: 400 clamp(84px, 13vw, 180px)/.85 var(--display); }   /* gold holo text (.gold) */
 .cs-call blockquote { margin: 0; font: 400 clamp(34px, 4.4vw, 60px)/1 var(--display); text-transform: uppercase; }
 .cs-call blockquote::first-letter { color: var(--cc); }
 .cs-call .call-t { font-size: 17px; font-weight: 800; }
@@ -187,7 +187,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .web-name { margin: 2px 0 0; font-weight: 900; font-size: 16px; }
 .web-step { min-width: 44px; height: 40px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink); }
 .web-step .go-arr { display: inline-block; font: 900 16px/1 var(--body); padding: 4px 2px;
-  -webkit-text-fill-color: var(--ink); background: var(--gold); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: var(--ink); background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; -webkit-background-clip: text; background-clip: text;
   transition: translate .25s cubic-bezier(.6, 0, .3, 1); }
 .web-step:hover .go-arr, .web-step:focus-visible .go-arr { -webkit-text-fill-color: transparent; }
 .web-step.next:hover .go-arr, .web-step.next:focus-visible .go-arr { translate: .45em 0; }
@@ -203,7 +203,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 /* pieces fill the stage (small files and svgs scale up), keeping their shape */
 .cs-page .lb-stage > img, .cs-page .lb-stage > .lb-video { width: 100cqw; height: 100cqh; max-width: 100%; object-fit: contain; }
 .lb-step .go-arr { display: inline-block; font: 900 16px/1 var(--body); padding: 4px 2px;
-  -webkit-text-fill-color: #F3EFE8; background: var(--gold); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: #F3EFE8; background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; -webkit-background-clip: text; background-clip: text;
   transition: translate .25s cubic-bezier(.6, 0, .3, 1); }
 .lb-step:hover .go-arr, .lb-step:focus-visible .go-arr { -webkit-text-fill-color: transparent; }
 .lb-step.next:hover .go-arr, .lb-step.next:focus-visible .go-arr { translate: .45em 0; }
@@ -220,48 +220,14 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
   .browser .dots i { width: 6px; height: 6px; }
 }
 
-/* STORY looks (?story=a|b|c). The gold holo here is the static radial gold (main.js, which paints the live holo, isn't on this page). */
-.cs-page { --gold-solid: #C99A3A; }
-.st-n { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #1C1C1C;
-  background: var(--gold-fill); font: 400 24px/1 var(--display); letter-spacing: .02em; padding-top: .06em; box-shadow: 0 .12em .3em rgba(0, 0, 0, .28); }
-@media (max-width: 760px) { .st-n { width: 48px; font-size: 21px; } }
-
-/* a: the title on an ink strip, pinned at its left end by the gold number; it hangs at a small angle and swings with the scroll */
-.st-a .st-top { display: flex; align-items: center; margin-bottom: clamp(20px, 2.4vw, 32px); }
-.st-a .st-n { position: relative; z-index: 2; }
-.st-strip { position: relative; z-index: 1; margin: 0 0 0 -22px; padding: .135em .45em .105em calc(22px + .4em);
-  font: 400 clamp(32px, 3.2vw, 48px)/.95 var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper);
-  transform-origin: 0 50%; transform: rotate(calc(var(--tilt, -2deg) + var(--swing, 0deg))); box-shadow: 0 .03em .07em rgba(0, 0, 0, .09); will-change: transform; }
-@media (max-width: 760px) { .st-strip { margin-left: -18px; padding-left: calc(18px + .35em); } }
-
-/* all three looks sit on the page color (the callout gets the card fill) */
-.story-a, .story-b, .story-c { background: transparent; }
-.story-a .cs-call, .story-b .cs-call, .story-c .cs-call { background: var(--card); }
-
-/* b: Morgan Special cards. A number above a 2px page-colored divider, then the text; they come in askew and straighten up */
-.st-b { background: var(--card); padding: 0 0 clamp(20px, 2.4vw, 32px); opacity: 0; --tilt: 4deg; --dy: -14px; transform-origin: 0% 50%; }
-.st-b:nth-child(2) { --tilt: -3.5deg; --dy: 18px; transform-origin: 100% 100%; }
-.st-b:nth-child(3) { --tilt: 3.5deg; --dy: 12px; transform-origin: 50% 0%; }
-.st-b.in { animation: st-akimbo 1.25s cubic-bezier(.2, .8, .2, 1) both; }
-.st-b:nth-child(2).in { animation-delay: .12s; } .st-b:nth-child(3).in { animation-delay: .24s; }
-@keyframes st-akimbo {
-  0%   { opacity: 0; translate: 70px var(--dy); rotate: var(--tilt); }
-  45%  { opacity: 1; translate: 0 var(--dy); rotate: var(--tilt); }
-  75%  { translate: 0 calc(var(--dy) * -.12); rotate: calc(var(--tilt) * -.18); }
-  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
-}
-.st-b .st-head { display: flex; align-items: center; gap: 16px; padding: clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 32px); border-bottom: 2px solid var(--paper); margin-bottom: clamp(16px, 2vw, 24px); }
-.st-b .st-head .st-n { background: none; box-shadow: none; width: auto; aspect-ratio: auto; color: var(--cc); font-size: clamp(32px, 3vw, 44px); padding: 0; }
-.st-b .cs-ch-h { margin: 0; }
-.st-b .st-body { padding: 0 clamp(20px, 2.4vw, 32px); }
-
-/* c: testimonial cards hung from a gold pin on the top edge, resting a little crooked and swinging with the scroll */
-.story-c .cs-cols { row-gap: clamp(48px, 6vw, 72px); padding-top: 28px; }
+/* STORY: The Problem, The Solution and The Results on cards hung from a gold holo pin, like the testimonials:
+   they rest a little crooked and swing about the pin while the page scrolls (--sw, set by case.js) */
+.cs-story { background: transparent; }
+.cs-story .cs-call { background: var(--card); }
+.cs-story .cs-cols { row-gap: clamp(48px, 6vw, 72px); padding-top: 28px; }
 .st-c { position: relative; background: var(--card); padding: clamp(40px, 4vw, 52px) clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px);
   transform-origin: 50% 0; transform: rotate(calc(var(--rest, 0deg) + var(--sw, 0deg))); }
 .st-c:nth-child(1) { --rest: -.6deg; } .st-c:nth-child(2) { --rest: .9deg; } .st-c:nth-child(3) { --rest: -.7deg; }
 .st-pin { position: absolute; z-index: 2; left: 50%; top: 0; width: 56px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
-  background: var(--gold-fill); box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
+  background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
 @media (max-width: 760px) { .st-pin { width: 48px; } }
-.st-c.reveal { translate: 0 28px; } .st-c.reveal.in { translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .st-b { opacity: 1; animation: none !important; } .st-strip { will-change: auto; } }

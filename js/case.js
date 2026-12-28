@@ -16,7 +16,7 @@
   const q = new URLSearchParams(location.search);
   const slug = CASES[q.get('p')] ? q.get('p') : CASE_ORDER[0];
   const c = CASES[slug], hex = PALETTE[c.color].hex;
-  const url = p => `case.html?p=${p}${q.get('story') ? '&story=' + q.get('story') : ''}`;   // keeps the story look being compared
+  const url = p => `case.html?p=${p}`;
   document.title = `${c.title} Case Study — Morgan Makes Good`;
   document.body.style.setProperty('--cc', hex);
 
@@ -97,41 +97,23 @@
       ${KIND[s.kind](s, si)}
     </section>`);
 
-  /* STORY: three looks to compare, picked with ?story=a|b|c (a is the default).
-     a: each title on an ink strip pinned up by a gold holo number, like What I Do.
-     b: cards that come in askew and straighten up, like The Morgan Special.
-     c: cards hung from a gold holo pin, like the testimonials. */
+  /* STORY: each chapter on a card hung from a gold holo pin, like the testimonials */
   const CH = [['problem', 'The Problem', 0], ['solution', 'The Solution', 3], ['results', 'The Results', 5]];
-  const STORY = ['a', 'b', 'c'].includes(q.get('story')) ? q.get('story') : 'a';
-  const TILT = [-2, 1.6, -1.2];
-  const chapter = ([k, h, col], i) => {
-    const n = String(i + 1).padStart(2, '0'), body = c[k].map(p => `<p>${md(p)}</p>`).join('');
-    if (STORY === 'a') return `
-    <section class="cs-ch st-a reveal" aria-labelledby="ch-${k}">
-      <div class="st-top"><span class="st-n" aria-hidden="true">${n}</span><h2 id="ch-${k}" class="st-strip" style="--tilt:${TILT[i]}deg">${h}</h2></div>
-      <div class="st-body">${body}</div>
-    </section>`;
-    if (STORY === 'b') return `
-    <section class="cs-ch st-b" aria-labelledby="ch-${k}">
-      <div class="st-head"><span class="st-n" aria-hidden="true">${n}</span><h2 id="ch-${k}" class="cs-ch-h">${h}</h2></div>
-      <div class="st-body">${body}</div>
-    </section>`;
-    return `
+  const chapter = ([k, h, col]) => `
     <section class="cs-ch st-c reveal" aria-labelledby="ch-${k}">
       <span class="st-pin" aria-hidden="true"></span>
       <h2 id="ch-${k}" class="cs-ch-h"><span class="dot" style="--d:${PALETTE[col].hex}"></span>${h}</h2>
-      ${body}
+      ${c[k].map(p => `<p>${md(p)}</p>`).join('')}
     </section>`;
-  };
   const callout = () => !c.callout ? '' : c.callout.kind === 'stat'
-    ? `<aside class="cs-call stat reveal"><span class="big-n">${esc(c.callout.big)}</span><span class="call-t">${esc(c.callout.text)}</span></aside>`
+    ? `<aside class="cs-call stat reveal"><span class="big-n gold">${esc(c.callout.big)}</span><span class="call-t">${esc(c.callout.text)}</span></aside>`
     : `<aside class="cs-call quote reveal"><blockquote>“${esc(c.callout.text)}”</blockquote><span class="call-t">${esc(c.callout.by)}</span></aside>`;
 
   const hero = `
     <section class="cs-hero band">
       <div class="cs-hero-in">
         <a class="cs-back" href="index.html#work"><span class="go-arr gold" aria-hidden="true">←</span>All Selected Work<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6"/></svg></a>
-        <p class="script cs-eyebrow">A Case Study</p>
+        <p class="script gold cs-eyebrow">A Case Study</p>
         <h1 class="cs-title">${esc(c.title)}</h1>
         <p class="cs-lede">${esc(c.lede)}</p>
         <ul class="cs-tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -149,7 +131,7 @@
     </section>`;
 
   const body = `<div class="cs-show band">${c.sets.map(setHTML).join('')}</div>
-    <div class="cs-story band story-${STORY}"><div class="cs-cols">${CH.map(chapter).join('')}</div>${callout()}</div>`;
+    <div class="cs-story band"><div class="cs-cols">${CH.map(chapter).join('')}</div>${callout()}</div>`;
   $('#main').innerHTML = hero + body + next;
 
   /* footer reveal, as on home: pin the page's bottom edge to the bottom of the screen so the footer slides up over it */
@@ -174,25 +156,13 @@
     });
   });
 
-  /* STORY motion */
-  if (STORY === 'b') {
-    const cards = $$('.st-b');
-    if (reduced) cards.forEach(el => el.classList.add('in'));
-    else {
-      const io = new IntersectionObserver(es => es.forEach(en => {
-        if (en.intersectionRatio >= .3) en.target.classList.add('in');
-        else if (!en.isIntersecting) en.target.classList.remove('in');
-      }), { threshold: [0, .3] });
-      cards.forEach(el => io.observe(el));
-    }
-  }
-  if ((STORY === 'a' || STORY === 'c') && !reduced) {
-    /* the damped spring from the home page: things lag behind the scroll, swing past level when it stops, and settle */
-    const els = STORY === 'a' ? $$('.st-strip') : $$('.st-c'), prop = STORY === 'a' ? '--swing' : '--sw';
-    const F = STORY === 'a' ? [1, 1, 1] : [1, .8, -.9];
-    const [K, C, GAIN, MAX] = STORY === 'a' ? [140, 7.5, .0016, 4.5] : [70, 4.2, .0009, 2.2];
+  /* STORY cards swing about their pins: the damped spring from the home page testimonials. They lag behind the scroll,
+     swing past level when it stops, and settle back to their resting angle. */
+  if (!reduced) {
+    const els = $$('.st-c'), F = [1, .8, -.9];   // each card its own way and amount
+    const K = 70, C = 4.2, GAIN = .0009, MAX = 2.2;   // spring stiffness, damping, deg per px/s of scroll, cap
     let ang = 0, vel = 0, lastY = scrollY, lastT = 0, sv = 0, running = false, seen = false, lastScroll = 0;
-    const set = a => els.forEach((e, i) => e.style.setProperty(prop, (a * F[i % 3]).toFixed(3) + 'deg'));
+    const set = a => els.forEach((e, i) => e.style.setProperty('--sw', (a * F[i % 3]).toFixed(3) + 'deg'));
     const step = now => {
       const dt = Math.min(.034, (now - lastT) / 1000); lastT = now;
       const y = scrollY, v = (y - lastY) / Math.max(dt, .001); lastY = y;
@@ -209,6 +179,9 @@
       addEventListener('scroll', () => { lastScroll = performance.now(); if (seen) wake(); }, { passive: true });
     }
   }
+
+  /* GOLD HOLO (holo.js): the same fill as the home page; it animates while the hero, a website set, the story or the lightbox is showing */
+  startHolo([['hero', $('.cs-hero')], ['story', $('.cs-story')], ['lb', $('#lightbox')], ...$$('.web-nav').map((el, i) => ['web' + i, el])]);
 
   /* videos play only while on screen */
   const vio = new IntersectionObserver(es => es.forEach(en => {
