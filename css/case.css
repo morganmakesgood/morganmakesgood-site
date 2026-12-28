@@ -183,6 +183,16 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .ln-vmask, .ln-vmaskr { -webkit-mask: repeating-linear-gradient(to left, #000 0, #000 calc(var(--u) * 2), transparent calc(var(--u) * 2), transparent calc(var(--u) * 10)) 0 0 / calc(var(--u) * 10) 100%;
   mask: repeating-linear-gradient(to left, #000 0, #000 calc(var(--u) * 2), transparent calc(var(--u) * 2), transparent calc(var(--u) * 10)) 0 0 / calc(var(--u) * 10) 100%; animation: ln-right 2s linear infinite; }
 .ln-vmaskr { animation-direction: reverse; }
+/* the "See the Data" arrows: the solid navy arrow seen through 2px gaps in a slate screen (8px slate, 2px gap) that slides toward the button:
+   sideways on desktop (1s), up and down on phones (1.2s), as on the real site */
+.ln-aright, .ln-aleft, .ln-adown, .ln-aup { background: var(--navy); }
+.ln-aright, .ln-aleft { -webkit-mask: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--u) * 8), #000 calc(var(--u) * 8), #000 calc(var(--u) * 10)) 0 0 / calc(var(--u) * 10) 100%;
+  mask: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--u) * 8), #000 calc(var(--u) * 8), #000 calc(var(--u) * 10)) 0 0 / calc(var(--u) * 10) 100%; animation: ln-right 1s linear infinite; }
+.ln-aleft { animation-direction: reverse; }
+.ln-adown, .ln-aup { -webkit-mask: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--u) * 8), #000 calc(var(--u) * 8), #000 calc(var(--u) * 10)) 0 0 / 100% calc(var(--u) * 10);
+  mask: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--u) * 8), #000 calc(var(--u) * 8), #000 calc(var(--u) * 10)) 0 0 / 100% calc(var(--u) * 10); animation: ln-dn 1.2s linear infinite; }
+.ln-aup { animation-direction: reverse; }
+@keyframes ln-dn { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 0 calc(var(--u) * 10); mask-position: 0 calc(var(--u) * 10); } }
 @keyframes ln-down { from { background-position: 0 0; } to { background-position: 0 calc(var(--u) * 10); } }
 @keyframes ln-left { from { background-position: calc(var(--u) * 8) 0; } to { background-position: 0 0; } }
 @keyframes ln-up { from { -webkit-mask-position: 0 calc(var(--u) * 8); mask-position: 0 calc(var(--u) * 8); } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }

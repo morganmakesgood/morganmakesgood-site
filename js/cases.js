@@ -18,7 +18,7 @@ const CASES = (() => {
   const GL = 'img/work/greenlight/', GP = 'img/work/gangplank/', TY = 'img/work/titanium/', SC = 'img/work/sams/';
   return {
     greenlight: {
-      title: 'Greenlight Analytics', color: 0, logo: 'img/logos/greenlight.svg', logoBg: '#132638',
+      title: 'Greenlight Analytics', color: 0, logo: 'img/logos/greenlight.svg', logoBg: '#132638', logoNudge: -4,
       tags: ['Web Design', 'UI Design', 'Motion'],
       lede: 'A cinematic website for a data analytics firm that works in the movies, built from one line of their brand guide.',
       problem: [
@@ -166,8 +166,8 @@ const CASES = (() => {
             [left, top, right, bottom] in % of the section. */
 const LIVE_DIR = 'img/work/greenlight/pages/';
 const LIVE_PAGES = {
-  'home-d': {"w":1440,"h":2698,"layers":[["hlines",15.2778,17.0497,69.4444,18.3099,0.05,0.0917,99.9,99.5951,"home-d-mask0.png"],["tlines",12.6389,12.7502,74.7222,3.2617,0.0,1.7223,100.0,97.7273,"home-d-mask1.png"],["vmaskr",58.3333,37.2128,41.6667,9.6368,0.0,0.5589,250.0,99.2308,"home-d-mask2.png"]],"reveals":[]},
-  'home-m': {"w":390,"h":4993,"layers":[["hlines",0.0,13.8193,100.0,9.8939,-78.0769,0.0633,256.1538,99.5951,"home-m-mask0.png"],["tlines",3.0769,7.2101,93.8462,2.7639,0.0,0.1812,100.0,99.7056,"home-m-mask1.png"],["vmaskr",0.0,31.4841,100.0,5.0471,-76.9231,0.5952,384.6154,99.2063,"home-m-mask2.png"]],"reveals":[]},
+  'home-d': {"w":1440,"h":2698,"layers":[["hlines",15.2778,17.0497,69.4444,18.3099,0.05,0.0917,99.9,99.5951,"home-d-mask0.png"],["tlines",12.6389,12.7502,74.7222,3.2617,0.0,1.7223,100.0,97.7273,"home-d-mask1.png"],["vmaskr",58.3333,37.2128,41.6667,9.6368,0.0,0.5589,250.0,99.2308,"home-d-mask2.png"],["aright",31.8056,75.3645,10.3704,3.9535,0.0,0.0,100.0,100.0,"home-d-mask3.png"],["aleft",57.8241,75.3645,10.3704,3.9535,0.0,0.0,100.0,100.0,"home-d-mask4.png"]],"reveals":[]},
+  'home-m': {"w":390,"h":4993,"layers":[["hlines",0.0,13.8193,100.0,9.8939,-78.0769,0.0633,256.1538,99.5951,"home-m-mask0.png"],["tlines",3.0769,7.2101,93.8462,2.7639,0.0,0.1812,100.0,99.7056,"home-m-mask1.png"],["vmaskr",0.0,31.4841,100.0,5.0471,-76.9231,0.5952,384.6154,99.2063,"home-m-mask2.png"],["adown",36.4103,77.4685,27.4359,2.9842,0.0,0.0,100.0,100.0,"home-m-mask3.png"],["aup",36.4103,83.0563,27.4359,2.9842,0.0,0.0,100.0,100.0,"home-m-mask4.png"]],"reveals":[]},
   'offer-d': {"w":1440,"h":2108,"layers":[["tlines",8.75,68.4061,44.3056,4.1746,0.1567,2.2372,99.6865,97.7273,"offer-d-mask0.png"],["smask",34.4444,2.6565,59.5833,19.7343,0.1166,-4.3269,99.7669,193.5096,"offer-d-mask1.png"]],"reveals":[]},
   'offer-m': {"w":390,"h":3263,"layers":[["tlines",3.0769,61.232,93.8462,4.2905,0.0,1.3281,100.0,98.2812,"offer-m-mask0.png"],["smask",12.8205,3.3098,87.1795,13.3619,0.0,0.2509,251.7647,184.633,"offer-m-mask1.png"]],"reveals":[]},
   'pulse-d': {"w":1440,"h":5842,"layers":[["smask",0.0,1.8829,100.0,3.4577,-15.9375,0.0,131.875,100.0,"pulse-d-mask0.png"]],"reveals":[]},

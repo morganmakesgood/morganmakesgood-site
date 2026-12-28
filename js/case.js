@@ -138,7 +138,7 @@
         <p class="cs-lede">${esc(c.lede)}</p>
         <ul class="cs-tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
-      <div class="cs-badge" style="--lb:${c.logoBg}">${c.logo ? `<img src="${c.logo}" alt="${esc(c.title)} logo"${c.logoFull ? ' class="full"' : ''}>` : `<span>${esc(c.title)}</span>`}</div>
+      <div class="cs-badge" style="--lb:${c.logoBg}">${c.logo ? `<img src="${c.logo}" alt="${esc(c.title)} logo"${c.logoFull ? ' class="full"' : ''}${c.logoNudge ? ` style="translate:${c.logoNudge}% 0"` : ''}>` : `<span>${esc(c.title)}</span>`}</div>
     </section>`;
 
   const i = CASE_ORDER.indexOf(slug), nx = CASE_ORDER[(i + 1) % CASE_ORDER.length];
