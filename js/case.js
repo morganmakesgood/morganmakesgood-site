@@ -124,6 +124,11 @@
     <div class="cs-story band"><div class="cs-cols">${CH.map(ch => chapter(ch)).join('')}</div>${callout()}</div>`;
   $('#main').innerHTML = hero + body + next;
 
+  /* footer reveal, as on home: pin the page's bottom edge to the bottom of the screen so the footer slides up over it */
+  const mainEl = $('#main');
+  const pin = () => mainEl.style.setProperty('--stick', Math.min(0, innerHeight - mainEl.offsetHeight) + 'px');
+  new ResizeObserver(pin).observe(mainEl); addEventListener('resize', pin); pin();
+
   /* website tabs */
   $$('.web').forEach(w => w.addEventListener('click', e => {
     const b = e.target.closest('[data-pg]'); if (!b) return;
