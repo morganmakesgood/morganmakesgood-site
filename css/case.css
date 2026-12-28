@@ -57,15 +57,13 @@
 /* the stat sticker leans the other way and sits off to the right on wider screens, so placement feels less set (centered on phones) */
 .cs-call.stat { rotate: 3deg; }
 @media (min-width: 761px) { .cs-call.stat { margin-right: 4%; } }   /* the starburst's points need a little more room */
-.cs-call .big-n { font: 400 19cqw/.85 var(--display); }
-.cs-call blockquote { margin: 0; font: 400 7cqw/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
+.cs-call .big-n, .cs-call blockquote { margin: 0; font: 400 7cqw/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
 .cs-call .call-t { font-size: clamp(14px, 2.5cqw, 19px); font-weight: 800; line-height: 1.3; text-wrap: balance; }
 @media (max-width: 600px) {
   .call-in { padding: 16cqw 17cqw 17cqw; }   /* rounder on phones, so the words keep room */
   .cs-call.stat .call-in { padding: 19cqw 20cqw 20cqw; }
-  .cs-call blockquote { font-size: 9.4cqw; }
+  .cs-call blockquote, .cs-call .big-n { font-size: 9.4cqw; }
   .cs-call .call-t { font-size: clamp(13px, 4cqw, 16px); }
-  .cs-call .big-n { font-size: 22cqw; }
 }
 /* pops on like the stickers: from a little bigger and transparent, landing with a small bounce */
 .cs-call.reveal { translate: none; opacity: 0; transition: none; }
@@ -248,6 +246,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .cs-story .cs-cols { row-gap: clamp(48px, 6vw, 72px); padding-top: 28px; }
 .st-c { position: relative; z-index: 2; background: var(--card); padding: clamp(40px, 4vw, 52px) clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px);
   transform-origin: 50% 0; transform: rotate(calc(var(--rest, 0deg) + var(--sw, 0deg))); }
+.st-c.stuck { transition: transform .35s ease-out; }
 .st-c:nth-child(1) { --rest: -.6deg; } .st-c:nth-child(2) { --rest: .9deg; } .st-c:nth-child(3) { --rest: -.7deg; }
 .st-pin { position: absolute; z-index: 2; left: 50%; top: 0; width: 56px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }

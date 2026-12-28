@@ -126,7 +126,7 @@ const CASES = (() => {
         'For these audiences I designed a full multichannel campaign: mailers, flights of social and digital ads, and landing pages built to drive sign ups for new members. Different messaging and designs were tested within each audience, so the convenience seekers, the bargain hunters and the one-stop shoppers each saw the version made to speak to them. Every piece, from the mailbox to the landing page, carried the same look so the campaign felt like one connected story wherever someone met it.'
       ],
       results: [
-        'Compared to the control group, the audience we reached joined at a **2.25x higher rate**, without increasing the CPA (cost per acquisition) for a new member.',
+        'Compared to the control group, the audience we reached joined at a 2.25x higher rate, without increasing the CPA (cost per acquisition) for a new member.',
         'In other words, more than twice as many new members for the same cost each. The testing also showed which messages and designs worked best for each audience, giving the team insights they could carry into future campaigns.'
       ],
       callout: { kind: 'stat', big: '2.25x', text: 'Higher join rate than the control group, with no increase in the cost per new member' },

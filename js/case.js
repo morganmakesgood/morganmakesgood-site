@@ -179,7 +179,7 @@
     const els = $$('.st-c'), F = [1, .8, -.9];   // each card its own way and amount
     const K = 70, C = 4.2, GAIN = .0009, MAX = 2.2;   // spring stiffness, damping, deg per px/s of scroll, cap
     let ang = 0, vel = 0, lastY = scrollY, lastT = 0, sv = 0, running = false, seen = false, lastScroll = 0;
-    const set = a => els.forEach((e, i) => e.style.setProperty('--sw', (a * F[i % 3]).toFixed(3) + 'deg'));
+    const set = a => els.forEach((e, i) => e.style.setProperty('--sw', e.classList.contains('stuck') ? '0deg' : (a * F[i % 3]).toFixed(3) + 'deg'));
     const step = now => {
       const dt = Math.min(.034, (now - lastT) / 1000); lastT = now;
       const y = scrollY, v = (y - lastY) / Math.max(dt, .001); lastY = y;
@@ -195,6 +195,29 @@
       new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe($('.cs-story'));
       addEventListener('scroll', () => { lastScroll = performance.now(); if (seen) wake(); }, { passive: true });
     }
+  }
+
+  /* once the callout sticker lands, the story card it overlaps most is stuck to the page and stops swinging
+     (it is worked out again on resize, since the cards stack on phones) */
+  const call = $('.cs-call');
+  if (call) {
+    const stick = () => {
+      const r = call.getBoundingClientRect();
+      let best = null, most = 0;
+      $$('.st-c').forEach(e => {
+        const b = e.getBoundingClientRect();
+        const w = Math.min(r.right, b.right) - Math.max(r.left, b.left), h = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+        if (w > 0 && h > 0 && w * h > most) { most = w * h; best = e; }
+      });
+      $$('.st-c').forEach(e => e.classList.toggle('stuck', e === best));
+      if (best) best.style.setProperty('--sw', '0deg');
+    };
+    let landed = false;
+    const land = () => { if (!landed) { landed = true; stick(); } };
+    call.addEventListener('animationend', land);
+    if (reduced) land();
+    else new MutationObserver((m, o) => { if (call.classList.contains('in')) { o.disconnect(); setTimeout(land, 500); } }).observe(call, { attributes: true });
+    addEventListener('resize', () => { if (landed) stick(); });
   }
 
   /* GOLD HOLO (holo.js): the same fill as the home page; it animates while the hero, a website set, the story or the lightbox is showing */
