@@ -989,12 +989,18 @@
   const catBadge = g => st.cat === 'all' && CAT_ICONS[g.cat]
     ? catIcon(g.cat, 'cat-b') : '';
   const catIcon = (id, cls) => `<span class="${cls}" style="--hc:${CAT_COLOR[id]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${CAT_ICONS[id]}"/></svg></span>`;
-  const availCats = () => { const p = pool(); return CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => ({ ...c, n: c.id === 'all' ? p.length : p.filter(g => g.cat === c.id).length })); };
+  const availCats = () => {
+    const p = pool(), o = GALLERY.filter(g => g.tone === (st.dark ? 'pos' : 'neg'));   // o: the other side, counted too so a small number never reads as all there is
+    const count = (list, id) => id === 'all' ? list.length : list.filter(g => g.cat === id).length;
+    return CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => ({ ...c, n: count(p, c.id), o: count(o, c.id) }));
+  };
+  // the count for this side, then the other side's count, faded: "8 · 23 dark" in the light, "23 · 8 light" on the dark side
+  const nums = c => `<small>${c.n}</small>${c.o ? `<small class="dd-o" aria-label="(${c.o} more on the ${st.dark ? 'light' : 'dark'} side)">· ${c.o} ${st.dark ? 'light' : 'dark'}</small>` : ''}`;
   const renderChips = () => {
     const cs = availCats();
     const cur = cs.find(c => c.id === st.cat) || cs[0];
-    ddCur.innerHTML = `${CAT_ICONS[cur.id] ? catIcon(cur.id, 'cat-b dd-ic') : ''}${esc(cur.label)}<small>${cur.n}</small>`;
-    ddList.innerHTML = cs.map(c => `<li role="option" id="opt-${c.id}" data-cat="${c.id}" aria-selected="${c.id === cur.id}"${CAT_COLOR[c.id] ? ` style="--hc:${CAT_COLOR[c.id]}"` : ''}>${esc(c.label)}<small>${c.n}</small></li>`).join('');
+    ddCur.innerHTML = `${CAT_ICONS[cur.id] ? catIcon(cur.id, 'cat-b dd-ic') : ''}${esc(cur.label)}${nums(cur)}`;
+    ddList.innerHTML = cs.map(c => `<li role="option" id="opt-${c.id}" data-cat="${c.id}" aria-selected="${c.id === cur.id}"${CAT_COLOR[c.id] ? ` style="--hc:${CAT_COLOR[c.id]}"` : ''}>${esc(c.label)}${nums(c)}</li>`).join('');
   };
   let ddActive = 0;
   const ddOpts = () => $$('[role=option]', ddList);
