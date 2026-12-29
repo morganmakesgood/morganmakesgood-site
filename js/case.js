@@ -133,7 +133,18 @@
   /* STRIP: pieces side by side at one shared height, each as wide as its shape needs; the set's tag tucked under the last one */
   const strip = s => `<div class="strip" style="grid-template-columns:${s.items.map(it => `${it.a}fr`).join(' ')}">${s.items.map(it =>
     `<figure>${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}</figure>`).join('')}</div><div class="t-an">${tag(s.label, -1.4)}</div>`;
-  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip };
+  /* TABLE: one fixed backdrop (a bar table), with each piece sliding in across it; the names under it double as the controls */
+  const srcset = b => `${b}-900.webp 900w, ${b}-1600.webp 1600w`;
+  const table = s => `<div class="table" data-at="0">
+      <div class="tb-stage">
+        <img class="tb-bg" srcset="${srcset(s.bg)}" sizes="(max-width: 1100px) 100vw, 1100px" src="${s.bg}-1600.webp" alt="" decoding="async">
+        ${s.items.map((it, i) => `<img class="tb-pc${i ? ' out-r' : ' on'}" srcset="${srcset(it.src)}" sizes="(max-width: 1100px) 100vw, 1100px" src="${it.src}-1600.webp" alt="${esc(it.cap)}"${i ? ' aria-hidden="true"' : ''} decoding="async" draggable="false">`).join('')}
+        <button type="button" class="tb-arr prev" aria-label="Previous piece"><span aria-hidden="true">&larr;</span></button>
+        <button type="button" class="tb-arr next" aria-label="Next piece"><span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <div class="tb-names" role="group" aria-label="Choose a piece">${s.items.map((it, i) => `<button type="button" data-tb="${i}"${i ? '' : ' aria-current="true"'}>${esc(it.cap)}</button>`).join('')}</div>
+    </div>`;
+  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table };
   const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
       ${['trio', 'logoIcons', 'strip', 'mailer'].includes(s.kind) ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
@@ -222,6 +233,34 @@
     }, { passive: true });
   });
   phoneMQ.addEventListener('change', centerAll);
+  /* table slider: the current piece slides off one side while the next slides in from the other; steps on its own while on screen */
+  $$('.table').forEach(tb => {
+    const pcs = $$('.tb-pc', tb), names = $$('[data-tb]', tb), n = pcs.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = 0, timer = 0, seen = false, held = false;
+    const place = (el, cls) => { el.classList.remove('on', 'out-l', 'out-r'); el.classList.add(cls); };
+    const go = (to, dir) => {
+      to = (to + n) % n; if (to === at) return;
+      dir = dir || (to > at ? 1 : -1);
+      const cur = pcs[at], nxt = pcs[to];
+      nxt.classList.add('snap'); place(nxt, dir > 0 ? 'out-r' : 'out-l');
+      void nxt.offsetWidth; nxt.classList.remove('snap');
+      place(nxt, 'on'); nxt.removeAttribute('aria-hidden');
+      place(cur, dir > 0 ? 'out-l' : 'out-r'); cur.setAttribute('aria-hidden', 'true');
+      names.forEach((b, i) => b.toggleAttribute('aria-current', i === to));
+      at = to; tb.dataset.at = to;
+    };
+    const tick = () => { clearTimeout(timer); if (!still && seen && !held) timer = setTimeout(() => { go(at + 1, 1); tick(); }, 4200); };
+    $('.next', tb).addEventListener('click', () => { go(at + 1, 1); tick(); });
+    $('.prev', tb).addEventListener('click', () => { go(at - 1, -1); tick(); });
+    names.forEach((b, i) => b.addEventListener('click', () => { go(i); tick(); }));
+    ['pointerenter', 'focusin'].forEach(e => tb.addEventListener(e, () => { held = true; clearTimeout(timer); }));
+    ['pointerleave', 'focusout'].forEach(e => tb.addEventListener(e, () => { held = false; tick(); }));
+    let x0 = null;
+    const stage = $('.tb-stage', tb);
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    stage.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); tick(); } });
+    new IntersectionObserver(es => es.forEach(en => { seen = en.isIntersecting; if (seen) tick(); else clearTimeout(timer); }), { threshold: .4 }).observe(tb);
+  });
   addEventListener('load', centerAll);
   requestAnimationFrame(centerAll);
   $$('.web').forEach(w => {

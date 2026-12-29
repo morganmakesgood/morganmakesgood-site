@@ -75,9 +75,12 @@ const CASES = (() => {
         { kind: 'print', label: 'Collateral', items: [
           { src: GP + 'card-light.webp', cap: 'Business Card, Light' },
           { src: GP + 'card-dark.webp', cap: 'Business Card, Dark' },
-          { src: GP + 'menu.webp', cap: 'Menu' },
-          { src: GP + 'tabletop.webp', cap: 'Tabletop Special' },
-          { src: GP + 'shirts.webp', cap: 'T-Shirts' }
+          { src: GP + 'menu.webp', cap: 'Menu' }
+        ] },
+        { kind: 'table', label: 'Around The Bar', bg: GP + 'table/bg', items: [
+          { src: GP + 'table/shirts', cap: 'T-Shirts' },
+          { src: GP + 'table/special', cap: 'Tabletop Special' },
+          { src: GP + 'table/sticker', cap: 'Sticker' }
         ] }
       ]
     },

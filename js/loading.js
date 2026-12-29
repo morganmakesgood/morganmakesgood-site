@@ -3,7 +3,7 @@
    frame (a gallery thumb, a browser or phone screen, a zoomable piece, the lightbox), taken off as soon as everything
    in that frame has loaded. Anything already loaded (from the cache, say) never shows it. Shared by every page. */
 (() => {
-  const FRAMES = '.lb-stage, .scr, .thumb, .dd-swap, .z, .screen, .pg-tab, .pg-phone, .pg-ad, .pg-pola, .pg-mailer, .pg-dd, .pg-sticker, figure';
+  const FRAMES = '.lb-stage, .tb-stage, .scr, .thumb, .dd-swap, .z, .screen, .pg-tab, .pg-phone, .pg-ad, .pg-pola, .pg-mailer, .pg-dd, .pg-sticker, figure';
   const TAG = 'Transmorgifying<i>.</i><i>.</i><i>.</i>';
   const pending = new WeakMap();   // frame -> how many of its media are still loading
 

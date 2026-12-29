@@ -381,3 +381,23 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .st-pin { position: absolute; z-index: 2; left: 50%; top: 0; width: 56px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background-color: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
 @media (max-width: 760px) { .st-pin { width: 48px; } }
+
+/* TABLE slider: a fixed bar-table backdrop; each piece slides in across it */
+.table { max-width: min(1100px, calc(78svh * 3375 / 2625)); }
+.tb-stage { position: relative; aspect-ratio: 3375 / 2625; overflow: hidden; border-radius: 6px; background: #2a1a10; touch-action: pan-y; user-select: none; }
+.tb-bg, .tb-pc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tb-pc { transition: translate 1s cubic-bezier(.65, 0, .25, 1), rotate 1s cubic-bezier(.65, 0, .25, 1); pointer-events: none; }
+.tb-pc.on { translate: 0 0; rotate: 0deg; }
+.tb-pc.out-r { translate: 105% 0; rotate: 2deg; }
+.tb-pc.out-l { translate: -105% 0; rotate: -2deg; }
+.tb-pc.snap { transition: none; }
+.tb-arr { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: rgba(250, 247, 242, .88); color: #1C1C1C; font: 800 20px/1 var(--body); cursor: pointer; transition: background .2s, scale .2s; }
+.tb-arr.prev { left: clamp(10px, 2vw, 22px); } .tb-arr.next { right: clamp(10px, 2vw, 22px); }
+.tb-arr:hover, .tb-arr:focus-visible { scale: 1.08; background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; }
+.tb-names { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
+.tb-names button { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font: 400 15px/1.4 var(--body); color: var(--soft); padding: 4px 0; transition: color .2s, border-color .2s; }
+.tb-names button:hover, .tb-names button:focus-visible { color: var(--ink); }
+.tb-names button[aria-current] { color: var(--ink); border-color: var(--cc, currentColor); }
+@media (max-width: 599px) { .tb-arr { width: 38px; height: 38px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tb-pc { transition: none; } }
