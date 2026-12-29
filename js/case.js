@@ -92,7 +92,7 @@
     Z.push({ fold: foldPiece(it), v: 0, cap: it.cap, g: curSet });   // one viewer entry per mailer; the figure says which view to open on
     const z = Z.length - 1, fig = (src, v, part, label) => `<figure class="m-${v ? 'in' : 'cv'}"><button type="button" class="z" data-z="${z}" data-fv="${v}" aria-label="See the ${esc(it.cap)} unfold, from the ${part}"><img src="${src}" alt="${esc(it.cap)}, ${part}" loading="lazy" decoding="async"></button><figcaption>${label}</figcaption></figure>`;
     return `
-    <div class="mailer${mi % 2 ? ' flip' : ''}"><div class="mailer-row"><h4 class="m-tag">${tag(it.cap, mi % 2 ? 1.6 : -1.8)}</h4>${fig(it.spread, 1, 'inside spread', 'Inside')}${fig(it.cover, 0, 'cover', 'Cover')}</div></div>`;
+    <div class="mailer${mi % 2 ? ' flip' : ''}"><div class="mailer-row"><h4 class="m-tag">${tag(it.cap, mi % 2 ? 1.6 : -3.2)}</h4>${fig(it.spread, 1, 'inside spread', 'Inside')}${fig(it.cover, 0, 'cover', 'Cover')}</div></div>`;
   }).join('') + '</div>';
   const icons = s => `<div class="icons${s.items.length > 2 ? ' grid' : ' strips'}" style="--ib:${s.bg}">${s.items.map(it =>
     zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, s.items.length > 2 ? `Icon: ${it.cap}` : it.cap)).join('')}</div>`;

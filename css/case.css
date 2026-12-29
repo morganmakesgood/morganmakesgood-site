@@ -125,7 +125,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 /* mailers: the opened spread with the closed cover laid over its corner, both at their true sizes (the cover is half the
    spread's height); two mailers side by side on a wide screen */
 .mailers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: clamp(56px, 6vw, 96px); padding-block: clamp(20px, 3vw, 44px); }
-.mailer-row figcaption { padding-inline: clamp(10px, 1.4vw, 18px); }
+.mailer-row figcaption { padding-inline: clamp(10px, 1.4vw, 18px); font-size: 15px; font-weight: 400; color: var(--soft); }   /* the lighter style of the tags under the case title */
 @media (min-width: 900px) { .mailer-row .m-tag { max-width: none; white-space: nowrap; z-index: 2; } }   /* one line on a wide screen, even if it tips onto the spread's edge */
 .mailer-row { position: relative; }
 .mailer-row .m-in { width: 58%; margin-left: auto; }
