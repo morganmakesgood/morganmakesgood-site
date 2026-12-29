@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found — Morgan Makes Good</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/img/icons/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="/img/icons/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://use.typekit.net/saj0xdq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
+<link rel="stylesheet" href="/css/style.css?v=1229a">
+<script src="/js/theme.js?v=1229a"></script>
+<style>
+  .nf { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; overflow: hidden; position: relative; }
+  .nf-top { padding: 22px clamp(20px, 3vw, 40px); }
+  .nf-in { align-self: center; justify-self: center; text-align: center; padding: 0 20px 64px; position: relative; z-index: 2; }
+  .nf .hello { margin: 0 0 -.2em; }
+  .nf-num { display: flex; align-items: center; justify-content: center; gap: .02em; font: 400 clamp(150px, 34vw, 400px)/.8 var(--display); margin: 0; color: var(--ink); }
+  .nf-burst { position: relative; width: .86em; height: .86em; display: grid; place-items: center; rotate: -10deg; animation: nf-wob 4s ease-in-out infinite; }
+  .nf-burst::before { content: ""; position: absolute; inset: 0; clip-path: var(--burst);
+    background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; }
+  .nf-burst span { position: relative; font-size: .2em; line-height: .9; color: #1C1C1C; text-transform: uppercase; }
+  .nf-h { font: 400 clamp(30px, 5vw, 60px)/.95 var(--display); text-transform: uppercase; margin: .45em auto .35em; max-width: 15em; text-wrap: balance; }
+  .nf-p { font-size: clamp(16px, 1.6vw, 19px); max-width: 32em; margin: 0 auto 30px; color: var(--soft); text-wrap: pretty; }
+  .nf-btns a { text-decoration: none; }
+  .nf-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .nf-spark { position: absolute; z-index: 1; width: var(--s); height: var(--s); background: var(--c); animation: nf-tw 3s ease-in-out infinite var(--d, 0s);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+  @keyframes nf-wob { 50% { rotate: 4deg; scale: 1.04; } }
+  @keyframes nf-tw { 50% { scale: .6; opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) { .nf-burst, .nf-spark { animation: none; } }
+</style>
+</head>
+<body>
+<main class="nf" id="main">
+  <div class="nf-top"><a class="logo" href="/" aria-label="Morgan Olds, home">Morgan Olds</a></div>
+  <div class="nf-in">
+    <p class="hello script gold">Well, this is awkward</p>
+    <h1 class="nf-num" aria-label="404"><span aria-hidden="true">4</span><span class="nf-burst" aria-hidden="true"><span>Oops!</span></span><span aria-hidden="true">4</span></h1>
+    <p class="nf-h">This page got transmorgified into thin air</p>
+    <p class="nf-p">The link might be old, or there might be a typo in the address. Either way, the good stuff is just a click away.</p>
+    <div class="nf-btns">
+      <a class="btn big-btn gold-fill" href="/">Take Me Home</a>
+    </div>
+  </div>
+  <i class="nf-spark" style="left:9%;top:22%;--s:44px;--c:#F2C345"></i>
+  <i class="nf-spark" style="right:10%;top:16%;--s:32px;--c:#E03B4B;--d:.8s"></i>
+  <i class="nf-spark" style="right:14%;top:26%;--s:16px;--c:#52B1E8;--d:1.6s"></i>
+  <i class="nf-spark" style="left:16%;bottom:18%;--s:24px;--c:#57BE57;--d:2.2s"></i>
+  <i class="nf-spark" style="right:8%;bottom:12%;--s:30px;--c:#904FDC;--d:1.2s"></i>
+</main>
+<script src="/js/holo.js?v=1229a"></script>
+<script>
+  (() => {
+    const pts = []; for (let i = 0; i < 52; i++) { const t = i / 52 * Math.PI * 2, k = i % 2 ? .84 : 1; pts.push((50 + Math.cos(t) * 50 * k).toFixed(2) + '% ' + (50 + Math.sin(t) * 50 * k * .72).toFixed(2) + '%'); }
+    document.querySelector('.nf-burst').style.setProperty('--burst', 'polygon(' + pts.join(',') + ')');
+    if (typeof startHolo === 'function') startHolo([['nf', document.querySelector('.nf-in')]]);
+  })();
+</script>
+</body>
+</html>
