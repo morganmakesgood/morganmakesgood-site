@@ -66,7 +66,7 @@
         mob = pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
       }
       return `
-      <div class="web-pane${(desk && mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${mob}</div>`;
+      <div class="web-pane${(desk && mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${desk && mob ? '<span class="swipe-note" aria-hidden="true">Swipe for desktop view</span>' : ''}${mob}</div>`;
     }).join('');
     /* page indicator below the views: arrows either side of fun-fact style dots, with the page name under them */
     const dots = s.pages.map((pg, i) => `<button type="button" data-pg="${i}" aria-label="${esc(pg.name)}, page ${i + 1} of ${s.pages.length}" aria-current="${!i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR}"/></svg></button>`).join('');
@@ -199,12 +199,23 @@
   new ResizeObserver(pin).observe(mainEl); addEventListener('resize', pin); pin();
 
   /* website pages: the dots jump to a page, the arrows step (and wrap) */
+  /* on a phone a page with both views is a sideways track: it starts on the phone view, and a swipe brings in the desktop */
+  const phoneMQ = matchMedia('(max-width: 599px)');
+  const centerMob = pane => {
+    const m = pane && pane.classList.contains('both') && phoneMQ.matches && $('.mob', pane);
+    if (m) pane.scrollLeft = m.offsetLeft + m.offsetWidth / 2 - pane.clientWidth / 2;
+  };
+  const centerAll = () => $$('.web-pane.both:not([hidden])').forEach(centerMob);
+  phoneMQ.addEventListener('change', centerAll);
+  addEventListener('load', centerAll);
+  requestAnimationFrame(centerAll);
   $$('.web').forEach(w => {
     const panes = $$('[data-pane]', w), dots = $$('[data-pg]', w), name = $('.web-name', w);
     let at = 0;
     const show = i => {
       at = (i + panes.length) % panes.length;
       panes.forEach((p, k) => { p.hidden = k !== at; });
+      centerMob(panes[at]);
       $$('.scr', panes[at]).forEach(sc => { sc.scrollTop = 0; });   // each page opens at its top, not where the last one was left
       dots.forEach((d, k) => d.setAttribute('aria-current', k === at));
       if (name) name.textContent = panes[at].getAttribute('aria-label');

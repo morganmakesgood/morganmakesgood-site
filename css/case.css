@@ -247,10 +247,19 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 /* the piece fills the viewer (scaled up if needed); a larger `hi` file sharpens it */
 
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; transition: none; } }
+.swipe-note { display: none; }
+/* on a phone, a page with both views is a sideways track the full width of the screen: the phone view sits centered with
+   the desktop peeking in from the left beside a note, and a swipe slides the desktop into view */
 @media (max-width: 599px) {
-  .web-pane.both, .web-pane.both.live { flex-direction: column; align-items: center; }
-  .web-pane.both .desk { flex: none; width: 100%; }
-  .web-pane.both .mob { flex: none; width: 46%; margin-left: 0; margin-top: 0; }
+  .web-pane.both, .web-pane.both.live { position: relative; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0;
+    margin-inline: calc(50% - 50vw); padding-block: 18px 48px; margin-bottom: -22px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; scrollbar-width: none; }
+  .web-pane.both::-webkit-scrollbar { display: none; }
+  .web-pane.both .desk { flex: 0 0 88vw; margin: 0 0 0 6vw; scroll-snap-align: center; }
+  .web-pane.both .mob { flex: 0 0 56vw; margin: 0; scroll-snap-align: center; }
+  .web-pane.both::after { content: ""; flex: 0 0 22vw; align-self: stretch; }   /* room after the phone so it can sit centered */
+  .web-pane.both .swipe-note { display: block; flex: none; margin: 0 3.5vw; writing-mode: vertical-rl; rotate: 180deg;
+    font: 400 17px/1 var(--script); color: var(--soft); white-space: nowrap; }
 }
 body:has(.lightbox[open]) .theme-toggle { display: none; }
 
