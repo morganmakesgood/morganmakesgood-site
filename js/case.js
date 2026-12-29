@@ -145,7 +145,14 @@
       </div>
       <div class="tb-names" role="group" aria-label="Choose a piece">${s.items.map((it, i) => `<button type="button" data-tb="${i}"${i ? '' : ' aria-current="true"'}>${esc(it.cap)}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${i ? TB_WAVE : TB_FLAT}"/></svg></button>`).join('')}</div>
     </div>`;
-  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table };
+  /* CARDS: the front and back of one business card, overlapping like on the home pegboard (no pin) */
+  const cards = s => `<div class="bcards">
+      <figure class="bc-back">${zoomable(media(s.back, 'Business card, back'), s.backHi || s.back, 'Business Card, Back')}</figure>
+      <figure class="bc-front">${zoomable(media(s.front, 'Business card, front'), s.frontHi || s.front, 'Business Card, Front')}</figure>
+    </div>`;
+  /* PHONE: one screen in the phone frame (a digital piece, like the menu) */
+  const phone = s => `<div class="cs-phone">${zoomable(`<span class="phone">${media(s.src, s.cap)}</span>`, s.hi || s.src, s.cap, 'mob')}</div>`;
+  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table, cards, phone };
   const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
       ${['trio', 'logoIcons', 'strip', 'mailer'].includes(s.kind) ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}

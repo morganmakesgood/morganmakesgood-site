@@ -383,7 +383,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 @media (max-width: 760px) { .st-pin { width: 48px; } }
 
 /* TABLE slider: a fixed bar-table backdrop; each piece slides in across it */
-.table { max-width: min(1100px, calc(78svh * 3375 / 2625)); }
+.table { max-width: min(1100px, calc(78svh * 3375 / 2625)); margin-inline: auto; }
 .tb-stage { position: relative; aspect-ratio: 3375 / 2625; overflow: hidden; border-radius: 6px; background: #2a1a10; touch-action: pan-y; user-select: none; }
 .tb-bg, .tb-pc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tb-pc { transition: translate 1s cubic-bezier(.65, 0, .25, 1), rotate 1s cubic-bezier(.65, 0, .25, 1); pointer-events: none; }
@@ -402,3 +402,12 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .tb-names .ul path { fill: none; stroke: var(--cc, currentColor); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .tb-names button:hover .ul, .tb-names button:focus-visible .ul, .tb-names button[aria-current] .ul { clip-path: inset(-6px -6px -6px -6px); }
 @media (prefers-reduced-motion: reduce) { .tb-pc { transition: none; } }
+
+/* CARDS: back and front of the business card, overlapping and a little askew */
+.bcards { position: relative; width: min(100%, 640px); aspect-ratio: 640 / 420; }
+.bcards figure { position: absolute; width: 74%; margin: 0; }
+.bcards .z img { display: block; width: 100%; height: auto; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .4); }
+.bc-back { left: 0; top: 0; rotate: -4deg; }
+.bc-front { right: 0; bottom: 0; rotate: 3deg; z-index: 1; }
+/* PHONE: a single phone screen */
+.cs-phone { width: clamp(200px, 24vw, 270px); }

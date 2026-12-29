@@ -72,16 +72,13 @@ const CASES = (() => {
           { src: GP + 'logos-light.webp', cap: 'On A Light Background' },
           { src: GP + 'logos-dark.webp', cap: 'On A Dark Background' }
         ] },
-        { kind: 'print', label: 'Collateral', items: [
-          { src: GP + 'card-light.webp', cap: 'Business Card, Light' },
-          { src: GP + 'card-dark.webp', cap: 'Business Card, Dark' },
-          { src: GP + 'menu.webp', cap: 'Menu' }
-        ] },
         { kind: 'table', label: 'Around The Bar', bg: GP + 'table/bg', items: [
           { src: GP + 'table/shirts', cap: 'T-Shirts' },
           { src: GP + 'table/special', cap: 'Tabletop Special' },
           { src: GP + 'table/sticker', cap: 'Sticker' }
-        ] }
+        ] },
+        { kind: 'cards', label: 'Business Cards', back: GP + 'card-dark.webp', front: GP + 'card-light.webp' },
+        { kind: 'phone', label: 'Digital Menu', src: GP + 'menu.webp', cap: 'Menu' }
       ]
     },
     'titanium-yoga': {
