@@ -404,7 +404,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) { .tb-pc { transition: none; } }
 
 /* CARDS: back and front of the business card, overlapping and a little askew */
-.bcards { position: relative; width: min(100%, 640px); aspect-ratio: 640 / 420; }
+.bcards { position: relative; width: min(100%, 640px); aspect-ratio: 640 / 480; }
 .bcards figure { position: absolute; width: 74%; margin: 0; }
 .bcards .z img { display: block; width: 100%; height: auto; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .4); }
 .bc-back { left: 0; top: 0; rotate: -4deg; }

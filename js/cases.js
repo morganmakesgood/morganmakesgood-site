@@ -77,7 +77,7 @@ const CASES = (() => {
           { src: GP + 'table/special', cap: 'Tabletop Special' },
           { src: GP + 'table/sticker', cap: 'Sticker' }
         ] },
-        { kind: 'cards', label: 'Business Cards', back: GP + 'card-dark.webp', front: GP + 'card-light.webp' },
+        { kind: 'cards', label: 'Business Cards', back: GP + 'card-1.webp', front: GP + 'card-2.webp' },
         { kind: 'phone', label: 'Digital Menu', src: GP + 'menu.webp', cap: 'Menu' }
       ]
     },
