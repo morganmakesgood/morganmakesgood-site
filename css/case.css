@@ -117,7 +117,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .flight-row figure { width: calc(var(--w) * var(--as, .8px)); max-width: 100%; }
 .flight-row figcaption { font-size: 15px; font-weight: 400; color: var(--soft); margin-top: 4px; line-height: 1.2; }   /* the lighter style of the tags under the case title */
 @media (max-width: 599px) { .flight-row { --as: .5px !important; } }
-.flight-row.fl-top { align-items: flex-start; }
+.flight-row.fl-top { align-items: flex-start; justify-content: center; }   /* each row sits centered in the page width */
 .fl-stack { display: contents; }
 /* on a phone, the stacked sizes make a column beside the two skyscrapers, all sized so the three fit across */
 .flight { container-type: inline-size; }
