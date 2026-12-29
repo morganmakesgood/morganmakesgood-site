@@ -921,7 +921,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dd-btn small, .dd-list small { font-weight: 600; opacity: .6; margin-left: 5px; }
 .dd-btn small.dd-n, .dd-list small.dd-n { margin-left: 2px; white-space: nowrap; }
 .dd-btn small.dd-n { margin-left: .4em; }   /* the closed button's label is plain inline text, with no flex gap */   /* this side's count, then the other side's */
-.dd-o { margin-left: 1em; font-weight: 400; opacity: .55; }   /* the other side's count: secondary, regular weight (on top of the count's .6) */
+.dd-o { margin-left: 1em; font-weight: 400; font-style: italic; opacity: .55; }   /* the other side's count: secondary, regular weight (on top of the count's .6) */
 .dd-list { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: var(--paper); border: var(--hairline); border-top: 0; box-shadow: 0 16px 40px -20px rgba(28,28,28,.45); }
 .dd-list:focus { outline: none; }
 .dd-list li { display: flex; align-items: center; gap: 6px; padding: 10px 16px; font: 800 15px/1.2 var(--body); cursor: pointer; white-space: nowrap; }
@@ -1439,7 +1439,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ld-ov.out { opacity: 0; }
 .ld-ov::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 246, 210, .6) 50%, transparent 70%);
   mix-blend-mode: soft-light; animation: ld-sweep 2.2s ease-in-out infinite; }
-.ld-tx { position: relative; z-index: 1; font: 400 clamp(11px, 7cqw, 34px)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: #1C1C1C; white-space: nowrap; }
+.ld-tx { position: relative; z-index: 1; font: 400 clamp(11px, 7cqw, 34px)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: #1C1C1C; white-space: nowrap;
+  animation: ld-tx-in .3s ease 1s both; }   /* the words wait a second, so a quick flash of the placeholder is just the gold holo */
+@keyframes ld-tx-in { from { opacity: 0; } }
 .ld-tx i { font-style: normal; animation: ld-dot 1.2s steps(1) infinite; }
 .ld-tx i + i { animation-delay: .2s; } .ld-tx i + i + i { animation-delay: .4s; }
 .lb-stage > .ld-ov { inset: 50% auto auto 50%; translate: -50% -50%; container-type: normal; padding: 14px 24px; border-radius: 999px; }
@@ -1448,3 +1450,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes ld-sweep { from { translate: -100% 0; } to { translate: 100% 0; } }
 @keyframes ld-dot { 0% { opacity: .15; } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ld-ov, .ld-ov::after, .ld-tx i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ld-tx { animation-duration: .01s; } }   /* still waits the second, without the fade */
