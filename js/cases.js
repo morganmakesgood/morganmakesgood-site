@@ -152,7 +152,7 @@ const CASES = (() => {
         ] },
         { kind: 'ads', label: 'Digital Ads', scale: .66, top: true, stack: ['336x280', '300x250'], flights: [   // a touch smaller than usual so the social ad and the skyscrapers share a row
           { name: 'Buy In Bulk Flight', ads: [{ size: '1200x628', src: SC + 'ad-crackers-social' }, { size: '160x600', src: SC + 'ad-crackers-sky.gif' }, { size: '300x600', src: SC + 'ad-crackers-tall.gif' }, { size: '728x90', src: SC + 'ad-crackers-leader.gif' }, { size: '336x280', src: SC + 'ad-crackers-rect.gif' }, { size: '300x250', src: SC + 'ad-crackers-med.gif' }] },
-          { name: 'Diapers Flight', ads: [{ size: '1200x628', src: SC + 'ad-diapers-social' }, { size: '160x600', src: SC + 'ad-diapers-sky.gif' }, { size: '300x600', src: SC + 'ad-diapers-tall.gif' }, { size: '728x90', src: SC + 'ad-diapers-leader.gif' }, { size: '320x50', src: SC + 'ad-diapers-mobile.gif' }, { size: '336x280', src: SC + 'ad-diapers-rect.gif' }, { size: '300x250', src: SC + 'ad-diapers-med.gif' }] }
+          { name: 'Diapers Flight', ads: [{ size: '1200x628', src: SC + 'ad-diapers-social' }, { size: '160x600', src: SC + 'ad-diapers-sky.gif' }, { size: '300x600', src: SC + 'ad-diapers-tall.gif' }, { size: '728x90', src: SC + 'ad-diapers-leader.gif' }, { size: '336x280', src: SC + 'ad-diapers-rect.gif' }, { size: '300x250', src: SC + 'ad-diapers-med.gif' }] }
         ] }
       ]
     }
