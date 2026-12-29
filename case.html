@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1229a">
-<link rel="stylesheet" href="css/case.css?v=1229a">
-<script src="js/theme.js?v=1229a"></script>
+<link rel="stylesheet" href="css/style.css?v=1229b">
+<link rel="stylesheet" href="css/case.css?v=1229b">
+<script src="js/theme.js?v=1229b"></script>
 </head>
 <body class="cs-page">
 <a class="skip" href="#main">Skip To Content</a>
@@ -64,10 +64,11 @@
       <h2 id="contact-title" class="big">Good Work Starts Here</h2>
       <p class="foot-lede">Tell me about your job or project, I’d love to hear about it. I’ll get back to you shortly and share how I can help.</p>
     </div>
-    <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="contact">
-      <input type="hidden" name="subject" data-remove-prefix value="New message from MorganMakesGood.com">
-      <p class="vh" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <form class="contact-form" id="contactForm" name="contact" method="POST" action="https://api.web3forms.com/submit" novalidate>
+      <input type="hidden" name="access_key" value="1cdea486-7bb1-4c8f-8c97-b48420a7b6ce">
+      <input type="hidden" name="from_name" value="MorganMakesGood.com">
+      <input type="hidden" name="subject" value="New message from MorganMakesGood.com">
+      <p class="vh" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
       <label>Give Your Name<input name="name" autocomplete="name" required></label>
       <label>And Your Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Company Name (Optional)<input name="company" autocomplete="organization"></label>
@@ -104,11 +105,11 @@
   </div>
 </dialog>
 
-<script src="js/data.js?v=1229a"></script>
-<script src="js/cases.js?v=1229a"></script>
-<script src="js/pieces.js?v=1229a"></script>
-<script src="js/holo.js?v=1229a"></script>
-<script src="js/loading.js?v=1229a"></script>
-<script src="js/case.js?v=1229a"></script>
+<script src="js/data.js?v=1229b"></script>
+<script src="js/cases.js?v=1229b"></script>
+<script src="js/pieces.js?v=1229b"></script>
+<script src="js/holo.js?v=1229b"></script>
+<script src="js/loading.js?v=1229b"></script>
+<script src="js/case.js?v=1229b"></script>
 </body>
 </html>
