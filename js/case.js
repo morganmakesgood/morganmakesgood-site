@@ -16,6 +16,7 @@
   const q = new URLSearchParams(location.search);
   const slug = CASES[q.get('p')] ? q.get('p') : CASE_ORDER[0];
   const c = CASES[slug], hex = PALETTE[c.color].hex;
+  document.documentElement.dataset.case = slug;   // per-case styling hooks in case.css
   const url = p => `case.html?p=${p}`;
   document.title = `${c.title} Case Study — Morgan Makes Good`;
   document.body.style.setProperty('--cc', hex);

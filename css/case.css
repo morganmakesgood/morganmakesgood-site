@@ -95,6 +95,7 @@
 .z:hover::after, .z:focus-visible::after { opacity: 1; scale: 1; }
 figure { margin: 0; }
 figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 8px; }
+[data-case=gangplank] figcaption { font-size: 15px; font-weight: 400; }   /* the lighter style, as on the Sam's Club page */
 
 /* websites: page tabs, then a browser window and a phone side by side */
 /* the desktop and phone views sit side by side, centered as a pair */
