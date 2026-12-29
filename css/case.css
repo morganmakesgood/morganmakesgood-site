@@ -255,11 +255,12 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
     margin-inline: calc(50% - 50vw); padding-block: 18px 48px; margin-bottom: -22px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain; scrollbar-width: none; }
   .web-pane.both::-webkit-scrollbar { display: none; }
-  .web-pane.both .desk { flex: 0 0 88vw; margin: 0 0 0 6vw; scroll-snap-align: center; }
+  .web-pane.both .desk { flex: 0 0 76vw; margin: 0 0 0 12vw; scroll-snap-align: center; }   /* narrow enough that the phone peeks in beside it */
   .web-pane.both .mob { flex: 0 0 56vw; margin: 0; scroll-snap-align: center; }
   .web-pane.both::after { content: ""; flex: 0 0 22vw; align-self: stretch; }   /* room after the phone so it can sit centered */
-  .web-pane.both .swipe-note { display: block; flex: none; margin: 0 3.5vw; writing-mode: vertical-rl; rotate: 180deg;
-    font: 400 17px/1 var(--script); color: var(--soft); white-space: nowrap; }
+  .web-pane.both .swipe-note { display: block; flex: none; margin: 0 3.5vw 0 1vw; writing-mode: vertical-rl; rotate: 180deg;
+    font: 400 17px/1 var(--script); color: var(--soft); white-space: nowrap; }   /* tucked next to the desktop view peeking in */
+  .web-pane.both.at-desk .swipe-note { margin: 0 1vw 0 3.5vw; }   /* swiped over: next to the phone peeking in instead */
 }
 body:has(.lightbox[open]) .theme-toggle { display: none; }
 

@@ -66,7 +66,7 @@
         mob = pg.mob ? zoomable(`<span class="phone">${media(pg.mob, pg.name + ', mobile')}</span>`, pg.mobHi || pg.mob, `${pg.name} Page, Mobile`, 'mob') : '';
       }
       return `
-      <div class="web-pane${(desk && mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${desk && mob ? '<span class="swipe-note" aria-hidden="true">Swipe for desktop view</span>' : ''}${mob}</div>`;
+      <div class="web-pane${(desk && mob) ? ' both' : ''}${pg.live ? ' live' : ''}" data-pane="${i}"${i ? ' hidden' : ''} aria-label="${esc(pg.name)}">${desk}${desk && mob ? '<span class="swipe-note" aria-hidden="true">Swipe for Desktop View</span>' : ''}${mob}</div>`;
     }).join('');
     /* page indicator below the views: arrows either side of fun-fact style dots, with the page name under them */
     const dots = s.pages.map((pg, i) => `<button type="button" data-pg="${i}" aria-label="${esc(pg.name)}, page ${i + 1} of ${s.pages.length}" aria-current="${!i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="7"/><path class="star" d="${STAR}"/></svg></button>`).join('');
@@ -206,6 +206,20 @@
     if (m) pane.scrollLeft = m.offsetLeft + m.offsetWidth / 2 - pane.clientWidth / 2;
   };
   const centerAll = () => $$('.web-pane.both:not([hidden])').forEach(centerMob);
+  // the note between the views names whichever view is off to the side, and sits closer to it
+  $$('.web-pane.both').forEach(pane => {
+    const note = $('.swipe-note', pane), m = $('.mob', pane);
+    if (!note || !m) return;
+    let raf = 0;
+    pane.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mobAt = m.offsetLeft + m.offsetWidth / 2 - pane.clientWidth / 2, desk = pane.scrollLeft < mobAt / 2;
+        pane.classList.toggle('at-desk', desk);
+        note.textContent = desk ? 'Swipe for Mobile View' : 'Swipe for Desktop View';
+      });
+    }, { passive: true });
+  });
   phoneMQ.addEventListener('change', centerAll);
   addEventListener('load', centerAll);
   requestAnimationFrame(centerAll);
