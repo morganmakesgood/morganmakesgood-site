@@ -115,7 +115,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .flight h4 { font: 800 17px/1.2 var(--body); margin: 0 0 12px; }
 .flight-row { display: flex; flex-wrap: wrap; gap: clamp(14px, 2vw, 28px); align-items: flex-end; }
 .flight-row figure { width: calc(var(--w) * var(--as, .8px)); max-width: 100%; }
-@media (max-width: 599px) { .flight-row { --as: .5px; } }
+@media (max-width: 599px) { .flight-row { --as: .5px !important; } }   /* beats a set's own scale */
 
 /* flat print pieces */
 .prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; }

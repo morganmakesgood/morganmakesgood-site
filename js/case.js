@@ -81,7 +81,7 @@
   /* the line under a website set's label */
   const webHint = s => s.kind === 'web' ? `<p class="web-hint">${s.pages.some(p => p.live) ? 'Scroll inside each page, or click to open it full size.' : 'Click a page to open it full size.'}</p>` : '';
   const ads = s => s.flights.map(f => `
-    <div class="flight"><h4>${esc(f.name)}</h4><div class="flight-row">${f.ads.map(a => {
+    <div class="flight"><h4>${esc(f.name)}</h4><div class="flight-row"${s.scale ? ` style="--as:${s.scale}px"` : ''}>${f.ads.map(a => {
       const [w, h] = a.size.split('x').map(Number);
       return `<figure style="--w:${w};--h:${h}">${zoomable(media(a.src, `${f.name}, ${a.size}`), a.hi || a.src, `${f.name}, ${a.size}`)}<figcaption>${a.size}</figcaption></figure>`;
     }).join('')}</div></div>`).join('');
