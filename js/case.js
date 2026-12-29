@@ -90,7 +90,7 @@
     const st = (s.stack || []).map(z => f.ads.findIndex(a => a.size === z)).filter(i => i >= 0);
     if (st.length > 1) { figs[st[0]] = `<div class="fl-stack">${st.map(i => figs[i]).join('')}</div>`; st.slice(1).forEach(i => { figs[i] = ''; }); }
     return `
-    <div class="flight"><h4>${esc(f.name)}</h4><div class="flight-row${s.top ? ' fl-top' : ''}${st.length > 1 ? ' fl-stacked' : ''}"${s.scale ? ` style="--as:${s.scale}px"` : ''}>${figs.join('')}</div></div>`;
+    <div class="flight${s.top ? ' fl-fit' : ''}"${s.scale ? ` style="--as:${s.scale}px"` : ''}><h4>${esc(f.name)}</h4><div class="flight-row${s.top ? ' fl-top' : ''}${st.length > 1 ? ' fl-stacked' : ''}">${figs.join('')}</div></div>`;
   }).join('');
   const print = s => `<div class="prints">${s.items.map(it => `<figure class="${it.wide ? 'wide' : ''}">${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}<figcaption>${esc(it.cap)}</figcaption></figure>`).join('')}</div>`;
   /* a singlefold mailer: the cover and the opened spread; each opens the fold in the viewer at that view */

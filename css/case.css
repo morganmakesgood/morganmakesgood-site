@@ -116,13 +116,15 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .flight-row { display: flex; flex-wrap: wrap; gap: clamp(14px, 2vw, 28px); align-items: flex-end; }
 .flight-row figure { width: calc(var(--w) * var(--as, .8px)); max-width: 100%; }
 .flight-row figcaption { font-size: 15px; font-weight: 400; color: var(--soft); margin-top: 4px; line-height: 1.2; }   /* the lighter style of the tags under the case title */
-@media (max-width: 599px) { .flight-row { --as: .5px !important; } }
-.flight-row.fl-top { align-items: flex-start; justify-content: center; }   /* each row sits centered in the page width */
+@media (max-width: 599px) { .flight-row, .flight { --as: .5px !important; } }
+.flight-row.fl-top { align-items: flex-start; }
+/* the flight is as wide as its first row (the social ad and the two skyscrapers) and centered on the page; rows stay left aligned */
+@media (min-width: 600px) { .fl-fit { max-width: calc(1660 * var(--as) + 2 * clamp(14px, 2vw, 28px) + 2px); margin-inline: auto; } }
 .fl-stack { display: contents; }
 /* on a phone, the stacked sizes make a column beside the two skyscrapers, all sized so the three fit across */
 .flight { container-type: inline-size; }
 @media (max-width: 599px) {
-  .flight-row.fl-stacked { --as: calc((100cqw - 28px) / 796) !important; gap: 14px; }
+  .fl-fit .flight-row.fl-stacked { --as: calc((100cqw - 28px) / 796) !important; gap: 14px; }
   .fl-stacked .fl-stack { display: flex; flex-direction: column; gap: 14px; order: 1; width: calc(336 * var(--as)); }
   .fl-stacked .fl-stack figure { max-width: none; }
   .fl-stacked .ad-728x90, .fl-stacked .ad-320x50 { order: 2; }
