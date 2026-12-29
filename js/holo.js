@@ -37,7 +37,13 @@ const paintHolo = (ctx, W, H, t) => {
 
 function startHolo(watch) {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Safari (and every iPhone/iPad browser, which all run on Safari's engine) flickers when these data-URL fills are
+     swapped many times a second: it shows old and half-decoded frames in turn, so the gold strobes. There it's painted
+     once and held still, the same as for reduced motion. */
+  const ua = navigator.userAgent;
+  const webkit = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+    (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Android|Firefox|OPR/.test(ua));
+  const reduced = webkit || matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
   const golds = $$('.gold, .gold-fill');
@@ -67,15 +73,18 @@ function startHolo(watch) {
         }
         el.style.setProperty('--gold-fill', `url(${cv.toDataURL()})`);
       };
-      const loop = now => {
-        if (!live) return;
+      // one loop per element at most: a quick off/on (iOS Safari fires these while the toolbar slides during a scroll)
+      // used to leave the old loop running beside a new one, each pushing time forward, so the gold sped up
+      let gen = 0;
+      const loop = (my, now) => {
+        if (!live || my !== gen) return;
         if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
-        requestAnimationFrame(loop);
+        requestAnimationFrame(n => loop(my, n));
       };
       paint(); repaints.push(paint);
       new ResizeObserver(() => { if (!live) paint(); }).observe(el);
       if (!reduced) new IntersectionObserver(es => es.forEach(en => {
-        if (en.isIntersecting && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); }
+        if (en.isIntersecting && !live) { live = true; last = performance.now(); const my = ++gen; requestAnimationFrame(n => loop(my, n)); }
         else if (!en.isIntersecting) live = false;
       })).observe(el);
     });
