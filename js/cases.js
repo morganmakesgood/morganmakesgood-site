@@ -79,7 +79,7 @@ const CASES = (() => {
         ] },
         { kind: 'pair', label: 'Business Cards and Menu', sets: [
           { kind: 'cards', label: 'Business Cards', back: GP + 'card-1.webp', front: GP + 'card-2.webp' },
-          { kind: 'phone', label: 'Menu', src: GP + 'menu.webp', cap: 'Menu' }
+          { kind: 'phone', label: 'Menu', src: GP + 'menu-2x.webp', hi: GP + 'menu-hi.webp', cap: 'Menu' }
         ] }
       ]
     },

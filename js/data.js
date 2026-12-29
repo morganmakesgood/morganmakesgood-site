@@ -186,7 +186,7 @@ const PEGBOARDS = {
       { t: 'print', x: 620.99, y: 43.43, w: 180.72, h: 251.13, r: -1.496, src: GP + 'tabletop.webp' },
       { t: 'print', x: 338.82, y: 301.67, w: 362.35, h: 280, r: 2.358, src: GP + 'logos-light.webp' },
       { t: 'sticker', x: 24, y: 373.9, w: 108.1, h: 108.1, src: GP + 'sticker.svg' },
-      { t: 'phone', x: 717.5, y: 345.9, w: 97, h: 208.1, src: GP + 'menu.webp' },
+      { t: 'phone', x: 717.5, y: 345.9, w: 97, h: 208.1, src: GP + 'menu-home.webp' },
       { t: 'note', x: 707, y: 565, w: 117.3, h: 27.5, r: .15, lines: ['This Project Was Created', 'For A Design Challenge'] }
     ],
     holders: [
