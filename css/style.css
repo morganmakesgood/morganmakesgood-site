@@ -7,6 +7,12 @@ TYPE    Salo (display) + Articulat CF (body) + Grape Nuts (handwritten); Anton/F
 LAYOUT  One long homepage, full-bleed bands, content max 1240px, everything stacks under 700px.
 */
 
+/* ARROWS: the Adobe Fonts kit leaves out the arrow characters, so phones fell back to a thin system arrow. These tiny files carry
+   just the four arrows from Figtree (SIL Open Font License, fonts/OFL-Figtree.txt), so ← → look the same everywhere. */
+@font-face { font-family: "mmg-arrows"; src: url("../fonts/arrows-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2190-2193; }
+@font-face { font-family: "mmg-arrows"; src: url("../fonts/arrows-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+2190-2193; }
+@font-face { font-family: "mmg-arrows"; src: url("../fonts/arrows-900.woff2") format("woff2"); font-weight: 900; font-display: swap; unicode-range: U+2190-2193; }
+
 :root {
   color-scheme: light dark;
   --paper: light-dark(#FAF7F2, #151514);
@@ -21,8 +27,8 @@ LAYOUT  One long homepage, full-bleed bands, content max 1240px, everything stac
   --night-ink: #F3EFE8;
   --red: #E03B4B; --orange: #ED6933; --yellow: #F2C345; --green: #57BE57;
   --teal: #306A59; --sky: #52B1E8; --purple: #904FDC; --black: #1C1C1C;
-  --display: "salo-variable", "Anton", Impact, "Arial Narrow", sans-serif;
-  --body: "articulat-cf", "Figtree", system-ui, sans-serif;
+  --display: "mmg-arrows", "salo-variable", "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "mmg-arrows", "articulat-cf", "Figtree", system-ui, sans-serif;
   --script: "Grape Nuts", "Comic Sans MS", cursive;
   --max: 1240px;
   --r: 14px;
