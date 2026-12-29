@@ -462,11 +462,11 @@
     const f = e.target, msg = $('#formMsg');
     const bad = [...f.elements].find(el => el.required && !el.value.trim() || el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value));
     if (bad) { msg.textContent = 'Fill in your name, a real email and a message, please!'; bad.focus(); return; }
-    // Netlify Forms: the same "contact" form as the home page, posted to the site root
+    // Web3Forms: emails each message to Morgan (the access key in the form only lets it send to that inbox)
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Sending...';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
-      .then(r => { if (!r.ok) throw new Error(r.status); f.reset(); msg.textContent = 'Sent! Thanks for reaching out, I’ll get back to you shortly.'; })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) })
+      .then(r => r.json()).then(d => { if (!d.success) throw new Error(d.message); f.reset(); msg.textContent = 'Sent! Thanks for reaching out, I’ll get back to you shortly.'; })
       .catch(() => { msg.textContent = 'Hmm, that didn’t go through. Try again, or email me at MorganMakesGood@gmail.com.'; })
       .finally(() => { btn.disabled = false; });
   });
