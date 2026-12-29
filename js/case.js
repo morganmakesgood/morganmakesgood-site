@@ -86,11 +86,14 @@
       return `<figure style="--w:${w};--h:${h}">${zoomable(media(a.src, `${f.name}, ${a.size}`), a.hi || a.src, `${f.name}, ${a.size}`)}<figcaption>${a.size}</figcaption></figure>`;
     }).join('')}</div></div>`).join('');
   const print = s => `<div class="prints">${s.items.map(it => `<figure class="${it.wide ? 'wide' : ''}">${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}<figcaption>${esc(it.cap)}</figcaption></figure>`).join('')}</div>`;
-  const mailer = s => s.items.map(it => `
-    <div class="mailer"><h4>${esc(it.cap)}</h4><div class="mailer-row">
-      <figure>${zoomable(media(it.cover, it.cap + ', outside'), it.cover, it.cap + ', Outside')}<figcaption>Outside</figcaption></figure>
-      <figure>${zoomable(media(it.inside, it.cap + ', inside'), it.inside, it.cap + ', Inside')}<figcaption>Inside</figcaption></figure>
-    </div></div>`).join('');
+  /* a singlefold mailer: the cover and the opened spread; each opens the fold in the viewer at that view */
+  const foldPiece = it => ({ title: it.cap, views: 3, color: c.color, media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 612 / 792, panels: [396, 396, 0], inside: it.inside, outside: it.outside } } });
+  const mailer = s => s.items.map(it => {
+    Z.push({ fold: foldPiece(it), v: 0, cap: it.cap, g: curSet });   // one viewer entry per mailer; the figure says which view to open on
+    const z = Z.length - 1, fig = (src, v, part, label) => `<figure><button type="button" class="z" data-z="${z}" data-fv="${v}" aria-label="See the ${esc(it.cap)} unfold, from the ${part}"><img src="${src}" alt="${esc(it.cap)}, ${part}" loading="lazy" decoding="async"></button><figcaption>${label}</figcaption></figure>`;
+    return `
+    <div class="mailer"><h4>${esc(it.cap)}</h4><div class="mailer-row">${fig(it.cover, 0, 'cover', 'Cover')}${fig(it.spread, 1, 'inside spread', 'Inside')}</div></div>`;
+  }).join('');
   const icons = s => `<div class="icons${s.items.length > 2 ? ' grid' : ' strips'}" style="--ib:${s.bg}">${s.items.map(it =>
     zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, s.items.length > 2 ? `Icon: ${it.cap}` : it.cap)).join('')}</div>`;
   /* TRIO (Greenlight): the dropdown interaction on the left, the icon row and the line animation stacked on the right */
@@ -306,6 +309,7 @@
     const z = Z[at], g = group(), k = g.indexOf(at), set = c.sets[z.g];
     if (z.live && !z.hasM) view = 'd';
     if (z.live) liveStage(z);
+    else if (z.fold) stage.innerHTML = pieceStage(z.fold, z.v);
     else if (z.html) stage.innerHTML = z.html;
     else stage.innerHTML = isVid(z.p)
       ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
@@ -313,11 +317,19 @@
     const arrow = (d, label) => g.length < 2 ? '' :
       `<button type="button" class="lb-step ${d < 0 ? 'prev' : 'next'}" data-step="${d}" aria-label="${label}: ${esc(Z[g[(k + d + g.length) % g.length]].cap)}"><span class="go-arr" aria-hidden="true">${d < 0 ? '←' : '→'}</span></button>`;
     const tabs = !z.hasM ? '' : ['d', 'm'].map(v => `<button type="button" class="lb-tab${v === view ? ' active' : ''}" data-v="${v}" aria-current="${v === view}" style="--c: ${tabC}">${v === 'd' ? 'Desktop' : 'Mobile'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(v === view ? 0 : 1)}"/></svg></button>`).join('');
-    pagesEl.innerHTML = arrow(-1, z.live ? 'Previous page' : 'Previous') + tabs + arrow(1, z.live ? 'Next page' : 'Next');
+    const dots = z.fold ? pieceDots(z.fold, z.v) : '';
+    pagesEl.innerHTML = arrow(-1, z.live ? 'Previous page' : 'Previous') + tabs + dots + arrow(1, z.live ? 'Next page' : 'Next');
     $('#lbTitle').textContent = z.cap;
     $('#lbMeta').textContent = [c.title, set.label, g.length > 1 ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · ');
   };
-  const step = d => { const g = group(); if (g.length < 2) return; at = g[(g.indexOf(at) + d + g.length) % g.length]; render(); };
+  const step = d => { const g = group(); if (g.length < 2) return; at = g[(g.indexOf(at) + d + g.length) % g.length]; if (Z[at].fold) Z[at].v = 0; render(); };
+  /* a folding mailer: move to another view of the fold (wrapping round), swinging the paper rather than re-rendering */
+  const foldView = p => {
+    const z = Z[at], n = z.fold.views;
+    z.v = (p + n) % n;
+    if (!pieceStageGo(stage, z.fold, z.v)) stage.innerHTML = pieceStage(z.fold, z.v);
+    pieceDotsMark(pagesEl, z.v);
+  };
   const setView = v => {
     if (v === view || !Z[at].hasM) return;
     view = v;
@@ -331,20 +343,23 @@
   $('#main').addEventListener('click', e => {
     const b = e.target.closest('[data-z]'); if (!b) return;
     at = +b.dataset.z;
+    if (Z[at].fold) Z[at].v = +(b.dataset.fv || 0);
     view = b.dataset.v || (matchMedia('(max-width: 760px)').matches ? 'm' : 'd');
     lbReturn = document.activeElement;
     render(); lb.showModal();
   });
   $('#lbClose').addEventListener('click', () => lb.close());
-  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) step(+b.dataset.step); else setView(b.dataset.v); });
+  pagesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.closest('.lb-dots')) { foldView(b.dataset.p !== undefined ? +b.dataset.p : Z[at].v + +b.dataset.step); return; }
+    if (b.dataset.step) step(+b.dataset.step); else setView(b.dataset.v); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
-  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  lb.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; if (Z[at].fold) foldView(Z[at].v + d); else step(d); });
   let sx = null, sy = null;
   stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
   stage.addEventListener('pointerup', e => {
     if (sx === null) return;
     const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { const d = dx < 0 ? 1 : -1; if (Z[at].fold) foldView(Z[at].v + d); else step(d); }
   });
   lb.addEventListener('close', () => { $$('.pg-reveal', stage).forEach(r => rvio.unobserve(r)); stage.innerHTML = ''; lbReturn?.focus?.({ preventScroll: true }); });
 

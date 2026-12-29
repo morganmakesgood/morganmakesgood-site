@@ -8,7 +8,9 @@
      ads    — digital ads, grouped by flight: { flights: [{ name, ads: [{ size: '300x600', src }] }] }.
               Ads show at their real proportions, so adding more sizes just adds more tiles.
      print  — flat pieces (logos, cards, menus, photos): items [{ src, cap, wide? }].
-     mailer — folded mailers: items [{ cap, cover, inside }], shown side by side as outside + inside.
+     mailer — singlefold mailers: items [{ cap, cover, spread, inside, outside }]: the cover and the opened spread side by side;
+              either opens the fold in the viewer (pieces.js), which swings from the cover to the spread and turns over
+              to the mail panel. inside / outside are the full flat sheets, the outside's top half the mail panel.
      icons  — icon sets: items [{ src, cap }] (svg strips) on a band of `bg`.
      A web page can instead be { name, live: 'key' }: a full-length page image with its animations laid back on top,
               from LIVE_PAGES below (desktop + phone). It scrolls inside the frames and opens full size in the viewer.
@@ -145,8 +147,8 @@ const CASES = (() => {
           { name: 'Naughty Or Nice', live: 'sc-costco' }
         ] },
         { kind: 'mailer', label: 'Mailers', items: [
-          { cap: 'Host A Party Mailer', cover: SC + 'mailer-hh-cover.webp', inside: SC + 'mailer-hh-inside.webp' },
-          { cap: 'Find The Joy Mailer', cover: SC + 'mailer-costco-cover.webp', inside: SC + 'mailer-costco-inside.webp' }
+          { cap: 'Host A Party Mailer', cover: SC + 'mailer-hh-cover.webp', spread: SC + 'mailer-hh-inside-sm.webp', inside: SC + 'mailer-hh-inside.webp', outside: SC + 'mailer-hh-outside.webp' },
+          { cap: 'Find The Joy Mailer', cover: SC + 'mailer-costco-cover.webp', spread: SC + 'mailer-costco-inside-sm.webp', inside: SC + 'mailer-costco-inside.webp', outside: SC + 'mailer-costco-outside.webp' }
         ] },
         { kind: 'ads', label: 'Digital Ads', flights: [
           { name: 'Buy In Bulk Flight', ads: [{ size: '300x600', src: SC + 'ad-crackers-tall.gif' }, { size: '336x280', src: SC + 'ad-crackers-rect.gif' }] },

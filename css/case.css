@@ -124,8 +124,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 
 /* mailers: outside + inside */
 .mailer + .mailer { margin-top: 32px; }
-.mailer-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); }
-@media (max-width: 599px) { .mailer-row { grid-template-columns: 1fr; } }
+.mailer-row { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(12px, 2vw, 28px); align-items: start; }   /* the cover is twice as wide as the spread, so the two stand the same height */
 
 /* icons */
 .icons { background: var(--ib); border-radius: var(--r); padding: clamp(18px, 3vw, 36px); }
