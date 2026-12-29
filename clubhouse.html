@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800;900&family=Grape+Nuts&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1228p">
-<script src="js/theme.js?v=1228p"></script>
-<link rel="stylesheet" href="css/clubhouse.css?v=1228p">
+<link rel="stylesheet" href="css/style.css?v=1228q">
+<script src="js/theme.js?v=1228q"></script>
+<link rel="stylesheet" href="css/clubhouse.css?v=1228q">
 </head>
 <body class="club">
 <a class="skip" href="#main">Skip To Content</a>
@@ -390,7 +390,10 @@
   <div class="club-foot">
     <p class="sub club-step" id="ftStep">Pick a number to start.</p>
     <p class="club-msg" id="ftMsg" role="status" aria-live="polite"></p>
-    <button class="btn" id="ftAgain" hidden>Pick Another Number</button>
+    <div class="club-btns" id="ftBtns" hidden>
+      <button class="btn small ft-btn gold-fill" id="ftAgain" type="button">Play Again</button>
+      <a class="btn small ft-btn gold-fill" id="ftCase" href="case.html" hidden>See The Case Study</a>
+    </div>
   </div>
 </main>
 
@@ -408,9 +411,11 @@
   </div>
 </dialog>
 
-<script src="js/data.js?v=1228p"></script>
-<script src="js/pieces.js?v=1228p"></script>
-<script src="js/clubhouse.js?v=1228p"></script>
+<script src="js/data.js?v=1228q"></script>
+<script src="js/pieces.js?v=1228q"></script>
+<script src="js/clubhouse.js?v=1228q"></script>
+<script src="js/holo.js?v=1228q"></script>
+<script>if (typeof startHolo === 'function') startHolo([['foot', document.querySelector('.club-foot')]]);</script>
 <script>if (new URLSearchParams(location.search).has('edit')) document.write('<script src="js/edit.js"><\/script>');</script>
 </body>
 </html>

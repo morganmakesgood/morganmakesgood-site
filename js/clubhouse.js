@@ -16,7 +16,8 @@
   const frames = Object.fromEntries([...ft.querySelectorAll('.ft-frame')].map(f => [f.dataset.frame, f]));
   const step = document.getElementById('ftStep');
   const msg = document.getElementById('ftMsg');
-  const again = document.getElementById('ftAgain');
+  const again = document.getElementById('ftAgain'), btns = document.getElementById('ftBtns'), caseBtn = document.getElementById('ftCase');
+  const UL = '<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6"/></svg>';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const OPEN_MS = 340, CLOSE_MS = 200;   // how long each frame holds
   let busy = false;
@@ -44,7 +45,7 @@
     if (busy) return;
     busy = true;
     ft.classList.add('busy'); ft.classList.remove('ready');
-    msg.textContent = ''; again.hidden = true;
+    msg.textContent = ''; btns.hidden = true;
     step.textContent = `${n}… counting it out.`;
     const seq = [];
     for (let i = 0; i < n; i++) { if (i) seq.push('closed'); seq.push(i % 2 ? 'horizontal' : 'vertical'); }
@@ -57,7 +58,7 @@
     busy = false;
     ft.classList.remove('busy'); ft.classList.add('ready');
     step.textContent = 'Now pick a color.';
-    again.hidden = false;
+    btns.hidden = false; caseBtn.hidden = true;
     end.querySelector('.ft-c').focus({ preventScroll: true });
   };
 
@@ -92,15 +93,21 @@
     ft.dispatchEvent(new CustomEvent('fortune:pick', { bubbles: true, detail: { color: i, name: p.name, hex: p.hex, piece: pick && pick.id } }));
     if (!pick) return;
     last = pick;
-    msg.insertAdjacentHTML('beforeend', `<br><span class="sub" style="font:inherit;font-family:var(--body);font-size:17px">Your fortune: ${esc(pick.title)}. <button class="ft-reopen" type="button">See it again</button>${pick.cs ? ` <a class="ft-reopen" href="case.html?p=${pick.cs}">See the case study</a>` : ''}</span>`);
-    msg.querySelector('.ft-reopen').addEventListener('click', () => openPiece(pick));
+    // a color is picked: the step line goes quiet, the fortune's name reopens the piece (nav link style), and the
+    // buttons below offer another go and, for a case study piece, the case study
+    step.textContent = '';
+    const c = i === 7 ? 'var(--ink)' : p.hex;
+    msg.insertAdjacentHTML('beforeend', `<span class="ft-fortune"><span class="ft-yf">Your fortune:</span><button class="ft-name" type="button" style="--c:${c}">${esc(pick.title)}${UL}</button></span>`);
+    msg.querySelector('.ft-name').addEventListener('click', () => openPiece(pick));
+    caseBtn.hidden = !pick.cs;
+    if (pick.cs) caseBtn.href = 'case.html?p=' + pick.cs;
     setTimeout(() => openPiece(pick), reduced ? 0 : 650);
   };
 
   const reset = () => {
     show('closed');
     ft.classList.remove('ready');
-    msg.textContent = ''; again.hidden = true;
+    msg.textContent = ''; btns.hidden = true;
     step.textContent = 'Pick a number to start.';
     frames.closed.querySelector('.ft-n').focus({ preventScroll: true });
   };
