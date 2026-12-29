@@ -1419,3 +1419,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .peg.in .pg-marq .row { animation-play-state: running; }
 }
 @keyframes pg-marq { to { translate: calc(-1 * var(--rw) * var(--u)) 0; } }
+
+/* LOADING PLACEHOLDER (loading.js): the gold holo, drifting under a satin sheen, with a blinking "Transmorgifying..."
+   in the display type, over whatever hasn't loaded yet. In the lightbox it's a gold pill in the middle instead. */
+.ld-ov { position: absolute; inset: 0; z-index: 3; border-radius: inherit; display: grid; place-items: center; overflow: hidden; pointer-events: none; container-type: size;
+  background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A));
+  background-size: 160px 160px, 220% 220%; background-blend-mode: overlay, normal; animation: ld-drift 9s ease-in-out infinite alternate; transition: opacity .35s; }
+.ld-ov.out { opacity: 0; }
+.ld-ov::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 246, 210, .6) 50%, transparent 70%);
+  mix-blend-mode: soft-light; animation: ld-sweep 2.2s ease-in-out infinite; }
+.ld-tx { position: relative; z-index: 1; font: 400 clamp(11px, 7cqw, 34px)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: #1C1C1C; white-space: nowrap; }
+.ld-tx i { font-style: normal; animation: ld-dot 1.2s steps(1) infinite; }
+.ld-tx i + i { animation-delay: .2s; } .ld-tx i + i + i { animation-delay: .4s; }
+.lb-stage > .ld-ov { inset: 50% auto auto 50%; translate: -50% -50%; container-type: normal; padding: 14px 24px; border-radius: 999px; }
+.lb-stage > .ld-ov .ld-tx { font-size: 22px; }
+@keyframes ld-drift { 0% { background-position: 0 0, 0% 30%; } 50% { background-position: 0 0, 100% 60%; } 100% { background-position: 0 0, 40% 100%; } }
+@keyframes ld-sweep { from { translate: -100% 0; } to { translate: 100% 0; } }
+@keyframes ld-dot { 0% { opacity: .15; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ld-ov, .ld-ov::after, .ld-tx i { animation: none; } }
