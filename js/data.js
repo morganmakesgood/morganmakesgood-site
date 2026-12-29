@@ -491,6 +491,10 @@ const GALLERY = [
   { id: 'caldera-invite', title: 'Caldera Club Invitation', cat: 'print', tone: 'pos', meta: '3 Panel Invitation · Logo Design and Branding',
     views: 4, color: 1, colors: [1], thumb: GW + 'caldera-thumb.webp',   // the card shows the cover panel
     media: { fold: { views: 4, ar: 756 / 1224, panels: [657, 658, 628], inside: GW + 'caldera-inside.webp', outside: GW + 'caldera-outside.webp' } } },
+  // from the Sam's Club case study: a singlefold that opens to the spread, then turns over to the mail panel
+  { id: 'hh-mailer', title: 'Host A Party Mailer', cat: 'print', tone: 'pos', meta: 'Singlefold Mailer · Retail Membership · Sam’s Club', cs: 'sams-club',
+    views: 3, color: 5, colors: [5], thumb: GW + 'hh-mailer-thumb.webp',   // the card shows the cover
+    media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 612 / 792, panels: [396, 396, 0], inside: 'img/work/sams/mailer-hh-inside.webp', outside: 'img/work/sams/mailer-hh-outside.webp' } } },
   { id: 'kemp-booklet', title: 'Booklet for Governor’s Inauguration', cat: 'print', tone: 'pos', meta: 'Print Design · Booklet · Gubernatorial',
     views: 15, color: 0, colors: [0, 2], thumb: GW + 'kemp-thumb.webp',   // cover, 13 spreads, back cover, turned like a booklet
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 15 }, (_, i) => GW + 'kemp-' + (i + 1) + '.webp') } },
@@ -767,3 +771,39 @@ const GALLERY = [
     color: 5, colors: [5, 0], thumb: GW + 'arroyo-thumb.webp',
     shots: { desktop: 'img/sites/arroyo-desktop.webp', mobile: 'img/sites/arroyo-mobile.webp' } }
 ];
+
+/* Case study pieces the fortune teller can also land on (they live on the case study pages, not in the gallery).
+   Same shape as a gallery piece; cs is the case study they come from, so the fortune can link to it.
+   pages: full-length web pages that scroll inside the lightbox, one per view. */
+const CASE_FORTUNES = (() => {
+  const TYP = 'img/work/titanium/pages/', SCP = 'img/work/sams/pages/', GLP = 'img/work/greenlight/pages/', SC = 'img/work/sams/', GP = 'img/work/gangplank/';
+  const fold = n => ({ fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 612 / 792, panels: [396, 396, 0], inside: SC + 'mailer-' + n + '-inside.webp', outside: SC + 'mailer-' + n + '-outside.webp' } });
+  const flight = n => {   // the social video first, then the five display ads
+    const gifs = ['sky', 'tall', 'leader', 'rect', 'med'].map(k => SC + 'ad-' + n + '-' + k + '.gif');
+    return { videos: [SC + 'ad-' + n + '-social'], ars: [1200 / 628], images: [null, ...gifs] };
+  };
+  const ty = ['home', 'ashley', 'studio', 'schedule', 'retreats', 'tucson', 'training', 'virtual', 'blog', 'pricing', 'special', 'contact'];
+  const gl = ['home', 'offer', 'pulse', 'dash', 'contact'];
+  return [
+    { id: 'cs-ty-site', title: 'Titanium Yoga Website', cat: 'web', tone: 'pos', meta: '12 Page Website · Yoga Studio', cs: 'titanium-yoga',
+      views: ty.length, color: 5, colors: [5, 7], media: { pages: ty.map(n => TYP + 'ty-' + n + '-d.webp') } },
+    { id: 'cs-ty-logo', title: 'Titanium Yoga Logo', cat: 'brand', tone: 'pos', meta: 'Logo Design · Yoga Studio', cs: 'titanium-yoga',
+      views: 1, color: 5, colors: [5, 7], media: { images: ['img/work/titanium/logo-on-blue.webp'] } },
+    { id: 'cs-sc-bulk', title: 'All The Savings Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Retail Membership · Sam’s Club', cs: 'sams-club',
+      views: 1, color: 5, colors: [5, 7], media: { pages: [SCP + 'sc-bulk-d.webp'] } },
+    { id: 'cs-sc-hh', title: 'Hosting Season Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Retail Membership · Sam’s Club', cs: 'sams-club',
+      views: 1, color: 5, colors: [5, 2], media: { pages: [SCP + 'sc-hh-d.webp'] } },
+    { id: 'cs-sc-costco', title: 'Naughty Or Nice Landing Page', cat: 'web', tone: 'pos', meta: 'Landing Page · Retail Membership · Sam’s Club', cs: 'sams-club',
+      views: 1, color: 5, colors: [5, 7], media: { pages: [SCP + 'sc-costco-d.webp'] } },
+    { id: 'cs-sc-joy', title: 'Find The Joy Mailer', cat: 'print', tone: 'pos', meta: 'Singlefold Mailer · Retail Membership · Sam’s Club', cs: 'sams-club',
+      views: 3, color: 5, colors: [5], media: fold('costco') },
+    { id: 'cs-sc-crackers', title: 'Buy In Bulk Flight', cat: 'digital', tone: 'pos', meta: 'Social and Display Ads · Retail Membership · Sam’s Club', cs: 'sams-club',
+      views: 6, video: true, color: 5, colors: [5, 7], media: flight('crackers') },
+    { id: 'cs-sc-diapers', title: 'Diapers Flight', cat: 'digital', tone: 'pos', meta: 'Social and Display Ads · Retail Membership · Sam’s Club', cs: 'sams-club',
+      views: 6, video: true, color: 5, colors: [5], media: flight('diapers') },
+    { id: 'cs-gp-logo', title: 'Gangplank Logo', cat: 'brand', tone: 'pos', meta: 'Logo Design · Restaurant', cs: 'gangplank',
+      views: 2, color: 2, colors: [2, 1, 5], media: { images: [GP + 'logo-sheet-light.webp', GP + 'logo-sheet-dark.webp'] } },
+    { id: 'cs-gl-site', title: 'Greenlight Analytics Website', cat: 'web', tone: 'pos', meta: '5 Page Website · Data Analytics', cs: 'greenlight-analytics',
+      views: gl.length, color: 5, colors: [5, 0], media: { pages: gl.map(n => GLP + n + '-d.webp') } }
+  ];
+})();

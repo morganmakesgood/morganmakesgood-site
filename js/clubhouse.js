@@ -85,14 +85,14 @@
     // a random piece in that color, not the same one twice in a row when there is a choice
     // the green and teal swatches are both "Green": either one draws from everything tagged green (or teal)
     const match = i === 3 || i === 4 ? [3, 4] : [i];
-    const pool = GALLERY.filter(g => pieceColors(g).some(c => match.includes(c)));
+    const pool = GALLERY.concat(CASE_FORTUNES).filter(g => pieceColors(g).some(c => match.includes(c)));
     const options = pool.length > 1 ? pool.filter(g => g !== last) : pool;
     const pick = options[Math.floor(Math.random() * options.length)];
     msg.innerHTML = `<span class="sw" style="--sw:${p.hex}"></span>${p.name} it is!`;
     ft.dispatchEvent(new CustomEvent('fortune:pick', { bubbles: true, detail: { color: i, name: p.name, hex: p.hex, piece: pick && pick.id } }));
     if (!pick) return;
     last = pick;
-    msg.insertAdjacentHTML('beforeend', `<br><span class="sub" style="font:inherit;font-family:var(--body);font-size:17px">Your fortune: ${esc(pick.title)}. <button class="ft-reopen" type="button">See it again</button></span>`);
+    msg.insertAdjacentHTML('beforeend', `<br><span class="sub" style="font:inherit;font-family:var(--body);font-size:17px">Your fortune: ${esc(pick.title)}. <button class="ft-reopen" type="button">See it again</button>${pick.cs ? ` <a class="ft-reopen" href="case.html?p=${pick.cs}">See the case study</a>` : ''}</span>`);
     msg.querySelector('.ft-reopen').addEventListener('click', () => openPiece(pick));
     setTimeout(() => openPiece(pick), reduced ? 0 : 650);
   };

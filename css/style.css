@@ -570,6 +570,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-stage:has(.lb-scroll) { place-items: stretch center; }
 .lb-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; max-height: 100%; scrollbar-width: thin; scrollbar-color: #5a5753 transparent; }
 .lb-scroll img { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; }
+.lb-scroll.lb-page { width: min(100%, 1100px); background: #fff; }
 .lb-page { position: relative; }
 /* animated cut-out layers over a page */
 .lb-page.lb-layered { overflow: hidden; }

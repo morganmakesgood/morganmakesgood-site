@@ -499,6 +499,8 @@ const pieceStage = (it, page = 0) => {
   if (m && m.roll) return rollStage(it, page);
   if (m && m.pf) return pfStage(it, page);
   if (m && m.fold && page < m.fold.views) return foldStage(it, page);
+  // a full-length web page that scrolls inside the stage (case study sites in the fortune teller; a gallery site's desktop shot)
+  if ((m && m.pages) || it.shots) return `<div class="lb-scroll lb-page"><img src="${m && m.pages ? m.pages[page] : it.shots.desktop}" alt="${esc(it.title)}${n > 1 ? ', page ' + (page + 1) : ''}" decoding="async"></div>`;
   if (m && m.images) return `<img src="${m.images[page - (m.fold ? m.fold.views : 0)]}" alt="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}" decoding="async">`;
   const vertical = ['print', 'other'].includes(it.cat) && !/deck|website|site/i.test(it.title);
   const [w, h] = it.video ? [1600, 1000] : vertical ? [1600, 2000] : [2400, 1500];
