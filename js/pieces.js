@@ -473,6 +473,61 @@ const pfStage = (it, page) => {
   return html;
 };
 
+/* a web piece's lightbox: its full home page (desktop or mobile) scrolling inside the stage, with the hero animation,
+   background video and animated layers on top, as on the live site. Used by the gallery and the clubhouse. */
+const shotOrder = () => matchMedia('(max-width: 760px)').matches ? ['mobile', 'desktop'] : ['desktop', 'mobile'];
+const shotStage = (stage, it, v) => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src = it.shots[v] || ph(v === 'mobile' ? 780 : 1440, v === 'mobile' ? 1690 : 900, it.color, it.title, v === 'mobile' ? 'Mobile view coming soon' : 'Desktop view');
+  const a = it.shots[v] && it.anim && it.anim[v];
+  const anim = a && !reduced
+    ? `<video class="lb-anim" muted loop playsinline preload="none" aria-hidden="true" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%${a.ar ? `;aspect-ratio:${a.ar}` : ''}"><source src="${a.src || it.anim.src}.webm" type="video/webm"><source src="${a.src || it.anim.src}.mp4" type="video/mp4"></video>`
+    : '';
+  // a background video fixed behind the page (as on the live site): it sits sticky inside the scroller, so it fills the frame,
+  // stays put while the page scrolls over it, and stops where the page stops (never under the scrollbar)
+  const bg = it.bgvid && it.shots[v] && it.bgvid[v];
+  const bgEl = !bg ? '' : reduced
+    ? `<img class="lb-bgvid" src="${bg}.jpg" alt="">`
+    : `<video class="lb-bgvid" muted loop playsinline autoplay preload="auto" poster="${bg}.jpg" aria-hidden="true"><source src="${bg}.webm" type="video/webm"><source src="${bg}.mp4" type="video/mp4"></video>`;
+  // animated layers over the page (cut-out pieces in % of the page): 'pump' loops, 'still' just sits on top,
+  // and the 'seq' ones (fade / wipe / drop) play in order once their section scrolls into view
+  const lays = it.shots[v] && it.layers && it.layers[v] || [];
+  // a 'tile' layer is a seamless pattern (tw x th, in % of the page) that drifts down one tile per dur seconds;
+  // a 'clip' box [x, y, w, h] keeps a layer inside it while it moves (it masks like the original's overflow:hidden)
+  const pc = v => +v.toFixed(4);
+  const layEl = lays.map(l => {
+    if (l.tile) return `<div class="lb-tile" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%"><i style="background-image:url(${l.tile});background-size:${pc(l.tw / l.w * 100)}% ${pc(l.th / (l.h + l.th) * 100)}%;top:-${pc(l.th / l.h * 100)}%;height:${pc((1 + l.th / l.h) * 100)}%;--ty:${pc(l.th / (l.h + l.th) * 100)}%;animation-duration:${l.dur}s"></i></div>`;
+    const [x, y, w] = l.clip ? [(l.x - l.clip[0]) / l.clip[2] * 100, (l.y - l.clip[1]) / l.clip[3] * 100, l.w / l.clip[2] * 100].map(pc) : [l.x, l.y, l.w];
+    const img = `<img class="lb-layer fx-${l.fx}" src="${l.src}" alt="" style="left:${x}%;top:${y}%;width:${w}%${l.seq != null ? `;--d:${l.d != null ? l.d : Math.floor(l.seq / 3) * 1.5 + [0, .55, .8][l.seq % 3]}s` : l.d != null ? `;--d:${l.d}s` : ''}${l.t != null ? `;--t:${l.t}s` : ''}"${l.seq != null ? ` data-seq="${l.g || 'a'}"` : ''} decoding="async">`;
+    return l.clip ? `<div class="lb-clip" style="left:${l.clip[0]}%;top:${l.clip[1]}%;width:${l.clip[2]}%;height:${l.clip[3]}%">${img}</div>` : img;
+  }).join('');
+  stage.innerHTML = `<div class="lb-scroll lb-${v}${bg ? ' lb-fixbg' : ''}">${bgEl}<div class="lb-page${lays.length ? ' lb-layered' : ''}"><img src="${src}" alt="${esc(it.title)}, ${v} home page" decoding="async">${anim}${layEl}</div></div>`;
+  // each group of 'seq' layers (data-seq names the group) plays once its first layer scrolls into view
+  const seqs = [...stage.querySelectorAll('.lb-layer[data-seq]')];
+  if (seqs.length) {
+    const groups = {};
+    seqs.forEach(el => (groups[el.dataset.seq] = groups[el.dataset.seq] || []).push(el));
+    const go = g => groups[g].forEach(el => el.classList.add('go'));
+    if (reduced) Object.keys(groups).forEach(go);
+    else {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target.dataset.seq); io.unobserve(e.target); } }),
+        { root: stage.querySelector('.lb-scroll'), threshold: .6 });
+      const watch = () => Object.values(groups).forEach(g => io.observe(g[0]));
+      const pimg = stage.querySelector('.lb-page > img');   // wait for the page so each section sits at its real spot
+      if (pimg.complete) watch(); else pimg.addEventListener('load', watch, { once: true });
+    }
+  }
+  // the animation only downloads and plays once it scrolls near the view
+  const vid = stage.querySelector('.lb-anim');
+  if (vid) {
+    const watch = () => new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause();
+    }), { root: stage.querySelector('.lb-scroll'), rootMargin: '300px 0px' }).observe(vid);
+    const img = stage.querySelector('.lb-page img');   // wait for the page image so the video sits at its real spot
+    if (img.complete) watch(); else img.addEventListener('load', watch, { once: true });
+  }
+};
+
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */
 const pieceColors = g => g.colors || [g.color];
 
