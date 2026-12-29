@@ -152,10 +152,15 @@
     </div>`;
   /* PHONE: one screen in the phone frame (a digital piece, like the menu) */
   const phone = s => `<div class="cs-phone">${zoomable(`<span class="phone">${media(s.src, s.cap)}</span>`, s.hi || s.src, s.cap, 'mob')}</div>`;
-  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table, cards, phone };
+  /* PAIR: two small sets side by side on a wide screen, each with its own tag; stacked and centered on a phone */
+  const pair = (s, si) => `<div class="cs-pair">${s.sets.map((t, ti) => `<div class="cs-pair-col">
+      <header class="cs-set-head">${tag(t.label, (si + ti) % 2 ? 1.6 : -1.8)}</header>
+      ${KIND[t.kind](t, si)}
+    </div>`).join('')}</div>`;
+  const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table, cards, phone, pair };
   const setHTML = (s, si) => (curSet = si, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
-      ${['trio', 'logoIcons', 'strip', 'mailer'].includes(s.kind) ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
+      ${['trio', 'logoIcons', 'strip', 'mailer', 'pair'].includes(s.kind) ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
       ${KIND[s.kind](s, si)}
     </section>`);
 
