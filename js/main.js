@@ -994,8 +994,8 @@
     const count = (list, id) => id === 'all' ? list.length : list.filter(g => g.cat === id).length;
     return CATS.filter(c => c.id === 'all' || p.some(g => g.cat === c.id)).map(c => ({ ...c, n: count(p, c.id), o: count(o, c.id) }));
   };
-  // the count for this side, then the other side's count, faded: "8 · 23 dark" in the light, "23 · 8 light" on the dark side
-  const nums = c => `<small>${c.n}</small>${c.o ? `<small class="dd-o" aria-label="(${c.o} more on the ${st.dark ? 'light' : 'dark'} side)">· ${c.o} ${st.dark ? 'light' : 'dark'}</small>` : ''}`;
+  // the count for this side, then the other side's count, lighter and faded: "8  23 dark" in the light, "23  8 light" on the dark side
+  const nums = c => `<small class="dd-n">${c.n}${c.o ? `<span class="dd-o" aria-label="(${c.o} more on the ${st.dark ? 'light' : 'dark'} side)">${c.o} ${st.dark ? 'light' : 'dark'}</span>` : ''}</small>`;
   const renderChips = () => {
     const cs = availCats();
     const cur = cs.find(c => c.id === st.cat) || cs[0];
