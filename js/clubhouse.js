@@ -58,13 +58,20 @@
     busy = false;
     ft.classList.remove('busy'); ft.classList.add('ready');
     step.textContent = 'Now pick a color.';
-    btns.hidden = false; caseBtn.hidden = true;
+    btns.hidden = true;   // the buttons wait until a color is picked
     end.querySelector('.ft-c').focus({ preventScroll: true });
   };
 
   /* the lightbox: the same dialog and styles as the main page, showing one piece */
   const lb = document.getElementById('lightbox'), stage = document.getElementById('lbStage'), pagesEl = document.getElementById('lbPages');
   let lbReturn = null, cur = null, page = 0;
+  /* n half-waves across the 100-unit underline box (amp 1 = wavy, 0 = straight), as on the home page */
+  const waveN = (n, amp = 1) => {
+    const L = 96 / n, f = v => v.toFixed(2), hi = f(6 - 6 * amp), lo = f(6 + 6 * amp);
+    let d = `M2 6 C ${f(2 + L / 3)} ${hi}, ${f(2 + 2 * L / 3)} ${lo}, ${f(2 + L)} 6`;
+    for (let k = 1; k < n; k++) d += ` S ${f(2 + k * L + 2 * L / 3)} ${k % 2 ? hi : lo}, ${f(2 + (k + 1) * L)} 6`;
+    return d;
+  };
   const FLAT = 'M2 6 C 10 6, 18 6, 26 6 S 42 6, 50 6 S 66 6, 74 6 S 90 6, 98 6', WAVE = 'M2 6 C 10 0, 18 12, 26 6 S 42 0, 50 6 S 66 12, 74 6 S 90 0, 98 6';
   // a web piece: Desktop / Mobile tabs (like the gallery's), the page scrolling in the stage with its animations
   const shotTabs = () => { const c = cur.color === 7 ? 'var(--yellow)' : PALETTE[cur.color].hex; pagesEl.innerHTML = shotOrder().map((x, i) => `<button class="lb-tab${i === page ? ' active' : ''}" data-p="${i}" aria-current="${i === page}" style="--c: ${c}">${x === 'mobile' ? 'Mobile' : 'Desktop'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${i === page ? FLAT : WAVE}"/></svg></button>`).join(''); };
@@ -101,11 +108,11 @@
     step.textContent = '';
     const c = i === 7 ? 'var(--ink)' : p.hex;
     msg.insertAdjacentHTML('beforeend', `<span class="ft-fortune"><span class="ft-yf">Your fortune:</span><button class="ft-name" type="button" style="--c:${c}">${esc(pick.title)}${UL.replace(/d="[^"]*"/, `d="${FLAT}"`)}</button></span>`);
-    const nm = msg.querySelector('.ft-name'), np = nm.querySelector('path'), sq = on => np.setAttribute('d', on ? WAVE : FLAT);
+    const nm = msg.querySelector('.ft-name'), np = nm.querySelector('path'), sq = on => np.setAttribute('d', waveN(Math.max(4, Math.round(nm.querySelector('.ul').getBoundingClientRect().width / 21)), on ? 1 : 0));   // the home page's wave spacing: about 21px per half-wave, so longer names get more waves
     nm.addEventListener('click', () => openPiece(pick));
     ['pointerenter', 'focus'].forEach(t => nm.addEventListener(t, () => sq(true)));
     ['pointerleave', 'blur'].forEach(t => nm.addEventListener(t, () => sq(false)));
-    caseBtn.hidden = !pick.cs;
+    btns.hidden = false; caseBtn.hidden = !pick.cs;
     if (pick.cs) caseBtn.href = 'case.html?p=' + pick.cs;
     setTimeout(() => openPiece(pick), reduced ? 0 : 650);
   };
