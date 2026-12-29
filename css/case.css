@@ -112,7 +112,7 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 
 /* ads: real proportions, side by side, grouped by flight */
 .flight + .flight { margin-top: 32px; }
-.flight h4, .mailer h4 { font: 800 17px/1.2 var(--body); margin: 0 0 12px; }
+.flight h4 { font: 800 17px/1.2 var(--body); margin: 0 0 12px; }
 .flight-row { display: flex; flex-wrap: wrap; gap: clamp(14px, 2vw, 28px); align-items: flex-end; }
 .flight-row figure { width: calc(var(--w) * var(--as, .8px)); max-width: 100%; }
 @media (max-width: 599px) { .flight-row { --as: .5px; } }
@@ -131,6 +131,12 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .mailer-row .m-cv { position: absolute; left: 0; top: 40%; width: 58%; z-index: 1; }
 .mailer-row .m-cv .z { box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .45); border-radius: 0; }   /* lifts the cover off the spread it overlaps */
 .mailer-row .m-in .z { border-radius: 0; }
+.mailer-row .m-tag { position: absolute; left: 0; bottom: 60%; margin: 0 0 clamp(14px, 1.8vw, 24px); max-width: 40%; font: inherit; }   /* the title tag sits in the open space just above the cover */
+.mailer.flip .m-in { margin-left: 0; }
+.mailer.flip .m-in figcaption { text-align: left; }
+.mailer.flip .m-cv { left: auto; right: 0; }
+.mailer.flip .m-cv figcaption, .mailer.flip .m-tag { text-align: right; }
+.mailer.flip .m-tag { left: auto; right: 0; }
 
 /* icons */
 .icons { background: var(--ib); border-radius: var(--r); padding: clamp(18px, 3vw, 36px); }
