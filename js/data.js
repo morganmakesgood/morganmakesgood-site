@@ -495,6 +495,8 @@ const GALLERY = [
   { id: 'hh-mailer', title: 'Host A Party Mailer', cat: 'print', tone: 'pos', meta: 'Singlefold Mailer · Retail Membership · Sam’s Club', cs: 'sams-club',
     views: 3, color: 5, colors: [5], thumb: GW + 'hh-mailer-thumb.webp',   // the card shows the cover
     media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 612 / 792, panels: [396, 396, 0], inside: 'img/work/sams/mailer-hh-inside.webp', outside: 'img/work/sams/mailer-hh-outside.webp' } } },
+  { id: 'arc-ad', title: 'ARC Magazine Ad', cat: 'print', tone: 'pos', meta: 'Full Page Magazine Ad · Non-Profit Organization',
+    views: 1, color: 5, colors: [5, 1, 2], thumb: GW + 'arc-ad-thumb.webp', media: { images: [GW + 'arc-ad.webp'] } },
   { id: 'kemp-booklet', title: 'Booklet for Governor’s Inauguration', cat: 'print', tone: 'pos', meta: 'Print Design · Booklet · Gubernatorial',
     views: 15, color: 0, colors: [0, 2], thumb: GW + 'kemp-thumb.webp',   // cover, 13 spreads, back cover, turned like a booklet
     media: { book: true, ar: 2400 / 1553, images: Array.from({ length: 15 }, (_, i) => GW + 'kemp-' + (i + 1) + '.webp') } },
