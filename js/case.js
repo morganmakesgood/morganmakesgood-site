@@ -135,6 +135,7 @@
     `<figure>${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}</figure>`).join('')}</div><div class="t-an">${tag(s.label, -1.4)}</div>`;
   /* TABLE: one fixed backdrop (a bar table), with each piece sliding in across it; the names under it double as the controls */
   const srcset = b => `${b}-900.webp 900w, ${b}-1600.webp 1600w`;
+  const TB_WAVE = 'M2 6 C 10 0.00, 18 12.00, 26 6 S 42 0.00, 50 6 S 66 12.00, 74 6 S 90 0.00, 98 6', TB_FLAT = 'M2 6 C 10 6.00, 18 6.00, 26 6 S 42 6.00, 50 6 S 66 6.00, 74 6 S 90 6.00, 98 6';
   const table = s => `<div class="table" data-at="0">
       <div class="tb-stage">
         <img class="tb-bg" srcset="${srcset(s.bg)}" sizes="(max-width: 1100px) 100vw, 1100px" src="${s.bg}-1600.webp" alt="" decoding="async">
@@ -142,7 +143,7 @@
         <button type="button" class="tb-arr prev" aria-label="Previous piece"><span aria-hidden="true">&larr;</span></button>
         <button type="button" class="tb-arr next" aria-label="Next piece"><span aria-hidden="true">&rarr;</span></button>
       </div>
-      <div class="tb-names" role="group" aria-label="Choose a piece">${s.items.map((it, i) => `<button type="button" data-tb="${i}"${i ? '' : ' aria-current="true"'}>${esc(it.cap)}</button>`).join('')}</div>
+      <div class="tb-names" role="group" aria-label="Choose a piece">${s.items.map((it, i) => `<button type="button" data-tb="${i}"${i ? '' : ' aria-current="true"'}>${esc(it.cap)}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${i ? TB_WAVE : TB_FLAT}"/></svg></button>`).join('')}</div>
     </div>`;
   const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table };
   const setHTML = (s, si) => (curSet = si, `
@@ -246,7 +247,7 @@
       void nxt.offsetWidth; nxt.classList.remove('snap');
       place(nxt, 'on'); nxt.removeAttribute('aria-hidden');
       place(cur, dir > 0 ? 'out-l' : 'out-r'); cur.setAttribute('aria-hidden', 'true');
-      names.forEach((b, i) => b.toggleAttribute('aria-current', i === to));
+      names.forEach((b, i) => { b.toggleAttribute('aria-current', i === to); const path = $('path', b); if (i === to) straighten(path); else path.setAttribute('d', TB_WAVE); });
       at = to; tb.dataset.at = to;
     };
     const tick = () => { clearTimeout(timer); if (!still && seen && !held) timer = setTimeout(() => { go(at + 1, 1); tick(); }, 4200); };

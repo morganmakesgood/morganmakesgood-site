@@ -391,13 +391,14 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 .tb-pc.out-r { translate: 105% 0; rotate: 2deg; }
 .tb-pc.out-l { translate: -105% 0; rotate: -2deg; }
 .tb-pc.snap { transition: none; }
-.tb-arr { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center;
-  background: rgba(250, 247, 242, .88); color: #1C1C1C; font: 800 20px/1 var(--body); cursor: pointer; transition: background .2s, scale .2s; }
+.tb-arr { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 28px; height: 28px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: rgba(250, 247, 242, .88); color: #1C1C1C; font: 800 13px/1 var(--body); cursor: pointer; transition: background .2s, scale .2s; }
 .tb-arr.prev { left: clamp(10px, 2vw, 22px); } .tb-arr.next { right: clamp(10px, 2vw, 22px); }
 .tb-arr:hover, .tb-arr:focus-visible { scale: 1.08; background: #C99A3A; background-image: var(--gold-grain, none), var(--holo-fill, linear-gradient(#C99A3A, #C99A3A)); background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; }
-.tb-names { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
-.tb-names button { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font: 400 15px/1.4 var(--body); color: var(--soft); padding: 4px 0; transition: color .2s, border-color .2s; }
-.tb-names button:hover, .tb-names button:focus-visible { color: var(--ink); }
-.tb-names button[aria-current] { color: var(--ink); border-color: var(--cc, currentColor); }
-@media (max-width: 599px) { .tb-arr { width: 38px; height: 38px; font-size: 16px; } }
+.tb-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(20px, 3vw, 34px); margin-top: 12px; }
+/* the site's link treatment: bold, a doodle underline that's wavy on hover and settles straight (with a bounce) on the current piece */
+.tb-names button { position: relative; appearance: none; background: none; border: 0; cursor: pointer; font: 800 16px/1.4 var(--body); color: var(--ink); padding: 10px 0; }
+.tb-names .ul { position: absolute; left: -2px; bottom: 2px; width: calc(100% + 4px); height: 12px; overflow: visible; pointer-events: none; clip-path: inset(-6px calc(100% + 6px) -6px -6px); transition: clip-path .35s cubic-bezier(.6, 0, .3, 1); }
+.tb-names .ul path { fill: none; stroke: var(--cc, currentColor); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.tb-names button:hover .ul, .tb-names button:focus-visible .ul, .tb-names button[aria-current] .ul { clip-path: inset(-6px -6px -6px -6px); }
 @media (prefers-reduced-motion: reduce) { .tb-pc { transition: none; } }
