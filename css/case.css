@@ -122,9 +122,15 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .prints .wide { grid-column: 1 / -1; }
 .prints .z img, .prints .z video { background: #fff; }
 
-/* mailers: outside + inside */
-.mailer + .mailer { margin-top: 32px; }
-.mailer-row { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(12px, 2vw, 28px); align-items: start; }   /* the cover is twice as wide as the spread, so the two stand the same height */
+/* mailers: the opened spread with the closed cover laid over its corner, both at their true sizes (the cover is half the
+   spread's height); two mailers side by side on a wide screen */
+.mailers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: clamp(32px, 4vw, 56px); }
+.mailer-row { position: relative; }
+.mailer-row .m-in { width: 58%; margin-left: auto; }
+.mailer-row .m-in figcaption { text-align: right; }
+.mailer-row .m-cv { position: absolute; left: 0; top: 40%; width: 58%; z-index: 1; }
+.mailer-row .m-cv .z { box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .45); border-radius: 0; }   /* lifts the cover off the spread it overlaps */
+.mailer-row .m-in .z { border-radius: 0; }
 
 /* icons */
 .icons { background: var(--ib); border-radius: var(--r); padding: clamp(18px, 3vw, 36px); }

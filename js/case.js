@@ -88,12 +88,12 @@
   const print = s => `<div class="prints">${s.items.map(it => `<figure class="${it.wide ? 'wide' : ''}">${zoomable(media(it.src, it.cap), it.hi || it.src, it.cap)}<figcaption>${esc(it.cap)}</figcaption></figure>`).join('')}</div>`;
   /* a singlefold mailer: the cover and the opened spread; each opens the fold in the viewer at that view */
   const foldPiece = it => ({ title: it.cap, views: 3, color: c.color, media: { fold: { views: 3, seq: [0, 2, 3], zoom: true, ar: 612 / 792, panels: [396, 396, 0], inside: it.inside, outside: it.outside } } });
-  const mailer = s => s.items.map(it => {
+  const mailer = s => '<div class="mailers">' + s.items.map(it => {
     Z.push({ fold: foldPiece(it), v: 0, cap: it.cap, g: curSet });   // one viewer entry per mailer; the figure says which view to open on
-    const z = Z.length - 1, fig = (src, v, part, label) => `<figure><button type="button" class="z" data-z="${z}" data-fv="${v}" aria-label="See the ${esc(it.cap)} unfold, from the ${part}"><img src="${src}" alt="${esc(it.cap)}, ${part}" loading="lazy" decoding="async"></button><figcaption>${label}</figcaption></figure>`;
+    const z = Z.length - 1, fig = (src, v, part, label) => `<figure class="m-${v ? 'in' : 'cv'}"><button type="button" class="z" data-z="${z}" data-fv="${v}" aria-label="See the ${esc(it.cap)} unfold, from the ${part}"><img src="${src}" alt="${esc(it.cap)}, ${part}" loading="lazy" decoding="async"></button><figcaption>${label}</figcaption></figure>`;
     return `
-    <div class="mailer"><h4>${esc(it.cap)}</h4><div class="mailer-row">${fig(it.cover, 0, 'cover', 'Cover')}${fig(it.spread, 1, 'inside spread', 'Inside')}</div></div>`;
-  }).join('');
+    <div class="mailer"><h4>${esc(it.cap)}</h4><div class="mailer-row">${fig(it.spread, 1, 'inside spread', 'Inside')}${fig(it.cover, 0, 'cover', 'Cover')}</div></div>`;
+  }).join('') + '</div>';
   const icons = s => `<div class="icons${s.items.length > 2 ? ' grid' : ' strips'}" style="--ib:${s.bg}">${s.items.map(it =>
     zoomable(`<img src="${it.src}" alt="${esc(it.cap)} icon" loading="lazy">`, it.src, s.items.length > 2 ? `Icon: ${it.cap}` : it.cap)).join('')}</div>`;
   /* TRIO (Greenlight): the dropdown interaction on the left, the icon row and the line animation stacked on the right */
@@ -314,13 +314,13 @@
     else stage.innerHTML = isVid(z.p)
       ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
       : `<img src="${z.p}" alt="${esc(z.cap)}">`;
-    const arrow = (d, label) => g.length < 2 ? '' :
+    const arrow = (d, label) => g.length < 2 || z.fold ? '' :   // a mailer's viewer steps through its own folds, not to the other mailer
       `<button type="button" class="lb-step ${d < 0 ? 'prev' : 'next'}" data-step="${d}" aria-label="${label}: ${esc(Z[g[(k + d + g.length) % g.length]].cap)}"><span class="go-arr" aria-hidden="true">${d < 0 ? '←' : '→'}</span></button>`;
     const tabs = !z.hasM ? '' : ['d', 'm'].map(v => `<button type="button" class="lb-tab${v === view ? ' active' : ''}" data-v="${v}" aria-current="${v === view}" style="--c: ${tabC}">${v === 'd' ? 'Desktop' : 'Mobile'}<svg class="ul" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="${waveD(v === view ? 0 : 1)}"/></svg></button>`).join('');
     const dots = z.fold ? pieceDots(z.fold, z.v) : '';
     pagesEl.innerHTML = arrow(-1, z.live ? 'Previous page' : 'Previous') + tabs + dots + arrow(1, z.live ? 'Next page' : 'Next');
     $('#lbTitle').textContent = z.cap;
-    $('#lbMeta').textContent = [c.title, set.label, g.length > 1 ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · ');
+    $('#lbMeta').textContent = [c.title, set.label, g.length > 1 && !z.fold ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · ');
   };
   const step = d => { const g = group(); if (g.length < 2) return; at = g[(g.indexOf(at) + d + g.length) % g.length]; if (Z[at].fold) Z[at].v = 0; render(); };
   /* a folding mailer: move to another view of the fold (wrapping round), swinging the paper rather than re-rendering */
