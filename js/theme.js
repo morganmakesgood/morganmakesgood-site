@@ -1,6 +1,12 @@
 /* Light / dark switch. Loaded in <head> so a saved choice applies before the page paints.
    Without a saved choice the site follows the device setting. */
 (() => {
+  // away title: when the tab is in the background its name changes, and switches back on return
+  let here = document.title;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { here = document.title; document.title = 'Come Back for MO!'; }
+    else document.title = here;
+  });
   const root = document.documentElement, KEY = 'mmg-theme';
   // a page can lock its theme (the secret clubhouse is always dark): no toggle, and the saved choice is left alone
   if (root.dataset.lockTheme) { root.dataset.theme = root.dataset.lockTheme; return; }
