@@ -29,9 +29,9 @@
 
   /* ZOOM: every [data-z] opens in the viewer; Z holds what each one shows */
   const Z = [];
-  let curSet = 0;   // the set being built, so the lightbox arrows step through that set's pieces
+  let curSet = 0, curSub;   // the set being built, so the lightbox arrows step through that set's pieces (curSub: which half of a pair set)
   const zoomable = (inner, p, cap, cls = '') => {
-    Z.push({ p, cap, g: curSet });
+    Z.push({ p, cap, g: curSet, sub: curSub });
     return `<button type="button" class="z ${cls}" data-z="${Z.length - 1}" aria-label="See ${esc(cap)} bigger">${inner}</button>`;
   };
 
@@ -155,10 +155,10 @@
   /* PAIR: two small sets side by side on a wide screen, each with its own tag; stacked and centered on a phone */
   const pair = (s, si) => `<div class="cs-pair">${s.sets.map((t, ti) => `<div class="cs-pair-col">
       <header class="cs-set-head">${tag(t.label, (si + ti) % 2 ? 1.6 : -1.8)}</header>
-      ${KIND[t.kind](t, si)}
+      ${(curSub = ti, '')}${KIND[t.kind](t, si)}
     </div>`).join('')}</div>`;
   const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table, cards, phone, pair };
-  const setHTML = (s, si) => (curSet = si, `
+  const setHTML = (s, si) => (curSet = si, curSub = undefined, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
       ${['trio', 'logoIcons', 'strip', 'mailer', 'pair'].includes(s.kind) ? '' : `<header class="cs-set-head">${tag(s.label, si % 2 ? 1.6 : -1.8)}${s.note ? `<span class="cs-note">${esc(s.note)}</span>` : ''}</header>`}${webHint(s)}
       ${KIND[s.kind](s, si)}
@@ -384,14 +384,14 @@
   };
   const tabC = c.color === 7 ? 'var(--yellow)' : hex;   // black would vanish on the dark lightbox
   let at = 0, view = 'd', lbReturn = null;
-  const group = () => Z.map((z, i) => i).filter(i => Z[i].g === Z[at].g);
+  const group = () => Z.map((z, i) => i).filter(i => Z[i].g === Z[at].g && Z[i].sub === Z[at].sub);
   const liveStage = z => {
     stage.scrollTop = 0;
     stage.innerHTML = `<div class="lb-scroll lb-${view === 'd' ? 'desktop' : 'mobile'}"><div class="lb-page">${livePage(z.live, view, true)}</div></div>`;
     watchLive(stage);
   };
   const render = () => {
-    const z = Z[at], g = group(), k = g.indexOf(at), set = c.sets[z.g];
+    const z = Z[at], g = group(), k = g.indexOf(at), set = z.sub === undefined ? c.sets[z.g] : c.sets[z.g].sets[z.sub];
     if (z.live && !z.hasM) view = 'd';
     if (z.live) liveStage(z);
     else if (z.fold) stage.innerHTML = pieceStage(z.fold, z.v);

@@ -414,6 +414,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 /* PAIR: cards and menu side by side on wide screens, stacked and centered on narrow ones */
 .cs-pair { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .cs-pair .bcards { width: min(100%, 640px); }
+@media (min-width: 861px) { .cs-pair-col:last-child { display: flex; flex-direction: column; align-items: flex-end; } }   /* the menu's tag sits top right, so not everything is labelled top left */
 @media (max-width: 860px) {
   .cs-pair { grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 10vw, 72px); }
   .cs-pair-col { display: flex; flex-direction: column; align-items: center; }
