@@ -1142,8 +1142,9 @@
       clearTimeout(snapT);
       snapT = setTimeout(() => {
         const off = galSnap.getBoundingClientRect().top;
-        if (Math.abs(off) > 2 && Math.abs(off) < 90) scrollTo({ top: scrollY + off, behavior: reduced ? 'auto' : 'smooth' });
-      }, 160);
+        // catches a scroll that rests within about a quarter screen of the edge (220px at most; it was 90px)
+        if (Math.abs(off) > 2 && Math.abs(off) < Math.min(220, innerHeight * .28)) scrollTo({ top: scrollY + off, behavior: reduced ? 'auto' : 'smooth' });
+      }, 120);
     }, { passive: true });
   }
 }
