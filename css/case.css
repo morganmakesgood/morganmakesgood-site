@@ -106,8 +106,8 @@ figcaption { font-size: 14px; font-weight: 800; color: var(--soft); margin-top: 
 .web-pane.both .mob { flex-basis: clamp(130px, 18%, 220px); position: relative; z-index: 1; margin-left: calc(-1 * clamp(40px, 6vw, 96px)); margin-top: 80px; }   /* 40px below center, to balance the browser bar */
 /* the light browser window sits inside a thin black monitor edge (7px, the same as the phone) */
 .browser { display: block; border: 7px solid #1C1C1C; border-radius: 18px; overflow: hidden; background: #1C1C1C; box-shadow: 0 18px 44px -18px rgba(0, 0, 0, .45); }
-.browser .dots { display: flex; gap: 5px; padding: 5px 10px; background: #DCD7CE; }   /* 18px tall, about two thirds of the old bar */
-.browser .dots i { width: 8px; height: 8px; border-radius: 50%; background: #B8B1A6; }
+.browser .dots { display: flex; gap: 5px; padding: 5px 10px; background: light-dark(#DCD7CE, #33312E); }   /* 18px tall, about two thirds of the old bar */
+.browser .dots i { width: 8px; height: 8px; border-radius: 50%; background: light-dark(#B8B1A6, #5E5A54); }
 .phone { display: block; border: 7px solid #1C1C1C; border-radius: 26px; overflow: hidden; background: #1C1C1C; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45); }
 .phone img, .phone video { border-radius: 19px; }   /* matches the inside curve of the frame (26 - 7) */
 
