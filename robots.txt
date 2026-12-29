@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /clubhouse.html
+Allow: /
 
 Sitemap: https://morganmakesgood.com/sitemap.xml

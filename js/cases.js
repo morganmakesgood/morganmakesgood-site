@@ -83,7 +83,7 @@ const CASES = (() => {
       ]
     },
     'titanium-yoga': {
-      title: 'Titanium Yoga', color: 6, logo: 'img/logos/titanium-yoga.svg', logoBg: '#005677',
+      title: 'Titanium Yoga', color: 6, logo: 'img/logos/titanium-yoga.svg', logoBg: '#005677', logoSize: 54, logoRot: 5,
       tags: ['Web Design', 'UX Design', 'Branding'],
       lede: 'A launch logo, and years later a 12+ page website and brand refresh built around it.',
       problem: [
