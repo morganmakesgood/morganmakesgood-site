@@ -52,7 +52,7 @@ const CASES = (() => {
       ]
     },
     gangplank: {
-      title: 'Gangplank Pub & Grub', color: 1, logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true,
+      title: 'Gangplank Pub & Grub', color: 1, logo: 'img/logos/gangplank.svg', logoBg: '#FFFFFF', logoFull: true, logoSize: 100,
       tags: ['Logo Design', 'Branding', 'Collateral'],
       lede: 'A friendlier, flatter, far more flexible brand for a waterfront bar and grill, parrot included.',
       problem: [
@@ -70,8 +70,7 @@ const CASES = (() => {
       sets: [
         { kind: 'print', label: 'The Logo', items: [
           { src: GP + 'logos-light.webp', cap: 'On A Light Background' },
-          { src: GP + 'logos-dark.webp', cap: 'On A Dark Background' },
-          { src: GP + 'sticker.svg', cap: 'Sticker' }
+          { src: GP + 'logos-dark.webp', cap: 'On A Dark Background' }
         ] },
         { kind: 'print', label: 'Collateral', items: [
           { src: GP + 'card-light.webp', cap: 'Business Card, Light' },
