@@ -83,7 +83,7 @@
     if (it.shots) { shotStage(stage, it, shotOrder()[0]); shotTabs(); }
     else { stage.innerHTML = pieceStage(it); pagesEl.innerHTML = pieceDots(it); }
     document.getElementById('lbTitle').textContent = it.title;
-    document.getElementById('lbMeta').textContent = pieceMeta(it);
+    lbMetaSet(document.getElementById('lbMeta'), it.cat, pieceMeta(it));
     if (!lb.open) lb.showModal();
   };
   document.getElementById('lbClose').addEventListener('click', () => lb.close());

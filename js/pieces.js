@@ -528,6 +528,21 @@ const shotStage = (stage, it, v) => {
   }
 };
 
+/* category icons (24-unit paths, details cut out with even-odd fill), used on the gallery cards and in every lightbox */
+const CAT_ICONS = {
+  web: 'M5.6 4.6h12.8A1.6 1.6 0 0 1 20 6.2v8.6a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 14.8V6.2a1.6 1.6 0 0 1 1.6-1.6zM5.7 6.3v8.4h12.6V6.3zM10.9 16.4h2.2v2.3h-2.2zM8.9 18.7h6.2a.6.6 0 0 1 .6.6v.5H8.3v-.5a.6.6 0 0 1 .6-.6z',
+  brand: 'M9.3 4h5.4v3.2H9.3zM8.9 8.2h6.2l1.6 5.2L12 20.6l-4.7-7.2zM12 11.6a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM11.55 14.1v5h.9v-5z',
+  print: 'M4.6 6.6h14.8a.9.9 0 0 1 .9.9v9a.9.9 0 0 1-.9.9H4.6a.9.9 0 0 1-.9-.9v-9a.9.9 0 0 1 .9-.9zM4.9 7.9 12 13.1l7.1-5.2v1.7L12 14.8 4.9 9.6z',
+  digital: 'M9.1 4.8h5.8a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6H9.1a1.6 1.6 0 0 1-1.6-1.6V6.4a1.6 1.6 0 0 1 1.6-1.6zM8.9 6.5v9.8h6.2V6.5zM12 17.1a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3zM11 9.6v3.6l2.8-1.8z',
+  other: 'M12 3.8a5.4 5.4 0 0 0-3.2 9.75c.5.38.85.95.85 1.6v.75h4.7v-.75c0-.65.35-1.22.85-1.6A5.4 5.4 0 0 0 12 3.8zM9.45 9a2.95 2.95 0 0 1 2.55-2.5v1.3a1.7 1.7 0 0 0-1.3 1.2zM9.65 17.1h4.7v1.1h-4.7zm.6 1.7h3.5a1.75 1.75 0 0 1-3.5 0z'
+};
+/* the lightbox's description line: the category's icon (plain, on a circle in the category's color), then the text */
+const lbMetaSet = (el, cat, text) => {
+  const c = CATS.find(x => x.id === cat);
+  const ic = c && CAT_ICONS[cat] ? `<span class="lb-cat" style="--hc:${PALETTE[c.color].hex}" title="${esc(c.label)}" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${CAT_ICONS[cat]}"/></svg></span>` : '';
+  el.innerHTML = ic + `<span>${esc(text)}</span>`;
+};
+
 /* a piece's palette colors (a real piece can list several; the fortune teller finds it under each) */
 const pieceColors = g => g.colors || [g.color];
 

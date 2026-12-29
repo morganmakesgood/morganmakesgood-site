@@ -1451,3 +1451,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes ld-dot { 0% { opacity: .15; } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ld-ov, .ld-ov::after, .ld-tx i { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .ld-tx { animation-duration: .01s; } }   /* still waits the second, without the fade */
+
+/* the lightbox's description line leads with the category icon: plain on a circle in the category's color */
+#lbMeta:has(.lb-cat) { display: flex; align-items: center; gap: 8px; }
+.lb-cat { flex: none; width: 24px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); display: grid; place-items: center; }
+.lb-cat svg { width: 18px; height: 18px; }
+.lb-cat path { fill: #F3EFE8; }

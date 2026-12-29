@@ -68,7 +68,7 @@ const CASES = (() => {
         'The simplified mark holds up at every size, from a tiny social icon to a big sign out front. Its flat colors and clean shapes also make it far easier and cheaper to print and embroider, so it can show up on menus, shirts and merch without losing anything along the way.'
       ],
       sets: [
-        { kind: 'print', label: 'The Logo', items: [
+        { kind: 'print', label: 'The Logo', cat: 'brand', items: [
           { src: GP + 'logo-sheet-light.webp', cap: 'On A Light Background', wide: true },
           { src: GP + 'logo-sheet-dark.webp', cap: 'On A Dark Background', wide: true }
         ] },

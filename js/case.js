@@ -157,6 +157,8 @@
       <header class="cs-set-head">${tag(t.label, (si + ti) % 2 ? 1.6 : -1.8)}</header>
       ${(curSub = ti, '')}${KIND[t.kind](t, si)}
     </div>`).join('')}</div>`;
+  /* each kind of set's gallery category, for the icon in the lightbox (a set can name its own with cat) */
+  const SET_CAT = { web: 'web', trio: 'web', ads: 'digital', phone: 'digital', mailer: 'print', print: 'print', cards: 'print', icons: 'brand', logoIcons: 'brand', strip: 'brand', table: 'brand' };
   const KIND = { web, ads, print, mailer, icons, trio, logoIcons, strip, table, cards, phone, pair };
   const setHTML = (s, si) => (curSet = si, curSub = undefined, `
     <section class="cs-set reveal" aria-label="${esc(s.label)}">
@@ -405,7 +407,7 @@
     const dots = z.fold ? pieceDots(z.fold, z.v) : '';
     pagesEl.innerHTML = arrow(-1, z.live ? 'Previous page' : 'Previous') + tabs + dots + arrow(1, z.live ? 'Next page' : 'Next');
     $('#lbTitle').textContent = z.cap;
-    $('#lbMeta').textContent = [c.title, set.label, g.length > 1 && !z.fold ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · ');
+    lbMetaSet($('#lbMeta'), set.cat || SET_CAT[set.kind], [c.title, set.label, g.length > 1 && !z.fold ? `${k + 1} of ${g.length}` : ''].filter(Boolean).join(' · '));
   };
   const step = d => { const g = group(); if (g.length < 2) return; at = g[(g.indexOf(at) + d + g.length) % g.length]; if (Z[at].fold) Z[at].v = 0; render(); };
   /* a folding mailer: move to another view of the fold (wrapping round), swinging the paper rather than re-rendering */
