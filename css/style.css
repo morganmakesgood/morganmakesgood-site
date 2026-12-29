@@ -570,7 +570,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-stage:has(.lb-scroll) { place-items: stretch center; }
 .lb-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; max-height: 100%; scrollbar-width: thin; scrollbar-color: #5a5753 transparent; }
 .lb-scroll img { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; }
-.lb-scroll.lb-page { width: min(100%, 1100px); background: #fff; }
+.lb-scroll.lb-page { width: min(100%, 1100px); }
 .lb-page { position: relative; }
 /* animated cut-out layers over a page */
 .lb-page.lb-layered { overflow: hidden; }
@@ -717,7 +717,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes g-car-5 { 0%, 16% { transform: translateX(0); } 20%, 36% { transform: translateX(-20%); } 40%, 56% { transform: translateX(-40%); } 60%, 76% { transform: translateX(-60%); } 80%, 96% { transform: translateX(-80%); } 100% { transform: translateX(0); } }
 @keyframes g-car { 0%, 20% { transform: translateX(0); } 25%, 45% { transform: translateX(-25%); } 50%, 70% { transform: translateX(-50%); } 75%, 95% { transform: translateX(-75%); } 100% { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .lb-stage .lb-car img { transition: none; } .g-car img { animation: none !important; } }
-.lb-email { width: min(100%, 600px); background: #fff; }
+.lb-email { width: min(100%, 600px); background: #fff; scrollbar-width: none; }   /* no scrollbar: on a Mac with a mouse it took a strip off the right edge, leaving white beside the header */
+.lb-email::-webkit-scrollbar { display: none; }
 .lb-email video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 350; }
 .lb-mobile { width: min(100%, 390px); }
 .lightbox .round { border-color: #F3EFE8; }
