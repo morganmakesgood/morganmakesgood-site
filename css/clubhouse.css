@@ -72,5 +72,5 @@
   background-size: 160px 160px, 100% 100%; background-blend-mode: overlay, normal; }
 
 /* gold holo drift (keyframes in style.css) */
-.ft-btn:hover, .ft-btn:focus-visible { background-size: 160px 160px, 180% 180%; animation: holo-drift 28s ease-in-out infinite; }
+.ft-btn:hover, .ft-btn:focus-visible { background-size: 160px 160px, 250% 250%; animation: holo-drift 28s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ft-btn:hover, .ft-btn:focus-visible { animation: none; } }

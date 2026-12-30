@@ -35,10 +35,23 @@ const paintHolo = (ctx, W, H, t) => {
   ctx.globalCompositeOperation = 'source-over';
 };
 
+/* The drift (CSS, 250%) sweeps over the whole painted image, and the holo's edges run pale (top left) and very brown
+   (bottom right). So the fill is built only from the middle of the holo, the part with the full mix of golds, greens and
+   browns: that middle is mirrored into four quarters (seamless where they meet) to fill the canvas. */
+const midHolo = (ctx, W, H, t) => {
+  const tmp = midHolo.c || (midHolo.c = document.createElement('canvas'));
+  tmp.width = W * 2; tmp.height = H * 2; paintHolo(tmp.getContext('2d'), W * 2, H * 2, t);
+  const sx = W * .5, sy = H * .4, sw = W, sh = H * 1.2, hw = W / 2, hh = H / 2;
+  ctx.clearRect(0, 0, W, H);
+  [[1, 1, 0, 0], [-1, 1, W, 0], [1, -1, 0, H], [-1, -1, W, H]].forEach(([fx, fy, ox, oy]) => {
+    ctx.save(); ctx.translate(ox, oy); ctx.scale(fx, fy); ctx.drawImage(tmp, sx, sy, sw, sh, 0, 0, hw, hh); ctx.restore();
+  });
+};
+
 function startHolo(watch) {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   /* The holo is painted ONCE per element and the CSS drifts it slowly (holo-drift in style.css: the fill is drawn
-     180% of the box and its position glides around). It used to be repainted ~15 times a second as a new data-URL image,
+     250% of the box and its position glides around). It used to be repainted ~15 times a second as a new data-URL image,
      which Safari, every iPhone browser and Firefox showed as a strobe of old and half-loaded frames. */
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. */
@@ -60,9 +73,9 @@ function startHolo(watch) {
       const cv = document.createElement('canvas'), cx = cv.getContext('2d');
       const t = 8 + n * 5;
       const paint = () => {
-        const W = Math.max(16, Math.round(el.offsetWidth / 3)), H = Math.max(8, Math.round(el.offsetHeight / 3));   // shown at 180%, so a bit finer than before
+        const W = Math.max(16, Math.round(el.offsetWidth / 3)), H = Math.max(8, Math.round(el.offsetHeight / 3));   // shown at 250%, so a bit finer than before
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-        paintHolo(cx, W, H, t);
+        midHolo(cx, W, H, t);
         if (!isDark() && !el.classList.contains('gold-fill')) {   // on the light background, lean on the deeper golds so the thin script holds up
           cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgba(150, 98, 38, .62)'; cx.fillRect(0, 0, W, H);
           cx.globalCompositeOperation = 'source-over';
@@ -84,7 +97,7 @@ function startHolo(watch) {
     const root = document.documentElement.style;
     const t = 3;
     const paint = () => {
-      paintHolo(cx, cv.width, cv.height, t);
+      midHolo(cx, cv.width, cv.height, t);
       const plain = cv.toDataURL(); root.setProperty('--holo-fill', `url(${plain})`);
       if (isDark()) { root.setProperty('--holo-text', `url(${plain})`); return; }
       cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgba(150, 98, 38, .62)'; cx.fillRect(0, 0, cv.width, cv.height);

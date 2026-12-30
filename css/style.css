@@ -1461,10 +1461,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-cat svg { width: 18px; height: 18px; }
 .lb-cat path { fill: #F3EFE8; }
 
-/* GOLD HOLO DRIFT: holo.js paints the holo once; here it's drawn at 180% of the box and glides slowly around,
+/* GOLD HOLO DRIFT: holo.js paints the holo once; here it's drawn at 250% of the box and glides slowly around,
    so the gold shimmers without swapping images (swapping strobed in Safari, on iPhones and in Firefox). */
-@keyframes holo-drift { 0%, 100% { background-position: 0 0, 55% 48%; } 25% { background-position: 0 0, 68% 34%; } 50% { background-position: 0 0, 56% 62%; } 75% { background-position: 0 0, 40% 50%; } }   /* kept to the middle of the painted holo: its edges run pale (top left) and very brown (bottom right) */
-.logo:hover, .logo:focus-visible, .gold, .stk-holo, .cd-knob, .lb-arrow:hover i, .lb-arrow:focus-visible i, .q-pin, .svc .n, .special .sp-title span:nth-child(2)::before, .pg-h > i { background-size: 160px 160px, 180% 180%; animation: holo-drift 28s ease-in-out infinite; }
+@keyframes holo-drift { 0%, 100% { background-position: 0 0, 0% 30%; } 25% { background-position: 0 0, 60% 0%; } 50% { background-position: 0 0, 100% 70%; } 75% { background-position: 0 0, 35% 100%; } }   /* the full sweep; holo.js builds the image from the middle of the holo, so every part of the sweep stays in the middle tones */
+.logo:hover, .logo:focus-visible, .gold, .stk-holo, .cd-knob, .lb-arrow:hover i, .lb-arrow:focus-visible i, .q-pin, .svc .n, .special .sp-title span:nth-child(2)::before, .pg-h > i { background-size: 160px 160px, 250% 250%; animation: holo-drift 28s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .logo:hover, .logo:focus-visible, .gold, .stk-holo, .cd-knob, .lb-arrow:hover i, .lb-arrow:focus-visible i, .q-pin, .svc .n, .special .sp-title span:nth-child(2)::before, .pg-h > i { animation: none; } }
-.big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { background-size: 160px 160px, 180% 180% !important; animation: holo-drift 28s ease-in-out infinite; }
+.big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { background-size: 160px 160px, 250% 250% !important; animation: holo-drift 28s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { animation: none; } }
