@@ -1474,4 +1474,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* a frame that is loading keeps its gold placeholder inside its own stack, so the placeholder (z-index 3) never rises
    above a neighbor that sits in front of the frame, like the phone over the monitor on the case study pages */
-.ld { isolation: isolate; }
+.ld-iso { isolation: isolate; }   /* held until the placeholder has faded out, so it never flashes over the phone */

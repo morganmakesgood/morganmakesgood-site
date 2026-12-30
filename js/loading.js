@@ -17,9 +17,9 @@
     const ov = frame.querySelector(':scope > .ld-ov');
     frame.classList.remove('ld');
     if (frame.dataset.ldMin) { frame.style.minHeight = ''; delete frame.dataset.ldMin; }
-    if (!ov) return;
+    if (!ov) { frame.classList.remove('ld-iso'); return; }
     ov.classList.add('out');
-    setTimeout(() => ov.remove(), 400);
+    setTimeout(() => { ov.remove(); frame.classList.remove('ld-iso'); }, 400);   // stays in its own stack until the fade ends
   };
 
   const watch = el => {
@@ -44,7 +44,7 @@
     if (!frame) return;
     pending.set(frame, (pending.get(frame) || 0) + 1);
     if (!frame.querySelector(':scope > .ld-ov')) {
-      frame.classList.add('ld');
+      frame.classList.add('ld', 'ld-iso');
       if (getComputedStyle(frame).position === 'static') frame.style.position = 'relative';   // so the overlay covers it; never moves a placed piece
       if (frame.offsetHeight < 20 && !frame.matches('.lb-stage')) { frame.style.minHeight = '140px'; frame.dataset.ldMin = 1; }   // a picture with no size yet
       frame.insertAdjacentHTML('beforeend', `<span class="ld-ov" aria-hidden="true"><span class="ld-tx">${TAG}</span></span>`);
