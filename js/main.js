@@ -135,12 +135,20 @@
   };
   syncField(); new ResizeObserver(syncField).observe(mega);
   window.addEventListener('resize', syncField);
-  /* The sticker is one SVG: the shape filled with the gold holo (a pattern of the holo image, drifting the same way as the
-     CSS holo-drift), the grain over it, then the label. It used to be a separate gold layer under the SVG cut out with a CSS
-     mask: Firefox drew a hairline along one edge of that mask, and Safari nudged the whole sticker a pixel or two whenever
-     it re-drew the masked layer. */
-  let stkN = 0;
-  const cssURL = name => { const m = getComputedStyle(document.documentElement).getPropertyValue(name).match(/url\(\s*(['"]?)(.*?)\1\s*\)/); return m ? m[2] : ''; };
+  /* The sticker's gold is the shared holo layer (.stk-holo, drifting with CSS like every other gold), cut to the sticker's
+     shape with a vector clip-path; the SVG on top only draws the label. Earlier tries: a CSS mask image (Firefox drew a hairline
+     along one edge and Safari nudged the sticker a pixel or two as it re-drew it), then the gold as an SVG pattern (Safari
+     drew that with red and blue swapped, so the stickers came out blue). */
+  const pct = (v, of) => (v / of * 100).toFixed(2) + '%';
+  const clipFor = (shape, w, h) => {
+    let m = shape.match(/points="([^"]+)"/);
+    if (m) return 'polygon(' + m[1].trim().split(/\s+/).map(pt => { const [x, y] = pt.split(',').map(Number); return pct(x, w) + ' ' + pct(y, h); }).join(', ') + ')';
+    m = shape.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/);
+    if (m) return `circle(${pct(+m[3], w)} at ${pct(+m[1], w)} ${pct(+m[2], h)})`;
+    m = shape.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)"/);
+    if (m) { const [x, y, rw, rh, rx] = m.slice(1).map(Number); return `inset(${pct(y, h)} ${pct(w - x - rw, w)} ${pct(h - y - rh, h)} ${pct(x, w)} round ${pct(rx, w)} / ${pct(rx, h)})`; }
+    return 'none';
+  };
   const makeSticker = (i, scale, alt) => {
     const k = i % STICKERS.length, st = alt ? { ...STICKERS[k], ...ALT[k] } : STICKERS[k], [, , w, h] = st.vb.split(' ').map(Number);
     const el = document.createElement('span');
@@ -148,16 +156,8 @@
     el.style.width = (st.w * scale) + 'em';
     el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 14).toFixed(1) + 'deg');
     const px = st.w * scale * parseFloat(field.style.fontSize);
-    const id = 'stk' + (++stkN), holo = cssURL('--holo-fill'), grain = cssURL('--gold-grain');
-    const PW = w * 2.5, PH = h * 2.5, g = (160 * w / px).toFixed(2);
-    // background-position stops of holo-drift (style.css), as offsets of the 250% pattern
-    const at = (x, y) => `${(-1.5 * w * x).toFixed(1)},${(-1.5 * h * y).toFixed(1)}`;
-    const drift = reduced ? '' : `<animateTransform attributeName="patternTransform" type="translate" dur="28s" repeatCount="indefinite" calcMode="spline"
-      keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="${at(0, .3)};${at(.6, 0)};${at(1, .7)};${at(.35, 1)};${at(0, .3)}"/>`;
-    const defs = `<defs>${holo ? `<pattern id="${id}h" patternUnits="userSpaceOnUse" width="${PW}" height="${PH}"><image href="${holo}" width="${PW}" height="${PH}" preserveAspectRatio="none"/>${drift}</pattern>` : ''}`
-      + `${grain ? `<pattern id="${id}g" patternUnits="userSpaceOnUse" width="${g}" height="${g}"><image href="${grain}" width="${g}" height="${g}"/></pattern>` : ''}</defs>`;
-    el.innerHTML = `<svg viewBox="${st.vb}" fill="none">${defs}<g fill="${holo ? `url(#${id}h)` : '#C99A3A'}">${st.shape}</g>`
-      + `${grain ? `<g fill="url(#${id}g)" style="mix-blend-mode:overlay">${st.shape}</g>` : ''}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    el.innerHTML = `<span class="stk-holo"></span><svg viewBox="${st.vb}" fill="none">${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    el.firstChild.style.clipPath = clipFor(st.shape, w, h);
     return [el, px, px * h / w];
   };
   const rel = el => { const r = el.getBoundingClientRect(), o = field.getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top }; };
@@ -985,6 +985,7 @@
 
   /* RANGE GALLERY + DARK SIDE */
   const gal = $('#gallery'), grid = $('#grid'), darkToggle = $('#darkToggle');
+  darkToggle.checked = false;   // the gallery always opens on the light side (Firefox otherwise restores a ticked box from before a refresh)
   const st = { cat: 'all', dark: false };
   const pool = () => GALLERY.filter(g => g.tone === (st.dark ? 'neg' : 'pos'));
   const visible = () => pool().filter(g => st.cat === 'all' || g.cat === st.cat);
