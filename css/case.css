@@ -420,3 +420,7 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
   .cs-pair-col { display: flex; flex-direction: column; align-items: center; }
   .cs-pair-col .cs-set-head { align-self: center; }
 }
+
+/* gold holo drift (keyframes in style.css) */
+.call-holo, .web-step .go-arr, .lb-step .go-arr, .st-pin, .tb-arr:hover, .tb-arr:focus-visible { background-size: 160px 160px, 250% 250%; animation: holo-drift 28s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .call-holo, .web-step .go-arr, .lb-step .go-arr, .st-pin, .tb-arr:hover, .tb-arr:focus-visible { animation: none; } }

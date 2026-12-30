@@ -37,15 +37,11 @@ const paintHolo = (ctx, W, H, t) => {
 
 function startHolo(watch) {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  /* Safari (and every iPhone/iPad browser, which all run on Safari's engine) flickers when these data-URL fills are
-     swapped many times a second: it shows old and half-decoded frames in turn, so the gold strobes. There it's painted
-     once and held still, the same as for reduced motion. */
-  const ua = navigator.userAgent;
-  const webkit = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
-    (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Android|Firefox|OPR/.test(ua));
-  const reduced = webkit || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* The holo is painted ONCE per element and the CSS drifts it slowly (holo-drift in style.css: the fill is drawn
+     250% of the box and its position glides around). It used to be repainted ~15 times a second as a new data-URL image,
+     which Safari, every iPhone browser and Firefox showed as a strobe of old and half-loaded frames. */
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
-     (background-clip: text), with a faint grain on top. Repainted ~15 times a second while on screen. */
+     (background-clip: text), with a faint grain on top. */
   const golds = $$('.gold, .gold-fill');
   if (golds.length) {
     const tile = document.createElement('canvas'); tile.width = tile.height = 160;
@@ -53,7 +49,7 @@ function startHolo(watch) {
     for (let i = 0; i < td.data.length; i += 4) { const v = Math.random() * 255 | 0; td.data[i] = td.data[i + 1] = td.data[i + 2] = v; td.data[i + 3] = 46; }
     tx.putImageData(td, 0, 0);
     const grainURL = `url(${tile.toDataURL()})`;
-    document.documentElement.style.setProperty('--gold-grain', grainURL);   // set once; only the small fill changes per frame
+    document.documentElement.style.setProperty('--gold-grain', grainURL);
     const darkMQ = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (document.documentElement.dataset.theme || (darkMQ.matches ? 'dark' : 'light')) === 'dark';
     const repaints = [];
@@ -62,9 +58,9 @@ function startHolo(watch) {
     darkMQ.addEventListener('change', repaintAll);
     golds.forEach((el, n) => {
       const cv = document.createElement('canvas'), cx = cv.getContext('2d');
-      let t = 8 + n * 5, live = false, last = 0;
+      const t = 8 + n * 5;
       const paint = () => {
-        const W = Math.max(8, Math.round(el.offsetWidth / 6)), H = Math.max(4, Math.round(el.offsetHeight / 6));
+        const W = Math.max(16, Math.round(el.offsetWidth / 3)), H = Math.max(8, Math.round(el.offsetHeight / 3));   // shown at 250%, so a bit finer than before
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
         paintHolo(cx, W, H, t);
         if (!isDark() && !el.classList.contains('gold-fill')) {   // on the light background, lean on the deeper golds so the thin script holds up
@@ -73,33 +69,20 @@ function startHolo(watch) {
         }
         el.style.setProperty('--gold-fill', `url(${cv.toDataURL()})`);
       };
-      // one loop per element at most: a quick off/on (iOS Safari fires these while the toolbar slides during a scroll)
-      // used to leave the old loop running beside a new one, each pushing time forward, so the gold sped up
-      let gen = 0;
-      const loop = (my, now) => {
-        if (!live || my !== gen) return;
-        if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
-        requestAnimationFrame(n => loop(my, n));
-      };
       paint(); repaints.push(paint);
-      new ResizeObserver(() => { if (!live) paint(); }).observe(el);
-      if (!reduced) new IntersectionObserver(es => es.forEach(en => {
-        if (en.isIntersecting && !live) { live = true; last = performance.now(); const my = ++gen; requestAnimationFrame(n => loop(my, n)); }
-        else if (!en.isIntersecting) live = false;
-      })).observe(el);
+      new ResizeObserver(paint).observe(el);
     });
   }
 
   /* SHARED HOLO: one small gold holo painted for the GOOD! stickers, the What I Do number circles and the nav name's hover.
      --holo-fill is the plain holo; --holo-text is deepened on light backgrounds so the thin script name holds up.
-     It only animates while one of them is on screen (or the name is hovered). */
+     Painted once; the CSS drifts it. */
   {
-    const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.width = 40; cv.height = 26;
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.width = 80; cv.height = 52;
     const darkMQ = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (document.documentElement.dataset.theme || (darkMQ.matches ? 'dark' : 'light')) === 'dark';
     const root = document.documentElement.style;
-    let t = 3, last = 0, running = false;
-    const why = new Set();
+    const t = 3;
     const paint = () => {
       paintHolo(cx, cv.width, cv.height, t);
       const plain = cv.toDataURL(); root.setProperty('--holo-fill', `url(${plain})`);
@@ -108,22 +91,9 @@ function startHolo(watch) {
       cx.globalCompositeOperation = 'source-over';
       root.setProperty('--holo-text', `url(${cv.toDataURL()})`);
     };
-    const loop = now => {
-      if (!why.size) { running = false; return; }
-      if (now - last > 66) { t += Math.min(now - last, 150) / 1000; last = now; paint(); }
-      requestAnimationFrame(loop);
-    };
-    const on = k => { why.add(k); if (!running && !reduced) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
-    const off = k => why.delete(k);
     paint();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     darkMQ.addEventListener('change', paint);
-    /* the page names what to watch: [key, element] pairs; the holo animates while any of them is on screen */
-    (watch || []).forEach(([k, el]) => el && new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? on(k) : off(k))).observe(el));
-    $$('.logo').forEach(el => {
-      el.addEventListener('pointerenter', () => on('logo')); el.addEventListener('pointerleave', () => off('logo'));
-      el.addEventListener('focus', () => on('logo')); el.addEventListener('blur', () => off('logo'));
-    });
   }
 
 }

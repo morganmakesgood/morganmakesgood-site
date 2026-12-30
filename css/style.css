@@ -1457,3 +1457,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-cat { flex: none; width: 24px; aspect-ratio: 1; border-radius: 50%; background: var(--hc); display: grid; place-items: center; }
 .lb-cat svg { width: 18px; height: 18px; }
 .lb-cat path { fill: #F3EFE8; }
+
+/* GOLD HOLO DRIFT: holo.js paints the holo once; here it's drawn at 250% of the box and glides slowly around,
+   so the gold shimmers without swapping images (swapping strobed in Safari, on iPhones and in Firefox). */
+@keyframes holo-drift { 0%, 100% { background-position: 0 0, 0% 30%; } 25% { background-position: 0 0, 60% 0%; } 50% { background-position: 0 0, 100% 70%; } 75% { background-position: 0 0, 35% 100%; } }
+.logo:hover, .logo:focus-visible, .gold, .stk-holo, .cd-knob, .lb-arrow:hover i, .lb-arrow:focus-visible i, .q-pin, .svc .n, .special .sp-title span:nth-child(2)::before, .pg-h > i { background-size: 160px 160px, 250% 250%; animation: holo-drift 28s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .logo:hover, .logo:focus-visible, .gold, .stk-holo, .cd-knob, .lb-arrow:hover i, .lb-arrow:focus-visible i, .q-pin, .svc .n, .special .sp-title span:nth-child(2)::before, .pg-h > i { animation: none; } }
+.big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { background-size: 160px 160px, 250% 250% !important; animation: holo-drift 28s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { animation: none; } }
