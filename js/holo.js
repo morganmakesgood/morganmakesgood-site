@@ -38,7 +38,7 @@ const paintHolo = (ctx, W, H, t) => {
 function startHolo(watch) {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   /* The holo is painted ONCE per element and the CSS drifts it slowly (holo-drift in style.css: the fill is drawn
-     250% of the box and its position glides around). It used to be repainted ~15 times a second as a new data-URL image,
+     180% of the box and its position glides around). It used to be repainted ~15 times a second as a new data-URL image,
      which Safari, every iPhone browser and Firefox showed as a strobe of old and half-loaded frames. */
   /* GOLD TEXT: the same holo, painted small and clipped to the letters of every .gold element
      (background-clip: text), with a faint grain on top. */
@@ -60,7 +60,7 @@ function startHolo(watch) {
       const cv = document.createElement('canvas'), cx = cv.getContext('2d');
       const t = 8 + n * 5;
       const paint = () => {
-        const W = Math.max(16, Math.round(el.offsetWidth / 3)), H = Math.max(8, Math.round(el.offsetHeight / 3));   // shown at 250%, so a bit finer than before
+        const W = Math.max(16, Math.round(el.offsetWidth / 3)), H = Math.max(8, Math.round(el.offsetHeight / 3));   // shown at 180%, so a bit finer than before
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
         paintHolo(cx, W, H, t);
         if (!isDark() && !el.classList.contains('gold-fill')) {   // on the light background, lean on the deeper golds so the thin script holds up

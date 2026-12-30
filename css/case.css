@@ -422,5 +422,5 @@ body:has(.lightbox[open]) .theme-toggle { display: none; }
 }
 
 /* gold holo drift (keyframes in style.css) */
-.call-holo, .web-step .go-arr, .lb-step .go-arr, .st-pin, .tb-arr:hover, .tb-arr:focus-visible { background-size: 160px 160px, 250% 250%; animation: holo-drift 28s ease-in-out infinite; }
+.call-holo, .web-step .go-arr, .lb-step .go-arr, .st-pin, .tb-arr:hover, .tb-arr:focus-visible { background-size: 160px 160px, 180% 180%; animation: holo-drift 28s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .call-holo, .web-step .go-arr, .lb-step .go-arr, .st-pin, .tb-arr:hover, .tb-arr:focus-visible { animation: none; } }
