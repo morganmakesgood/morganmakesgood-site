@@ -24,7 +24,7 @@
   /* MEDIA: a path with no extension is a video (.webm/.mp4 + .jpg poster), anything else an image */
   const isVid = p => !/\.[a-z0-9]+$/i.test(p);
   const media = (p, alt) => isVid(p)
-    ? `<video muted loop playsinline preload="none" poster="${p}.jpg" aria-label="${esc(alt)}"><source src="${p}.webm" type="video/webm"><source src="${p}.mp4" type="video/mp4"></video>`
+    ? `<video muted loop playsinline preload="none" poster="${p}.jpg" aria-label="${esc(alt)}">${vsrc(p)}</video>`
     : `<img src="${p}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
   /* ZOOM: every [data-z] opens in the viewer; Z holds what each one shows */
@@ -399,7 +399,7 @@
     else if (z.fold) stage.innerHTML = pieceStage(z.fold, z.v);
     else if (z.html) stage.innerHTML = z.html;
     else stage.innerHTML = isVid(z.p)
-      ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg"><source src="${z.p}.webm" type="video/webm"><source src="${z.p}.mp4" type="video/mp4"></video>`
+      ? `<video class="lb-video" autoplay muted loop playsinline poster="${z.p}.jpg">${vsrc(z.p)}</video>`
       : `<img src="${z.p}" alt="${esc(z.cap)}">`;
     const arrow = (d, label) => g.length < 2 || z.fold ? '' :   // a mailer's viewer steps through its own folds, not to the other mailer
       `<button type="button" class="lb-step ${d < 0 ? 'prev' : 'next'}" data-step="${d}" aria-label="${label}: ${esc(Z[g[(k + d + g.length) % g.length]].cap)}"><span class="go-arr" aria-hidden="true">${d < 0 ? '←' : '→'}</span></button>`;
