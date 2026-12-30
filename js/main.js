@@ -135,17 +135,30 @@
   };
   syncField(); new ResizeObserver(syncField).observe(mega);
   window.addEventListener('resize', syncField);
+  /* The sticker's gold is the shared holo layer (.stk-holo, drifting with CSS like every other gold), cut to the sticker's
+     shape with a vector clip-path; the SVG on top only draws the label. Earlier tries: a CSS mask image (Firefox drew a hairline
+     along one edge and Safari nudged the sticker a pixel or two as it re-drew it), then the gold as an SVG pattern (Safari
+     drew that with red and blue swapped, so the stickers came out blue). */
+  const pct = (v, of) => (v / of * 100).toFixed(2) + '%';
+  const clipFor = (shape, w, h) => {
+    let m = shape.match(/points="([^"]+)"/);
+    if (m) return 'polygon(' + m[1].trim().split(/\s+/).map(pt => { const [x, y] = pt.split(',').map(Number); return pct(x, w) + ' ' + pct(y, h); }).join(', ') + ')';
+    m = shape.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/);
+    if (m) return `circle(${pct(+m[3], w)} at ${pct(+m[1], w)} ${pct(+m[2], h)})`;
+    m = shape.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)"/);
+    if (m) { const [x, y, rw, rh, rx] = m.slice(1).map(Number); return `inset(${pct(y, h)} ${pct(w - x - rw, w)} ${pct(h - y - rh, h)} ${pct(x, w)} round ${pct(rx, w)} / ${pct(rx, h)})`; }
+    return 'none';
+  };
   const makeSticker = (i, scale, alt) => {
     const k = i % STICKERS.length, st = alt ? { ...STICKERS[k], ...ALT[k] } : STICKERS[k], [, , w, h] = st.vb.split(' ').map(Number);
     const el = document.createElement('span');
     el.className = 'stk';
     el.style.width = (st.w * scale) + 'em';
     el.style.setProperty('--r', (parseFloat(st.r) + (Math.random() - .5) * 14).toFixed(1) + 'deg');
-    // the shape is filled with the gold holo: a layer masked to the shape sits under the svg, which only draws the label
-    const mask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${st.vb}'>${st.shape}</svg>`)}")`;
-    el.innerHTML = `<span class="stk-holo"></span><svg viewBox="${st.vb}" fill="none">${st.shape}${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
-    el.firstChild.style.webkitMaskImage = el.firstChild.style.maskImage = mask;
-    return [el, st.w * scale * parseFloat(field.style.fontSize), st.w * scale * parseFloat(field.style.fontSize) * h / w];
+    const px = st.w * scale * parseFloat(field.style.fontSize);
+    el.innerHTML = `<span class="stk-holo"></span><svg viewBox="${st.vb}" fill="none">${label(w / 2, h / 2 + 2, st.size, st.ink)}</svg>`;
+    el.firstChild.style.clipPath = clipFor(st.shape, w, h);
+    return [el, px, px * h / w];
   };
   const rel = el => { const r = el.getBoundingClientRect(), o = field.getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top }; };
   // just the visible content of an element (the hello line and the dots row are full-width blocks)
@@ -386,7 +399,7 @@
   const pegboard = (b, color) => {
     // videos load only once the board is on screen (preload none; the observer below plays and pauses them)
     const media = o => o.video
-      ? `<video muted loop playsinline preload="none" poster="${o.video}.jpg"><source src="${o.video}.webm" type="video/webm"><source src="${o.video}.mp4" type="video/mp4"></video>`
+      ? `<video muted loop playsinline preload="none" poster="${o.video}.jpg">${vsrc(o.video)}</video>`
       : `<img src="${o.src}" alt="" loading="lazy" decoding="async">`;
     const items = b.items.map(o => {
       if (o.t === 'tab') return `<span class="pg-tab" style="${pos(o)}">${media(o)}</span>`;
@@ -522,7 +535,7 @@
   ctrack.innerHTML = sites.map((s, i) => `
     <button class="screen" data-i="${i}" aria-label="${esc(s.title)}, ${esc(s.meta)}">
       ${s.loop
-        ? `<video muted loop playsinline preload="none" poster="${s.loop}.jpg" draggable="false"><source src="${s.loop}.webm" type="video/webm"><source src="${s.loop}.mp4" type="video/mp4"></video>`
+        ? `<video muted loop playsinline preload="none" poster="${s.loop}.jpg" draggable="false">${vsrc(s.loop)}</video>`
         : `<img src="${ph(1280, 800, s.color, s.title, 'Screen recording goes here (6–10 s loop)')}" alt="" loading="lazy" draggable="false">`}
     </button>`).join('');
   const screens = $$('.screen', ctrack);
@@ -543,7 +556,7 @@
       sArc = ((sArc + setW / 2) % setW + setW) % setW - setW / 2;   // wrap round the loop
       const th = sArc / R;
       const el = screens[i];
-      if (Math.abs(th) > 1.7) { el.style.visibility = 'hidden'; continue; }
+      if (Math.abs(th) > 1.55) { el.style.visibility = 'hidden'; continue; }
       el.style.visibility = '';
       el.style.transform = `translateZ(${D}px) rotateY(${-th}rad) translateZ(${-R}px)`;
     }
@@ -972,6 +985,7 @@
 
   /* RANGE GALLERY + DARK SIDE */
   const gal = $('#gallery'), grid = $('#grid'), darkToggle = $('#darkToggle');
+  darkToggle.checked = false;   // the gallery always opens on the light side (Firefox otherwise restores a ticked box from before a refresh)
   const st = { cat: 'all', dark: false };
   const pool = () => GALLERY.filter(g => g.tone === (st.dark ? 'neg' : 'pos'));
   const visible = () => pool().filter(g => st.cat === 'all' || g.cat === st.cat);
@@ -1027,7 +1041,7 @@
           : g.cycle && !reduced
           ? `<span class="g-cyc" data-ph="${g.phase || 0}">${g.cycle.map((src, k) => `<img src="${src}" alt="${k || copy ? '' : esc(g.title)}" loading="lazy"${k ? '' : ' class="on"'}>`).join('')}</span>`
           : g.preview && !reduced
-          ? `<video class="g-prev" muted loop playsinline preload="none" poster="${g.thumb}" style="--ar:${(g.media && g.media.ar) || 1}" aria-label="${copy ? '' : esc(g.title)}"><source src="${g.preview}.webm" type="video/webm"><source src="${g.preview}.mp4" type="video/mp4"></video>`
+          ? `<video class="g-prev" muted loop playsinline preload="none" poster="${g.thumb}" style="--ar:${(g.media && g.media.ar) || 1}" aria-label="${copy ? '' : esc(g.title)}">${vsrc(g.preview)}</video>`
           : `<img src="${g.thumb || ph(800, SHAPES[GALLERY.indexOf(g) % SHAPES.length], g.color, g.title, CAT_LABEL[g.cat])}" alt="${copy ? '' : esc(g.title)}" loading="lazy">`}${g.video && !g.preview ? '<span class="play-b" aria-hidden="true">▶</span>' : ''}${catBadge(g)}
           <span class="info"><b>${esc(g.title)}</b><span class="m">${esc(CAT_LABEL[g.cat])} · ${esc(g.meta)}</span></span></span>
       </button>`;

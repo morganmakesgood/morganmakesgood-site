@@ -1,3 +1,9 @@
+/* Video sources: Safari (and every iPhone browser) gets the MP4 first. Its WebM (VP9) decoding is software-only and slow,
+   and with the website wall's ten loops playing at once Safari left the screens blank. Everyone else gets the smaller WebM first. */
+const SAFARI_ENGINE = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ||
+  (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Android|Firefox|OPR/.test(navigator.userAgent));
+const vsrc = b => SAFARI_ENGINE ? `<source src="${b}.mp4" type="video/mp4"><source src="${b}.webm" type="video/webm">`
+  : `<source src="${b}.webm" type="video/webm"><source src="${b}.mp4" type="video/mp4">`;
 /* Shared by the main page and the Secret Clubhouse: escaping, placeholder art, and how a gallery piece
    shows in the lightbox. Loaded after data.js. */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -481,14 +487,14 @@ const shotStage = (stage, it, v) => {
   const src = it.shots[v] || ph(v === 'mobile' ? 780 : 1440, v === 'mobile' ? 1690 : 900, it.color, it.title, v === 'mobile' ? 'Mobile view coming soon' : 'Desktop view');
   const a = it.shots[v] && it.anim && it.anim[v];
   const anim = a && !reduced
-    ? `<video class="lb-anim" muted loop playsinline preload="none" aria-hidden="true" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%${a.ar ? `;aspect-ratio:${a.ar}` : ''}"><source src="${a.src || it.anim.src}.webm" type="video/webm"><source src="${a.src || it.anim.src}.mp4" type="video/mp4"></video>`
+    ? `<video class="lb-anim" muted loop playsinline preload="none" aria-hidden="true" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%${a.ar ? `;aspect-ratio:${a.ar}` : ''}">${vsrc(a.src || it.anim.src)}</video>`
     : '';
   // a background video fixed behind the page (as on the live site): it sits sticky inside the scroller, so it fills the frame,
   // stays put while the page scrolls over it, and stops where the page stops (never under the scrollbar)
   const bg = it.bgvid && it.shots[v] && it.bgvid[v];
   const bgEl = !bg ? '' : reduced
     ? `<img class="lb-bgvid" src="${bg}.jpg" alt="">`
-    : `<video class="lb-bgvid" muted loop playsinline autoplay preload="auto" poster="${bg}.jpg" aria-hidden="true"><source src="${bg}.webm" type="video/webm"><source src="${bg}.mp4" type="video/mp4"></video>`;
+    : `<video class="lb-bgvid" muted loop playsinline autoplay preload="auto" poster="${bg}.jpg" aria-hidden="true">${vsrc(bg)}</video>`;
   // animated layers over the page (cut-out pieces in % of the page): 'pump' loops, 'still' just sits on top,
   // and the 'seq' ones (fade / wipe / drop) play in order once their section scrolls into view
   const lays = it.shots[v] && it.layers && it.layers[v] || [];
@@ -552,12 +558,12 @@ const pieceStage = (it, page = 0) => {
   const vid = m && (m.videos ? m.videos[page] : m.video);
   if (vid) {
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
-    return `<video class="lb-video" style="--ar:${(m.ars && m.ars[page]) || m.ar || 1}${m.ws ? `;max-width:min(100%,${m.ws[page] * 2}px)` : ''}"${m.sound ? '' : auto + ' muted'}${m.once ? '' : ' loop'} playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}"><source src="${vid}.webm" type="video/webm"><source src="${vid}.mp4" type="video/mp4"></video>`;
+    return `<video class="lb-video" style="--ar:${(m.ars && m.ars[page]) || m.ar || 1}${m.ws ? `;max-width:min(100%,${m.ws[page] * 2}px)` : ''}"${m.sound ? '' : auto + ' muted'}${m.once ? '' : ' loop'} playsinline controls preload="auto" poster="${vid}.jpg" aria-label="${esc(it.title)}${n > 1 ? ', view ' + (page + 1) : ''}">${vsrc(vid)}</video>`;
   }
   // an email: the animated header stacked on the static body, scrolling as one piece at its real width
   if (m && m.email) {
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay';
-    return `<div class="lb-scroll lb-email"><video${auto} muted loop playsinline preload="auto" poster="${m.email.header}.jpg" aria-label="${esc(it.title)}, animated header"><source src="${m.email.header}.webm" type="video/webm"><source src="${m.email.header}.mp4" type="video/mp4"></video><img src="${m.email.body}" alt="${esc(it.title)}, email body" decoding="async"></div>`;
+    return `<div class="lb-scroll lb-email"><video${auto} muted loop playsinline preload="auto" poster="${m.email.header}.jpg" aria-label="${esc(it.title)}, animated header">${vsrc(m.email.header)}</video><img src="${m.email.body}" alt="${esc(it.title)}, email body" decoding="async"></div>`;
   }
   // a carousel ad: one wide strip of square cards that slides over one card per view
   if (m && m.carousel) return `<div class="lb-car" style="--n:${n}"><img src="${m.carousel}" style="--p:${page}" alt="${esc(it.title)}, all ${n} cards" decoding="async"></div>`;
