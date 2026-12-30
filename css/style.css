@@ -1471,3 +1471,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .logo:hover, .logo:focus-visible, .gold, .stk-holo, .cd-knob, .lb-arrow:hover i, .lb-arrow:focus-visible i, .q-pin, .svc .n, .special .sp-title span:nth-child(2)::before, .pg-h > i { animation: none; } }
 .big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { background-size: 160px 160px, 250% 250% !important; animation: holo-drift 28s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .big-btn.gold-fill:hover, .big-btn.gold-fill:focus-visible { animation: none; } }
+
+/* a frame that is loading keeps its gold placeholder inside its own stack, so the placeholder (z-index 3) never rises
+   above a neighbor that sits in front of the frame, like the phone over the monitor on the case study pages */
+.ld { isolation: isolate; }
